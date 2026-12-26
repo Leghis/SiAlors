@@ -3,9 +3,9 @@ import json, tempfile, random, subprocess, shutil, statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-def corpus():
-    rng=random.Random(393037)
-    for i in range(500):
+def corpus(graine=393037, nombre=500, ruptures=None):
+    rng=random.Random(graine)
+    for i in range(nombre):
         niveau=rng.randint(60,450)
         pente=rng.choice([1,2,3,4,6,9])
         yield "Hausse", [niveau+j*pente+rng.randint(-2,2) for j in range(24)]
@@ -14,6 +14,8 @@ def corpus():
         cycle=[rng.randrange(61) for _ in range(rng.randint(3,8))]
         yield "Cycle", [niveau+cycle[(i+j)%len(cycle)]+rng.randint(-1,1) for j in range(24)]
         debut=rng.randint(16,22)
+        if ruptures is not None:
+            ruptures.append(23-debut)
         changement=rng.choice([-1,1])*rng.randint(niveau//4,3*niveau//4)
         yield "Rupture", [niveau+(changement if j>=debut else 0)+rng.randint(-3,3) for j in range(24)]
         yield "Baisse", [niveau+(23-j)*pente+rng.randint(-4,4) for j in range(24)]

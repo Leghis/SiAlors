@@ -2,12 +2,30 @@ package intelligence
 
 import "slices"
 
-// Tendance prédit la somme des h prochaines observations. Les périodes
+// PolitiqueTendance permet de rattacher une prévision à son réglage.
+const PolitiqueTendance = "vigilance-1"
+
+// Diagnostic conserve les deux témoins contemporains. Suite est le nombre
+// de périodes consécutives qui appuient le changement, borné à huit.
+type Diagnostic struct {
+	Prevision
+	Dernier, Mediane, Suite int64
+	Motif, Politique        string
+}
+
+// Tendance prédit le total des h prochaines observations. Les périodes
 // complètes sont alignées sur la fin. La sélection des méthodes précède
 // la série de contrôle, qui ne sert jamais à départager les candidats.
 func Tendance(xs []int64, h int) (Prevision, error) {
+	d, e := Surveiller(xs, h)
+	return d.Prevision, e
+}
+
+// Surveiller calcule les indicateurs sur des périodes terminées, sans
+// accéder à la cible. Les valeurs fournies ne sont jamais triées sur place.
+func Surveiller(xs []int64, h int) (Diagnostic, error) {
 	if h < 1 || h > 90 || !verifier(xs, 9*h) {
-		return Prevision{}, ErrDonnees
+		return Diagnostic{}, ErrDonnees
 	}
 	var blocs [23]int64
 	n := min(len(xs)/h, len(blocs))
@@ -56,30 +74,61 @@ func Tendance(xs []int64, h int) (Prevision, error) {
 			meilleur, minimum = k, erreur
 		}
 	}
-	// À chaque origine de prévision, regarder uniquement les observations
-	// déjà disponibles à cette date, y compris pour le contrôle final.
-	estimer := func(fin int) (int64, bool) {
-		if niveau, rupture := ruptureRecente(blocs[:fin]); rupture {
-			return niveau, true
+	// Un cycle n'explique un écart que si le point de même phase
+	// du cycle précédent annonçait déjà ce niveau.
+	estimer := func(fin int) (int64, int, string) {
+		niveau, suite, repete := palier(blocs[:fin])
+		if meilleur >= 3 && suite > 0 {
+			phase := blocs[fin-suite-(meilleur-1)]
+			if abs(phase-blocs[fin-suite]) <= max(4, phase/10) {
+				suite = 0
+			}
 		}
-		return candidat(meilleur, fin), false
+		switch {
+		case suite >= 3:
+			return niveau, suite, "changement de niveau"
+		case suite == 2 && !repete:
+			return niveau, suite, "palier provisoire"
+		case suite == 2:
+			return candidat(0, fin), suite, "pointes répétées"
+		case suite == 1 && meilleur != 2:
+			return candidat(0, fin), suite, noms[0]
+		default:
+			return candidat(meilleur, fin), suite, noms[min(3, meilleur)]
+		}
 	}
 	var erreurs [6]int64
 	var total int64
 	for i := depart; i < n; i++ {
-		attendu, _ := estimer(i)
+		attendu, _, _ := estimer(i)
 		v := abs(blocs[i] - attendu)
 		total += v
 		erreurs[i-depart] = v
 	}
 	r := quantile(erreurs[:controle])
-	cible, rupture := estimer(n)
-	methode := noms[min(3, meilleur)]
-	if rupture {
-		methode = "changement de niveau"
+	cible, suite, methode := estimer(n)
+	// Conserver le pire écart historique, même après stabilisation. La
+	// politique de relecture est une décision distincte de la fourchette.
+	motif := motifPrevision(controle, suite, r, cible)
+	return Diagnostic{
+		Prevision: Prevision{Valeur: cible, Bas: max(0, cible-r), Haut: cible + r, Erreur: total / int64(max(1, controle)), Temoins: int64(controle), Methode: methode, Incertain: motif != ""},
+		Dernier:   blocs[n-1], Mediane: candidat(0, n), Suite: int64(suite), Motif: motif, Politique: PolitiqueTendance,
+	}, nil
+}
+
+func motifPrevision(temoins, suite int, rayon, niveau int64) string {
+	switch {
+	case temoins < 3:
+		return "historique insuffisant"
+	case suite == 1:
+		return "pointe ou rupture à vérifier"
+	case suite == 2 || suite == 3:
+		return "nouveau niveau à confirmer"
+	case (suite == 0 || niveau < 12) && rayon*2 > niveau:
+		return "écart récent important"
+	default:
+		return ""
 	}
-	// Les six derniers tests donnent un écart observé, sans garantie de couverture.
-	return Prevision{Valeur: cible, Bas: max(0, cible-r), Haut: cible + r, Erreur: total / int64(max(1, controle)), Temoins: int64(controle), Methode: methode, Incertain: rupture || controle < 3 || r*2 > cible}, nil
 }
 
 // Neuf blocs de 90 observations d'au plus 10^9. Les différences,
@@ -104,25 +153,41 @@ func tendanceRobuste(v []int64) int64 {
 	return max(0, (projections[4]+echelle/2)/echelle)
 }
 
-// Il faut trois valeurs consécutives hors de la bande, toutes du même
-// côté. La médiane et son écart absolu amortissent une pointe isolée.
-func ruptureRecente(xs []int64) (int64, bool) {
-	if len(xs) < 15 {
-		return 0, false
+// Chercher un groupe récent et resserré, du même côté de la bande.
+// La référence, 9 à 12 périodes, précède le groupe testé. Une pointe
+// unique appelle une vérification sans remplacer une tendance établie.
+func palier(xs []int64) (int64, int, bool) {
+	n := len(xs)
+	if n < 10 {
+		return 0, 0, false
 	}
-	i := len(xs) - 3
-	avant := [12]int64(xs[i-12 : i])
-	apres := [3]int64(xs[i:])
-	slices.Sort(avant[:])
-	slices.Sort(apres[:])
-	centre := (avant[5] + avant[6] + 1) / 2
-	for i, x := range avant {
-		avant[i] = abs(x - centre)
+	var cumul, niveau int64
+	repete := false
+	suite := 0
+	bas, haut := xs[n-1], xs[n-1]
+	for k := 1; k <= min(8, n-9); k++ {
+		i := n - k
+		bas, haut = min(bas, xs[i]), max(haut, xs[i])
+		if haut-bas > max(6, bas/8) {
+			break
+		}
+		cumul += xs[i]
+		var avant [12]int64
+		a := avant[:copy(avant[:], xs[max(0, i-12):i])]
+		slices.Sort(a)
+		g, d := (len(a)-1)/2, len(a)/2
+		centre := (a[g] + a[d] + 1) / 2
+		borneBasse, borneHaute := a[0], a[len(a)-1]
+		for j, x := range a {
+			a[j] = abs(x - centre)
+		}
+		slices.Sort(a)
+		rayon := max(4, centre/10, 3*(a[g]+a[d]))
+		if bas > centre+rayon || haut < centre-rayon {
+			suite = k
+			repete = bas > centre+rayon && borneHaute > centre+rayon || haut < centre-rayon && borneBasse < centre-rayon
+			niveau = (cumul + int64(k/2)) / int64(k)
+		}
 	}
-	slices.Sort(avant[:])
-	rayon := max(4, centre/10, 3*(avant[5]+avant[6]))
-	if apres[0] > centre+rayon || apres[2] < centre-rayon {
-		return apres[1], true
-	}
-	return 0, false
+	return niveau, suite, repete
 }

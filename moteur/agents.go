@@ -7,6 +7,17 @@ import (
 	"strconv"
 )
 
+// AvisAgent expose uniquement les données de décision nécessaires à l'hôte.
+// Le texte et les paramètres restent privés. Les classes sont une copie.
+type AvisAgent struct {
+	Agent, Classe, Outil, Motif string
+	Ligne, Score, Seuil         int
+	Classes                     []string
+}
+
+// FiltreAgent peut uniquement suspendre une délégation.
+type FiltreAgent func(AvisAgent) bool
+
 // Un agent ne reçoit que des fonctions pures résolues à la compilation.
 // L’indice zéro ne désigne jamais un outil. Il interrompt le workflow.
 type agent struct {
@@ -197,6 +208,20 @@ func (a *analyse) delegation() (expression, error) {
 		}
 		if x.trace != nil {
 			x.trace.ajouter("agent", pos.ligne, ag.modele.sorties[index]+" · "+strconv.Itoa(score)+"/100 · seuil "+strconv.Itoa(ag.seuil), nom)
+		}
+		if x.filtre != nil {
+			avis := AvisAgent{Agent: nom, Classe: ag.modele.sorties[index], Ligne: pos.ligne, Score: score, Seuil: ag.seuil, Classes: slices.Clone(ag.modele.sorties[1:]), Motif: x.predictions[ag.modele.rang].raison}
+			if index != 0 {
+				avis.Outil = ag.outils[index].nom
+			} else if avis.Motif == "" {
+				avis.Motif = "classement incertain"
+			}
+			if !x.filtre(avis) {
+				if x.trace != nil {
+					x.trace.ajouter("supervision", pos.ligne, "suspendue", nom)
+				}
+				return valeur{}, errAbstention
+			}
 		}
 		if index == 0 {
 			return valeur{}, errAbstention

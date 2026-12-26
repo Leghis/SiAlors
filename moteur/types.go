@@ -13,7 +13,7 @@ import (
 )
 
 const (
-	Version       = "2.0.0-dev.5"
+	Version       = "2.0.0-dev.6"
 	MaxSource     = 64 * 1024
 	MaxLigne      = 2048
 	MaxValeur     = 1024
@@ -257,12 +257,16 @@ func (p *Programme) Evaluer(m map[string]string) (Decision, error) {
 	return p.evaluer(m, nil)
 }
 func (p *Programme) evaluer(m map[string]string, tr *Trace) (Decision, error) {
+	return p.evaluerAvecFiltre(m, tr, nil)
+}
+func (p *Programme) evaluerAvecFiltre(m map[string]string, tr *Trace, filtre FiltreAgent) (Decision, error) {
 	if p == nil || len(p.champs) == 0 {
 		return Decision{}, fmt.Errorf("règle non compilée")
 	}
 	x := contexte(p.calculs || tr != nil)
 	if x != nil {
 		x.trace = tr
+		x.filtre = filtre
 		defer x.liberer()
 	}
 	v := zones.Get().(*zone)

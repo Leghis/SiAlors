@@ -1,0 +1,37 @@
+utiliser ia
+
+fonction examiner(nombre : liste(entier)) : ia.Diagnostic
+  retourner ia.surveiller(ia.Serie("retours-1", nombre), 1)
+fin
+
+programme retours
+  soit volumes = [99,101,100,100,99,101,100,102,99,98,102,100,99,101,100,99,101,100,100,99,100,101,200]
+  soit avis = examiner(volumes)
+  afficher "Dernier relevé · " + texte(avis.dernier)
+  afficher "Médiane · " + texte(avis.mediane)
+  afficher "Prévision · " + texte(avis.valeur)
+  si avis.incertain alors
+    afficher avis.motif
+    afficher "Vérifier le comptage avant de modifier le planning."
+  sinon
+    afficher "Préparer le planning pour validation."
+  fin
+fin
+
+test "Une journée ne prouve pas la rupture"
+  soit avis = examiner([100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,200])
+  vérifier avis.suite = 1 et avis.incertain
+  vérifier avis.dernier = 200 et avis.mediane = 100
+fin
+
+test "Deux jours de suite, une prévision provisoire"
+  soit avis = examiner([100,100,100,100,100,100,100,100,100,100,100,100,100,100,200,202])
+  vérifier avis.suite = 2 et avis.incertain et avis.valeur = 201
+  vérifier avis.version = "retours-1" et avis.politique = "vigilance-1"
+fin
+
+test "Un nouveau niveau stable et quatre jours observés"
+  soit avis = examiner([100,100,100,100,100,100,100,100,100,100,100,100,100,100,200,202,200,198])
+  vérifier avis.suite = 4 et non avis.incertain
+  vérifier avis.valeur = 200 et avis.haut >= avis.dernier
+fin

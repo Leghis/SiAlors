@@ -14,6 +14,8 @@ var typesSignatures = make(map[string][]string)
 
 func init() {
 	for nom, s := range map[string]string{
+		"confronter":      "ia.AvisDate ia.AvisDate ia.Controle ia.Politique ia.Orientation",
+		"surveiller":      "ia.Serie entier ia.Diagnostic",
 		"tendance":        "ia.Serie entier ia.Prevision",
 		"arbitrer":        "ia.Avis ia.Controle ia.Orientation",
 		"prevoirStable":   "ia.Serie entier ia.Prevision",
@@ -40,9 +42,12 @@ func init() {
 var champsIA = func() map[string][]symbole {
 	champs := map[string][]symbole{}
 	for nom, s := range map[string]string{
+		"AvisDate":    "avis:ia.Avis reference:texte politique:texte emis:entier",
+		"Politique":   "reference:texte version:texte local:texte second:texte maintenant:entier validite:entier",
 		"Controle":    "classes:liste(texte) autorise:booléen ambigu:booléen minimum:entier",
 		"Orientation": "classe:texte motif:texte relire:booléen",
 		"Serie":       "version:texte valeurs:liste(entier)",
+		"Diagnostic":  "valeur:entier bas:entier haut:entier erreur:entier temoins:entier methode:texte incertain:booléen version:texte dernier:entier mediane:entier suite:entier motif:texte politique:texte",
 		"Prevision":   "valeur:entier bas:entier haut:entier erreur:entier temoins:entier methode:texte incertain:booléen version:texte",
 		"Alerte":      "centre:entier rayon:entier anormale:booléen version:texte",
 		"Offre":       "nom:texte prix:entier delai:entier capacite:entier",
@@ -142,8 +147,12 @@ func (m *machine) conseil(i *instruction, r []valeur) valeur {
 		m.facture(total/8 + len(l))
 		b, _ := json.Marshal(v)
 		return m.chaine(fmt.Sprintf("%x", sha256.Sum256(b)))
-	case "ia.arbitrer":
-		avis, controle := arg(0).p.seq, arg(1).p.seq
+	case "ia.arbitrer", "ia.confronter":
+		j := 1
+		if n == "ia.confronter" {
+			j = 2
+		}
+		controle := arg(j).p.seq
 		classes := controle[0].p.seq
 		seuil := controle[3].n
 		if seuil < 0 || seuil > 100 || len(classes) < 2 || len(classes) > 64 {
@@ -156,10 +165,23 @@ func (m *machine) conseil(i *instruction, r []valeur) valeur {
 			m.facture(1 + len(c.s))
 			etiquettes[i] = c.s
 		}
+		if n == "ia.confronter" {
+			politique := arg(3).p.seq
+			m.facture(128)
+			prendre := func(x valeur) intelligence.AvisDate {
+				date := x.p.seq
+				a := date[0].p.seq
+				return intelligence.AvisDate{Reference: date[1].s, Politique: date[2].s, Emis: date[3].n, Classe: a[0].s, Score: a[1].n, Relire: a[2].n != 0, Version: a[3].s}
+			}
+			cadre := intelligence.PolitiqueAvis{Reference: politique[0].s, Version: politique[1].s, Local: politique[2].s, Second: politique[3].s, Maintenant: politique[4].n, Validite: politique[5].n, Classes: etiquettes, Refus: controle[1].n == 0, Ambigu: controle[2].n != 0, Minimum: seuil}
+			z := intelligence.Confronter(cadre, prendre(arg(0)), prendre(arg(1)))
+			return m.fiche(ancien, z.Classe, z.Motif, z.Relire)
+		}
+		avis := arg(0).p.seq
 		score := avis[1].n
 		z := intelligence.Concilier(intelligence.Dossier{Classe: avis[0].s, Classes: etiquettes, Refus: controle[1].n == 0, Ambigu: controle[2].n != 0, Relire: avis[2].n != 0 || score < seuil || score > 100}, nil)
 		return m.fiche(ancien, z.Classe, z.Motif, z.Relire)
-	case "ia.tendance", "ia.prevoirStable", "ia.prevoir", "ia.delai", "ia.anomalie", "ia.rythme":
+	case "ia.surveiller", "ia.tendance", "ia.prevoirStable", "ia.prevoir", "ia.delai", "ia.anomalie", "ia.rythme":
 		k := 0
 		if n == "ia.delai" {
 			k = 1
@@ -182,12 +204,19 @@ func (m *machine) conseil(i *instruction, r []valeur) valeur {
 				panic(e.Error())
 			}
 			return m.fiche(ancien, al.Centre, al.Rayon, al.Anormale, version)
-		} else if n == "ia.tendance" {
+		} else if n == "ia.tendance" || n == "ia.surveiller" {
 			if arg(1).n < 1 || arg(1).n > 90 {
 				panic("horizon de 1 à 90 attendu")
 			}
-			m.facture(6000)
-			p, e = intelligence.Tendance(xs, int(arg(1).n))
+			m.facture(8000)
+			d, err := intelligence.Surveiller(xs, int(arg(1).n))
+			if err != nil {
+				panic(err.Error())
+			}
+			if n == "ia.surveiller" {
+				return m.fiche(ancien, d.Valeur, d.Bas, d.Haut, d.Erreur, d.Temoins, d.Methode, d.Incertain, version, d.Dernier, d.Mediane, d.Suite, d.Motif, d.Politique)
+			}
+			p = d.Prevision
 		} else if n == "ia.prevoirStable" {
 			p, e = intelligence.PrevoirStable(xs, int(arg(1).n))
 		} else if n == "ia.prevoir" {

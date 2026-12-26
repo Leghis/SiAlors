@@ -33,6 +33,7 @@ const aide = `SiAlors · programmes et décisions en français
   sialors --trace --journal dossier evaluer regle.sialors champ=valeur
   sialors --autoriser nom simuler regle.sialors dossiers.csv
   sialors historique dossier
+  sialors supervision aide
   sialors avis aide
   sialors --json avis comparer origine.sialors candidate.sialors dossiers.csv
   sialors automatiser regle.sialors entrees.jsonl dossier
@@ -144,6 +145,9 @@ func run(args []string, out, errout io.Writer) int {
 			fmt.Fprintln(errout, "SiAlors ·", e)
 		}
 		return 2
+	}
+	if len(args) > 0 && args[0] == "supervision" && !complet {
+		return commanderSupervision(nil, args[1:], out, errout, structured)
 	}
 	if len(args) > 0 && args[0] == "avis" {
 		return commanderAvis(nil, moteur.CompilerProjet, args[1:], out, errout, structured, complet)

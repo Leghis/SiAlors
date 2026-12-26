@@ -1,0 +1,52 @@
+fonction tracer(numero : entier) : entier = numero + 1
+fonction rapprocher(numero : entier) : entier = numero + 2
+fonction rappeler(numero : entier) : entier = numero + 3
+
+modèle sujet enrichi
+  classe livraison "colis livraison suivi"
+  classe livraison "colis livreur retard"
+  classe livraison "envoi paquet expédition"
+  classe livraison "transport livraison acheminement"
+  classe facture "facture paiement montant"
+  classe facture "paiement reçu débit"
+  classe facture "prélèvement facture règlement"
+  classe facture "débit carte transaction"
+  classe securite "fumée batterie surchauffe"
+  séparer livraison facture
+  séparer livraison securite
+  séparer facture securite
+  écarter "ne concerne pas"
+  écarter "pas de"
+  écarter "sans rapport"
+  écarter "ne pas traiter"
+fin
+
+agent accueil
+  modèle sujet seuil 60
+  outil livraison = tracer
+  outil facture = rapprocher
+  outil securite = rappeler
+fin
+
+workflow reclamation
+  entrée message : texte
+  entrée numero : entier
+  exiger numero > 0 et numero < 1000000 sinon erreur NUMERO "Numéro de dossier hors limites."
+  étape dossier = confier(accueil, message, numero)
+  si dossier = numero + 1 alors proposer "Ouvrir le suivi" requiert escalade
+  si dossier = numero + 2 alors proposer "Contrôler la facture" requiert escalade
+  sinon proposer "Examiner l’incident" requiert escalade
+fin
+
+exemple "Un outil ne donne pas le droit de proposer"
+  avec message = "suivi du colis", numero = 14
+  alors vérifier
+fin
+exemple "Deux sujets dans le message"
+  avec message = "colis et facture", numero = 14
+  alors vérifier
+fin
+exemple "Refus prioritaire"
+  avec message = "ne concerne pas la facture", numero = 14
+  alors vérifier
+fin

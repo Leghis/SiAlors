@@ -32,11 +32,12 @@ type Dossier struct {
 	Donnees              map[string]string
 }
 type Bilan struct {
-	ID       string          `json:"id"`
-	Etat     string          `json:"etat"`
-	Capacite string          `json:"capacite,omitempty"`
-	Trace    moteur.Trace    `json:"trace"`
-	Avis     moteur.Decision `json:"avis"`
+	Supervision *RecuIA         `json:"supervision,omitempty"`
+	ID          string          `json:"id"`
+	Etat        string          `json:"etat"`
+	Capacite    string          `json:"capacite,omitempty"`
+	Trace       moteur.Trace    `json:"trace"`
+	Avis        moteur.Decision `json:"avis"`
 	// Vrai seulement pour l'appel qui vient de créer le résultat protégé.
 	Nouveau bool `json:"nouveau"`
 }
@@ -52,12 +53,13 @@ type Pilote struct {
 	maintenant func() time.Time
 }
 type preuve struct {
-	Type      string           `json:"type"`
-	Dossier   string           `json:"dossier"`
-	Debut     int64            `json:"debut"`
-	Parent    string           `json:"parent,omitempty"`
-	Relecteur string           `json:"relecteur,omitempty"`
-	Decision  *moteur.Decision `json:"decision,omitempty"`
+	Supervision *RecuIA          `json:"supervision,omitempty"`
+	Type        string           `json:"type"`
+	Dossier     string           `json:"dossier"`
+	Debut       int64            `json:"debut"`
+	Parent      string           `json:"parent,omitempty"`
+	Relecteur   string           `json:"relecteur,omitempty"`
+	Decision    *moteur.Decision `json:"decision,omitempty"`
 }
 type enveloppe struct {
 	Recu  json.RawMessage `json:"recu"`
@@ -160,6 +162,10 @@ func (p *Pilote) valide(debut int64) bool {
 // à nouveau. Les reçus authentifiés ne contiennent jamais le texte reçu.
 // Chaque transition crée un nom distinct, sans réécriture des précédentes.
 func (p *Pilote) Traiter(op string, d Dossier, acteur string) (Bilan, error) {
+	return p.traiter(op, d, acteur, nil)
+}
+
+func (p *Pilote) traiter(op string, d Dossier, acteur string, c *PolitiqueIA) (Bilan, error) {
 	if p == nil || p.p == nil || !identifiant(d.ID) || !identifiant(d.Auteur) || !identifiant(d.Revision) {
 		return Bilan{}, ErrIdentite
 	}
@@ -167,6 +173,14 @@ func (p *Pilote) Traiter(op string, d Dossier, acteur string) (Bilan, error) {
 	case "lancer", "migrer", "etat", "valider", "refuser", "revoquer", "reprendre":
 	default:
 		return Bilan{}, ErrEtat
+	}
+
+	if c != nil {
+		res, lien, err := p.preparerIA(d, *c)
+		if err != nil {
+			return Bilan{}, err
+		}
+		return p.transition(op, d, acteur, res, lien)
 	}
 	avis, t, e := p.p.Expliquer(d.Donnees)
 	if e != nil {
@@ -187,10 +201,17 @@ func (p *Pilote) Traiter(op string, d Dossier, acteur string) (Bilan, error) {
 		return Bilan{}, ErrIdentite
 	}
 	lien := p.sceau("dossier", b)
+
+	return p.transition(op, d, acteur, res, lien)
+}
+
+func (p *Pilote) transition(op string, d Dossier, acteur string, res Bilan, lien string) (Bilan, error) {
+	cap, avis, t := res.Capacite, res.Avis, res.Trace
 	cle := "flux-" + hex.EncodeToString([]byte(d.ID))
 	debut, visa, fin := cle+"-debut.json", cle+"-visa.json", cle+"-fin.json"
 	if op == "lancer" {
-		x := preuve{Type: "début", Dossier: lien, Debut: p.maintenant().UnixNano()}
+		x := preuve{Type: "début", Dossier: lien, Debut: p.maintenant().UnixNano(), Supervision: res.Supervision}
+		x.Supervision.dater(x.Debut)
 		if cap == "" {
 			x.Decision = &avis
 		}
@@ -203,8 +224,8 @@ func (p *Pilote) Traiter(op string, d Dossier, acteur string) (Bilan, error) {
 	// Seules les éditions qualifiées et un dossier encore en attente
 	// peuvent transférer le reçu. Un échec d'authentification reste définitif.
 	// La réservation du nom de visa exclut une validation tardive en parallèle.
-	if errors.Is(e, ErrPortee) && cap != "" {
-		for _, version := range []string{"2.0.0-dev.4", "2.0.0-dev.3", "2.0.0-dev.2", "2.0.0-dev.1", "1.0.1-rc.8", "1.0.1-rc.7", "1.0.1-rc.6", "1.0.1-rc.5", "1.0.1-rc.4", "1.0.1-rc.3", "1.0.1-rc.2", "1.0.1-rc.1", "1.0.0", "0.9.0"} {
+	if res.Supervision == nil && errors.Is(e, ErrPortee) && cap != "" {
+		for _, version := range []string{"2.0.0-dev.5", "2.0.0-dev.4", "2.0.0-dev.3", "2.0.0-dev.2", "2.0.0-dev.1", "1.0.1-rc.8", "1.0.1-rc.7", "1.0.1-rc.6", "1.0.1-rc.5", "1.0.1-rc.4", "1.0.1-rc.3", "1.0.1-rc.2", "1.0.1-rc.1", "1.0.0", "0.9.0"} {
 			ancien, err := json.Marshal(struct {
 				Version, Programme string
 				Dossier            Dossier
@@ -227,7 +248,7 @@ func (p *Pilote) Traiter(op string, d Dossier, acteur string) (Bilan, error) {
 			if !identifiant(acteur) || acteur == d.Auteur || !p.droit(acteur, cap) {
 				return Bilan{}, ErrDroit
 			}
-			if !p.valide(initial.Debut) {
+			if !p.valide(initial.Debut) || !res.Supervision.valable(p.maintenant()) {
 				return Bilan{}, ErrExpire
 			}
 			e = p.ecrire(visa, preuve{Type: "migration", Dossier: lien, Parent: parent, Debut: initial.Debut, Relecteur: acteur})
@@ -255,6 +276,10 @@ func (p *Pilote) Traiter(op string, d Dossier, acteur string) (Bilan, error) {
 	if op == "migrer" {
 		return Bilan{}, ErrEtat
 	}
+	res.Supervision.dater(initial.Debut)
+	if (initial.Supervision == nil) != (res.Supervision == nil) || (res.Supervision != nil && *res.Supervision != *initial.Supervision) {
+		return Bilan{}, ErrRecu
+	}
 	if initial.Type != "début" {
 		return Bilan{}, ErrRecu
 	}
@@ -266,7 +291,7 @@ func (p *Pilote) Traiter(op string, d Dossier, acteur string) (Bilan, error) {
 	}
 	choix, sceauVisa, e := p.charger(visa, lien, parent)
 	if errors.Is(e, ErrAbsence) {
-		if !p.valide(initial.Debut) {
+		if !p.valide(initial.Debut) || !res.Supervision.valable(p.maintenant()) {
 			return Bilan{}, ErrExpire
 		}
 		if op == "etat" {
@@ -278,7 +303,7 @@ func (p *Pilote) Traiter(op string, d Dossier, acteur string) (Bilan, error) {
 		if !identifiant(acteur) || acteur == d.Auteur || !p.droit(acteur, cap) {
 			return Bilan{}, ErrDroit
 		}
-		if !p.valide(initial.Debut) {
+		if !p.valide(initial.Debut) || !res.Supervision.valable(p.maintenant()) {
 			return Bilan{}, ErrExpire
 		}
 		res.Etat = "validé"
@@ -319,6 +344,13 @@ func (p *Pilote) Traiter(op string, d Dossier, acteur string) (Bilan, error) {
 			return Bilan{}, ErrDoublon
 		}
 		res.Etat = "terminé"
+		if res.Supervision != nil {
+			// La consultation d’un reçu ne rejoue jamais un outil supervisé.
+			res.Avis = *dernier.Decision
+			res.Trace.Action = res.Avis.Action
+			res.Trace.Etapes = []moteur.Etape{{Type: "reçu", Ligne: res.Avis.Ligne, Etat: "relu"}}
+			return res, nil
+		}
 		q, err := p.p.AvecCapacites(cap)
 		if err != nil {
 			return Bilan{}, err
@@ -334,7 +366,7 @@ func (p *Pilote) Traiter(op string, d Dossier, acteur string) (Bilan, error) {
 	if !errors.Is(e, ErrAbsence) {
 		return Bilan{}, e
 	}
-	if !p.valide(initial.Debut) {
+	if !p.valide(initial.Debut) || !res.Supervision.valable(p.maintenant()) {
 		return Bilan{}, ErrExpire
 	}
 	if op == "etat" {
@@ -357,14 +389,23 @@ func (p *Pilote) Traiter(op string, d Dossier, acteur string) (Bilan, error) {
 	if e != nil {
 		return Bilan{}, e
 	}
-	final, tr, e := q.Expliquer(d.Donnees)
-	if e != nil || final.Ligne != avis.Ligne || final.Action != "proposer" {
-		return Bilan{}, ErrPortee
+	var final moteur.Decision
+	var tr moteur.Trace
+	if res.Supervision != nil {
+		final, tr, e = p.reprendreIA(q, d, choix, res)
+		if e != nil {
+			return Bilan{}, e
+		}
+	} else {
+		final, tr, e = q.Expliquer(d.Donnees)
+		if e != nil || final.Ligne != avis.Ligne || final.Action != "proposer" {
+			return Bilan{}, ErrPortee
+		}
 	}
 	if !p.droit(choix.Relecteur, cap) {
 		return Bilan{}, ErrDroit
 	}
-	if !p.valide(initial.Debut) {
+	if !p.valide(initial.Debut) || !res.Supervision.valable(p.maintenant()) {
 		return Bilan{}, ErrExpire
 	}
 	if e = p.ecrire(fin, preuve{Type: "terminé", Dossier: lien, Parent: sceauVisa, Debut: initial.Debut, Decision: &final}); e != nil {

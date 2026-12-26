@@ -42,6 +42,7 @@ type execution struct {
 	predictions   [maxModeles]dernierCalcul
 	repli         int
 	trace         *Trace
+	filtre        FiltreAgent
 	cadres        [maxAppels][maxArguments]valeur
 	niveau        int
 	series        []*serie
@@ -68,6 +69,7 @@ func (x *execution) nouvelle() *serie {
 }
 func (x *execution) liberer() {
 	x.trace = nil
+	x.filtre = nil
 	if x.lot {
 		for _, d := range x.dictionnaires {
 			clear(d)

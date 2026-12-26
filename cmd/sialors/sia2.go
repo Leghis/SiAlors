@@ -194,11 +194,14 @@ func embarquer(args []string, img programme.Image, mode byte, e error) int {
 	if !structure && len(args) > 1 && args[0] == "--jsonl" && args[1] == "avis" {
 		return commanderAvis(p, nil, args[2:], os.Stdout, os.Stderr, false, true)
 	}
+	if len(args) > 0 && args[0] == "supervision" {
+		return commanderSupervision(p, args[1:], os.Stdout, os.Stderr, structure)
+	}
 	if len(args) > 0 && args[0] == "avis" {
 		return commanderAvis(p, nil, args[1:], os.Stdout, os.Stderr, structure, false)
 	}
 	if len(args) < 2 {
-		return fail("siac editeur, siac avis aide ou siac [--json] verifier|permissions|tester|instructions|compiler|reconstruire|executer chemin [sortie ou droits]")
+		return fail("siac editeur, siac supervision aide, siac avis aide ou siac [--json] verifier|permissions|tester|instructions|compiler|reconstruire|executer chemin [sortie ou droits]")
 	}
 	return actionCompilateur(p, args[0], fichierPrincipal(args[1]), args[2:], os.Stdout, os.Stderr, structure)
 }

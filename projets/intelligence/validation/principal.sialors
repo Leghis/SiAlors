@@ -1,0 +1,28 @@
+utiliser ia
+
+fonction relire(classe : texte, instant : entier, droit : booléen) : ia.Orientation
+  soit politique = ia.Politique("R42", "tri-2", "sujet-2", "controle-1", instant, 60)
+  soit controle = ia.Controle(["livraison", "facture"], droit, faux, 65)
+  soit local = ia.AvisDate(ia.Avis("livraison", 90, faux, "sujet-2"), "R42", "tri-2", 1000)
+  soit second = ia.AvisDate(ia.Avis(classe, 95, faux, "controle-1"), "R42", "tri-2", 1002)
+  retourner ia.confronter(local, second, controle, politique)
+fin
+
+programme validation
+  afficher relire("facture", 1030, vrai).motif
+  afficher relire("livraison", 1060, vrai).motif
+  afficher relire("livraison", 1030, faux).motif
+  si non relire("livraison", 1030, vrai).relire alors
+    afficher "Demander une validation distincte"
+  fin
+fin
+
+test "Un accord ne donne aucun droit"
+  vérifier relire("livraison", 1030, faux).relire
+  vérifier relire("livraison", 1030, vrai).classe = "livraison"
+fin
+test "Dates et désaccord"
+  vérifier relire("livraison", 1001, vrai).relire
+  vérifier relire("livraison", 1060, vrai).relire
+  vérifier relire("facture", 1030, vrai).relire
+fin

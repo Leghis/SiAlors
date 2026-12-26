@@ -65,11 +65,25 @@ func (p *Programme) Empreinte() string {
 	return o.empreinte
 }
 func (p *Programme) Expliquer(m map[string]string) (Decision, Trace, error) {
+	return p.expliquer(m, nil)
+}
+
+// ExpliquerSousControle donne à l'hôte la possibilité de suspendre chaque
+// délégation avant même le calcul de ses arguments. Un filtre ne peut pas
+// rétablir un classement refusé, changer d'outil ni octroyer une capacité.
+func (p *Programme) ExpliquerSousControle(m map[string]string, filtre FiltreAgent) (Decision, Trace, error) {
+	if filtre == nil || !p.EstWorkflow() {
+		return Decision{}, Trace{}, fmt.Errorf("workflow et filtre requis")
+	}
+	return p.expliquer(m, filtre)
+}
+
+func (p *Programme) expliquer(m map[string]string, filtre FiltreAgent) (Decision, Trace, error) {
 	if p == nil || len(p.champs) == 0 {
 		return Decision{}, Trace{}, fmt.Errorf("règle non compilée")
 	}
 	t := Trace{Version: Version, Regle: p.nom, Empreinte: p.Empreinte(), Etapes: make([]Etape, 0, min(8, 2+len(p.controles)+len(p.locaux)+len(p.branches)))}
-	d, err := p.evaluer(m, &t)
+	d, err := p.evaluerAvecFiltre(m, &t, filtre)
 	if err != nil {
 		t.Code = CodeErreur(err)
 		return Decision{}, t, err
