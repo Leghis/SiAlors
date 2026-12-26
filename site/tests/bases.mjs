@@ -2,6 +2,8 @@ import { ouvrir } from "./ouvrir.mjs";
 import { chromium } from "playwright-core";
 import { local } from "../serveur.mjs";
 import { bases, autreEssai } from "../src/bases.mjs";
+import { autreVersion } from "../src/pratiquer.mjs";
+assert.equal(bases.length, 42);
 import assert from "node:assert/strict";
 import {
   mkdtempSync,
@@ -18,7 +20,8 @@ const dir = mkdtempSync(join(tmpdir(), "sialors-bases-"));
 try {
   const file = join(dir, "lecon.sialors");
   for (const x of bases) {
-    const essais = [[x.solution, x.sortie]];
+    const essais = [[x.solution, x.sortie], autreVersion(x, x.solution)];
+    assert.notEqual(essais[0][0], essais[1][0], x.titre);
     if (x.controle) essais.push(autreEssai(x, x.solution));
     for (const [src, attendu] of essais) {
       writeFileSync(file, src + "\n");
@@ -28,7 +31,12 @@ try {
             encoding: "utf8",
           }).trim();
         if (src.includes("\ntest ")) lancer("tester");
-        assert.equal(lancer("executer"), attendu, x.titre);
+        if (x.verifier) {
+          const droits = lancer("verifier")
+            .split("Droits demandés : ")[1]
+            .replaceAll(", ", "\n");
+          assert.equal(droits, attendu, x.titre);
+        } else assert.equal(lancer("executer"), attendu, x.titre);
       }
     }
   }
@@ -36,7 +44,9 @@ try {
   rmSync(dir, { recursive: true, force: true });
 }
 if (process.argv.includes("--natif")) {
-  console.log("18 leçons et 4 contre-exemples conformes sur les deux chaînes");
+  console.log(
+    "42 programmes, 42 variantes et 4 contre-exemples conformes sur les deux chaînes",
+  );
   process.exit(0);
 }
 mkdirSync("test-results", { recursive: true });
@@ -87,7 +97,7 @@ try {
     assert.equal(await lancer(), "Bonjour");
     await p.click("#corrige-base");
     assert.equal(await lancer(), bases[0].sortie);
-    assert.equal(await p.innerText("#score-bases"), "0 / 18");
+    assert.equal(await p.innerText("#score-bases"), "0 / 42");
     await p.click("#corrige-base");
     assert.equal(await ed.inputValue(), bases[0].source);
     if (
@@ -96,9 +106,12 @@ try {
     ) {
       for (const [i, x] of bases.entries()) {
         if (i > 0) {
-            await p.locator("#apres-base").press("Enter");
-            await p.waitForFunction(t=>document.querySelector("#but-base").textContent===t,x.titre)
-          }
+          await p.locator("#apres-base").press("Enter");
+          await p.waitForFunction(
+            (t) => document.querySelector("#but-base").textContent === t,
+            x.titre,
+          );
+        }
         assert.equal(await ed.inputValue(), x.source);
         if (x.controle) {
           await ed.fill(
@@ -114,23 +127,52 @@ try {
         }
         await ed.fill(x.solution);
         assert.equal(await lancer(), x.sortie, x.titre);
-        assert.equal(await p.innerText("#score-bases"), i + 1 + " / 18");
+        assert.equal(await p.innerText("#score-bases"), i + 1 + " / 42");
         assert.ok(
           await p.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth + 1,
           ),
         );
         if (i === 16) await capture("json");
+        if (width === 1360 || [18, 23, 33, 40].includes(i)) {
+          await p.click("#lecture-base summary");
+          const pas = p.locator("#pas-base button");
+          await pas.first().waitFor({ state: "visible", timeout: 4000 });
+          assert.equal(
+            await pas.count(),
+            x.solution.split("\n").filter((l) => l.trim()).length,
+          );
+          await pas.first().click();
+          assert.equal(
+            await ed.evaluate((e) =>
+              e.value.slice(e.selectionStart, e.selectionEnd),
+            ),
+            x.solution.split("\n")[0],
+          );
+          await p.click("#lecture-base summary");
+          await p.click("#autre-base");
+          await p.waitForFunction(
+            () => !document.getElementById("autre-base").disabled,
+          );
+          const message = await p.textContent("#detail-variation");
+          assert.ok(
+            message.endsWith(" · " + x.variante[2]),
+            x.titre + " · " + message,
+          );
+          assert.equal(await ed.inputValue(), x.solution);
+        }
+        if ([18, 23, 32, 33, 37, 40, 41].includes(i))
+          await capture("cours-" + (i + 1));
       }
       await p.reload();
-    await p.waitForSelector("html[data-pret]");
+      await p.waitForSelector("html[data-pret]");
       await p.waitForSelector(".saisie-sa");
-      assert.equal(await p.innerText("#score-bases"), "18 / 18");
-      if(width<928)await p.click("#plan-mobile")
-      await p.click(".memoire-cours summary")
+      assert.equal(await p.innerText("#score-bases"), "42 / 42");
+      if (width < 928) await p.click("#plan-mobile");
+      await p.click(".memoire-cours summary");
       await p.click("#oublier-bases");
       await p.click("#confirmer-bases");
-      assert.equal(await p.innerText("#score-bases"), "0 / 18");
+      assert.equal(await p.innerText("#score-bases"), "0 / 42");
     }
     await ouvrir(p, base + "/formation#exemple-libre");
     for (const [temps, ok] of [
@@ -155,7 +197,8 @@ try {
     await p.evaluate(() => document.fonts.ready);
     await capture("installer");
     await ouvrir(p, base + "/programmes");
-    if(await p.locator("#libre08").isVisible())await p.click("#libre08");else await p.selectOption("#modele08","-2");
+    if (await p.locator("#libre08").isVisible()) await p.click("#libre08");
+    else await p.selectOption("#modele08", "-2");
     await p.fill(
       "#source08",
       readFileSync("../projets/services/messagerie/principal.sialors", "utf8"),
@@ -170,7 +213,7 @@ try {
   }
   assert.deepEqual(erreurs, []);
   console.log(
-    "Parcours de 18 étapes, 4 pages blanches, deux compilateurs et WebAssembly, reprise et isolement vérifiés.",
+    "Parcours de 42 étapes, 4 pages blanches, deux compilateurs et WebAssembly, reprise et isolement vérifiés.",
   );
 } finally {
   await b.close();

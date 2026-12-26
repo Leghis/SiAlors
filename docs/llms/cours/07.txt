@@ -1,0 +1,415 @@
+# SiAlors 2.0.0-dev.7 · 07 · Calcul, IA et tests
+
+## Programme 30 · Écrire une fonction générique
+
+La lettre T entre crochets représente un type à déterminer lors de l’appel. Les deux paramètres utilisent le même T. Le résultat garde ce type.
+
+Renvoyez le second argument. Vérifiez la fonction sur un nombre et un texte.
+
+Point de départ à modifier
+
+```text
+fonction second[T](a : T, b : T) : T
+  retourner a
+fin
+programme choix
+  afficher second(7, 9)
+  afficher second("matin", "soir")
+fin
+```
+
+Indice · Les arguments sont appelés a et b, quel que soit leur type.
+
+Une solution
+
+```sialors
+fonction second[T](a : T, b : T) : T
+  retourner b
+fin
+programme choix
+  afficher second(7, 9)
+  afficher second("matin", "soir")
+fin
+```
+
+Résultat attendu
+
+```text
+9
+soir
+```
+
+La ligne 2 convient à deux appels différents. Mélanger un entier et un texte dans un seul appel empêcherait de choisir T.
+
+Autre essai · Dans la solution, remplacez "\"soir\"" par "\"midi\"".
+
+```text
+9
+midi
+```
+
+/formation#etape-30
+
+## Programme 31 · Passer une fonction en argument
+
+Une fonction peut servir de paramètre à une autre. Le module series fournit filtrer. Il parcourt une liste et ne conserve que les valeurs pour lesquelles le test renvoie vrai.
+
+Conservez les nombres pairs et affichez leur somme.
+
+Point de départ à modifier
+
+```text
+utiliser series
+fonction garder(n : entier) : booléen
+  retourner n % 2 = 1
+fin
+
+programme filtrage
+  soit nombres = [2, 3, 6, 9]
+  afficher somme(series.filtrer(nombres, garder))
+fin
+```
+
+Indice · Le reste de la division par deux vaut zéro pour un nombre pair.
+
+Une solution
+
+```sialors
+utiliser series
+fonction garder(n : entier) : booléen
+  retourner n % 2 = 0
+fin
+
+programme filtrage
+  soit nombres = [2, 3, 6, 9]
+  afficher somme(series.filtrer(nombres, garder))
+fin
+```
+
+Résultat attendu
+
+```text
+8
+```
+
+La ligne 8 passe la fonction elle-même à filtrer. Les nombres 2 et 6 sont retenus, leur somme donne 8.
+
+Autre essai · Dans la solution, remplacez "[2, 3, 6, 9]" par "[3, 5, 8, 10]".
+
+```text
+18
+```
+
+/formation#etape-31
+
+## Programme 32 · Placer des points sur un cercle
+
+Dans intervalle(0, 5), la première borne est incluse et la dernière exclue. Le reste de la division ramène toute position entre 0 et 4.
+
+Multipliez chaque numéro par trois avant de le ramener sur le cercle de cinq points.
+
+Point de départ à modifier
+
+```text
+programme cercle
+  soit facteur = 1
+  pour chaque point dans intervalle(0, 5)
+    afficher (point * facteur) % 5
+  fin
+fin
+```
+
+Indice · Gardez le nombre de points fixe. Modifiez la valeur du facteur.
+
+Une solution
+
+```sialors
+programme cercle
+  soit facteur = 3
+  pour chaque point dans intervalle(0, 5)
+    afficher (point * facteur) % 5
+  fin
+fin
+```
+
+Résultat attendu
+
+```text
+0
+3
+1
+4
+2
+```
+
+Pour le point 2, la ligne 4 donne 6 % 5, donc 1. La rosace de l’accueil applique ce principe à 160 points.
+
+Autre essai · Dans la solution, remplacez "facteur = 3" par "facteur = 2".
+
+```text
+0
+2
+4
+1
+3
+```
+
+/formation#etape-32
+
+## Programme 33 · Répartir un calcul
+
+taches.appliquer distribue un même calcul sur les éléments d’une liste. Son dernier argument borne le nombre de tâches simultanées. La liste des résultats garde l’ordre de départ.
+
+Élevez chaque mesure au carré, puis additionnez les résultats. Gardez la limite de deux tâches.
+
+Point de départ à modifier
+
+```text
+utiliser taches
+fonction carre(n : entier) : entier = n + n
+
+programme spectre
+  soit mesures = [1, 2, 3, 4]
+  soit energies = taches.appliquer(mesures, carre, 2)
+  afficher somme(energies)
+fin
+```
+
+Indice · La ligne 2 définit le calcul pour une seule valeur.
+
+Une solution
+
+```sialors
+utiliser taches
+fonction carre(n : entier) : entier = n * n
+
+programme spectre
+  soit mesures = [1, 2, 3, 4]
+  soit energies = taches.appliquer(mesures, carre, 2)
+  afficher somme(energies)
+fin
+```
+
+Résultat attendu
+
+```text
+30
+```
+
+La ligne 6 donne 1, 4, 9 et 16. Le navigateur partage ce travail sur la même machine. Un calcul court ne devient pas nécessairement plus rapide.
+
+Autre essai · Dans la solution, remplacez "[1, 2, 3, 4]" par "[2, 4, 6, 8]".
+
+```text
+120
+```
+
+/formation#etape-33
+
+## Programme 34 · Calculer une prévision locale
+
+ia.Serie donne un nom à des observations rangées de la plus ancienne à la plus récente. Une période a toujours la même durée. L’horizon indique la taille du bloc à prévoir. Le résultat est le total de ce bloc.
+
+Estimez le nombre de vélos loués le jour suivant, à une seule période de distance.
+
+Point de départ à modifier
+
+```text
+utiliser ia
+programme station
+  soit jours = [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25]
+  soit serie = ia.Serie("velos", jours)
+  soit estimation = ia.prevoir(serie, 2)
+  afficher estimation.valeur
+fin
+```
+
+Indice · Le deuxième argument de prevoir correspond à l’horizon.
+
+Une solution
+
+```sialors
+utiliser ia
+programme station
+  soit jours = [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25]
+  soit serie = ia.Serie("velos", jours)
+  soit estimation = ia.prevoir(serie, 1)
+  afficher estimation.valeur
+fin
+```
+
+Résultat attendu
+
+```text
+27
+```
+
+Les valeurs progressent ici de deux unités par jour. L’estimation à un jour donne 27. Avec un horizon de 2, la série est regroupée par paires et le total prévu vaut 48. Ce nombre ne désigne pas les locations du seul surlendemain.
+
+Autre essai · Dans la solution, remplacez "serie, 1" par "serie, 2".
+
+```text
+48
+```
+
+/formation#etape-34
+
+## Programme 35 · Repérer un changement de niveau
+
+Un détecteur d’anomalies compare une mesure à un historique. ia.anomalie reçoit une série, la nouvelle valeur et un réglage de sensibilité. Il renvoie notamment le booléen anormale.
+
+Testez un relevé de 60 sur la série habituelle. La mesure à tester doit rester séparée du passé.
+
+Point de départ à modifier
+
+```text
+utiliser ia
+programme capteur
+  soit jours = [18, 20, 19, 20, 21, 20, 22, 19]
+  soit passe = ia.Serie("nord", jours)
+  soit alerte = ia.anomalie(passe, 20, 2)
+  afficher alerte.anormale
+fin
+```
+
+Indice · Changez le deuxième argument de la ligne 5.
+
+Une solution
+
+```sialors
+utiliser ia
+programme capteur
+  soit jours = [18, 20, 19, 20, 21, 20, 22, 19]
+  soit passe = ia.Serie("nord", jours)
+  soit alerte = ia.anomalie(passe, 60, 2)
+  afficher alerte.anormale
+fin
+```
+
+Résultat attendu
+
+```text
+vrai
+```
+
+La valeur 60 est éloignée des observations précédentes. Une alerte indique un écart à examiner. Elle ne dit rien de sa cause.
+
+Autre essai · Dans la solution, remplacez "passe, 60" par "passe, 20".
+
+```text
+faux
+```
+
+/formation#etape-35
+
+## Programme 36 · Classer un texte sur sa machine
+
+Chaque exemple associe une classe à une phrase. apprendre construit un petit classifieur en mémoire. classer lit ensuite un texte avec un seuil. Utilisez des exemples variés pour évaluer les erreurs sur des phrases nouvelles.
+
+Faites classer la phrase « observer les étoiles ». Vérifiez la classe affichée.
+
+Point de départ à modifier
+
+```text
+utiliser ia
+programme club
+  soit a = ia.Exemple("ciel", "observer les étoiles")
+  soit b = ia.Exemple("ciel", "observer la lune")
+  soit c = ia.Exemple("mer", "observer les vagues")
+  soit d = ia.Exemple("mer", "suivre la marée")
+  soit modele = ia.apprendre([a, b, c, d], "club")
+  soit avis = ia.classer(modele, "suivre la marée", 60)
+  afficher avis.classe
+fin
+```
+
+Indice · Les quatre étiquettes des lignes 3 à 6 restent fixes. Modifiez le texte à classer ligne 8.
+
+Une solution
+
+```sialors
+utiliser ia
+programme club
+  soit a = ia.Exemple("ciel", "observer les étoiles")
+  soit b = ia.Exemple("ciel", "observer la lune")
+  soit c = ia.Exemple("mer", "observer les vagues")
+  soit d = ia.Exemple("mer", "suivre la marée")
+  soit modele = ia.apprendre([a, b, c, d], "club")
+  soit avis = ia.classer(modele, "observer les étoiles", 60)
+  afficher avis.classe
+fin
+```
+
+Résultat attendu
+
+```text
+ciel
+```
+
+Le modèle retrouve ici une phrase connue. Ce test de fonctionnement ne mesure pas sa précision sur des textes inconnus. Essayez ensuite une formulation différente et regardez aussi avis.score.
+
+Autre essai · Dans la solution, remplacez "modele, \"observer les étoiles\"" par "modele, \"observer les vagues\"".
+
+```text
+mer
+```
+
+/formation#etape-36
+
+## Programme 37 · Compiler un test de régression
+
+Un test documente un résultat attendu. Il permet de changer une fonction et de vérifier qu’elle fonctionne encore aux limites prévues. Chaque instruction vérifier doit produire un booléen vrai.
+
+Corrigez la conversion des minutes en secondes. Conservez les deux tests.
+
+Point de départ à modifier
+
+```text
+fonction secondes(minutes : entier) : entier
+  retourner minutes * 30
+fin
+programme cinema
+  afficher secondes(2)
+fin
+test "Une minute"
+  vérifier secondes(1) = 60
+fin
+test "Aucune minute"
+  vérifier secondes(0) = 0
+fin
+```
+
+Indice · Contrôlez le facteur de conversion de la ligne 2. Ne changez pas les valeurs attendues dans les tests.
+
+Une solution
+
+```sialors
+fonction secondes(minutes : entier) : entier
+  retourner minutes * 60
+fin
+programme cinema
+  afficher secondes(2)
+fin
+test "Une minute"
+  vérifier secondes(1) = 60
+fin
+test "Aucune minute"
+  vérifier secondes(0) = 0
+fin
+```
+
+Résultat attendu
+
+```text
+120
+```
+
+Le moteur exécute les deux tests et affiche la durée de deux minutes. Le même fichier permet de rejouer ces contrôles.
+
+Autre essai · Dans la solution, remplacez "afficher secondes(2)" par "afficher secondes(5)".
+
+```text
+300
+```
+
+/formation#etape-37

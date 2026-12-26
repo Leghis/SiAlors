@@ -9,43 +9,52 @@ import { ouverture, preuves, suite } from "./blocs.mjs";
 import { historique, version } from "./edition.mjs";
 
 export const pourquoi = `<article class="wrap pad article">
-${ouverture("Pourquoi SiAlors", "Une règle que toute l’équipe peut relire.", "L’équipe dit « à partir de deux heures ». Le logiciel applique « plus de deux heures ». Au seuil exact, une seule demande suffit pour montrer la différence.", action("/priorite", "Faire varier le seuil") + action("/atelier?cas=support", "Tester en code", "textlink"), scene("choix","Une bille orange arrive à une bifurcation entre deux voies.", "Deux heures pile. Avec ≥ la demande passe en priorité. Avec > elle reste dans la file normale.",true))}
-<section class="split"><div><p class="eyebrow">Un test partagé</p><h2>Écrivez la réponse attendue.</h2><p>Le responsable et la développeuse peuvent lire le même exemple. Si quelqu’un remplace le signe ≥ par &gt;, le test au seuil exact échoue. La comparaison montre ensuite les tickets qui changeraient de file.</p></div>
-<div class="snippet"><div>La demande de Lina</div><pre><code>si attente &gt;= 2 h alors proposer "Prioritaire"
+${ouverture("Le projet", "Programmer dans sa langue.", "SiAlors est un projet indépendant, né d’une passion pour les langages de programmation et de l’envie d’écrire du code en français. Chacun peut l’essayer et décider s’il lui convient.", action("/formation", "Commencer la formation") + action("/guide", "Explorer le langage", "textlink"), scene("moteur", "Deux ordinateurs reliés.", "Les mêmes fichiers peuvent être lus dans le terminal et dans l’éditeur du navigateur.", true))}
+<section class="bande-texte"><p class="eyebrow">La syntaxe</p><h2>Comment lire un programme ?</h2>
+<pre><code>fonction doubler(x : entier) : entier
+  retourner x * 2
+fin
 
-exemple "Deux heures pile"
-  avec réponse = automatique, attente = 2 h
-  alors proposer "Prioritaire"
-fin</code></pre><p>Le client attend toujours une réponse humaine. <a href="/avis?metier=support">Comparer les six tickets</a>.</p></div></section>
+programme calcul
+  afficher doubler(21)
+fin
 
-<section class="split"><div><p class="eyebrow">Données incohérentes</p><h2>Le refus aussi peut être testé.</h2><p>Sur 200 pièces contrôlées, 201 sont déclarées défectueuses. La règle doit signaler une saisie impossible. Le test vérifie le code exact pour éviter de confondre ce refus avec un calcul qui échoue.</p>${action("/cas/qualite", "Vérifier le comptage", "textlink")}</div><div class="snippet"><div>Exemple de refus attendu</div><pre><code>exemple "Comptage impossible"
-  avec controlees = 200, defauts = 201
-  alors erreur COMPTAGE
-fin</code></pre><p>Le test réussit quand la précondition COMPTAGE arrête le calcul.</p></div></section>
-<section class="bande-texte"><p class="eyebrow">Un seul fichier à maintenir</p><h2>Le bouton et l’API partagent la même règle.</h2><p>Quand deux canaux vendent la même lampe, il faut vérifier le stock au même endroit. Une action SiAlors rassemble le contrôle et les écritures. Un autre logiciel peut l’appeler même si vous gardez votre interface actuelle. Pour un site entièrement sur mesure, les composants de cette édition restent limités.</p>${action("/services","Suivre une réservation")}</section>
-<section class="bande-texte"><p class="eyebrow">Écrire un outil autonome</p><h2>Pourquoi séparer prix et quantités ?</h2><p>La même fonction calcule le panier dans deux projets. Un nouveau tarif se teste une fois et chaque projet choisit sa mise à jour. Le programme annonce le fichier qu’il lira.</p>${action("/programmes","Modifier les quantités")}</section>
-<section class="bande-texte"><p class="eyebrow">Une règle, plusieurs outils</p><h2>Et quand une IA hésite ?</h2><p>La même phrase peut arriver par un tableau ou par une API. Avec « colis », le modèle donne 75 sur 100. Fixez le seuil à 80 pour demander une relecture dans les deux outils. Pour changer ce choix, modifiez la règle et rejouez vos exemples. Sur une réclamation sensible, deux modèles peuvent aussi se tromper ensemble. <a href="/vigilance?activite=reclamation">Comparez leurs avis avant de donner un visa</a>.</p>${action("/ia#essai-ia", "Tester cette limite", "textlink")}</section>
-<section class="bande-texte"><p class="eyebrow">Choisir son outil</p><h2>Quand la règle mérite son propre fichier.</h2>${comparer}</section>
-${preuves([
-  [
-    "Relire",
-    "Les champs et leurs types indiquent quelles informations sont nécessaires.",
-  ],
-  [
-    "Comparer",
-    "Deux versions s’appliquent aux mêmes faits. Le bilan distingue les changements des décisions stables.",
-  ],
-  [
-    "Expliquer",
-    "La trace montre les conditions parcourues, le droit vérifié et la décision retenue.",
-  ],
-])}
-<section class="bande-texte"><p class="eyebrow">Quand choisir un workflow ?</p><h2>Quand l’ordre des calculs compte.</h2><p>Un entrepôt veut charger une palette dès quatre cartons complets. Commencez par calculer les pièces restantes. Vous pouvez ensuite compter les cartons pleins, puis vérifier la limite. L’équipe peut lire et tester chaque étape, sans modèle d’IA.</p>${action("/cas/colisage", "Suivre les 32 pièces", "textlink")}</section>
-${suite("/formation", "Écrire sa première règle")}</article>`;
+test "Une valeur négative"
+  vérifier doubler(-3) = -6
+fin</code></pre>
+<p>La première ligne décrit le nom de la fonction, son paramètre et le type du résultat. À la ligne 6, le programme lui passe 21. La ligne 2 multiplie ce nombre par deux. L’écran affiche 42. Le test donne un deuxième exemple vérifiable. Essayez de remplacer 21 par du texte et lisez le diagnostic.</p>
+<a class="textlink" href="/programmes#libre">Écrire ce programme</a></section>
+<section class="bande-texte"><p class="eyebrow">Les possibilités</p><h2>Que voulez-vous construire ?</h2>
+<p>Un outil de calcul peut tenir dans un fichier. Pour un projet plus grand, répartissez vos structures, fonctions et tests en modules. Une collection vous permet de manipuler des séries de mesures ou de parcourir un graphe.</p>
+<p>Le terminal donne accès aux fichiers, aux tâches parallèles et aux services réseau autorisés. Une application peut produire du JSON, utiliser SQLite ou PostgreSQL et échanger avec un autre programme.</p>
+<p>Les modèles spécialisés fonctionnent localement. Ils peuvent estimer une tendance, classer des textes et signaler des écarts. Les règles, les workflows et les agents font partie des possibilités du langage. Aucun modèle n’est nécessaire pour programmer.</p>
+<a class="textlink" href="/#exemples">Parcourir les domaines d’application</a></section>
+<section class="bande-texte"><p class="eyebrow">La mise en œuvre</p><h2>Comment fonctionne le compilateur ?</h2>
+<p>Le code de <code>compilateur/independant.sialors</code> lit les lignes, reconnaît les déclarations et les expressions, puis traduit le programme pour la machine SIA2. Ce compilateur peut reconstruire sa propre source. La machine, les pilotes et une partie du contrôle des types sont encore écrits en Go.</p>
+<a class="textlink" href="/compilateur">Explorer la compilation</a></section>
+<section class="bande-texte"><p class="eyebrow">Choisir son outil</p><h2>Quand l’utiliser ?</h2>
+<p>Si vous appréciez la syntaxe, commencez par un programme que vous pouvez vérifier facilement. Comparez le temps nécessaire pour l’écrire, comprendre ses erreurs, le faire évoluer et l’intégrer à votre environnement.</p>
+<p>Le langage évolue encore. Pour un projet qui exige une bibliothèque très spécialisée, des garanties de disponibilité ou une interface native complexe, vérifiez d’abord les dépendances et le niveau de prise en charge. La comparaison des performances est publiée par scénario.</p>
+<a class="textlink" href="/comparer">Lire les comparaisons</a></section>
+${suite("/formation","Écrire son premier programme")}</article>`;
 
 import { prevoirV2 } from "./resultats-v2.mjs";
 export const ia = `<article class="wrap pad article">
-${ouverture("Intelligence locale","Que peut prévoir le langage ?","Une boutique veut savoir combien de lampes commander. Un service client doit orienter un message. Dans les deux cas, le modèle utilise des exemples passés. Vous fixez ce qu’il peut proposer et quand il doit demander de l’aide.",action("/decision","Prévoir un achat")+action("#essai-ia","Classer un texte","textlink"),scene("prevoir","Six barres vertes suivies d’une barre orange translucide.","Le vert représente les ventes observées. En orange, une estimation à vérifier la semaine suivante.",true))}
+${ouverture("Intelligence locale","Que peut prévoir le langage ?","Les modèles intégrés calculent une prévision, repèrent une mesure inhabituelle ou classent un texte. Ils fonctionnent sur votre machine et peuvent se tromper.",action("/formation#etape-34","Prévoir une valeur")+action("#essai-ia","Classer un texte","textlink"),scene("prevoir","Six barres vertes suivies d’une barre orange translucide.","Le vert représente les observations. En orange, une estimation à vérifier à la période suivante.",true))}
+<section class="bande-texte" id="modeles-locaux"><p class="eyebrow">Le module ia</p><h2>Prévoir, détecter ou classer</h2>
+<p>Prévoir consiste à estimer une valeur future. Détecter une anomalie revient à comparer une nouvelle valeur avec les précédentes. Classer consiste à associer un texte à un sujet appris sur des exemples. Le module <code>ia</code> exécute ces calculs localement, y compris dans le navigateur.</p>
+<h3>Combien de vélos demain ?</h3>
+<pre><code>utiliser ia
+programme station
+  soit jours = [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25]
+  soit serie = ia.Serie("velos", jours)
+  soit estimation = ia.prevoir(serie, 1)
+  afficher estimation.valeur
+fin</code></pre>
+<p>La liste donne les locations par jour, des plus anciennes aux plus récentes. Le 1 de la ligne 5 demande un jour. La ligne 6 affiche 27. Cette série fictive est très régulière. Vérifiez les erreurs sur d’autres jours avant d’utiliser une estimation.</p>
+<div class="actions">${action("/formation#etape-34","Modifier la prévision")}${action("/formation#etape-35","Détecter une anomalie","textlink")}${action("/formation#etape-36","Classer un texte","textlink")}</div>
+<h3>Quand les données changent</h3><p>Un historique ne dit pas si la station fermera demain. Un relevé inhabituel peut être juste. Deux sujets peuvent apparaître dans une même phrase. Mesurez la fréquence de ces erreurs et gardez de quoi examiner les cas incertains. Le module local ne génère pas de conversation.</p>
+<p><a href="#essai-ia" class="textlink">Examiner les exemples d’un classifieur</a></p></section>
 ${classifieur}
 ${prevoirV2}
 <section class="bande-texte" id="deux-avis"><p class="eyebrow">Réclamation · Deux modèles locaux</p><h2>Pourquoi relire un accord ?</h2>
@@ -79,9 +88,10 @@ ${preuves([
   ],
 ])}
 <section class="bande-texte"><p class="eyebrow">Après la validation</p><h2>Et si l’assistant réécrit le brouillon ?</h2><p>L’application doit changer la révision dès que le texte, les pièces jointes ou les destinataires changent. L’ancien accord ne couvre plus la nouvelle version. Observez ce mécanisme en ajoutant une ligne à un extrait de données.</p>${action("/securite#accord", "Changer le fichier après accord", "textlink")}</section>
+<section class="bande-texte"><p class="eyebrow">Après une reprise</p><h2>Quelle date fait foi&nbsp;?</h2><p>Une date limite de retour est un jour civil. La validité d’un avis dépend aussi de son heure d’émission et de sa durée. Restaurer les dossiers ne renouvelle ni un avis expiré ni un accord révoqué. Recontrôlez les deux avant tout outil.</p><div class="actions">${action("/vigilance?activite=reclamation","Essayer un avis périmé","textlink")}</div></section>
 <section class="bande-texte"><h2>Trois cas à essayer.</h2><div class="actions">${action("/cas/assistant", "Actions d’un assistant", "textlink")}${action("/cas/synthese", "Sources d’une synthèse", "textlink")}${action("/cas/diffusion", "Capacité absente", "textlink")}</div></section>
 ${suite("/automatisation", "De la proposition à l’action")}</article>`;
 export const versions = `<article class="large historique-site"><div class="outils-sujet"><h1>Journal des versions</h1>
 <label for="edition">Version<select id="edition">${historique.map((h) => `<option value="${h.id}">${h.id} · ${e(h.titre)}</option>`).join("")}</select></label></div>
-${historique.map((h,i) => `<article class="relecture-version" data-edition="${h.id}" id="v${h.id.replaceAll(".", "-")}" ${i?"hidden":""}><p class="notation">v${h.id} ${h.id === version ? "· Version d’essai" : ""}${h.date ? " · " + e(h.date) : ""}</p><h2>${e(h.titre)}</h2>${h.details.map(([titre, texte]) => `<p><strong>${e(titre)}</strong> ${e(texte)}</p>`).join("")}${action(h.url, h.action, "textlink")}</article>`).join("")}
+${historique.map((h,i) => `<article class="relecture-version" data-edition="${h.id}" id="v${h.id.replaceAll(".", "-")}" ${i?"hidden":""}><p class="notation">v${h.id} ${h.id === version ? "· Version d’essai" : ""}${h.date ? " · " + e(h.date) : ""}</p><h2>${e(h.titre)}</h2>${h.details.map(([titre, texte]) => `<p><strong>${e(titre)}</strong> ${e(texte)}</p>`).join("")}<div class="actions">${h.id==="2.0.0-dev.7"?action("/formation","Explorer la formation","textlink")+action("/#comprendre","Essayer les 24 exemples","textlink"):""}${action(h.url, h.action, "textlink")}</div></article>`).join("")}
 <details class="aide-longue"><summary>Feuille de route</summary>${progression}</details></article>`;

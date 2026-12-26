@@ -28,6 +28,9 @@ func lancer(n string, a ...string) string {
 	}
 	return string(b)
 }
+
+var reprise func()
+
 func main() {
 	if os.Getpid() != 1 {
 		panic("lancer uniquement dans une machine isolée")
@@ -40,6 +43,10 @@ func main() {
 	}()
 	verifier(syscall.Mount("proc", "/proc", "proc", 0, ""))
 	fmt.Printf("Linux %s %s\n", runtime.GOARCH, lire("/proc/sys/kernel/osrelease"))
+	if reprise != nil {
+		reprise()
+		return
+	}
 	lancer("/machine", "amorcer", "independant.sia", "C0")
 	lancer("/C0", "reconstruire", "independant.sialors", "C1")
 	lancer("/C1", "reconstruire", "independant.sialors", "C2")
@@ -60,6 +67,13 @@ func main() {
 		}
 		verifier(os.Remove(f + ".sialors"))
 	}
+	lancer("/C2", "tester", "calendrier.sialors")
+	lancer("/C2", "compiler", "calendrier.sialors", "calendrier")
+	verifier(os.Remove("calendrier.sialors"))
+	if lancer("/calendrier") != "2028-02-29\n7200\n"+`{"code":"R12","achat":"2028-01-30","attente":"7200 s","montant":100.000001}`+"\n" {
+		panic("calendrier non conforme")
+	}
+	fmt.Println("Jour, secondes et montant au millionième sans source vérifiés")
 	lancer("/C2", "compiler", "prevision.sialors", "app")
 	lancer("/C2", "compiler", "devis", "devisapp")
 	lancer("/C2", "tester", "offres")

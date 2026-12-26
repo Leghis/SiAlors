@@ -1,6 +1,17 @@
 # SiAlors, parcours de découverte et de formation
 
-## Cadrage du 26 décembre 2026
+## Parcours actuel · 2.0.0-dev.7
+
+Le premier texte invitait à comprendre une règle appliquée à une activité. Les retours de lecteurs indiquent que cela pouvait leur faire croire que le langage était réservé à cette activité. Énumérer quelques domaines juste sous le titre donnait une impression semblable. L’accueil présente désormais un langage de programmation en français et invite à choisir librement une expérience. Les cas commerciaux gardent leur place dans les historiques, les mesures et les projets où ils servent la démonstration.
+
+- [Changer une valeur et comparer les dessins](https://sialors.ayinamaerik.workers.dev/?programme=relief#comprendre). Une île de 361 parcelles peut être inondée en changeant le niveau de la mer. La vue est calculée depuis les hauteurs du moteur. Le nombre de parcelles reste lisible sans déduire une valeur d’une couleur.
+- [Examiner un algorithme](https://sialors.ayinamaerik.workers.dev/?programme=reines#comprendre). La recherche essaie successivement les colonnes libres et revient sur ses placements. Comparer les plateaux à six et huit reines. Une solution suffit, l’exemple ne compte pas toutes les solutions.
+- [Progresser dans le cours](https://sialors.ayinamaerik.workers.dev/formation). Les 42 étapes de programmation et les 24 leçons de règles se relient à la syntaxe, aux explications et aux essais. Les exercices avancés liés aux permissions indiquent ce qui nécessite le terminal. La galerie et les 11 chapitres en texte brut sont repris dans la documentation des assistants.
+- [Continuer seul](https://sialors.ayinamaerik.workers.dev/formation?projet=programmes#libre). L’aide au curseur est partagée avec les autres éditeurs. `Editeur.html` permet aussi de reprendre des fichiers ensemble, hors connexion. Les brouillons restent en mémoire jusqu’à la fermeture. La version pour navigateur ne propose pas une application de bureau installée.
+
+Les contrôles automatiques confrontent les compilateurs et WebAssembly pour les deux entrées de chaque programme. Le navigateur compare les réponses, vérifie les commandes, les téléchargements et les changements de taille. Les tests d’accessibilité et l’examen visuel sont décrits dans [la preuve de publication](publication-site-2.0-dev.7.md). Aucune nouvelle étude de compréhension auprès d’un groupe de débutants n’a été menée.
+
+## Historique · cadrage de la dev.3 du 26 décembre 2026
 
 La demande porte sur la compréhension du langage, la formation et la comparaison. La base de travail est la branche 2.0 au commit 006773c, moteur 2.0.0-dev.3. La [feuille de route](feuille-de-route.md) conserve le périmètre de la 2.0 et la qualification RC8. Cette refonte du site ne crée aucune édition du moteur. Les relevés, les versions et les règles du langage gardent leur provenance. Après la démonstration locale, le propriétaire a demandé la [mise en ligne de cette version et son contrôle](publication-site-2.0-dev.3.md).
 

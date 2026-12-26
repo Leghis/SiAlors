@@ -13,6 +13,8 @@ import { tmpdir } from "node:os";
 import { execFileSync, spawnSync } from "node:child_process";
 import { lancerNavigateur, ouvrir } from "./ouvrir.mjs";
 import { local } from "../serveur.mjs";
+import { vocabulaire as catalogue } from "../vocabulaire.mjs";
+import { proposerCode } from "../src/suggestions.mjs";
 
 const lire = (p) => readFileSync(p, "utf8");
 const outils = ["../bin/sialors", "../bin/siac"];
@@ -33,13 +35,26 @@ for (const nom of projets) {
   cas.push({ nom, programme: lire(src), modules, verifier: true });
 }
 const projet = (n) =>
-  cas.find((x) => ("/"+x.nom).endsWith("/" + n + "/principal.sialors"));
+  cas.find((x) => ("/" + x.nom).endsWith("/" + n + "/principal.sialors"));
 const offres = projet("offres");
 const tarifs = projet("affranchissement");
 const prix = '[{"Tarif":{"port.Centimes":290}},{"AVerifier":null}]';
 const executer = [
-  { ...projet("intelligence/retours"), attendu: "Dernier relevé · 200\nMédiane · 100\nPrévision · 100\npointe ou rupture à vérifier\nVérifier le comptage avant de modifier le planning." },
-  { ...projet("intelligence/validation"), attendu: "désaccord entre les avis\navis périmé ou daté dans le futur\nrefus de la règle\nDemander une validation distincte" },
+  {
+    ...projet("calendrier"),
+    attendu:
+      '2028-02-29\n7200\n{"code":"R12","achat":"2028-01-30","attente":"7200 s","montant":100.000001}',
+  },
+  {
+    ...projet("intelligence/retours"),
+    attendu:
+      "Dernier relevé · 200\nMédiane · 100\nPrévision · 100\npointe ou rupture à vérifier\nVérifier le comptage avant de modifier le planning.",
+  },
+  {
+    ...projet("intelligence/validation"),
+    attendu:
+      "désaccord entre les avis\navis périmé ou daté dans le futur\nrefus de la règle\nDemander une validation distincte",
+  },
   { ...offres, attendu: prix },
   {
     ...offres,
@@ -62,7 +77,10 @@ const executer = [
 const refus = [
   {
     ...projet("services/retours"),
-    programme: projet("services/retours").programme.replace("garantie.decider(faits)", "garantie.consigner(faits, x.code)"),
+    programme: projet("services/retours").programme.replace(
+      "garantie.decider(faits)",
+      "garantie.consigner(faits, x.code)",
+    ),
     motif: "action d’écriture protégée",
     colonne: "  retourner dresser(x, garantie.".length + 1,
   },
@@ -148,6 +166,154 @@ for (const [json, motif] of [
     ',"Offre")\n  vérifier non valide(r)\n  afficher raison(r)\nfin';
   executer.push({ programme, modules: {}, motif });
 }
+// Composer les essais à partir des suggestions réellement proposées. Ces
+// modèles doivent rester utilisables sur les deux lecteurs et dans le navigateur.
+function bloc(nom, avant = "") {
+  const r = proposerCode({
+    source: avant,
+    position: avant.length,
+    catalogue,
+    manuel: true,
+  });
+  const choix = r.liste.find((o) => o.nom === nom);
+  assert.ok(choix, "Proposition absente · " + nom);
+  return choix.texte;
+}
+const corps = "programme essai\n  ";
+const bouts = ["si", "si sinon", "pour chaque"]
+  .map((k) => bloc(k, corps))
+  .join("\n  ");
+const regle = bloc("règle").split("\n");
+regle.splice(
+  2,
+  0,
+  "  " + bloc("exiger", regle.slice(0, 2).join("\n") + "\n  "),
+);
+const extraits = [
+  { programme: bloc("programme"), modules: {}, attendu: "Bonjour" },
+  { programme: bloc("calendrier"), modules: {}, attendu: "2028-02-29" },
+  { programme: corps + bouts + "\nfin", modules: {}, attendu: "1\n1\n1\n2\n3" },
+  {
+    programme: [
+      "type",
+      "variante",
+      "structure",
+      "fonction",
+      "test",
+      "programme",
+    ]
+      .map((n) => bloc(n))
+      .join("\n")
+      .replace('afficher "Bonjour"', "afficher doubler(Point(3).x)"),
+    modules: {},
+    attendu: "6",
+  },
+  {
+    programme:
+      "utiliser geometrie\nprogramme grille\n  afficher geometrie.aire(2, 3)\nfin",
+    modules: { geometrie: bloc("module") },
+    attendu: "6",
+  },
+  {
+    programme:
+      "utiliser controle\nstructure Faits\n  champ minutes : entier\nfin\nprogramme limites\n  afficher controle.decider(Faits(60)).ligne\nfin",
+    modules: { controle: regle.join("\n") },
+    attendu: "5",
+  },
+];
+extraits.push(
+  { programme: bloc("prévision"), modules: {}, attendu: "27" },
+  { programme: bloc("parallèle"), modules: {}, attendu: "30" },
+);
+const servicesProposes = [bloc("service")];
+for (const [nom, cle] of [
+  ["Retour", "code"],
+  ["Sonde", "identifiant"],
+  ["Station", "code"],
+]) {
+  const debut = `structure ${nom}\n  champ valeur : entier\n  champ ${cle} : texte\nfin\n`;
+  const table = bloc("table", debut);
+  assert.ok(
+    table.includes(" de " + nom + " privée") && table.includes("clé " + cle),
+  );
+  const actions = debut + table + "\n";
+  servicesProposes.push(
+    actions +
+      bloc("action", actions) +
+      '\nservice demandes\n  écouter http "127.0.0.1:9091"\n  base sqlite "essai.db"\nfin',
+  );
+}
+
+function completer(debut, mot) {
+  const s = proposerCode({
+    source: debut,
+    position: debut.length,
+    catalogue,
+    manuel: true,
+  });
+  const choix = s.liste.find((x) => x.nom === mot);
+  assert.ok(choix, "Aide absente · " + mot);
+  return debut.slice(0, s.debut) + choix.texte;
+}
+// Les permissions de ces programmes sont seulement vérifiées.
+const declarations = [];
+const apis = [
+  ["tcp://127.0.0.1:9082", "envoyer"],
+  ["tcp://127.0.0.1:9082", "lot"],
+  [
+    "udp://127.0.0.1:9083",
+    "octets",
+    '  soit donnees = textes.encoder("bonjour")\n',
+  ],
+  ["http://127.0.0.1:9080/signal", "obtenir"],
+  ["http://127.0.0.1:9080/nom?ville={valeur}", "interroger"],
+  ["http://127.0.0.1:9080/messages", "poster"],
+  ["tcp://127.0.0.1:9082", "publier"],
+  ["dns://exemple.org", "resoudre"],
+];
+for (const [cible, operation, etape] of apis) {
+  const lignes = `utiliser réseau\n${etape ? "utiliser textes\n" : ""}programme reseau\n  requiert connexion "${cible}"\n${etape || ""}  soit resultat = réseau.`;
+  declarations.push(completer(lignes, operation) + "\nfin");
+}
+declarations.push(
+  completer(
+    'utiliser fichiers\nprogramme sismographe\n  requiert lecture "notes.txt"\n  soit mesures = fichiers.',
+    "lignes",
+  ) + "\nfin",
+);
+servicesProposes.push(
+  completer(
+    "fonction renvoi(m : texte) : texte = m\nservice onde\n  ecouter t",
+    "écouter tcp",
+  ) + "\nfin",
+);
+const d = `utiliser json
+structure Mesure
+  champ degres : entier
+fin
+programme station
+  soit bulletin = "{\\"degres\\":6}"
+  soit lu = json.d`;
+const suivant =
+  completer(d, "decoder") + "\n  vérifier valide(lu)\n  afficher valeur(lu).d";
+extraits.push({
+  programme: completer(suivant, "degres") + "\nfin",
+  modules: {},
+  attendu: "6",
+});
+const calcul = `utiliser taches
+fonction carre(n : entier) : entier = n * n
+programme robot
+  soit mesures = [3, 4]
+  soit aires = taches.a`;
+extraits.push({
+  programme:
+    completer(completer(calcul, "appliquer") + "\n  afficher so", "somme") +
+    "\nfin",
+  modules: {},
+  attendu: "25",
+});
+executer.push(...extraits);
 const tmp = mkdtempSync(join(tmpdir(), "verifier-projets-"));
 function comparer(c, negatif) {
   const d = mkdtempSync(join(tmp, "cas-"));
@@ -165,7 +331,7 @@ function comparer(c, negatif) {
       const r = JSON.parse(natif.stdout);
       assert.ok(r.erreur.includes(c.motif), r.erreur);
       assert.ok(r.fichier && r.ligne > 0 && r.colonne > 0, r.erreur);
-      if (c.colonne) assert.equal(r.colonne,c.colonne);
+      if (c.colonne) assert.equal(r.colonne, c.colonne);
       if (c.erreur) assert.deepEqual(r, c.erreur);
       else c.erreur = r;
     } else {
@@ -186,6 +352,21 @@ const adresse = serveur
 if (!serveur) assert.ok(adresse.startsWith("https://"));
 const navigateur = await lancerNavigateur();
 try {
+  for (const [i, servicePropose] of [
+    ...servicesProposes,
+    ...declarations,
+  ].entries()) {
+    const service = join(tmp, "demandes" + i + ".sialors");
+    writeFileSync(service, servicePropose);
+    for (const outil of outils)
+      execFileSync(outil, ["verifier", service], { timeout: 8000 });
+    cas.push({
+      nom: "service proposé " + i,
+      programme: servicePropose,
+      modules: {},
+      verifier: true,
+    });
+  }
   executer.forEach((c) => comparer(c, false));
   refus.forEach((c) => comparer(c, true));
   const page = await navigateur.newPage({ reducedMotion: "reduce" });
@@ -267,7 +448,11 @@ try {
   assert.deepEqual(surprises, []);
   console.log(
     projets.length,
-    "projets,",
+    "projets et",
+    servicesProposes.length,
+    "services et",
+    declarations.length,
+    "programmes à permissions proposés,",
     executer.length,
     "sorties,",
     refus.length,

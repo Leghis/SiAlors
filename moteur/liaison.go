@@ -15,7 +15,8 @@ func (p *Programme) ContratScalaire() ([]ChampLie, int, error) {
 		t := c.dom.typeNom
 		switch t {
 		case "texte", "entier", "décimal", "booléen":
-		case "date", "durée", "choix":
+		case "date", "durée":
+		case "choix":
 			t = "texte"
 		default:
 			return nil, 0, fmt.Errorf("entrée de règle non scalaire %s", c.nom)
@@ -50,7 +51,12 @@ func (p *Programme) EvaluerScalaires(args []ScalaireLie) (Decision, error) {
 				return Decision{}, fmt.Errorf("type incorrect pour %s", c.nom)
 			}
 			v[i] = valeur{n: a.Nombre}
-		case "texte", "date", "durée", "choix":
+		case "date", "durée":
+			if _, ok := EcrireTemps(c.dom.typeNom, a.Nombre); !ok || a.Type != c.dom.typeNom {
+				return Decision{}, fmt.Errorf("temps invalide pour %s", c.nom)
+			}
+			v[i] = valeur{n: a.Nombre}
+		case "texte", "choix":
 			if a.Type != "texte" || len(a.Texte) > MaxValeur {
 				return Decision{}, fmt.Errorf("texte borné attendu pour %s", c.nom)
 			}

@@ -1,0 +1,56 @@
+# Quelle écriture demande une décision humaine ?
+
+Commerce et opérations · SiAlors 2.0.0-dev.7 · Dossiers fictifs
+
+Après le retour à l’ancien schéma, l’équipe rapproche le reçu, l’événement et les deux montants de chaque dossier.
+
+Remettre simplement une ancienne copie à la place des lignes actuelles ferait disparaître des écritures.
+
+La règle signale une pièce manquante ou un changement de montant. Une colonne ajoutée conservée à part demande une décision.
+
+Pour deux montants de 12,50 et une échéance conservée, la ligne 9 demande de revoir le complément.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rapprochement/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rapprochement/lot.csv?v=2.0.0-dev.7)
+
+## Comment lire la décision
+
+### Conserver · ligne 10
+
+Le reçu et l’événement sont présents. Les deux sommes sont identiques.
+
+`recu = vrai, evenement = vrai, conserve = 12.50, courant = 12.50, supplement = faux`
+
+`sinon conserver`
+
+Les pièces sont présentes et les montants concordent.
+
+### Examiner le complément · ligne 9
+
+Une échéance enregistrée après la migration doit être relue.
+
+`recu = vrai, evenement = vrai, conserve = 12.50, courant = 12.50, supplement = vrai`
+
+`si supplement alors proposer "Examiner le complément"`
+
+L’ancienne application ne connaît pas la nouvelle échéance.
+
+### À vérifier · ligne 8
+
+Les deux sommes diffèrent d’un millionième.
+
+`recu = vrai, evenement = vrai, conserve = 12.50, courant = 12.500001, supplement = faux`
+
+`si conserve != $courant alors vérifier`
+
+Un écart de 0,000001 doit être vérifié.
+
+## Limite et exercice
+
+Le calcul ne transfère aucune donnée. La commande de migration vérifie les pièces dans la base.
+
+Comparer deux montants identiques puis retirer le reçu.
+
+```sh
+./bin/siac tester exemples/rapprochement/regle.sialors
+./bin/siac simuler exemples/rapprochement/regle.sialors exemples/rapprochement/lot.csv
+```

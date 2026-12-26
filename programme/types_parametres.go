@@ -209,7 +209,7 @@ func (a *analyse) definirStructure(n string, cs []symbole) {
 		a.p.champs[n] = cs
 		return
 	}
-	for _, s := range []string{"entier", "texte", "booléen", "décimal", "flottant", "octets", "liste", "ensemble", "option", "dictionnaire", "résultat", "fonction"} {
+	for _, s := range []string{"entier", "texte", "booléen", "décimal", "flottant", "octets", "date", "durée", "liste", "ensemble", "option", "dictionnaire", "résultat", "fonction"} {
 		if n == qual(a.mod, s) {
 			a.err("nom de type réservé « %s »", s)
 		}

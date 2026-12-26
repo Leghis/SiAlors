@@ -20,6 +20,9 @@ import (
 func lireSimple(t, s string) (v valeur, ok bool) {
 	var e error
 	switch t {
+	case "date", "durée":
+		v.n, ok = moteur.LireTemps(t, s)
+		return
 	case "entier":
 		v.n, e = strconv.ParseInt(s, 10, 64)
 	case "décimal":
@@ -303,6 +306,8 @@ func (m *machine) outil(f *fonction, i *instruction, r []valeur) valeur {
 		p.seq[0] = a.partager()
 		p.seq[1] = b.partager()
 		return valeur{p: p, n: vrai(n == "échec").n}
+	case "fourni":
+		return vrai(a.n >= 0)
 	case "valide":
 		return vrai(len(a.p.seq) > 0 && a.n == 0)
 	case "valeur", "ou_sinon":
@@ -469,6 +474,26 @@ func (m *machine) outil(f *fonction, i *instruction, r []valeur) valeur {
 			w.WriteString(v.s)
 		}
 		return valeur{s: w.String()}
+	case "temps.lireDate", "temps.lireDuree":
+		typ := "date"
+		if n == "temps.lireDuree" {
+			typ = "durée"
+		}
+		m.facture(1 + len(a.s)/8)
+		v, ok := lireSimple(typ, a.s)
+		return m.option(v, ok)
+	case "temps.secondes":
+		return valeur{n: a.n}
+	case "temps.ajouterJours", "temps.joursEntre":
+		fn := moteur.AjouterJours
+		if n == "temps.joursEntre" {
+			fn = moteur.JoursEntre
+		}
+		resultat, err := fn(a.n, b.n)
+		if err != nil {
+			panic(err.Error())
+		}
+		return valeur{n: resultat}
 	case "temps.date":
 		return m.chaine(time.Unix(a.n, 0).UTC().Format("2006-01-02"))
 	case "temps.jour":

@@ -77,3 +77,31 @@ construire_client()
 for modele in ["retours", "achats"]:
     experience(modele, LECTEURS[1], verifier_schema=verifier_avis)
     print("OpenAPI 3.1 ·", modele, "· relecture, recalcul, simulation et pagination conformes.")
+
+# Vérification indépendante des changements partiels et du filtre. Les
+# décimaux du contrat et des requêtes sont décodés sans flottants binaires.
+from decimal import Decimal
+
+brut = (CONTRAT.parent / "echeances-openapi.json").read_text()
+validate(json.loads(brut))
+contrat = json.loads(brut, parse_float=Decimal)
+route = contrat["paths"]["/retours/{code}"]["patch"]
+doc = deepcopy(route["requestBody"]["content"]["application/json"]["schema"])
+doc["components"] = contrat["components"]
+correction = Draft202012Validator(doc, format_checker=FormatChecker())
+for exemple in [
+    {"echeance": "2028-02-29", "attente": "2 h", "frais": Decimal("0.000001")},
+    {"attente": None}, {"frais": 0}, {"echeance": None},
+]:
+    correction.validate(exemple)
+for exemple in [
+    {"echeance": "2100-02-29"}, {"echeance": "2028-01-01T12:00:00Z"},
+    {"echeance": 20280101}, {"attente": "-2 s"}, {"attente": 2},
+    {"frais": Decimal("0.0000001")}, {"code": "R99"},
+]:
+    assert not correction.is_valid(exemple), exemple
+parametres = {p["name"]: p for p in contrat["paths"]["/echeances"]["get"]["parameters"]}
+assert len(parametres) == 8 and not parametres["apresDate"]["required"]
+assert parametres["debut"]["schema"]["format"] == "date"
+assert parametres["minimum"]["schema"]["multipleOf"] == Decimal("0.000001")
+print("OpenAPI 3.1 · échéances · 4 corrections, 7 refus et 8 paramètres de recherche vérifiés.")

@@ -15,12 +15,15 @@ import (
 	"syscall"
 )
 
-const aide = `SiAlors · programmes et décisions en français
+const aide = `SiAlors · langage de programmation en français
 
   sialors doc   (créer, tester et distribuer un programme)
-  sialors creer boutique
-  sialors executer boutique --lire commandes.csv
-  sialors construire boutique ./devis
+  sialors creer mon-projet
+  sialors tester mon-projet
+  sialors executer mon-projet
+  sialors construire mon-projet ./bonjour
+  sialors creer calcul parallele
+  sialors creer reseau echo
 
   sialors verifier regle.sialors
   sialors permissions chemin

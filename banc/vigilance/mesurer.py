@@ -100,12 +100,12 @@ def cas():
     yield "concordance", lot, attendus
 
 
-def executer(langue, operation, entrees, sorties, n):
+def executer(langue, operation, entrees, sorties, n, dossier=ICI):
     cible = {
-        "Go": ["bin/vigilance", "Go"],
-        "SiAlors": ["bin/vigilance", "SiAlors"],
-        "Python": [sys.executable, "-B", ICI / "temoin.py"],
-        "JavaScript": ["node", ICI / "temoin.mjs"],
+        "Go": ["bin/" + dossier.name, "Go"],
+        "SiAlors": ["bin/" + dossier.name, "SiAlors"],
+        "Python": [sys.executable, "-B", dossier / "temoin.py"],
+        "JavaScript": ["node", dossier / "temoin.mjs"],
     }[langue]
     with subprocess.Popen(
         [*cible, operation, str(n)],
@@ -156,18 +156,18 @@ def resume(passages):
     }
 
 
-def banc(path, verifier):
+def banc(path, verifier, jeux=cas, dossier=ICI):
     if verifier:
         d = json.loads(path.read_text())
         assert (d["version"], d["ordres"], d["chauffe"], d["mesures"]) == (
-            "2.0.0-dev.6",
+            "2.0.0-dev.7",
             ORDRES,
             CHAUFFE,
             PASSAGES,
         )
     else:
         d = {
-            "version": "2.0.0-dev.6",
+            "version": "2.0.0-dev.7",
             "ordres": ORDRES,
             "chauffe": CHAUFFE,
             "mesures": PASSAGES,
@@ -182,7 +182,7 @@ def banc(path, verifier):
             },
             "cas": {},
         }
-    for op, lot, attendus in cas():
+    for op, lot, attendus in jeux():
         entrees = encode(lot)
         branches = Counter(
             str(l["ligne"])
@@ -200,14 +200,14 @@ def banc(path, verifier):
             r = d["cas"][op]
             assert all(r[k] == v for k, v in informations.items())
             for l in LANGUES:
-                executer(l, op, entrees, attendus, 1)
+                executer(l, op, entrees, attendus, 1, dossier)
                 assert resume(r["bruts"][l]) == r["stats"][l]
         else:
             bruts = {k: [] for k in LANGUES}
             for i, ordre in enumerate(ORDRES, 1):
                 for langage in ordre:
                     bruts[langage].append(
-                        executer(langage, op, entrees, attendus, CHAUFFE + PASSAGES)
+                        executer(langage, op, entrees, attendus, CHAUFFE + PASSAGES, dossier)
                     )
                 print(op, "· permutation", i, "sur", len(ORDRES), flush=True)
             stats = {l: resume(v) for l, v in bruts.items()}

@@ -1,99 +1,144 @@
 
-## Dossiers CSV
-
-Le séparateur est la virgule. Un lot contient une première ligne avec une colonne `id` unique et exactement une colonne par entrée. L’ordre est libre. Chaque ligne physique non vide après l’en-tête identifie un dossier distinct. Les sauts de ligne dans les champs sont interdits. Un identifiant ne contient aucun caractère de contrôle, même en début ou fin. Les espaces extérieurs sont ignorés et le résultat doit occuper de 1 à 128 octets. Un champ contenant une virgule est entouré de guillemets doubles selon le format CSV. Les valeurs inconnues doivent être représentées explicitement, par exemple avec un choix `inconnue`. Une colonne ou une valeur invalide interrompt le lot sans produire de bilan partiel.
-
-Une comparaison nécessite deux règles acceptant le même lot. Elle retourne le nombre de changements et les décisions avant et après. Les compteurs portent sur tous les dossiers. Le détail est limité aux 200 premiers changements, ou aux 200 premiers dossiers pour une simulation.
-
-
-## Récupérer tous les changements
-
-```sh
-./bin/sialors --jsonl comparer exemples/support/avant.sialors exemples/support/apres.sialors exemples/support/tickets.csv
-```
-
-La commande locale produit un objet JSON par changement, dans l’ordre du CSV. Il contient `id`, `avant` et `apres`. Elle n’écrit aucune ligne en l’absence de changement. Une entrée invalide, même à la fin, ne produit aucune ligne de résultat et renvoie le code 2 avec un diagnostic sur la sortie d’erreur. Une erreur d’écriture peut laisser un flux incomplet. Toujours vérifier le code de sortie avant de réutiliser un export. Conserver les identifiants et les propositions dans un emplacement approprié.
-
-L’API Go `ComparerTout` donne le même bilan que `Comparer` avec tous les détails des changements, au plus 100 000. La mémoire nécessaire augmente avec le nombre de différences. Le navigateur et `--json` conservent la limite d’affichage de 200 lignes.
-
-## Limites de calcul
-
-L’ensemble des sources est limité à 64 Kio. Une règle contient au plus 32 entrées, 32 variables, 128 branches et 128 exemples. Le projet admet 16 modules et 64 fonctions, avec 16 appels imbriqués et 24 niveaux d’analyse d’expression. Une ligne contient au plus 2 048 octets et 192 jetons. Une valeur reçue du CSV ou de l’application occupe au plus 1 024 octets.
-
-Le compilateur additionne les coûts de tous les chemins sans exécuter la règle. Une valeur ou une opération coûte une unité. Un appel compte aussi le coût du corps et des arguments. Filtrer ou transformer réserve le coût de 32 appels de la fonction fournie. Le plafond est de 8 192 unités par règle et par dossier. Un modèle de plus de 32 catégories porte ce plafond à 12 288 pour permettre une inférence. Un lot entier dispose de 67 108 864 unités, cumulées sur les deux règles lors d’une comparaison. Ces unités sont une estimation de travail, pas une durée. En cas de dépassement, réduire la taille du lot. Le moteur indique la limite calculée.
-
-Les exemples dont le calcul échoue sans qu’un refus métier précis soit attendu renvoient `ok` à faux et un champ `erreur`. Les décisions normales conservent le format JSON de la 0.2.
-
-
-## Services et applications de la 0.9
-
-Un **programme** calcule puis s’arrête. Un **service** reste disponible pour des demandes successives. Un **écran** décrit ce que voit la personne. Une **action** est la fonction exécutée sur le serveur. Une **table** conserve les données. Une **file** garde les travaux qui peuvent attendre, par exemple préparer un colis.
-
-### Premier essai, une seule lampe
-
-Sur Mac avec puce Apple, ouvrez **Essayer la boutique.command** dans la distribution. Dès que le terminal annonce que le service est prêt, ouvrez l’adresse affichée et entrez la clé dans le champ « Clé de session ». Réservez une unité de l’article A. Essayez encore. Vous devez voir un refus et une seule réservation à 45 €. Arrêtez avec Ctrl + C. Les données de cet essai temporaire sont supprimées.
-
-Pour conserver une boutique, créez-la depuis le répertoire extrait. Les commandes ci-dessous supposent un terminal privé macOS. Les valeurs de session ne doivent jamais rejoindre le code, un dépôt ou une capture. Pour vos propres données, utilisez un dossier privé et une gestion de secrets appropriée.
-
-```sh
-./bin/sialors creer magasin boutique
-./bin/sialors verifier magasin
-cle=$(./bin/sialors cle)
-export SIALORS_COMPTES=$(printf '[{"nom":"lea","role":"vente","jeton":"%s"}]' "$cle")
-printf '%s\n' "$cle"
-./bin/sialors lancer magasin --ecouter http://127.0.0.1:9080 --base boutique.db
-```
-
-Le fichier `magasin/principal.sialors` contient le projet. Le modèle associe la même action à un formulaire et à la route `POST /reservations`. Le client choisit une référence et une quantité. Le serveur contrôle les droits et lit le prix en centimes. Le prix ne fait jamais partie de la demande. Voici le corps de l’action du modèle.
+## Fonctions, modules, calculs et collections en 0.3
 
 ```text
-action reserver(achat : Achat) : Reservation requiert vente
-  route POST "/reservations" en transaction
-  vérifier achat.quantite > 0 sinon "Choisissez une quantité positive."
-  soit article = stock.lire(achat.reference)
-  vérifier article.disponible >= achat.quantite sinon "Stock insuffisant pour cette quantité."
-  soit reste = article.disponible - achat.quantite
-  vérifier stock.modifier(Article(article.reference, article.libelle, reste, article.prix_centimes))
-  soit total = achat.quantite * article.prix_centimes
-  soit demande = Reservation(identifiant(), achat.reference, achat.quantite, total)
-  vérifier commandes.creer(demande)
-  vérifier expeditions.envoyer(demande)
-  retourner demande
+module atelier
+  fonction facturable(montant : décimal) : booléen = montant > 0
+  fonction avec_frais(montant : décimal) : décimal = montant + 2.50
+  fonction total(lignes : liste(décimal)) : décimal = somme(transformer(filtrer(lignes, facturable), avec_frais))
+fin
+utiliser atelier
+règle reparation
+  entrée montants : liste(décimal)
+  entrée plafond : décimal
+  si taille(montants) = 0 ou minimum(montants) < 0 ou plafond < 0 alors vérifier
+  si atelier.total(montants) > $plafond alors proposer "Demander un accord"
+  sinon conserver
+fin
+
+exemple "Un centime de trop"
+  avec montants = [20.00, 0.00, 30.00], plafond = 54.99
+  alors proposer "Demander un accord"
 fin
 ```
 
-`en transaction` lie la baisse de stock, la commande, le message et la conservation du reçu. Une erreur annule l’ensemble. `vérifier` évalue un booléen et interrompt en cas d’échec. Le texte littéral de `sinon` peut être lu par le client. N’y mettez aucune information confidentielle. `compte()` renvoie l’identité et `identifiant()` fournit une référence stable pour la demande en écriture.
+L’intervention à zéro est gratuite. Deux frais de 2,50 € s’ajoutent aux 50 €. Le total atteint 55 €. Quand la liste est vide, le premier terme du `ou` suffit. Le minimum n’est alors jamais calculé.
 
-### Décrire l’écran
+### Fonctions et visibilité
+
+Une fonction tient sur une ligne, reçoit de zéro à huit paramètres typés et retourne la valeur d’une expression de son type déclaré. Les arguments sont évalués une seule fois, de gauche à droite. Chaque fonction peut appeler d’autres fonctions déjà déclarées et les fonctions des modules qu’elle importe directement. Elle ne peut lire aucune entrée implicite de la règle. Ni récursion, ni accès aux fichiers, ni appel de service. Les fonctions d’un module sont publiques sous son nom. Les imports ne se propagent pas automatiquement à l’appelant.
+
+Les variables `soit` sont calculées dans l’ordre avant les conditions. Pour protéger une opération, placez-la dans la partie droite d’un `et` ou d’un `ou` dont la partie gauche vérifie le prérequis. Un calcul fautif dans `soit` est signalé même si la variable n’est pas utilisée ensuite.
+
+### Arithmétique exacte
+
+| Forme | Résultat et règle |
+| --- | --- |
+| `a + b`, `a - b` | Même type numérique ou deux durées. Une durée doit rester positive ou nulle |
+| `a * b` | Produit de deux entiers ou deux décimaux. Un entier peut multiplier une durée ou un décimal |
+| `a / b` | Quotient exact de deux entiers ou de deux décimaux. Un décimal ou une durée peut aussi être divisé par un entier. Deux durées donnent un rapport entier exact |
+| `a % b` | Reste entre deux entiers, du signe du dividende si non nul |
+| `-a` | Opposé d’un entier ou d’un décimal |
+
+Une valeur hors capacité, une division par zéro ou un résultat impossible à représenter exactement interrompt l’évaluation. `5 / 2` est refusé, `5.00 / 2` donne 2,50 et `1.00 / 3` nécessiterait un arrondi donc échoue. Utilisez un point pour expliciter les constantes décimales. Les variables de type entier ne sont jamais converties automatiquement en décimaux. Les types `entier`, `décimal` et `durée` restent distincts.
+
+### Collections immuables
+
+Une liste contient des entiers, des décimaux, des durées, des booléens ou des textes de même type. Les doublons sont permis et l’ordre est conservé. Les éléments d’un littéral sont des constantes. La première valeur détermine le type quand il n’est pas donné par le contexte. La liste vide `[]` exige un type connu, par exemple dans un exemple, un paramètre ou un résultat déclaré. Les listes ne se comparent pas directement.
+
+| Expression | Résultat |
+| --- | --- |
+| `taille(xs)` | Nombre d’éléments |
+| `élément(xs, 1)` | Premier élément. Les positions hors limites échouent |
+| `contient(xs, valeur)` | Booléen, avec vérification du type de la valeur |
+| `somme(xs)` | Somme dans l’ordre avec vérification de chaque addition. Zéro si la liste est vide |
+| `minimum(xs)`, `maximum(xs)` | Valeur extrême d’une liste non vide de nombres ou de durées |
+| `filtrer(xs, test)` | Éléments pour lesquels la fonction nommée renvoie vrai |
+| `transformer(xs, f)` | Nouvelle liste des résultats de la fonction nommée. Le type peut changer |
+
+Dans le terminal, passez une liste en un seul argument, par exemple `"montants=[20.00, 0.00, 30.00]"`. Dans le CSV, protégez par des guillemets les champs contenant des virgules. Pour une liste de textes, doublez les guillemets internes selon la syntaxe CSV.
 
 ```text
-écran boutique "/"
-  titre "La réserve"
-  libellé quantite "Quantité"
-  monnaie prix_centimes "EUR"
-  tableau "Catalogue" depuis catalogue
-  formulaire "Réserver" appelle reserver
-  graphique "Stock disponible" depuis catalogue valeur disponible
-  tableau "Mes réservations" depuis historique
+id,montants,plafond
+D1,"[20.00, 0.00, 30.00]",55.00
+D2,"[20.00, 0.00, 30.00]",54.99
+D3,[],55.00
+```
+
+### Projet à plusieurs fichiers
+
+Dans l’atelier, placez les modules au début du programme. En ligne de commande, un fichier externe nommé `atelier.sialors` doit contenir exactement le module `atelier`, délimité par `module atelier` et `fin`. L’option `--module` est répétable après `--json` ou `--jsonl` et avant la commande. Les deux versions comparées reçoivent le même registre de modules. Pour comparer deux définitions différentes du même module, placez chaque définition dans sa source principale respective.
+
+```sh
+cd projets/reparation
+../../bin/sialors --module atelier.sialors tester devis.sialors
+../../bin/sialors --module atelier.sialors comparer devis.sialors suivi.sialors lot.csv
+```
+
+En Go, `moteur.CompilerProjet(source, map[string]string{"atelier": texteDuModule})` reçoit les contenus en mémoire. Un import est un nom logique. Aucun chemin n’est déduit de ce nom. Toutes les sources fournies sont vérifiées, y compris les modules inutilisés. Les cycles, noms répétés et imports absents sont refusés.
+
+## Champs et intervalles introduits en 0.2
+
+```text
+règle remise
+  entrée taux : décimal
+  entrée plafond : décimal
+  entrée canal : choix(agence, web, partenaire)
+  si non (taux entre 0 et 100) alors vérifier
+  si taux > $plafond et canal dans (agence, web) alors proposer "Relire"
+  sinon conserver
+fin
+
+exemple "Le plafond est inclus"
+  avec taux = 14.50, plafond = 14.5, canal = web
+  alors conserver
 fin
 ```
 
-Cet extrait simplifie les libellés du fichier complet. Une vue de données attend une action GET sans argument qui retourne une liste de structures. Le graphique utilise un champ entier. Un formulaire attend une action POST. Les champs sont déduits du type d’entrée. Le navigateur reçoit les descriptions des champs et les résultats autorisés. Le contrôle des données reprend côté serveur même si WebAssembly est indisponible. Le serveur produit la vue publique initiale. Les tableaux et graphiques sont ensuite vérifiés toutes les 1,2 secondes dans un onglet visible et changent seulement si les données évoluent. C’est un rafraîchissement périodique. Le jeu de composants est limité à ces vues et aux options de présentation prévues.
+- `taux > $plafond` lit le plafond du dossier actuel. La référence peut viser une entrée ou une variable booléenne déjà déclarée. Les affectations d’un exemple restent des constantes.
+- `entre` inclut les deux bornes constantes pour les entiers, les décimaux, les dates et les durées. La borne basse doit être inférieure ou égale à la borne haute. Le premier `et` sépare les deux bornes.
+- `dans` recherche la valeur dans une liste de 1 à 32 constantes du même type. Une valeur répétée est une erreur, y compris `1 h` et `60 min`. Les opérateurs `entre` et `dans` restent utilisables comme noms en dehors de cette position.
+- Les décimaux vont exactement de `-9223372036854.775808` à `9223372036854.775807`. Utiliser des chiffres avant le point et de un à six après, ou un nombre entier sans point. Ne pas écrire d’exposant ni de signe `+`. Le point est aussi obligatoire pour la partie fractionnaire dans les CSV. Les valeurs hors limites ou trop précises sont refusées sans arrondi.
 
-**Exercice.** Dans le modèle, remplacez `valeur disponible` par `valeur prix_centimes` et donnez au graphique le titre « Prix en centimes ». Arrêtez puis relancez. Le graphique représente maintenant le prix qui reste fixe. Le tableau, lui, montre la quantité qui diminue. Réservez une unité de B pour le vérifier.
+## Forme d’un fichier
 
-### Dialoguer avec une autre application
+```text
+programme   = module*, import*, fonction*, modèle*, agent*, structure*, ( règle | workflow ), exemple*
+agent       = "agent" nom, "modèle" nom "seuil" entier, outil+, "fin"
+outil       = "outil" nom "=" [ nom "." ] nom
+workflow    = "workflow" nom, entrée+, contrôle*, étape+, branche+, "sinon" décision, "fin"
+étape       = "étape" nom "=" ( expression | délégation )
+délégation  = "confier" "(" nom "," expression { "," expression } ")"
+modèle      = "modèle" nom, [ "enrichi" ], classe+, précaution*, "fin"
+précaution  = "séparer" nom nom | "écarter" texte
+classe      = "classe" nom chaîne
+structure   = "structure" nom, champ+, "fin"
+champ       = "champ" nom ":" ( type | structure antérieure )
+contrôle    = "exiger" expression "sinon" "erreur" nom chaîne
+chemin      = nom { "." nom }
+module      = "module" nom, import*, fonction+, "fin"
+import      = "utiliser" nom
+fonction    = "fonction" nom "(" [ paramètre { "," paramètre } ] ")" ":" type "=" expression
+paramètre   = nom ":" type
+règle       = "règle" nom, entrée+, contrôle*, variable*, branche+, "sinon" décision, "fin"
+entrée      = "entrée" nom ":" ( type | nom de structure )
+variable    = "soit" nom "=" expression
+branche     = "si" expression "alors" décision
+expression  = conjonction, { "ou" conjonction }
+conjonction = terme, { "et" terme }
+terme       = "non" terme | somme [ comparaison ]
+comparaison = opérateur somme | "entre" constante "et" constante
+            | "dans" "(" constante { "," constante } ")"
+opérateur   = "=" | "!=" | "<" | "<=" | ">" | ">="
+somme       = produit { ("+" | "-") produit }
+produit     = facteur { ("*" | "/" | "%") facteur }
+facteur     = "-" facteur | "(" expression ")" | constante | [ "$" ] chemin | appel
+appel       = [ nom "." ] nom "(" [ argument { "," argument } ] ")"
+argument    = expression | [ nom "." ] nom de fonction pour filtrer ou transformer
+liste       = "[" [ constante { "," constante } ] "]"
+décision    = "conserver" | "vérifier" | "proposer" chaîne [ "requiert" nom ]
+exemple     = "exemple" chaîne, "avec" affectation { "," affectation }, "alors" décision, "fin"
+affectation = chemin "=" constante
+```
 
-Consultez le document OpenAPI sur `GET /_contrat` et la disponibilité HTTP sur `GET /_statut`. Un état prêt n’est pas un diagnostic du disque ou des traitements. La boutique répond à `GET /articles` publiquement. Pour les appels privés, utilisez `Authorization: Bearer` suivi d’une clé de compte ou de session. `POST /_session` échange une clé de compte contre une session de quinze minutes et `DELETE /_session` révoque cette session. Les clés de compte fournies par `SIALORS_COMPTES` restent valides durant le processus. Pour les révoquer, retirez-les de sa configuration puis redémarrez. Seul le serveur connaît la liste des comptes.
-
-| Demande | Résultat attendu |
-|---|---|
-| `GET /commandes` avec le rôle `vente` | Uniquement les lignes de ce compte |
-| `POST /reservations` avec `Content-Type: application/json`, `Idempotency-Key: essai-01` et `{"reference":"A","quantite":1}` | Un objet de réservation si A est disponible |
-| Même compte, route, clé et contenu après perte de la réponse | Le reçu initial, même si le stock vaut désormais zéro |
-| Même clé avec une quantité différente | Conflit 409 |
-| Champ non prévu, répété ou de mauvais type | Refus 400 |
-| Rôle absent ou différent | Refus 403 |
-| File pleine | Refus 503 et transaction annulée |
-
-Pour une nouvelle opération, choisissez une nouvelle clé. Elle contient 1 à 96 lettres ASCII, chiffres, tirets ou traits de soulignement. Gardez le couple clé et contenu en cas de réponse incertaine. Le formulaire garde la clé dans l’onglet pour un nouvel essai identique. En cas de fermeture de l’onglet, consultez l’historique avant de commander à nouveau. L’API n’accepte aucun POST de rôle `public`. Les actions GET peuvent accepter une structure dont les champs deviennent des paramètres de requête. Le préfixe `/_` reste réservé au moteur. `X-Request-Id` sert à rapprocher une demande du journal limité du serveur.
+Les symboles + et * indiquent une répétition obligatoire ou facultative. La condition finale de chaque `si` doit être booléenne. Les exemples suivent la règle et doivent fournir chaque entrée exactement une fois. Le test porte sur la décision et son libellé. La comparaison entre fichiers ignore les simples décalages de lignes.

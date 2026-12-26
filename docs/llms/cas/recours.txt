@@ -1,6 +1,6 @@
 # Un client attend depuis 30 heures. Faut-il ouvrir un dossier ?
 
-IA et contenu · SiAlors 2.0.0-dev.6 · Dossiers fictifs
+IA et contenu · SiAlors 2.0.0-dev.7 · Dossiers fictifs
 
 Une boutique accorde 48 heures aux demandes de livraison et 24 aux questions de facture. L’équipe veut appliquer le bon délai sans laisser le modèle ouvrir de dossier.
 
@@ -10,7 +10,7 @@ Le sujet active une fonction locale déclarée. Elle soustrait le délai à l’
 
 Après 30 heures, une facture dépasse la limite de 6 heures. Le même délai laisse 18 heures à la livraison. « colis facture » ne suffit pas à trancher. L’arrêt précède alors tout calcul.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/lot.csv?v=2.0.0-dev.6)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/lot.csv?v=2.0.0-dev.7)
 
 ## Comment lire la décision
 

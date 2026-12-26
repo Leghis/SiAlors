@@ -2,6 +2,9 @@ package programme
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
 	"os"
 	"strings"
 	"testing"
@@ -37,5 +40,36 @@ func TestServices(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+// Les descriptions des services existants doivent rester lisibles à l’octet
+// près par les outils de la dev.6, y compris les empreintes du comparatif.
+func TestServiceSansRelationDev6(t *testing.T) {
+	for _, cas := range []struct{ chemin, somme string }{
+		{"../projets/services/boutique/principal.sialors", "2003943246d2991e3bffe98da8b38ad72f753bfbeedd864c86172e70d2a87797"},
+		{"../banc/autonomie/achats-dev4.sialors", "6794c54b7d39927c366e99756cd351dfeb3357d390ae2c38486252763aba541c"},
+	} {
+		s, err := os.ReadFile(cas.chemin)
+		if err != nil {
+			t.Fatal(err)
+		}
+		p, err := Compiler(string(s), nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body, err := json.Marshal(p.Service)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if somme := fmt.Sprintf("%x", sha256.Sum256(body)); somme != cas.somme {
+			t.Errorf("%s : description de service modifiée (%s)", cas.chemin, somme)
+		}
+	}
+	relation := Table{Relations: []Relation{{Champ: "commande", Table: "commandes", Vue: "Rapprochement"}}}
+	b, err := json.Marshal(relation)
+	var lu Table
+	if err != nil || json.Unmarshal(b, &lu) != nil || len(lu.Relations) != 1 || lu.Relations[0] != relation.Relations[0] {
+		t.Fatal("la relation explicite doit rester présente")
 	}
 }

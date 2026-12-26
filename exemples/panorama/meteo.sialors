@@ -1,0 +1,16 @@
+utiliser json
+structure Temps
+  champ degres : entier
+  champ pluie : entier
+  champ vent : entier
+fin
+
+programme meteo
+  soit bulletin = "{\"degres\":14,\"pluie\":60,\"vent\":22}"
+  soit lu = json.decoder(bulletin, "Temps")
+  vérifier valide(lu)
+  soit mesure = valeur(lu)
+  afficher mesure.degres
+  afficher mesure.pluie
+  afficher mesure.vent
+fin

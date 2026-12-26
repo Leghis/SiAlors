@@ -1,6 +1,6 @@
 # Dans quel délai rappeler après un incident ?
 
-IA et contenu · SiAlors 2.0.0-dev.6 · Dossiers fictifs
+IA et contenu · SiAlors 2.0.0-dev.7 · Dossiers fictifs
 
 Un service informatique prévoit 48 heures pour un incident matériel et 24 pour un logiciel. Une panne totale réduit ce délai de moitié.
 
@@ -10,7 +10,7 @@ Le premier agent calcule le délai de base. Le deuxième reçoit ce délai et le
 
 Une panne totale de logiciel donne une base de 24 heures puis un délai de 12 heures. Avec 12 heures d’attente, la marge est nulle et la règle propose un rappel.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/lot.csv?v=2.0.0-dev.6)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/lot.csv?v=2.0.0-dev.7)
 
 ## Comment lire la décision
 

@@ -73,6 +73,7 @@ func urlPG(dsn string) bool {
 }
 
 type Base struct {
+	migration string
 	joursAvis int
 	ecrivain  *ecrivainLocal
 	revision  string
@@ -143,7 +144,10 @@ func serial(v any) string {
 	}
 	return string(b)
 }
-func Ouvrir(ctx context.Context, p *programme.Programme, dir, dsn string) (b *Base, err error) {
+
+// connecter isole la prise du verrou. L’inspection ne lance ni migration,
+// ni expiration des preuves, ni reprise de la file.
+func connecter(ctx context.Context, p *programme.Programme, dir, dsn string, existant, lecture bool) (b *Base, err error) {
 	s := p.Service
 	if s == nil || s.Base == "" {
 		return nil, fmt.Errorf("aucune base déclarée")
@@ -179,6 +183,11 @@ func Ouvrir(ctx context.Context, p *programme.Programme, dir, dsn string) (b *Ba
 				return nil, e
 			}
 		}
+		if existant {
+			if st, e := os.Lstat(file); e != nil || st.Size() == 0 {
+				return nil, fmt.Errorf("base existante attendue")
+			}
+		}
 		b.verrou, err = os.OpenFile(file+".verrou", os.O_CREATE|os.O_RDWR|syscall.O_NOFOLLOW, 0600)
 		if err != nil {
 			return nil, err
@@ -187,13 +196,26 @@ func Ouvrir(ctx context.Context, p *programme.Programme, dir, dsn string) (b *Ba
 			return nil, fmt.Errorf("base déjà en service")
 		}
 		// Le verrou d'instance ne doit pas interférer avec les verrous SQLite.
-		fd, e := os.OpenFile(file, os.O_CREATE|os.O_RDWR|syscall.O_NOFOLLOW, 0600)
+		mode := os.O_CREATE | os.O_RDWR
+		if existant {
+			mode = os.O_RDWR
+		}
+		if lecture {
+			mode = os.O_RDONLY
+		}
+		fd, e := os.OpenFile(file, mode|syscall.O_NOFOLLOW, 0600)
 		if e != nil {
 			return nil, e
 		}
 		fd.Close()
 		u := url.URL{Scheme: "file", Path: file}
 		dsn = u.String() + "?_journal_mode=WAL&_synchronous=FULL&_busy_timeout=5000&_txlock=immediate&_foreign_keys=on"
+		if existant {
+			dsn = u.String() + "?mode=rw&_synchronous=FULL&_busy_timeout=5000&_txlock=immediate&_foreign_keys=on"
+		}
+		if lecture {
+			dsn = u.String() + "?mode=ro&_busy_timeout=5000&_query_only=1"
+		}
 		b.db, err = sql.Open("sqlite3", dsn)
 		if err != nil {
 			return nil, fmt.Errorf("ouverture de la base impossible")
@@ -205,20 +227,50 @@ func Ouvrir(ctx context.Context, p *programme.Programme, dir, dsn string) (b *Ba
 	if b.db.PingContext(ctx) != nil {
 		return nil, fmt.Errorf("connexion à la base impossible")
 	}
-	if !b.pg {
+	if !b.pg && !lecture {
 		var mode string
 		var synchro int
-		if b.db.QueryRowContext(ctx, "PRAGMA journal_mode").Scan(&mode) != nil || mode != "wal" ||
+		// VACUUM INTO produit une copie autonome en mode DELETE. Une commande
+		// de migration hors ligne peut la traiter sans modifier son mode.
+		// Le démarrage normal du service exige toujours WAL et FULL.
+		if b.db.QueryRowContext(ctx, "PRAGMA journal_mode").Scan(&mode) != nil || (mode != "wal" && !(existant && mode == "delete")) ||
 			b.db.QueryRowContext(ctx, "PRAGMA synchronous").Scan(&synchro) != nil || synchro != 2 {
-			return nil, fmt.Errorf("journal SQLite WAL et synchronisation FULL requis")
+			return nil, fmt.Errorf("journal SQLite ou synchronisation FULL non conforme")
 		}
 	}
 	if b.pg {
-		var ok bool
-		if e := b.db.QueryRowContext(ctx, "SELECT pg_try_advisory_lock(77150991)").Scan(&ok); e != nil || !ok {
-			return nil, fmt.Errorf("base PostgreSQL déjà utilisée ou inaccessible")
+		// Le serveur peut mettre quelques millisecondes à libérer le verrou
+		// d'une session déjà fermée par le client. Attendre sans jamais
+		// travailler hors de la session qui détient réellement le verrou.
+		for i := 0; ; i++ {
+			var ok bool
+			if err := b.db.QueryRowContext(ctx, "SELECT pg_try_advisory_lock(77150991)").Scan(&ok); err != nil || !ok && i == 5 {
+				return nil, fmt.Errorf("base PostgreSQL déjà utilisée ou inaccessible")
+			}
+			if ok {
+				break
+			}
+			select {
+			case <-ctx.Done():
+				return nil, ctx.Err()
+			case <-time.After(10 * time.Millisecond):
+			}
 		}
 	}
+	return b, nil
+}
+func Ouvrir(ctx context.Context, p *programme.Programme, dir, dsn string) (b *Base, err error) {
+	b, err = connecter(ctx, p, dir, dsn, false, false)
+	if err != nil {
+		return nil, err
+	}
+	garde := b
+	defer func() {
+		if err != nil {
+			garde.Fermer()
+		}
+	}()
+	s := p.Service
 	t, e := b.debut(ctx)
 	if e != nil {
 		return nil, e
@@ -237,6 +289,9 @@ func Ouvrir(ctx context.Context, p *programme.Programme, dir, dsn string) (b *Ba
 		if _, e = t.exec(req); e != nil {
 			return nil, e
 		}
+	}
+	if e = t.controlerOuverture(); e != nil {
+		return nil, e
 	}
 	if p.ConsigneAvis() {
 		if e = t.preparerAvis(); e != nil {
@@ -291,7 +346,10 @@ func table(n string) string   { return `"metier_` + n + `"` }
 func colonne(n string) string { return `"c_` + n + `"` }
 func definition(c programme.Champ) string {
 	base := programme.TypeColonne(c.Type)
-	typ := map[string]string{"texte": "TEXT", "entier": "BIGINT", "décimal": "BIGINT", "booléen": "BOOLEAN"}[base]
+	typ := map[string]string{"texte": "TEXT", "entier": "BIGINT", "décimal": "BIGINT", "date": "BIGINT", "durée": "BIGINT", "booléen": "BOOLEAN"}[base]
+	if base == c.Type && programme.Temporel(base) {
+		return colonne(c.Nom) + " " + typ + " NOT NULL"
+	}
 	if base == c.Type {
 		def := map[string]string{"texte": "''", "entier": "0", "décimal": "0", "booléen": "FALSE"}[base]
 		typ += " NOT NULL DEFAULT " + def
@@ -305,6 +363,17 @@ func valeurSQL(c programme.Champ, v any) (any, error) {
 	t := programme.TypeColonne(c.Type)
 	if v == nil && t != c.Type {
 		return nil, nil
+	}
+	if programme.Temporel(t) {
+		s, ok := v.(string)
+		if !ok {
+			return nil, ErrEntree
+		}
+		n, ok := moteur.LireTemps(t, s)
+		if !ok {
+			return nil, ErrEntree
+		}
+		return n, nil
 	}
 	if t == "décimal" {
 		n, ok := v.(json.Number)
@@ -349,15 +418,16 @@ func (t *transaction) migrer(tab *programme.Table) error {
 			return fmt.Errorf("migration incompatible de %s, restaurez la déclaration précédente", tab.Nom)
 		}
 		for _, ch := range tab.Champs[len(ancien.Champs):] {
+			if programme.Temporel(programme.TypeColonne(ch.Type)) || t.b.migration != "" {
+				return fmt.Errorf("migration explicite requise sur %s, commencez par migration projet plan --base %s", tab.Nom, t.b.p.Service.Base)
+			}
 			if _, e := t.exec("ALTER TABLE " + n + " ADD COLUMN " + definition(ch)); e != nil {
 				return e
 			}
 		}
 	}
-	for _, x := range tab.Index {
-		if _, e := t.exec("CREATE INDEX IF NOT EXISTS sa_" + hash(tab.Nom + "." + x)[:24] + " ON " + n + "(titulaire," + colonne(x) + ")"); e != nil {
-			return e
-		}
+	if e := t.indexer(tab); e != nil {
+		return e
 	}
 	if _, e := t.exec("INSERT INTO sa_meta(nom,modele) VALUES(?,?) ON CONFLICT(nom) DO UPDATE SET modele=excluded.modele", tab.Nom, serial(schema{tab.Champs, tab.Cle, tab.Privee})); e != nil {
 		return e
@@ -481,51 +551,11 @@ func (t *transaction) donnees(tab *programme.Table, operation, acteur string, ar
 			req += " ORDER BY " + key + " LIMIT ? OFFSET ?"
 			vals = append(vals, lim, pos)
 		}
-		rows, e := t.lignes(req, vals...)
-		if e != nil {
-			return nil, e
-		}
-		defer rows.Close()
-		data := []any{}
-		taille := 0
-		for rows.Next() {
-			x := make([]any, len(names))
-			dest := make([]any, len(names))
-			for j := range dest {
-				dest[j] = &x[j]
-			}
-			if e = rows.Scan(dest...); e != nil {
-				return nil, e
-			}
-			r := map[string]any{}
-			for j, c := range tab.Champs {
-				if programme.TypeColonne(c.Type) == "décimal" && x[j] != nil {
-					n, ok := x[j].(int64)
-					if !ok {
-						return nil, ErrEntree
-					}
-					x[j] = programme.DecimalJSON(n)
-				}
-				r[c.Nom] = x[j]
-				if v, ok := x[j].(string); ok {
-					taille += len(v)
-				}
-			}
-			if taille > 1<<20 {
-				return nil, ErrEntree
-			}
-			if operation == "lire" {
-				return r, nil
-			}
-			data = append(data, r)
-		}
-		if e = rows.Err(); e != nil {
-			return nil, e
-		}
-		if operation == "lire" {
-			return nil, ErrAbsent
-		}
-		return data, nil
+		return t.resultats(tab, nil, operation == "lire", req, vals)
+	case "filtrer":
+		return t.filtrer(tab, acteur, args)
+	case "joindre":
+		return t.joindre(tab, acteur, args)
 	}
 	return nil, ErrRefus
 }
@@ -609,6 +639,9 @@ func (b *Base) Agir(ctx context.Context, ac *programme.Action, compte, role, cle
 			return true, t.deposer(q, uid+"-"+strconv.Itoa(nb), v[0])
 		}
 		if tab := b.p.Service.Tables[nom]; tab != nil {
+			if b.migration != "" && (op == "creer" || op == "modifier" || op == "supprimer") {
+				return t.ecrireSousMigration(tab, op, compte, v, uid)
+			}
 			return t.donnees(tab, op, compte, v)
 		}
 		return nil, ErrRefus

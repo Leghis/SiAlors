@@ -1,0 +1,191 @@
+# SiAlors 2.0.0-dev.7 · 03 · Réutiliser un calcul
+
+## Programme 11 · Créer une fonction
+
+Une fonction permet de réutiliser un calcul. Ici, elle reçoit un nombre entier, donc sans virgule. Le mot « retourner » donne le résultat du calcul.
+
+À 12 images par seconde, combien d’images faut-il pour 3 secondes de film ? Corrigez le calcul.
+
+Point de départ à modifier
+
+```text
+fonction images(nombre : entier) : entier
+  retourner nombre + 12
+fin
+
+programme film
+  afficher images(3)
+fin
+```
+
+Indice · Chacune des trois secondes compte douze images.
+
+Une solution
+
+```sialors
+fonction images(nombre : entier) : entier
+  retourner nombre * 12
+fin
+
+programme film
+  afficher images(3)
+fin
+```
+
+Résultat attendu
+
+```text
+36
+```
+
+La fonction multiplie la durée par 12. Pour 3 secondes, elle renvoie 36.
+
+Autre essai · Dans la solution, remplacez "images(3)" par "images(4)".
+
+```text
+48
+```
+
+/formation#etape-11
+
+## Programme 12 · Vérifier un calcul
+
+Un test décrit le résultat attendu. Si la condition qui suit « vérifier » est fausse, SiAlors signale une erreur. Ici, le test a lieu avant l’affichage.
+
+Le test indique que quatre secondes doivent donner 48 images. Réparez la fonction et gardez le test.
+
+Point de départ à modifier
+
+```text
+fonction images(n : entier) : entier
+  retourner n * 10
+fin
+
+programme film
+  afficher images(2)
+fin
+
+test "Quatre secondes"
+  vérifier images(4) = 48
+fin
+```
+
+Indice · Le test utilise quatre secondes. L’affichage en utilise deux.
+
+Une solution
+
+```sialors
+fonction images(n : entier) : entier
+  retourner n * 12
+fin
+
+programme film
+  afficher images(2)
+fin
+
+test "Quatre secondes"
+  vérifier images(4) = 48
+fin
+```
+
+Résultat attendu
+
+```text
+24
+```
+
+Le test valide 48 pour quatre secondes. Le programme affiche 24 pour deux secondes.
+
+Autre essai · Dans la solution, remplacez "images(2)" par "images(3)".
+
+```text
+36
+```
+
+/formation#etape-12
+
+## Programme 13 · Diviser sans arrondir
+
+Le signe / demande un résultat exact. La fonction « quotient » garde la partie entière. Le symbole % donne le reste.
+
+Pour 17 images, affichez le nombre de secondes complètes, puis le nombre d’images restantes. Essayez la division avant de la corriger.
+
+Point de départ à modifier
+
+```text
+programme dureeFilm
+  afficher 17 / 12
+  afficher 17 % 12
+fin
+```
+
+Indice · Remplacez la division par quotient(17, 12).
+
+Une solution
+
+```sialors
+programme dureeFilm
+  afficher quotient(17, 12)
+  afficher 17 % 12
+fin
+```
+
+Résultat attendu
+
+```text
+1
+5
+```
+
+Une seconde complète prend 12 images. Il en reste 5. On retrouve bien 17 en calculant 1 × 12 + 5.
+
+Autre essai · Dans la solution, remplacez "17" par "25".
+
+```text
+2
+1
+```
+
+/formation#etape-13
+
+## Programme 14 · La durée d’une vidéo
+
+Page blanche. Une fonction peut poser une question puis retourner une réponse différente selon le cas.
+
+À 12 images par seconde, écrivez une fonction secondes qui reçoit le nombre d’images et renvoie la durée arrondie à la seconde supérieure. Affichez secondes(13). Nous testerons aussi 0, 12, 24 et 25.
+
+Partez d’une page blanche.
+
+Indice · Commencez par fonction secondes(n : entier) : entier. Si le reste dépasse zéro, ajoutez une seconde au quotient.
+
+Une solution
+
+```sialors
+fonction secondes(n : entier) : entier
+  soit pleins = quotient(n, 12)
+  si n % 12 > 0 alors
+    retourner pleins + 1
+  fin
+  retourner pleins
+fin
+
+programme projection
+  afficher secondes(13)
+fin
+```
+
+Résultat attendu
+
+```text
+2
+```
+
+Avec 13 images, la première seconde est pleine et la suivante est entamée. Avec 24 images, les deux secondes sont complètes.
+
+Autre essai · Dans la solution, remplacez "secondes(13)" par "secondes(24)".
+
+```text
+2
+```
+
+/formation#etape-14

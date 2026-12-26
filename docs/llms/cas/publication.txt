@@ -1,6 +1,6 @@
 # Retirer une approbation après une modification
 
-IA et contenu · SiAlors 2.0.0-dev.6 · Dossiers fictifs
+IA et contenu · SiAlors 2.0.0-dev.7 · Dossiers fictifs
 
 Une équipe marketing fait relire un article préparé avec une IA. Après validation, son auteur change un paragraphe.
 
@@ -10,7 +10,7 @@ Le système compare les versions. La règle réclame une nouvelle lecture si la 
 
 Un article approuvé puis modifié doit repartir en relecture. Le statut « approuvé » seul ne suffit pas.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/publication/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/publication/lot.csv?v=2.0.0-dev.6)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/publication/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/publication/lot.csv?v=2.0.0-dev.7)
 
 ## Comment lire la décision
 

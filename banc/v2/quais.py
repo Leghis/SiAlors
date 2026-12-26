@@ -11,7 +11,7 @@ from time import perf_counter_ns
 REPERTOIRE = Path(__file__).resolve().parent
 FICHIER = REPERTOIRE.parents[1]/"docs/mesures/quais-v2.json"
 GRAINE = 6504129
-MODES = ("SiAlors", "Go", "Python", "JavaScript", "Reference", "SiAlorsDirect","Dev5", "GoDense", "Dev5Direct")
+MODES = ("SiAlors", "Go", "Python", "JavaScript", "Reference", "SiAlorsDirect","Dev6", "GoDense", "Dev6Direct")
 
 
 def texte(lignes):
@@ -100,8 +100,8 @@ def exercice(profil, graine, releve=None):
             continue
         corpus=json.dumps([x for x,_ in lots]).encode()
         for k in ordre:
-            cmd={"Dev5":["../../bin/quais-avant","SiAlors"],
-                 "Dev5Direct":["../../bin/quais-avant","SiAlorsDirect"],
+            cmd={"Dev6":["../../bin/quais-avant","SiAlors"],
+                 "Dev6Direct":["../../bin/quais-avant","SiAlorsDirect"],
                  "Python":[sys.executable,"quais.py","--temoin"],
                  "JavaScript":["node","quais.mjs"]}.get(k,["../../bin/quais",k])
             lignes=subprocess.check_output(cmd,cwd=REPERTOIRE,input=corpus,timeout=45).splitlines()

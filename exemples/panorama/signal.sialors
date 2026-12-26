@@ -1,0 +1,9 @@
+action lire() : texte requiert public
+  route GET "/signal"
+  retourner "Station en service"
+fin
+
+service radio
+  écouter http "127.0.0.1:9080"
+  base sqlite "radio.db"
+fin

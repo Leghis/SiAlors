@@ -1,3 +1,4 @@
+import { panorama } from "./panorama.mjs";
 import { noms } from "../src/langages.mjs";
 // Les trois documents du site partagent cet index. Les ateliers chargent
 // uniquement le contenu demandé. Aucun texte de l’URL ne devient du HTML.
@@ -14,11 +15,12 @@ const projets = {
   priorite: "Trier les demandes du service client",
   types: "Vérifier les types et calculer le tarif d’un colis",
   retours: "Relier une règle à un programme",
-  vigilance: "Prévoir les retours et contrôler deux avis",
+  echeances: "Ajouter une échéance et reprendre une migration",
+  vigilance: "Comparer des prévisions et deux classements",
   avis: "Relire un reçu de décision et simuler une règle",
-  "projet-achats": "Contrôler une commande en deux fichiers",
-  services: "Vendre la dernière lampe",
-  decision: "Prévoir le prochain achat",
+  "projet-achats": "Relier deux fichiers et tester une commande",
+  services: "Simuler deux réservations concurrentes",
+  decision: "Relier une prévision à un budget",
   agents: "Faire relire une réponse avant l’envoi",
   compilateur: "Comprendre une erreur de compilation",
 };
@@ -27,9 +29,9 @@ const aide = {
   technique: "Commandes, API et intégration",
   installer: "Installer SiAlors",
   securite: "Permissions et données",
-  automatisation: "Automatiser une décision",
+  automatisation: "Automatiser des traitements",
   ia: "Comprendre l’IA locale",
-  pourquoi: "Choisir une règle partagée",
+  pourquoi: "Pourquoi programmer en SiAlors",
   changelog: "Journal des versions",
 };
 const mesures = { performances: "Relevés détaillés" };
@@ -97,23 +99,42 @@ const identifiant = (label) =>
 const vocabulaire = {
   "etape-1":
     "apprendre débuter débutant démarrer commencer programmation coder formation cours exercice premier programme afficher écrire bonjour",
-  "etape-2": "calcul prix multiplier multiplication billet nombre",
+  "etape-2": "calcul robot distance pas longueur multiplier multiplication nombre",
   "etape-3": "variable affectation valeur",
   "etape-4": "si alors sinon condition comparaison > < >= <=",
   "etape-7": "boucle répéter pour chaque parcourir liste",
   "etape-8": "boucle tant que arrêter",
   "etape-11": "fonction paramètres renvoyer",
+  "etape-15": "météo température rechercher dictionnaire option clé",
+  "etape-17": "recevoir réponse application json decoder api température",
+  "etape-18": "pixels grille taille image",
+  "etape-21": "indexer liste dictionnaire retrouver",
+  "etape-23": "compression compresser message texte",
+  "etape-24": "type unité entier",
+  "etape-25": "valeur absente option facultative",
+  "etape-30": "génériques fonctions paramètre de type",
+  "etape-32": "géométrie coordonnées cercle",
+  "etape-33": "parallèle parallélisme calcul tâches répartir",
+  "etape-34": "vélo prévision série ia locale prévoir demain",
+  "etape-35": "détecter anomalie rupture relevés mesure capteur",
+  "etape-36": "classifier classifieur entraîner texte message ia locale",
+  "etape-38": "fichier permission lecture",
+  "etape-39": "réseau réseautique connexion client TCP",
+  "etape-40": "réseau datagramme UDP socket",
+  "etape-41": "réseau programmer serveur API http route GET",
+  "etape-42": "base de données table privée sql",
   "lecon-1": "condition règle si alors sinon",
-  programmes: "essayer éditeur code écrire libre exécuter",
+  programmes: "essayer éditeur code écrire libre exécuter saisie autocomplétion compléter suggestions clavier tab espace ctrl",
+  echeances: "boutique intégrer un retour dans mon application Node.js JavaScript serveur HTTP double clic simulation SQL schéma migration sauvegarde SQLite PostgreSQL retour arrière base dossier journal reçu coupure échéance calendrier date durée option null frais décimal millionième filtrer période après index pagination titulaire",
   vigilance: "atelier vigilance rupture retours planning médiane alerte surveiller ia prévision prévisions classer classement contrôle agent visa désaccord confronter expiration droits",
   avis: "reçu preuve relire recalculer simulation simuler historique comparer comparaison décision changement seuil écart 100 euros retour support achats accords",
   installer: "installation téléchargement mac windows linux",
   ia: "intelligence artificielle ia classer message classifieur",
   agents: "agent intelligence artificielle ia workflow accord",
-  automatisation: "workflow automatisation connecteur",
+  automatisation: "workflow automatisation connecteur tâches calcul parallèle file messages",
   securite: "sécurité accès droits données personnelles",
   changelog: "version nouveauté mise à jour journal",
-  technique: "documentation référence api locale intégrer logiciel",
+  technique: "documentation référence api locale intégrer logiciel WebSocket réseau tcp udp serveurs",
   performances: "temps vitesse rapidité performances chronomètre comparatif",
 };
 
@@ -163,14 +184,20 @@ export function ressources(enregistrer) {
   ajouter(
     "exemples",
     "Comprendre « si », « alors » et « sinon »",
-    "/#comprendre",
+    "/formation#etape-4",
     "fonctionne langage exemple salle invités 12 places >",
+  );
+  ajouter(
+    "aide",
+    "Écrire du code sur la page d’accueil",
+    "/#comprendre",
+    "éditeur rosace géométrie énergie données prévision vélos service HTTP",
   );
   ajouter(
     "aide",
     "Pourquoi choisir SiAlors ?",
     "/#principe",
-    "utilité sert avantage règle équipe relire",
+    "utilité sert passion français langage programmation projet indépendant",
   );
   ajouter(
     "aide",
@@ -178,6 +205,7 @@ export function ressources(enregistrer) {
     "/#questions",
     "limites logiciel entreprise débutant aide",
   );
+  for (const f of panorama) ajouter("exemples",f.titre,"/?programme="+f.nom+"#comprendre",["galerie",f.nom,f.onglet].join(" "));
   for (const [id, nom] of Object.entries(noms))
     if (id !== "sialors")
       ajouter(
@@ -308,7 +336,9 @@ export function ressources(enregistrer) {
           serializeOuter(enfants(couverture)[1]) + parties[0].html;
       if (id === "performances") {
         const resume = enfants(conteneur).find((n) => classe(n, "stats"));
-        parties[0].html +=
+        const duel = parties.find((p) => p.ancre === "duel");
+        if (!duel) throw Error("La comparaison sur les seize situations est introuvable");
+        duel.html +=
           '<details class="aide-longue"><summary>Résultats pour les 16 situations</summary>' +
           serializeOuter(enfants(couverture)[1]) +
           serializeOuter(resume) +

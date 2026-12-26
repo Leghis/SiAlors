@@ -42,7 +42,10 @@ func TestAutoCompilation(t *testing.T) {
 }
 func TestPariteImages(t *testing.T) {
 	c := amorcer(t)
-	for _, motif := range []string{"../projets/*/*/principal.sialors", "../banc/*/*.sialors", "../modeles/*/principal.sialors"} {
+	for _, motif := range []string{
+		"../projets/*/*/principal.sialors", "../banc/*/*.sialors",
+		"../modeles/*/principal.sialors", "../exemples/panorama/*.sialors",
+	} {
 		files, _ := filepath.Glob(motif)
 		for _, f := range files {
 			t.Run(f, func(t *testing.T) {

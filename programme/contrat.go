@@ -36,6 +36,15 @@ func Decoder(cs []Champ, brut string) (map[string]any, error) {
 			return nil, invalid
 		}
 		switch champType(cs, k) {
+		case "date", "durée":
+			s, ok := v.(string)
+			if !ok {
+				return nil, invalid
+			}
+			m[k], e = TempsCanonique(champType(cs, k), s)
+			if e != nil {
+				return nil, invalid
+			}
 		case "décimal":
 			n, ok := v.(json.Number)
 			if !ok {
@@ -79,6 +88,16 @@ func Decoder(cs []Champ, brut string) (map[string]any, error) {
 		return nil, invalid
 	}
 	return m, nil
+}
+
+// TempsCanonique valide une entrée et unifie les durées équivalentes.
+func TempsCanonique(t, s string) (string, error) {
+	n, ok := moteur.LireTemps(t, s)
+	if !ok {
+		return "", fmt.Errorf("%s invalide", t)
+	}
+	z, _ := moteur.EcrireTemps(t, n)
+	return z, nil
 }
 
 // DecimalJSON conserve tous les millionièmes du nombre signé.

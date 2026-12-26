@@ -16,10 +16,15 @@ type Champ struct {
 	Nom  string `json:"nom"`
 	Type string `json:"type"`
 }
+
+// Relation borne la jointure à une clé et à une projection explicites.
+type Relation struct{ Champ, Table, Vue string }
+
 type Table struct {
 	Nom, Type, Cle string
 	Privee         bool
 	Index          []string
+	Relations      []Relation `json:",omitempty"`
 	Champs         []Champ
 	Initial        []map[string]any
 }
@@ -105,11 +110,12 @@ func (a *Action) Parametre() string {
 	}
 	return m[2]
 }
+func Temporel(t string) bool { return t == "date" || t == "durée" }
 func TypeColonne(t string) string {
 	if est(t, "option") && strings.HasSuffix(t, ")") {
 		t = t[7 : len(t)-1]
 	}
-	if simple(t) || t == "décimal" {
+	if simple(t) || t == "décimal" || Temporel(t) {
 		return t
 	}
 	return ""
@@ -175,7 +181,13 @@ func (a *analyse) ressource(k string) {
 		tab.Cle = a.nom()
 		a.suite()
 		for a.prend("index") {
-			tab.Index = append(tab.Index, a.nom())
+			champ := a.nom()
+			tab.Index = append(tab.Index, champ)
+			if a.prend("vers") {
+				cible := a.nom()
+				a.exige("avec")
+				tab.Relations = append(tab.Relations, Relation{champ, cible, a.nom()})
+			}
 			a.suite()
 		}
 		for a.prend("initial") {
@@ -188,6 +200,12 @@ func (a *analyse) ressource(k string) {
 					a.exige(",")
 				}
 				switch c.Type {
+				case "date", "durée":
+					s, err := TempsCanonique(c.Type, a.texte())
+					if err != nil {
+						a.err("%s", err)
+					}
+					row[c.Nom] = s
 				case "texte":
 					row[c.Nom] = a.texte()
 				case "décimal":
@@ -423,6 +441,17 @@ func (p *Programme) valideService() error {
 				return fmt.Errorf("index inconnu %s", i)
 			}
 		}
+		liens := map[string]bool{}
+		for _, l := range t.Relations {
+			cible := s.Tables[l.Table]
+			if liens[l.Champ] || cible == nil || cible == t || !t.Privee || !cible.Privee || champType(t.Champs, l.Champ) != "texte" {
+				return fmt.Errorf("relation privée invalide sur %s.%s", t.Nom, l.Champ)
+			}
+			liens[l.Champ] = true
+			if !slices.Equal(p.Champs(l.Vue), []Champ{{"source", t.Type}, {"cible", cible.Type}}) {
+				return fmt.Errorf("la vue %s exige les champs source (%s) et cible (%s)", l.Vue, t.Type, cible.Type)
+			}
+		}
 		if len(t.Nom) > 40 {
 			return fmt.Errorf("nom de table trop long")
 		}
@@ -513,7 +542,7 @@ func (p *Programme) valideService() error {
 		}
 		routes[route] = true
 		for _, c := range ac.Champs {
-			if !simple(c.Type) && c.Type != "décimal" {
+			if !simple(c.Type) && c.Type != "décimal" && !Temporel(c.Type) {
 				if !ac.Ecriture() && TypeColonne(c.Type) == "" {
 					return refus("utilisez un champ simple ou facultatif pour le paramètre GET %s", c.Nom)
 				}

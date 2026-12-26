@@ -1,0 +1,25 @@
+règle echeancier
+  entrée achat : date
+  entrée demande : date
+  entrée attente : durée
+  soit limite = ajouter_jours(achat, 30)
+  si demande < $achat alors vérifier
+  si demande > $limite alors proposer "Hors délai"
+  si attente >= 2 h alors proposer "Relancer"
+  sinon conserver
+fin
+
+exemple "Le dernier jour est inclus"
+  avec achat = "2028-01-30", demande = "2028-02-29", attente = 119 min
+  alors conserver
+fin
+
+exemple "Deux heures exactement"
+  avec achat = "2028-01-30", demande = "2028-02-29", attente = 120 min
+  alors proposer "Relancer"
+fin
+
+exemple "Après le délai"
+  avec achat = "2028-01-30", demande = "2028-03-01", attente = 0 s
+  alors proposer "Hors délai"
+fin

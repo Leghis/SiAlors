@@ -54,6 +54,11 @@ try {
         "/langage.txt",
         "/llms/chapitres.txt",
         "/llms/chapitres/01.txt",
+        "/formation.txt",
+        "/llms/panorama.txt",
+        "/llms/panorama/canopee.sialors",
+        "/llms/cours/01.txt",
+        "/llms/cours/11.txt",
         "/llms-full.txt",
         "/llms.txt",
       ];

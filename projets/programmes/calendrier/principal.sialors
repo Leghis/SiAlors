@@ -1,0 +1,36 @@
+utiliser temps
+utiliser json
+
+structure Retour
+  champ code : texte
+  champ achat : date
+  champ attente : durée
+  champ montant : décimal
+fin
+
+fonction echeance(r : Retour) : date
+  retourner temps.ajouterJours(r.achat, 30)
+fin
+
+programme calendrier
+  soit achat = valeur(temps.lireDate("2028-01-30"))
+  soit delai = valeur(temps.lireDuree("2 h"))
+  soit retour = Retour("R12", achat, delai, 100.000001)
+  afficher echeance(retour)
+  afficher temps.secondes(retour.attente)
+  afficher json.encoder(retour)
+fin
+
+test "Février compte 29 jours en 2028"
+  soit debut = valeur(temps.lireDate("2028-01-30"))
+  soit limite = valeur(temps.lireDate("2028-02-29"))
+  vérifier temps.joursEntre(debut, limite) = 30
+  vérifier temps.ajouterJours(debut, 30) = limite
+fin
+test "Un siècle ordinaire"
+  vérifier non valide(temps.lireDate("2100-02-29"))
+fin
+test "Zéro seconde est une durée"
+  vérifier valide(temps.lireDuree("0 s"))
+  vérifier non valide(temps.lireDuree("-1 h"))
+fin

@@ -1,0 +1,26 @@
+règle rapprochement
+  entrée recu : booléen
+  entrée evenement : booléen
+  entrée conserve : décimal
+  entrée courant : décimal
+  entrée supplement : booléen
+  si non recu ou non evenement alors vérifier
+  si conserve != $courant alors vérifier
+  si supplement alors proposer "Examiner le complément"
+  sinon conserver
+fin
+
+exemple "Écriture identique"
+  avec recu = vrai, evenement = vrai, conserve = 12.50, courant = 12.50, supplement = faux
+  alors conserver
+fin
+
+exemple "La date ajoutée"
+  avec recu = vrai, evenement = vrai, conserve = 12.50, courant = 12.50, supplement = vrai
+  alors proposer "Examiner le complément"
+fin
+
+exemple "Un écart minime"
+  avec recu = vrai, evenement = vrai, conserve = 12.50, courant = 12.500001, supplement = faux
+  alors vérifier
+fin

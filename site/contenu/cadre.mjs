@@ -3,6 +3,9 @@ import { e, arrow } from "./outils.mjs";
 export const base = "https://sialors.ayinamaerik.workers.dev";
 
 const glyphes = {
+  galerie: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  agrandir: '<path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/>',
+  lien: '<path d="M10 6l2-2a5.6 5.6 0 0 1 8 8l-2 2M6 10l-2 2a5.6 5.6 0 0 0 8 8l2-2M8 16l8-8"/>',
   chercher: '<circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/>',
   clair:
     '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',

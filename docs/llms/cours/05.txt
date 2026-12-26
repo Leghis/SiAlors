@@ -1,0 +1,235 @@
+# SiAlors 2.0.0-dev.7 · 05 · Textes et collections
+
+## Programme 19 · Découper une phrase
+
+Un module rassemble des fonctions. La ligne 1 importe textes. Le point entre le module et la fonction permet de choisir une opération. decouper sépare le texte à chaque occurrence du séparateur.
+
+Affichez la deuxième couleur, vert, en utilisant le séparateur du texte.
+
+Point de départ à modifier
+
+```text
+utiliser textes
+programme lumiere
+  soit couleurs = textes.decouper("bleu/vert/rouge", ",")
+  afficher couleurs[1]
+fin
+```
+
+Indice · L’index 1 désigne la deuxième case. Découpez d’abord sur la barre oblique.
+
+Une solution
+
+```sialors
+utiliser textes
+programme lumiere
+  soit couleurs = textes.decouper("bleu/vert/rouge", "/")
+  afficher couleurs[1]
+fin
+```
+
+Résultat attendu
+
+```text
+vert
+```
+
+La ligne 3 produit trois mots. La ligne 4 choisit celui du milieu. Avec une virgule, la liste ne contient qu’une case.
+
+Autre essai · Dans la solution, remplacez "bleu/vert/rouge" par "matin/midi/soir".
+
+```text
+midi
+```
+
+/formation#etape-19
+
+## Programme 20 · Compter sans doublon
+
+Un ensemble ne conserve chaque valeur qu’une fois. Contrairement à une liste, il sert à représenter une appartenance sans s’appuyer sur une position.
+
+Ajoutez à l’ensemble le nom lu par la boucle et affichez le nombre de stations distinctes.
+
+Point de départ à modifier
+
+```text
+programme stations
+  variable noms = ensemble(texte)
+  pour chaque lieu dans ["Est", "Sud", "Est"]
+    ajouter "Est" à noms
+  fin
+  afficher taille(noms)
+fin
+```
+
+Indice · La variable lieu contient le nom de la station en cours.
+
+Une solution
+
+```sialors
+programme stations
+  variable noms = ensemble(texte)
+  pour chaque lieu dans ["Est", "Sud", "Est"]
+    ajouter lieu à noms
+  fin
+  afficher taille(noms)
+fin
+```
+
+Résultat attendu
+
+```text
+2
+```
+
+L’ajout de Est à la ligne 4 n’a aucun effet au troisième passage. Deux noms différents subsistent.
+
+Autre essai · Dans la solution, remplacez "\"Sud\", \"Est\"" par "\"Sud\", \"Nord\"".
+
+```text
+3
+```
+
+/formation#etape-20
+
+## Programme 21 · Construire un index
+
+Le dictionnaire associe une clé à une valeur. chercher renvoie une option. ou_sinon fournit une valeur de départ si la clé n’existe pas.
+
+Comptez le nombre de fois où la note do apparaît. Lisez l’ancien compteur avant de l’augmenter.
+
+Point de départ à modifier
+
+```text
+programme notes
+  variable compte = dictionnaire(texte, entier)
+  pour chaque note dans ["do", "mi", "do", "sol"]
+    soit actuel = ou_sinon(chercher(compte, note), 0)
+    compte[note] devient 1
+  fin
+  afficher compte["do"]
+fin
+```
+
+Indice · À la ligne 5, ajoutez 1 à actuel.
+
+Une solution
+
+```sialors
+programme notes
+  variable compte = dictionnaire(texte, entier)
+  pour chaque note dans ["do", "mi", "do", "sol"]
+    soit actuel = ou_sinon(chercher(compte, note), 0)
+    compte[note] devient actuel + 1
+  fin
+  afficher compte["do"]
+fin
+```
+
+Résultat attendu
+
+```text
+2
+```
+
+La première occurrence crée le compteur à 1. La suivante réutilise ce compteur au lieu de repartir de zéro.
+
+Autre essai · Dans la solution, remplacez "\"sol\"" par "\"do\"".
+
+```text
+3
+```
+
+/formation#etape-21
+
+## Programme 22 · Encoder et retrouver du texte
+
+Les caractères et les octets ne se comptent pas de la même façon. encoder produit les octets UTF-8. decoder reconstruit le texte quand les octets sont valides.
+
+Transformez le texte en majuscules avant de l’encoder. Conservez l’accent.
+
+Point de départ à modifier
+
+```text
+utiliser textes
+programme message
+  soit nom = "été"
+  soit donnees = textes.encoder(nom)
+  afficher textes.decoder(donnees)
+fin
+```
+
+Indice · Le résultat de textes.majuscules peut devenir l’argument de textes.encoder.
+
+Une solution
+
+```sialors
+utiliser textes
+programme message
+  soit nom = "été"
+  soit donnees = textes.encoder(textes.majuscules(nom))
+  afficher textes.decoder(donnees)
+fin
+```
+
+Résultat attendu
+
+```text
+ÉTÉ
+```
+
+La ligne 4 transforme les caractères avant la conversion en octets. La ligne 5 restitue les mêmes lettres accentuées.
+
+Autre essai · Dans la solution, remplacez "\"été\"" par "\"forêt\"".
+
+```text
+FORÊT
+```
+
+/formation#etape-22
+
+## Programme 23 · Compresser un message
+
+La compression transforme un texte en octets. La décompression doit permettre de retrouver le texte initial. Sur une petite phrase, le résultat compressé peut prendre plus de place.
+
+Remplacez l’affichage de la taille par le texte reconstruit.
+
+Point de départ à modifier
+
+```text
+utiliser compression
+programme archive
+  soit phrase = "nord nord sud"
+  soit bloc = compression.compresser(phrase)
+  afficher taille(bloc)
+fin
+```
+
+Indice · Passez le bloc d’octets à compression.decompresser.
+
+Une solution
+
+```sialors
+utiliser compression
+programme archive
+  soit phrase = "nord nord sud"
+  soit bloc = compression.compresser(phrase)
+  afficher compression.decompresser(bloc)
+fin
+```
+
+Résultat attendu
+
+```text
+nord nord sud
+```
+
+La ligne 5 effectue l’opération inverse de la ligne 4. Aucun fichier n’est écrit.
+
+Autre essai · Dans la solution, remplacez "nord nord sud" par "étoile étoile".
+
+```text
+étoile étoile
+```
+
+/formation#etape-23

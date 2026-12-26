@@ -1,0 +1,12 @@
+utiliser ia
+programme club
+  soit a = ia.Exemple("ciel", "observer les étoiles")
+  soit b = ia.Exemple("ciel", "regarder la lune")
+  soit c = ia.Exemple("mer", "observer les vagues")
+  soit d = ia.Exemple("mer", "suivre la marée")
+  soit modele = ia.apprendre([a, b, c, d], "club")
+  soit phrase = "regarder les étoiles"
+  soit avis = ia.classer(modele, phrase, 40)
+  afficher avis.classe
+  afficher avis.score
+fin

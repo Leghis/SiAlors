@@ -12,7 +12,7 @@ const ed = sel("code-r2"),
   textes = coursTypes.map(versions),
   corriges = new Set(),
   essais = new Set();
-const { colorer, miroir, vue } = editeurSiAlors(ed);
+const { colorer, miroir, vue } = editeurSiAlors(ed,{autres:()=>textes[index].filter((_,i)=>i!==fichier)});
 let index = 0,
   serie = 0,
   worker,

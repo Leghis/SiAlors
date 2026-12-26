@@ -29,7 +29,14 @@ try {
     );
     for (const route of [
       "/",
+      "/?programme=meteo#comprendre",
+      "/?programme=relief#comprendre",
+      "/?programme=canopee#comprendre",
+      "/?programme=tri#comprendre",
       "/formation",
+      "/formation#etape-34",
+      "/formation#etape-41",
+      "/formation#projets",
       "/formation#lecon-1",
       "/formation#integration",
       "/comparer",
@@ -49,6 +56,14 @@ try {
       "/formation?aide=automatisation#planning-ia",
       "/comparer?mesure=ia-volume#mesures",
       "/comparer?mesures=performances#vigilance",
+      "/formation?projet=echeances",
+      "/formation?projet=echeances#calendrier",
+      "/formation?projet=programmes#libre",
+      "/formation?aide=guide#dates-guide",
+      "/formation?exemple=echeancier",
+      "/formation?exemple=periode",
+      "/formation?exemple=rapprochement",
+      "/comparer?mesures=performances#donnees",
       "/formation?projet=avis",
       "/formation?projet=avis&metier=support",
       "/formation?projet=avis&metier=achats",
@@ -87,6 +102,20 @@ try {
           await p.locator(".av-preuve summary").press("Enter");
         }
       }
+      if(route.includes("projet=echeances"))await p.waitForSelector("#ech-choix button")
+      if(route.endsWith("#calendrier")||route.endsWith("#libre")){
+        const ed=p.locator(route.endsWith("#libre")?"#source08":"#code-r2")
+        await ed.fill("utiliser temps\nprogramme monjour\n  afficher temps")
+        await ed.evaluate(el=>el.scrollIntoView({block:"center"}))
+        await ed.pressSequentially(".")
+        await p.waitForSelector(".sa-completion [aria-selected=true]")
+      }
+      if(route.includes("?programme=")){
+        await p.waitForSelector("#direct-graphe svg")
+        if(route.includes("meteo"))await p.locator("#voir-galerie").press("Enter")
+        if(route.includes("relief"))await p.locator("#direct-grand").press("Enter")
+      }
+      if(route==="/formation#etape-34")await p.locator("#lecture-base summary").first().press("Enter")
       await p.evaluate(analyse);
       const reponse = await p.evaluate(async () =>
         (

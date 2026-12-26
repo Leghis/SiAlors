@@ -2,7 +2,39 @@
 set -eu
 cd "$(dirname "$0")"
 ./bin/sialors version
-echo "2.0.0-dev.6 · Une journée à 200 demandes suffit-elle pour changer le planning ?"
+echo "Écrire des programmes en français"
+echo
+echo "01 · Une fonction et son test"
+./bin/siac tester projets/programmes/demarrage
+./bin/siac executer projets/programmes/demarrage
+echo
+echo "02 · Métro. Durée du trajet en minutes, puis stations de l’arrivée au départ"
+./bin/siac executer exemples/panorama/metro.sialors
+echo
+echo "03 · Ciel ou mer. Le classifieur local propose un sujet, puis affiche son score"
+./bin/siac executer exemples/panorama/ciel.sialors
+echo
+echo "04 · Compression. Taille du texte en octets, puis taille après compression"
+./bin/siac executer exemples/panorama/archive.sialors
+echo
+echo "05 · Février. Jour de la semaine du 1er, nombre de jours, année"
+./bin/siac executer exemples/panorama/fevrier.sialors
+echo
+echo "06 · Réseau. Vérification d’un service HTTP sans ouvrir de port"
+./bin/siac verifier exemples/panorama/signal.sialors
+echo
+echo "Les programmes sont dans exemples/panorama. Essayez-les aussi dans Editeur.html."
+echo "Pour retrouver les démonstrations historiques, lancez la commande avec --historique."
+choix=${1:-}
+if [ -z "$choix" ] && [ -t 0 ]; then
+  printf '\nEntrée pour quitter, ou h puis Entrée pour les démonstrations historiques. '
+  read -r choix || true
+fi
+case "$choix" in
+  h|H|--historique) ;;
+  *) exit 0 ;;
+esac
+echo "Historique · Une journée à 200 demandes suffit-elle pour changer le planning ?"
 ./bin/siac executer projets/intelligence/retours
 ./bin/siac tester projets/intelligence/retours
 echo "Deux avis ne donnent aucun droit"

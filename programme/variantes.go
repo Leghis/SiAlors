@@ -27,7 +27,7 @@ func (a *analyse) nomMetier(n string) {
 func (a *analyse) definirUnite(n, t string, pos position) {
 	a.nomMetier(n)
 	switch t {
-	case "entier", "texte", "décimal", "booléen", "flottant", "octets":
+	case "entier", "texte", "décimal", "booléen", "flottant", "octets", "date", "durée":
 	default:
 		a.err("un type distinct enveloppe une valeur simple")
 	}

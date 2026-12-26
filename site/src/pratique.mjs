@@ -174,6 +174,7 @@ async function projet() {
   };
   let sources = { ...depart },
     actif = "tarif";
+  ed.fichiersSiAlors = () => [sources[actif==="tarif"?"commande":"tarif"]];
   function afficher(n, focus = true) {
     actif = n;
     ed.value = sources[n];

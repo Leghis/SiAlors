@@ -43,7 +43,10 @@ document.querySelectorAll("select").forEach((champ, k) => {
   liste.setAttribute("role", "listbox");
   liste.setAttribute("aria-label", titre);
   liste.hidden = true;
-  document.body.append(liste);
+  // Une liste dans une fenêtre modale doit demeurer dans son arbre de focus.
+  const dialogue=champ.closest("dialog");
+  (dialogue ?? document.body).append(liste);
+  dialogue?.addEventListener("close",fermer);
   champ.classList.add("etat-sa");
   champ.tabIndex = -1;
   champ.setAttribute("aria-hidden", "true");

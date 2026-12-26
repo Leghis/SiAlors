@@ -1,0 +1,216 @@
+# SiAlors 2.0.0-dev.7 · 01 · Les premières lignes
+
+## Programme 1 · Afficher un message
+
+Un programme est une suite de consignes. Ici, la première ligne lui donne un nom, la deuxième affiche un message et la dernière marque la fin.
+
+Cliquez sur « Exécuter ». Puis écrivez Bonjour Léa entre les guillemets de la ligne 2 et relancez le programme.
+
+Point de départ à modifier
+
+```text
+programme accueil
+  afficher "Bonjour"
+fin
+```
+
+Indice · Les guillemets indiquent où le texte commence et où il se termine.
+
+Une solution
+
+```sialors
+programme accueil
+  afficher "Bonjour Léa"
+fin
+```
+
+Résultat attendu
+
+```text
+Bonjour Léa
+```
+
+Les guillemets délimitent le texte. Seuls les caractères entre eux apparaissent à l’écran.
+
+Autre essai · Dans la solution, remplacez "Bonjour Léa" par "Bonjour Sam".
+
+```text
+Bonjour Sam
+```
+
+/formation#etape-1
+
+## Programme 2 · Donner un nom à un nombre
+
+Le mot « soit » donne un nom à une valeur qui reste fixe. Un robot avance de 4 mètres à chaque pas. Le signe * multiplie la longueur d’un pas par le nombre de pas.
+
+Calculez la distance après trois pas en changeant uniquement le nombre de pas.
+
+Point de départ à modifier
+
+```text
+programme robot
+  soit longueur = 4
+  soit pas = 1
+  afficher longueur * pas
+fin
+```
+
+Indice · La longueur d’un pas reste la même. Changez le 1.
+
+Une solution
+
+```sialors
+programme robot
+  soit longueur = 4
+  soit pas = 3
+  afficher longueur * pas
+fin
+```
+
+Résultat attendu
+
+```text
+12
+```
+
+La ligne 4 multiplie 4 mètres par 3. Pour simuler un pas plus court, changez la longueur à la ligne 2.
+
+Autre essai · Dans la solution, remplacez "pas = 3" par "pas = 5".
+
+```text
+20
+```
+
+/formation#etape-2
+
+## Programme 3 · Modifier une quantité
+
+Une variable est une valeur qui peut changer. L’ordinateur calcule ce qui est écrit à droite de « devient », puis range le résultat dans la variable à gauche.
+
+Le réservoir contient 10 litres. Le robot utilise 2 litres. Affichez le volume restant.
+
+Point de départ à modifier
+
+```text
+programme reservoir
+  variable litres = 10
+  litres devient litres + 2
+  afficher litres
+fin
+```
+
+Indice · Le robot consomme du liquide. Il faut soustraire.
+
+Une solution
+
+```sialors
+programme reservoir
+  variable litres = 10
+  litres devient litres - 2
+  afficher litres
+fin
+```
+
+Résultat attendu
+
+```text
+8
+```
+
+La ligne 3 lit 10, retire 2 et range 8 sous le même nom.
+
+Autre essai · Dans la solution, remplacez "litres = 10" par "litres = 12".
+
+```text
+10
+```
+
+/formation#etape-3
+
+## Programme 4 · Prendre une décision
+
+Une condition est une question qui a pour réponse vrai ou faux. Si elle est vraie, le premier bloc est exécuté. Sinon, on passe au second.
+
+Il faut accepter la réservation même quand la demande remplit exactement la salle.
+
+Point de départ à modifier
+
+```text
+programme salle
+  soit places = 3
+  soit demande = 3
+  si demande < places alors
+    afficher "Entrée"
+  sinon
+    afficher "Complet"
+  fin
+fin
+```
+
+Indice · Le signe <= signifie « plus petit ou égal ».
+
+Une solution
+
+```sialors
+programme salle
+  soit places = 3
+  soit demande = 3
+  si demande <= places alors
+    afficher "Entrée"
+  sinon
+    afficher "Complet"
+  fin
+fin
+```
+
+Résultat attendu
+
+```text
+Entrée
+```
+
+Avec 3 places pour 3 personnes, la réponse est vraie. Le premier « fin » termine le choix et le second termine le programme.
+
+Autre essai · Dans la solution, remplacez "demande = 3" par "demande = 4".
+
+```text
+Complet
+```
+
+/formation#etape-4
+
+## Programme 5 · Assembler des images
+
+Page blanche. Utilisez ce que vous venez d’apprendre pour faire un calcul sans modèle.
+
+Une petite animation montre 6 images par seconde. Donnez la valeur 4 au nom « secondes ». Affichez le nombre d’images à préparer. Nous essaierons aussi avec 2 secondes.
+
+Partez d’une page blanche.
+
+Indice · Commencez par « programme animation ». Ajoutez « soit secondes = 4 ». Utilisez « afficher » et le signe * pour le calcul. Terminez par « fin ».
+
+Une solution
+
+```sialors
+programme animation
+  soit secondes = 4
+  afficher secondes * 6
+fin
+```
+
+Résultat attendu
+
+```text
+24
+```
+
+Le calcul fonctionne pour 4 secondes et pour 2 secondes. Afficher directement 24 ne suffit pas.
+
+Autre essai · Dans la solution, remplacez "secondes = 4" par "secondes = 2".
+
+```text
+12
+```
+
+/formation#etape-5

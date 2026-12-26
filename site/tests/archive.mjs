@@ -109,16 +109,28 @@ try {
   assert.deepEqual(erreurs, []);
   await navigateur.close();
   for (const [test, nom] of [
+    ["local", "Editeur"],
     ["retours", "Remboursement"],
     ["types", "Colis"],
     ["avis", "Avis"],
     ["vigilance", "Vigilance"],
+    ["echeances", "Echeances"],
   ])
     execFileSync(
       process.execPath,
       ["tests/" + test + ".mjs", join(racine, nom + ".html")],
       { stdio: "inherit" },
     );
+  execFileSync(
+    process.execPath,
+    [
+      "tests/completion.mjs",
+      ...["Colis", "Remboursement", "Avis", "Echeances"].map((n) =>
+        join(racine, n + ".html"),
+      ),
+    ],
+    { stdio: "inherit" },
+  );
 } finally {
   await navigateur?.close();
   serveur?.close();

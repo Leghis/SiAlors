@@ -18,7 +18,7 @@ const fichier = (n) =>
   readFileSync("../docs/mesures/" + n + ".json", "utf8").trim();
 const mesures = ["flux-v2", "destinations-v2"].reduce(
   (n, f) => n + JSON.parse(fichier(f)).cas.length,
-  Object.keys(JSON.parse(fichier("vigilance-temps-v2")).cas).length + 2 *
+  Object.keys(JSON.parse(fichier("donnees-v2")).cas).length + Object.keys(JSON.parse(fichier("vigilance-temps-v2")).cas).length + 2 *
     JSON.parse(fichier("avis-v2")).cas.filter((c) => c.dossiers === 10000)
       .length,
 );
@@ -123,6 +123,15 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth + 1,
       ),
     );
+    const ech=historique.find(h=>h.id==="2.0.0-dev.7")
+    assert.equal(ech.id,version)
+    assert.equal(await notice.getByRole("link",{name:"Explorer la formation",exact:true}).getAttribute("href"), "/formation");
+    assert.equal(await notice.getByRole("link",{name:"Essayer les 24 exemples",exact:true}).getAttribute("href"), "/#comprendre");
+    await notice.getByRole("link",{name:ech.action,exact:true}).click()
+    await p.waitForURL(base+"/formation?projet=echeances")
+    await p.waitForFunction(()=>document.querySelector("#ech-jour")?.textContent==="2028-02-29")
+    assert.equal(await p.locator("#ech-choix button").count(),5)
+    await suivre()
     const vigilance=historique.find(h=>h.id==="2.0.0-dev.6");
     if(vigilance.id!==version) {
       await p.selectOption("#edition",vigilance.id);
@@ -161,6 +170,15 @@ try {
     await ouvrir(p, base + "/comparer?mesure=colis-absentes#mesures");
     assert.equal(await p.locator("#scenario-mesure option").count(), mesures);
     assert.equal(await p.inputValue("#scenario-mesure"), "colis-absentes");
+    for(const cas of Object.keys(JSON.parse(fichier("donnees-v2")).cas)){
+      const scenario="donnees-"+cas
+      await p.selectOption("#scenario-mesure",scenario)
+      assert.equal(await p.inputValue("#scenario-mesure"),scenario)
+      assert.ok((await p.textContent("#evolution-mesure")).includes("décisions"))
+    }
+    await ouvrir(p,base+"/comparer?mesures=performances#donnees")
+    assert.equal(await p.locator("#donnees table").count(),4)
+    assert.ok((await p.innerText("#donnees")).includes("PostgreSQL"))
     await ouvrir(p, base + "/comparer?mesures=performances#mesures-v2");
     const nombre = (n, d) =>
       n.toLocaleString("fr-FR", {
@@ -190,7 +208,7 @@ try {
       );
       await details.locator("summary").press("Enter");
     };
-    const series = ["", "dev.6-confirmation/"];
+    const series = ["", "dev.7-confirmation/"];
     const longs = series.map(
       (prefixe) => JSON.parse(fichier(prefixe + "latences-v2")).cas,
     );
@@ -198,7 +216,7 @@ try {
       "latences",
       longs[0].flatMap((_, i) =>
         longs.flatMap((lots) =>
-          ["Dev5", "Dev6"].map((k) => nombre(lots[i].stats[k].p99 / 1000, 1)),
+          ["Dev6", "Dev7"].map((k) => nombre(lots[i].stats[k].p99 / 1000, 1)),
         ),
       ),
     );
@@ -208,7 +226,7 @@ try {
         ["continu", "rafales"].flatMap((id) => {
           const mesures = JSON.parse(fichier(prefixe + id + "-v2")).cas;
           return ["debit", "p99Ns"].flatMap((cle) =>
-            ["Dev5", "Dev6"].map((k) => {
+            ["Dev6", "Dev7"].map((k) => {
               const v = mediane(mesures[k].map((essai) => essai[cle]));
               return cle === "debit"
                 ? nombre(v, 0)

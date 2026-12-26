@@ -11,5 +11,5 @@ et 33 relectures. Avec les précautions, on obtient 40 orientations correctes,
 0 erreur et 38 relectures. Au seuil de 80 avec précautions, on obtient 17 orientations
 correctes, 0 erreur et 61 relectures. Ces chiffres concernent ce jeu uniquement.
 
-- [Règle de la boutique](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/tri/boutique.sialors?v=2.0.0-dev.6)
-- [Référence du langage](https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt?v=2.0.0-dev.6)
+- [Règle de la boutique](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/tri/boutique.sialors?v=2.0.0-dev.7)
+- [Référence du langage](https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt?v=2.0.0-dev.7)

@@ -145,18 +145,18 @@ function erreur(s) {
 function autre(i, src) {
   switch (i) {
     case 1:
-      return [src.replace(/(soit\s+prix\s*=\s*)250\b/, "$1 400"), "12,00 EUR"];
+      return [src.replace(/(soit\s+metres\s*=\s*)250\b/, "$1 400"), "1200"];
     case 2:
       return [src.replace(/\[\s*2\s*,\s*5\s*,\s*7\s*\]/, "[4, 2, 1]"), "7"];
     case 3:
       return [
-        src + '\ntest "Un autre groupe"\n vérifier prix(5) = 60\nfin',
+        src + '\ntest "Une autre grille"\n vérifier pixels(5) = 60\nfin',
         "48",
       ];
     case 4:
       return [
         src +
-          '\ntest "Autour de la limite"\n vérifier gratuit(51) et gratuit(50) et non gratuit(49)\nfin',
+          '\ntest "Autour de la limite"\n vérifier allumer(51) et allumer(50) et non allumer(49)\nfin',
         "vrai",
       ];
   }

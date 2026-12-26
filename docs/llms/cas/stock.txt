@@ -1,6 +1,6 @@
 # Éviter une double commande de stock
 
-Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.7 · Dossiers fictifs
 
 Une librairie envisage de commander à nouveau un titre dès que son stock passe sous cinq exemplaires. Une livraison peut déjà être en route.
 
@@ -10,7 +10,7 @@ La règle consulte le stock et la présence d’une livraison confirmée. Le lib
 
 Avec deux livres en rayon et une livraison annoncée, la commande supplémentaire est écartée. Avec les mêmes deux livres sans livraison, un réassort est proposé.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/stock/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/stock/lot.csv?v=2.0.0-dev.6)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/stock/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/stock/lot.csv?v=2.0.0-dev.7)
 
 ## Comment lire la décision
 

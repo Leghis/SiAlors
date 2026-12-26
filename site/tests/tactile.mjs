@@ -54,16 +54,12 @@ try {
         await ouvrir(p, origine + "/");
         await verifier(portrait);
         await p.tap('a[href="#comprendre"]');
-        await p.tap('[data-invites="13"]');
-        await p.tap('[data-lire="code"]');
+        await p.tap('[data-essai="energie"]');
+        await p.tap("#direct-variante");
+        await p.waitForSelector("#comprendre[data-etat=execute]");
         await tourner(paysage);
-        assert.equal(
-          await p.getAttribute(
-            "[data-branche].retenue:visible",
-            "data-branche",
-          ),
-          "5",
-        );
+        assert.equal(await p.innerText("#direct-bilan"),"197 kWh en 7 jours");
+        assert.match(await p.inputValue("#direct-code"), /38, 34/);
         await p.tap("header [data-index]");
         await p.fill("#requete", "une boucle");
         await p.waitForSelector('#reponses-index a[href="/formation#etape-7"]');
@@ -86,7 +82,7 @@ try {
         await p.waitForSelector(".retour-base[data-etat=ok]");
         assert.equal(await p.innerText("#resultat-base"), "Bonjour Léa");
         await tourner(portrait);
-        assert.equal(await p.innerText("#score-total"), "1 / 42");
+        assert.equal(await p.innerText("#score-total"), "1 / 66");
         await p.tap('#navigation a[href="/comparer"]');
         await p.waitForSelector("#autre-langue-choix");
         await p.tap('[data-tache="livraison"]');
@@ -139,7 +135,7 @@ try {
         await p.waitForSelector("#av-export:enabled");
         assert.equal(await p.innerText("#av-bilan"), "5 reçus d’origine");
         await ouvrir(p, origine + "/formation");
-        assert.equal(await p.innerText("#score-total"), "1 / 42");
+        assert.equal(await p.innerText("#score-total"), "1 / 66");
         console.log(
           profil,
           portrait.width + "×" + portrait.height,

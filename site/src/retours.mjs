@@ -3,7 +3,7 @@ import { essai, garantie } from "./sources-retours.mjs";
 
 const sel = (s) => document.querySelector(s);
 const ed = sel("#code-r2");
-const { colorer: style, vue, miroir } = editeurSiAlors(ed);
+const { colorer: style, vue, miroir } = editeurSiAlors(ed,{autres:()=>fichiers.filter((_,i)=>i!==fichier),regle:()=>fichier===1});
 const lancer = sel("#run-r2"),
   choix = [...document.querySelectorAll("[data-essai]")],
   onglets = [...document.querySelectorAll("[data-fichier]")];

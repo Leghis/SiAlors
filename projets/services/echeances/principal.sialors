@@ -1,0 +1,138 @@
+utiliser garantie
+utiliser textes
+
+structure Commande
+  champ code : texte
+  champ article : texte
+fin
+structure Demande
+  champ code : texte
+  champ commande : texte
+  champ montant : décimal
+  champ jours : entier
+fin
+structure Faits
+  champ montant : décimal
+  champ jours : entier
+fin
+structure Recu
+  champ code : texte
+  champ action : texte
+  champ motif : texte
+  champ ligne : entier
+fin
+structure Retour
+  champ code : texte
+  champ commande : texte
+  champ montant : décimal
+  champ action : texte
+  champ motif : texte
+  champ ligne : entier
+  champ empreinte : texte
+  champ echeance : option(date)
+  champ attente : option(durée)
+  champ frais : option(décimal)
+fin
+structure Reference
+  champ code : texte
+fin
+
+table commandes de Commande privée
+  clé code
+fin
+structure Rapprochement
+  champ source : Retour
+  champ cible : Commande
+fin
+table dossiers de Retour privée
+  clé code
+  index commande vers commandes avec Rapprochement
+  index echeance
+fin
+
+fonction preparer(r : Recu) : texte = r.code + " · " + r.action
+file controles de Recu
+  conserver sur disque
+  limite 10000 messages
+  ordre par code
+  à chaque avis appeler preparer(avis)
+fin
+
+action inscrire(x : Commande) : booléen requiert gestion
+  route POST "/commandes" en transaction
+  vérifier textes.correspond(x.code, "^[a-zA-Z0-9_-]{1,40}$") et taille(x.article) > 0
+  retourner commandes.creer(x)
+fin
+action enregistrer(x : Demande) : Recu requiert gestion
+  route POST "/retours" en transaction
+  vérifier textes.correspond(x.code, "^[a-zA-Z0-9_-]{1,40}$") et x.jours >= 0 et x.montant >= 0.00
+  vérifier commandes.lire(x.commande).code = x.commande
+  soit d = garantie.consigner(Faits(x.montant, x.jours), x.code)
+  soit r = Recu(x.code, d.action, d.proposition, d.ligne)
+  vérifier dossiers.creer(Retour(x.code, x.commande, x.montant, r.action, r.motif, r.ligne, d.empreinte, option(date), option(durée), option(décimal)))
+  vérifier controles.envoyer(r)
+  retourner r
+fin
+action consulter(x : Reference) : Retour requiert gestion
+  route GET "/retours/{code}"
+  retourner dossiers.lire(x.code)
+fin
+
+structure Changement
+  champ code : texte
+  champ echeance : option(date)
+  champ attente : option(durée)
+  champ frais : option(décimal)
+fin
+fonction corriger(r : Retour, x : Changement) : Retour
+  variable jour = r.echeance
+  variable delai = r.attente
+  variable prix = r.frais
+  si fourni(x.echeance) alors
+    jour devient x.echeance
+  fin
+  si fourni(x.attente) alors
+    delai devient x.attente
+  fin
+  si fourni(x.frais) alors
+    prix devient x.frais
+  fin
+  retourner Retour(r.code, r.commande, r.montant, r.action, r.motif, r.ligne, r.empreinte, jour, delai, prix)
+fin
+action planifier(x : Changement) : Retour requiert gestion
+  route PATCH "/retours/{code}" en transaction
+  vérifier fourni(x.echeance) ou fourni(x.attente) ou fourni(x.frais) sinon "Indiquez au moins un changement."
+  soit r = corriger(dossiers.lire(x.code), x)
+  vérifier non valide(r.frais) ou (valeur(r.frais) >= 0.00 et valeur(r.frais) <= r.montant)
+  vérifier dossiers.modifier(r)
+  retourner r
+fin
+
+structure Recherche
+  champ debut : date
+  champ finPeriode : date
+  champ minimum : décimal
+  champ maximum : décimal
+  champ apresDate : option(date)
+  champ apresCode : texte
+  champ limite : entier
+  champ inverse : booléen
+fin
+action filtrer(x : Recherche) : liste(Retour) requiert gestion
+  route GET "/echeances"
+  retourner dossiers.filtrer("echeance,montant", x.debut, x.finPeriode, x.minimum, x.maximum, x.apresDate, x.apresCode, x.limite, x.inverse)
+fin
+
+structure Page
+  champ apres : texte
+  champ limite : entier
+fin
+action rapprocher(x : Page) : liste(Rapprochement) requiert gestion
+  route GET "/rapprochements"
+  retourner dossiers.joindre("commande", x.apres, x.limite)
+fin
+
+service suivi
+  écouter http "127.0.0.1:9091"
+  base sqlite "retours.db"
+fin

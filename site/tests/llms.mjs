@@ -32,6 +32,8 @@ const essentiels = [
   "/llms/langage.txt",
   "/llms/grammaire.txt",
   "/llms/chapitres.txt",
+  "/formation.txt",
+  "/llms/panorama.txt",
   "/exemples/retours.csv",
   "/llms/exemples/retours.sialors",
   "/llms/exemples/validation.sialors",
@@ -41,6 +43,14 @@ const essentiels = [
   "/llms/exemples/garantie.sialors",
   "/llms/exemples/inclusive.sialors",
   "/exemples/retours-openapi.json",
+  "/llms/exemples/calendrier.sialors",
+  "/llms/exemples/echeancier.sialors",
+  "/llms/exemples/periode.sialors",
+  "/llms/exemples/rapprochement.sialors",
+  "/exemples/echeances-avant.sialors",
+  "/exemples/echeances.sialors",
+  "/exemples/garantie.sialors",
+  "/exemples/echeances-openapi.json",
 ];
 const chemins = new Set(essentiels);
 const pages = new Set(["/", "/formation", "/comparer"]);
@@ -153,6 +163,27 @@ try {
     assert.equal(p, "/llms/exemples/" + src.fichier);
     assert.equal(h(lire(p)), src.sha256);
   }
+  const galerie=lire("/llms/panorama.txt").toString();
+  assert.equal(docs.galerie.length,24);
+  for(const g of docs.galerie){
+    const p=chemin(g.url);
+    assert.equal(p,"/llms/panorama/"+g.nom+".sialors");
+    assert.ok(galerie.includes(g.url)&&docs.ressources[p]);
+    assert.ok(lire(p).equals(readFileSync("../exemples/panorama/"+g.nom+".sialors")));
+  }
+  assert.equal(docs.formation.length, 11);
+  const cours = lire("/formation.txt").toString();
+  let activites = 0;
+  for (const chapitre of docs.formation) {
+    const p = chemin(chapitre.url);
+    assert.ok(cours.includes(chapitre.url) && docs.ressources[p]);
+    assert.ok(lire(p).length <= 12288);
+    const texte = lire(p).toString();
+    assert.ok(texte.includes(chapitre.titre));
+    assert.equal(texte.match(/^```sialors$/gm)?.length, chapitre.exercices);
+    activites += chapitre.exercices;
+  }
+  assert.equal(activites, 66);
   let ligne = 1;
   const contenu = docs.chapitres.map((c) => {
     const p = chemin(c.url),

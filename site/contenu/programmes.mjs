@@ -9,7 +9,7 @@ const lire = (nom) =>
     "utf8",
   );
 export const bonjour={nom:"Bonjour",fichier:"bonjour",titre:"Dire bonjour",objectif:"Exécutez ces trois lignes. Remplacez ensuite le mot Bonjour entre les guillemets par un message de votre choix.",indice:"programme ouvre votre fichier. Le mot afficher envoie le texte à l’écran. Le mot fin ferme le programme.",source:'programme accueil\n  afficher "Bonjour"\nfin'};
-export const libre={nom:"Page blanche",fichier:"mon-programme",titre:"Programme libre",objectif:"Écrivez ici votre propre programme. Testez chaque petite modification. Le navigateur ne lit ni les fichiers de votre ordinateur ni le réseau.",indice:"Commencez par programme suivi d’un nom. Sur la ligne suivante, écrivez afficher 2 + 3. Terminez par fin.",source:""};
+export const libre={nom:"Page blanche",fichier:"mon-programme",titre:"Programme libre",objectif:"Tapez p puis Entrée pour commencer un programme. Avec Tab, passez du nom au message à afficher. Le code reste dans votre navigateur.",indice:"Dans une page vide, tapez cale puis choisissez calendrier. Avec Ctrl + Espace ou Compléter, explorez les fonctions de temps. Échap ferme la liste. Le bouton Auto permet de garder seulement les suggestions à la demande.",source:""};
 export const exercices = [
   {
     nom: "Le devis",
@@ -24,79 +24,79 @@ export const exercices = [
   },
   {
     nom: "01 · Une valeur",
-    fichier: "prix",
-    titre: "Combien coûtent trois cahiers ?",
+    fichier: "vitesse",
+    titre: "Combien de mètres en trois minutes ?",
     objectif:
-      "Un cahier coûte 250 centimes. Modifiez la quantité pour en acheter trois. Le résultat attendu est 7,50 EUR.",
+      "Un train miniature parcourt 250 mètres par minute. Modifiez la durée pour obtenir la distance parcourue en trois minutes.",
     indice:
-      "Le mot soit donne un nom à une valeur. Ici, remplacez uniquement le 1 de la quantité par 3.",
-    source: `programme cahiers
-  soit prix = 250
-  soit quantite = 1
-  afficher monnaie(prix * quantite, "EUR")
+      "Le mot soit donne un nom à une valeur. Remplacez le 1 de la durée par 3. La ligne 4 multiplie les deux entiers.",
+    source: `programme vitesse
+  soit metres = 250
+  soit minutes = 1
+  afficher metres * minutes
 fin`,
-    avant: "quantite = 1",
-    apres: "quantite = 3",
-    attendu: "7,50 EUR",
+    avant: "minutes = 1",
+    apres: "minutes = 3",
+    attendu: "750",
   },
   {
     nom: "02 · Une boucle",
-    fichier: "colis",
-    titre: "Combien de colis au total ?",
+    fichier: "observatoire",
+    titre: "Combien d’étoiles filantes ?",
     objectif:
-      "Trois arrivages apportent 2, 5 et 7 colis. Le programme ne retient que le dernier. Corrigez le calcul pour en compter 14.",
+      "Trois observateurs comptent 2, 5 et 7 étoiles dans trois zones du ciel. Le programme ne retient que le dernier relevé. Corrigez le calcul pour obtenir le total de 14.",
     indice:
-      "À chaque passage, ajoutez l’arrivage au total précédent. Le mot devient change la valeur d’une variable.",
-    source: `programme colis
+      "À chaque passage, ajoutez le relevé au total précédent. Le mot devient change la valeur d’une variable.",
+    source: `programme observatoire
   variable total = 0
-  pour chaque arrivage dans [2, 5, 7]
-    total devient arrivage
+  pour chaque releve dans [2, 5, 7]
+    total devient releve
   fin
   afficher total
 fin`,
-    avant: "devient arrivage",
-    apres: "devient total + arrivage",
+    avant: "devient releve",
+    apres: "devient total + releve",
     attendu: "14",
   },
   {
     nom: "03 · Une fonction",
-    fichier: "billets",
-    titre: "Réutiliser le prix d’une place",
+    fichier: "grille",
+    titre: "Compter les pixels d’une grille",
     objectif:
-      "Une place vaut 12 €. La fonction doit calculer le prix de quatre places, soit 48 €. Elle doit aussi savoir calculer le prix de deux places.",
+      "Une grille contient 12 pixels par ligne. Comptez les pixels de quatre lignes. La fonction doit aussi marcher avec deux lignes.",
     indice:
-      "La fonction reçoit le nombre de places. Multipliez ce nombre par le prix unitaire. Le test vérifie une autre quantité.",
-    source: `fonction prix(places : entier) : entier
+      "La fonction reçoit le nombre de lignes. Multipliez ce nombre par la largeur. Le test vérifie une autre hauteur.",
+    source: `fonction pixels(lignes : entier) : entier
   retourner 12
 fin
-programme billets
-  afficher prix(4)
+programme grille
+  afficher pixels(4)
 fin
-test "Deux places"
-  vérifier prix(2) = 24
+test "Deux lignes"
+  vérifier pixels(2) = 24
 fin`,
     avant: "retourner 12",
-    apres: "retourner 12 * places",
+    apres: "retourner 12 * lignes",
     attendu: "48",
   },
   {
     nom: "04 · Un test",
-    fichier: "livraison",
-    titre: "Dès 50 € ou au-delà ?",
+    fichier: "sonde",
+    titre: "Quand allumer le témoin ?",
     objectif:
-      "La livraison est gratuite dès 50 € inclus. Le test à la limite échoue. Corrigez la condition sans changer les tests.",
+      "Une sonde allume un témoin dès 50 degrés inclus. Le test à la limite échoue. Corrigez la condition sans changer les tests.",
     indice:
       "Le signe > exclut la valeur exacte. Ajoutez le signe = pour inclure 50.",
-    source: `fonction gratuit(montant : entier) : booléen = montant > 50
-programme livraison
-  afficher gratuit(50)
+    source: `fonction allumer(degres : entier) : booléen = degres > 50
+programme sonde
+  afficher allumer(50)
 fin
 test "La limite compte"
-  vérifier gratuit(50)
-  vérifier non gratuit(49)
+  vérifier allumer(50)
+  vérifier non allumer(49)
 fin`,
-    avant: "montant > 50",
-    apres: "montant >= 50",
+    avant: "degres > 50",
+    apres: "degres >= 50",
     attendu: "vrai",
   },
   {
@@ -122,7 +122,7 @@ fin`,
     attendu: "vrai\nfaux",
   },
 ];
-export const programmes = `<section class="wrap code08">
+export const programmes = `<section class="wrap code08" id="libre">
 <div class="titre08"><h1>Éditeur libre</h1><a class="textlink" href="/formation">Me guider pas à pas ${arrow()}</a></div>
 <div id="exercices" class="choix-code">
 <label>Programme<select id="modele08">
@@ -139,12 +139,20 @@ ${exercices.map((x,i)=>`<option data-prog="${i}" value="${i}">${e(x.nom)}</optio
 <button id="modifier08" hidden>Sélectionner 500 dans le code</button><details id="aide08"><summary>Comprendre le programme</summary><p>${e(bonjour.indice)}</p><button id="solution08" hidden>Voir la correction</button></details></div>
 <section class="ticket08" aria-label="Résultat du programme" aria-live="polite"><p class="eyebrow">Résultat</p><output id="reponse08">À calculer</output><p id="etat08">Choisissez « Exécuter » pour voir le résultat.</p><button id="erreur08" hidden>Revenir à la ligne</button><button id="suite08" hidden>Exercice suivant</button></section></div></div>
 <p class="bas08"><span id="suivi08">0 / 4 exercices réussis</span><a href="/guide#programmes">Lire la syntaxe</a><a href="/compilateur">Comprendre la compilation</a><a href="/installer">Installer SiAlors</a></p>
-<details class="aide-longue" id="ordinateur"><summary>Continuer sur mon ordinateur</summary><section class="local08"><div><p class="eyebrow">Sur votre ordinateur</p><h2>Du fichier à l’application.</h2><p>Avec la commande SiAlors installée, créez un devis en deux fichiers. Le premier lit une commande, le second additionne les prix. Deux tests vérifient le calcul avant la distribution.</p><p>La dernière commande crée un exécutable pour votre système. Lancez-le dans le dossier qui contient <code>commandes.csv</code> avec l’autorisation <code>--lire commandes.csv</code>.</p>
-${action("/technique#projet08", "Découvrir les commandes", "textlink")}</div>
-<div class="console08"><p>Terminal · Projet de démonstration</p><pre><code>sialors creer boutique
-sialors tester boutique
-sialors executer boutique --lire commandes.csv
-sialors construire boutique devis</code></pre><p>Les deux lignes du fichier fourni donnent 24,00 EUR. Un autre fichier reste inaccessible sans droit explicite.</p></div></section></details></section>
+<details class="aide-longue" id="completer"><summary>Compléter au clavier et sur écran tactile</summary>
+<p>Les suggestions s’ouvrent dès la première lettre ou après le point d’un module importé. La liste explique les mots disponibles ici. Choisissez avec les flèches et Entrée, ou touchez la proposition. Dans un bloc, Tab et Maj + Tab changent de champ. Avec Échap, reprenez la saisie sans insérer de texte.</p>
+<p>Sur une page blanche, essayez <code>parallèle</code>, <code>prévision</code>, <code>calendrier</code> ou <code>service</code>. Les premiers modèles affichent un résultat. Le dernier déclare une route HTTP. Son démarrage demande un terminal.</p>
+<p>Essayez <code>fonc</code> sur une ligne vide. Validez la fonction et passez au paramètre avec Tab. Remplacez <code>x</code> par <code>distance</code> et appuyez à nouveau sur Tab. Le calcul reprend le nom que vous venez de choisir. Le même principe s’applique à une boucle et à l’entrée d’une règle.</p>
+<p>Dans un programme, la liste peut reprendre une collection déjà déclarée ou proposer les champs d’une structure lue en JSON. Après <code>réseau.</code>, les opérations proposées dépendent des connexions déclarées. Une suggestion ne donne aucune permission.</p>
+<p>La liste ignore les commentaires et les chaînes. Le bouton <strong>Compléter</strong> et Ctrl + Espace fonctionnent aussi quand Auto est désactivé. L’aide s’appuie sur les lignes précédentes et les autres fichiers du projet ouverts dans l’atelier. Elle peut se tromper si une déclaration est incomplète. Exécutez toujours le programme pour vérifier les types et les résultats.</p>
+<div class="actions">${action("/echeances#calendrier","Essayer avec une date","textlink")}</div>
+</details>
+<details class="aide-longue" id="ordinateur"><summary>Continuer sur mon ordinateur</summary><section class="local08"><div><p class="eyebrow">Sur votre ordinateur</p><h2>Du fichier à l’application.</h2><p>Créez un dossier, ouvrez <code>principal.sialors</code> et lisez la fonction <code>saluer</code>. Le test lui donne le nom « Ada ». Le programme, lui, affiche « Bonjour SiAlors ». Changez le nom dans le programme et recommencez.</p><p>La dernière commande construit un exécutable local. Pas besoin d’ouvrir un fichier de données ni d’accéder au réseau pour cet exercice.</p><p>Vous pouvez aussi travailler hors connexion. Le fichier <code>Editeur.html</code> de l’archive du site contient le moteur et les 24 exemples. Ouvrez vos fichiers ensemble, puis téléchargez chaque fichier modifié avant de fermer la page. <a class="textlink" href="https://github.com/Leghis/SiAlors#écrire-du-code-hors-connexion">Construire l’éditeur depuis les sources</a></p>
+${action("/technique#projet08", "Explorer les modèles de projet", "textlink")}</div>
+<div class="console08"><p>Terminal · Premier projet</p><pre><code>sialors creer mon-projet
+sialors tester mon-projet
+sialors executer mon-projet
+sialors construire mon-projet ./bonjour</code></pre><p>Les commandes supposent que le terminal trouve <code>sialors</code>. Depuis le dossier du dépôt, utilisez <code>./bin/sialors</code>.</p></div></section></details></section>
 <div class="wrap r2-bande"><span>Étape suivante</span><a href="/types">Transformer une liste et comprendre les types ↗</a></div>
 <script type="module" src="/editeur.mjs"></script>`;
 const mesures = JSON.parse(

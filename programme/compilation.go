@@ -214,7 +214,7 @@ func (a *analyse) lireType(depth int) string {
 	}
 	s := a.voir()
 	switch s {
-	case "entier", "décimal", "flottant", "texte", "booléen", "octets":
+	case "entier", "décimal", "flottant", "texte", "booléen", "octets", "date", "durée":
 		a.j++
 		return s
 	case "liste", "ensemble", "option", "dictionnaire", "fonction", "résultat":

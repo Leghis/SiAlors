@@ -100,6 +100,9 @@ verifier-v2: executable
 	python3 -B scripts/avis.py
 	python3 -B scripts/avis_lot.py
 	python3 -B scripts/envois.py
+	python3 -B scripts/echeances.py
+	python3 -B scripts/boutique_retours.py
+	go build -buildvcs=false -trimpath -o bin/donnees ./banc/donnees
 	go build -buildvcs=false -trimpath -o bin/vigilance ./banc/vigilance
 	python3 -B scripts/preuves-v2.py
 	python3 -B banc/destinations/confirmer.py
@@ -109,23 +112,40 @@ verifier-v2: executable
 	cd site && node guide-depot.mjs && python3 -B ../scripts/verifier-llms.py && node tests/retours.mjs && node hors-ligne.mjs ../bin/atelier.html && node tests/retours.mjs ../bin/atelier.html && node tests/types.mjs && node hors-ligne.mjs ../bin/types.html --types && node tests/types.mjs ../bin/types.html
 	cd site && node tests/avis.mjs && node hors-ligne.mjs ../bin/avis.html --avis && node tests/avis.mjs ../bin/avis.html
 	cd site && node tests/vigilance.mjs && node hors-ligne.mjs ../bin/vigilance.html --vigilance && node tests/vigilance.mjs ../bin/vigilance.html
+	cd site && node tests/echeances.mjs && node hors-ligne.mjs ../bin/echeances.html --echeances && node tests/echeances.mjs ../bin/echeances.html
+	cd site && node hors-ligne.mjs ../bin/editeur.html --editeur && node tests/local.mjs ../bin/editeur.html
+	cd site && npm run test:completion && node tests/completion.mjs ../bin/types.html ../bin/atelier.html ../bin/avis.html ../bin/echeances.html
+
+.PHONY: donnees requetes
+donnees: executable
+	go build -buildvcs=false -trimpath -o bin/donnees ./banc/donnees
+	mkdir -p docs/mesures/dev.7-confirmation
+	python3 -Bu banc/donnees/mesurer.py
+	python3 -Bu banc/donnees/mesurer.py --sortie docs/mesures/dev.7-confirmation/donnees-v2.json
+	python3 -B banc/donnees/verifier.py
+
+requetes:
+	test -n "$$SIALORS_PG_ESSAI"
+	mkdir -p docs/mesures/dev.7-confirmation
+	SIALORS_MESURES_DONNEES="$(CURDIR)/docs/mesures/requetes-v2.json" go test -count=1 -v -run '^TestChronoRequetesV2$$' ./services
+	SIALORS_MESURES_RETOUR=1 SIALORS_MESURES_DONNEES="$(CURDIR)/docs/mesures/dev.7-confirmation/requetes-v2.json" go test -count=1 -v -run '^TestChronoRequetesV2$$' ./services
 
 .PHONY: avis
 avis: executable
 	go build -buildvcs=false -trimpath -o bin/avis ./banc/avis
-	mkdir -p docs/mesures/dev.6-confirmation
+	mkdir -p docs/mesures/dev.7-confirmation
 	python3 -Bu banc/avis/mesurer.py
-	python3 -Bu banc/avis/mesurer.py --sortie docs/mesures/dev.6-confirmation/avis-v2.json
+	python3 -Bu banc/avis/mesurer.py --sortie docs/mesures/dev.7-confirmation/avis-v2.json
 	python3 -B banc/avis/mesurer.py --verifier
-	python3 -B banc/avis/mesurer.py --verifier --sortie docs/mesures/dev.6-confirmation/avis-v2.json
+	python3 -B banc/avis/mesurer.py --verifier --sortie docs/mesures/dev.7-confirmation/avis-v2.json
 
 .PHONY: vigilance
 vigilance: executable
 	go build -buildvcs=false -trimpath -o bin/vigilance ./banc/vigilance
-	mkdir -p docs/mesures/dev.6-confirmation
+	mkdir -p docs/mesures/dev.7-confirmation
 	python3 -B banc/vigilance/qualifier.py
 	python3 -B banc/vigilance/tri.py
 	python3 -Bu banc/vigilance/mesurer.py
-	python3 -B banc/vigilance/tri.py --sortie docs/mesures/dev.6-confirmation/classement-v2.json
-	python3 -Bu banc/vigilance/mesurer.py --sortie docs/mesures/dev.6-confirmation/vigilance-temps-v2.json
+	python3 -B banc/vigilance/tri.py --sortie docs/mesures/dev.7-confirmation/classement-v2.json
+	python3 -Bu banc/vigilance/mesurer.py --sortie docs/mesures/dev.7-confirmation/vigilance-temps-v2.json
 	python3 -B banc/vigilance/verifier.py

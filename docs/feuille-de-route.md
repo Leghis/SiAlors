@@ -2,7 +2,7 @@
 
 ## 2.0 · Périmètre validé
 
-Le [bilan de la dev.6](bilan-2.0-dev.6.md) indique les essais et les limites. Les [six chantiers de la 2.0](architecture-2.0.md) sont validés. La première étape de développement associe les types et le langage généraliste, les applications métier, les données, l’infrastructure, l’intelligence native et l’autonomie des outils. La première preuve commune porte sur un dossier de remboursement fictif. La dernière référence de qualification reste la [RC8](qualification.md).
+Le [bilan de la dev.7](bilan-2.0-dev.7.md) indique les essais et les limites. Les [six chantiers de la 2.0](architecture-2.0.md) sont validés. La première étape de développement associe les types et le langage généraliste, les applications métier, les données, l’infrastructure, l’intelligence native et l’autonomie des outils. La première preuve commune porte sur un dossier de remboursement fictif. La dernière référence de qualification reste la [RC8](qualification.md).
 
 La [dev.1](bilan-2.0-dev.1.md) a relié une application et une règle. La [dev.2](types-2.0-dev.2.md) étend le premier chantier aux structures et fonctions à plusieurs types, aux clés contrôlées et à la transformation de listes. La [dev.3](architecture-2.0-dev.3.md) distingue les unités, impose la couverture des variantes et ajoute deux contraintes de calcul. Elle optimise aussi les regroupements vérifiés. Les [essais de la dev.3](bilan-2.0-dev.3.md) restent consultables.
 
@@ -23,6 +23,12 @@ L’[atelier des avis](https://sialors.ayinamaerik.workers.dev/formation?projet=
 La [dev.6](architecture-2.0-dev.6.md) explicite la prévision, le dernier relevé, la médiane et l’alerte. Le [lot réservé](mesures/vigilance-v2.json) sépare les six profils, les deux premiers jours et les dossiers sans alerte. L’objectif de baisse de 50 % est atteint sur les groupes sans alerte propres à chaque version. Sur un groupe fixe, la lecture est différente. Le dernier point reste préférable sur les ruptures confirmées.
 
 Pour [les réclamations](../projets/intelligence/reclamation/README.md), la supervision conserve deux versions de modèles, la révision et la politique. La variante élargie commet trois erreurs graves sur les 100 messages de confirmation. Le [réglage prudent](https://sialors.ayinamaerik.workers.dev/formation?projet=vigilance) laisse 94 dossiers à relire. Aucun temps de travail humain n’a été relevé. [Mesures et limites](bilan-2.0-dev.6.md) · [Publication](publication-site-2.0-dev.6.md).
+
+### Tâche 4 · Faire évoluer les données sans perdre l’historique
+
+La [dev.7](architecture-2.0-dev.7.md) relie les jours civils, les durées, les décimaux et les champs facultatifs depuis les règles jusqu’au stockage. Le [projet de retours](../projets/services/echeances/README.md) montre les filtres, la pagination et une jointure privée. Les contrôles couvrent SQLite et PostgreSQL, les coupures, la reprise, le retour de schéma et la conservation des écritures ultérieures.
+
+L’[atelier](https://sialors.ayinamaerik.workers.dev/formation?projet=echeances) sépare la simulation et les programmes exécutés localement. L’[accueil](https://sialors.ayinamaerik.workers.dev/#comprendre) ouvre 24 exemples éditables. La formation offre 42 étapes et 24 leçons de règles. Les éditeurs du site disposent d’une aide contextuelle dès la première lettre. L’éditeur autonome charge un projet dans un navigateur sans connexion. Une application de bureau installable reste une piste à explorer. Les [mesures](bilan-2.0-dev.7.md) et la [publication](publication-site-2.0-dev.7.md) distinguent les essais automatisés sur copies, les invités Linux sans réseau et les limites de la validation.
 
 ## Historique des jalons
 
@@ -74,10 +80,10 @@ La 0.2 ajoute les comparaisons entre champs, les intervalles, les listes de cons
 
 La 0.3 intègre les fonctions typées, les calculs exacts, les listes et les modules. [Le projet de réparation](../projets/reparation) les utilise ensemble. La 0.4 ajoute les [structures, capacités, erreurs métier et traces](architecture-0.4.md). La [0.5](architecture-0.5.md) vérifie les dates et les refus attendus. Elle propose un lot réutilisable et un accord local à usage unique dans une application Go. Avant de brancher un système réel, il reste à tester l’intégration avec un fournisseur d’identité, la gestion des révisions et des révocations, la conservation des données et l’autorisation de l’action finale. L’historique reste local et modifiable.
 
-Maintenir les vingt-quatre [scénarios](../banc/README.md), en ajouter à chaque édition et mesurer d’autres machines. Suivre les coûts des comparaisons à identifiants numériques et le cas des cartons. Évaluer la robustesse du classement intégré sur des messages inédits représentatifs. Prévoir une revue indépendante et une distribution signée.
+Maintenir les [scénarios historiques](../banc/README.md), en ajouter à chaque édition et mesurer d’autres machines. Suivre les coûts des comparaisons à identifiants numériques et le cas des cartons. Évaluer la robustesse du classement intégré sur des messages inédits représentatifs. Prévoir une revue indépendante et une distribution signée.
 
 ## Du premier exercice aux projets autonomes
 
 Les vingt-quatre leçons de décision, les quatre exercices de programmes, les quatre exercices de services et les huit exercices de décision et de compilation permettent de découvrir les conditions, les calculs, les fonctions, les structures et les contrôles. Les deux mini-projets montrent comment lire une différence et corriger un fichier. Le projet d’achat peut démarrer depuis deux pages blanches. La 0.8 permet de partager une bibliothèque locale et de construire un exécutable sans exiger d’écrire du Go. Un parcours avancé devra aussi apprendre à mesurer, diagnostiquer une erreur et définir la frontière entre le programme et les droits de son application. Observer des débutants et des équipes techniques avant de présenter ce parcours comme une formation complète.
 
-L’achat d’un domaine et l’ouverture d’un dépôt public sont des décisions séparées. Le site actuel utilise l’adresse temporaire de Cloudflare.
+Le [dépôt public](https://github.com/Leghis/SiAlors) réunit les sources sur la branche `main`. Le [site](https://sialors.ayinamaerik.workers.dev/) utilise l’adresse Cloudflare du projet.

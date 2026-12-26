@@ -1,6 +1,6 @@
 # Relire les e-mails rédigés par une IA
 
-IA et contenu · SiAlors 2.0.0-dev.6 · Dossiers fictifs
+IA et contenu · SiAlors 2.0.0-dev.7 · Dossiers fictifs
 
 Le service commercial prépare une réponse à un client. L’assistant rédige le texte et propose un compte rendu en pièce jointe. Qui doit vérifier le tout ?
 
@@ -10,7 +10,7 @@ La messagerie fournit le nombre de fichiers. La règle oriente le brouillon vers
 
 Même si le courriel annonce « aucun document joint », la présence d’un PDF suffit pour demander une seconde lecture.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/lot.csv?v=2.0.0-dev.6)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/lot.csv?v=2.0.0-dev.7)
 
 ## Comment lire la décision
 

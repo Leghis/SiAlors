@@ -37,6 +37,8 @@ var signatures = map[string]string{
 	"textes.decouper": "texte texte liste(texte)", "textes.correspond": "texte texte booléen", "textes.joindre": "liste(texte) texte texte",
 	"textes.encoder": "texte octets", "textes.decoder": "octets texte", "textes.entier": "texte option(entier)",
 	"json.lire": "texte dictionnaire(texte,texte)", "json.ecrire": "dictionnaire(texte,texte) texte",
+	"temps.lireDate": "texte option(date)", "temps.lireDuree": "texte option(durée)",
+	"temps.joursEntre": "date date entier", "temps.ajouterJours": "date entier date", "temps.secondes": "durée entier",
 	"temps.date": "entier texte", "temps.jour": "texte entier",
 	"compression.compresser": "texte octets", "compression.decompresser": "octets texte",
 	"maths.racine": "flottant flottant", "maths.arrondir": "flottant entier",
@@ -126,6 +128,11 @@ func (a *analyse) intrinseque(n string, i instruction, vs []int) int {
 			a.err("valeur simple attendue")
 		}
 		ret = "texte"
+	case "fourni":
+		if !est(t, "option") {
+			a.err("option attendue pour fourni")
+		}
+		ret = "booléen"
 	case "présent":
 		ret = typeDe("option", t)
 	case "succès", "échec":

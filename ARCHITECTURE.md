@@ -1,6 +1,14 @@
-# Architecture de SiAlors · 2.0.0-dev.6
+# Architecture de SiAlors · 2.0.0-dev.7
 
-[Périmètre des six chantiers](docs/architecture-2.0.md) · [Essai sur une application locale](projets/services/retours/README.md) · [Bilan](docs/bilan-2.0-dev.6.md)
+[Périmètre des six chantiers](docs/architecture-2.0.md) · [Essai sur une application locale](projets/services/retours/README.md) · [Bilan](docs/bilan-2.0-dev.7.md)
+
+## Du calendrier au retour arrière
+
+La [dev.7](docs/architecture-2.0-dev.7.md) propage les jours civils et les secondes entières entre la règle, le programme, le contrat JSON et les deux pilotes. `moteur/temporel.go` centralise la lecture et les conversions. `programme/contrat_types.go` distingue la présence d’une clé PATCH d’une option contenant une valeur. `services/requetes.go` applique le titulaire, la paire date et code et les contrôles des relations déclarées. Seul un service autorisé ouvre la base.
+
+Le [projet de retours](projets/services/echeances/README.md) illustre la transition. `services/plan.go` inventorie les tables existantes sans mettre en marche le service ni expirer les avis. `services/migration.go` réessaie les changements sur des tables temporaires, valide le lot et enregistre les mutations ultérieures dans la même transaction que la réponse. Un retour conserve les lignes récentes et une copie complète des champs enlevés. Les anciennes applications utilisent de nouveau leurs colonnes d’origine.
+
+Sur le site, `site/vocabulaire.mjs` prépare les signatures des outils intégrés à partir des sources. `site/src/suggestions.mjs` tient compte du bloc, du type et des autres fichiers ouverts. `site/src/completion.mjs` gère le curseur et la liste. Cette aide locale ne charge aucun modèle. La validation du projet reste à la charge du compilateur.
 
 ## Des relevés au visa
 
@@ -98,4 +106,4 @@ Les noms courts d’une même cellule désignent des fichiers du premier répert
 
 ## Se repérer dans les preuves
 
-Voir [la grammaire du premier parcours](docs/grammaire-2.0.0-dev.5.ebnf), [la référence](docs/langage.md), [les arbitrages](docs/decisions-rapports-rc8.md), [la conception de la RC8](docs/architecture-1.0.1-rc.8.md) et [la qualification](docs/qualification.md). Le passage à une syntaxe ou un format incompatible demande une proposition qui décrit le problème, la migration, les refus, le coût et les tests de parité.
+Voir [la grammaire du premier parcours](docs/grammaire-2.0.0-dev.7.ebnf), [la référence](docs/langage.md), [les arbitrages](docs/decisions-rapports-rc8.md), [la conception de la RC8](docs/architecture-1.0.1-rc.8.md) et [la qualification](docs/qualification.md). Le passage à une syntaxe ou un format incompatible demande une proposition qui décrit le problème, la migration, les refus, le coût et les tests de parité.

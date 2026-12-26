@@ -16,8 +16,8 @@ for f in bin/sialors bin/siac; do
   /usr/bin/codesign --verify --strict "$f"
   /usr/bin/env -i PATH=/sans-outils "./$f" version
 done
-test "$(./bin/sialors version)" = "SiAlors 2.0.0-dev.6"
-test "$(./bin/siac version)" = "SiAlors 2.0.0-dev.6 · SIA2"
+test "$(./bin/sialors version)" = "SiAlors 2.0.0-dev.7"
+test "$(./bin/siac version)" = "SiAlors 2.0.0-dev.7 · SIA2"
 cd "$d"
 /usr/bin/env -i PATH=/sans-outils "$root/bin/siac" reconstruire "$root/compilateur/independant.sialors" C1
 /usr/bin/env -i PATH=/sans-outils ./C1 reconstruire "$root/compilateur/independant.sialors" C2
@@ -50,7 +50,12 @@ done
 for modele in local second equilibre; do
  /usr/bin/env -i PATH=/sans-outils ./C2 tester "$root/projets/intelligence/reclamation/$modele.sialors"
 done
-for projet in achats boutique envois retours; do
+/usr/bin/env -i PATH=/sans-outils ./C2 tester "$root/projets/programmes/calendrier"
+/usr/bin/env -i PATH=/sans-outils ./C2 compiler "$root/projets/programmes/calendrier" calendrier
+/usr/bin/env -i PATH=/sans-outils ./calendrier >calendrier.txt
+/usr/bin/env -i PATH=/sans-outils "$root/bin/sialors" executer "$root/projets/programmes/calendrier" >temoin.txt
+/usr/bin/cmp calendrier.txt temoin.txt
+for projet in achats boutique envois retours echeances; do
  /usr/bin/env -i PATH=/sans-outils ./C2 compiler "$root/projets/services/$projet" "$projet"
  /usr/bin/codesign --verify --strict "$projet"
 done

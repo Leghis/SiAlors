@@ -15,7 +15,7 @@ func (a *analyse) nomJSON(n string, d int) string {
 		a.err("type JSON trop long, absent ou trop profond")
 	}
 	a.effortType(len(n))
-	if simple(n) || n == "décimal" {
+	if simple(n) || n == "décimal" || Temporel(n) {
 		return n
 	}
 	base, _, compose := strings.Cut(n, "(")
@@ -178,6 +178,10 @@ func (p *Programme) DecoderAction(ac *Action, brut string) (obj map[string]any, 
 	}
 	obj = make(map[string]any, len(cs))
 	for i, c := range cs {
+		// Conserver l'omission dans la clé d'idempotence d'un PATCH.
+		if ac.Methode == "PATCH" && est(c.t, "option") && v.p.seq[i].n < 0 {
+			continue
+		}
 		obj[c.nom] = m.versNiveau(2, c.t, v.p.seq[i], true)
 	}
 	return obj, nil

@@ -1,0 +1,11 @@
+fonction saluer(nom : texte) : texte
+  retourner "Bonjour " + nom
+fin
+
+programme accueil
+  afficher saluer("SiAlors")
+fin
+
+test "Un autre nom"
+  vérifier saluer("Ada") = "Bonjour Ada"
+fin

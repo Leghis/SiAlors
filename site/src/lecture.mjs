@@ -1,4 +1,5 @@
 import "./choix.mjs";
+import { installerCompletion } from "./completion.mjs";
 import "./ateliers.mjs";
 
 import { couleur, element } from "./coloration.mjs";
@@ -159,8 +160,16 @@ for (const champ of document.querySelectorAll("textarea:not(#lot):not(#code-r2),
   champ.addEventListener("scroll", suivre);
   champ.addEventListener("input", peindre);
   peindre();
-  if (simple) continue;
+  if (simple) {
+    installerCompletion(champ,{regle:()=>true,avant:()=>document.getElementById("debut-code").textContent+"\n"});
+    continue;
+  }
   const barre = element("div", "outils-sa");
+  if (["source08","programme","essai-base","bloc-libre","essai10","source-projet"].includes(champ.id)){
+    installerCompletion(champ,{barre:champ.id==="essai-base"?null:barre,
+     regle:()=>["programme","bloc-libre"].includes(champ.id)||champ.id==="source-projet"&&document.getElementById("nom-source")?.textContent==="commande.sialors",
+     autres:()=>champ.fichiersSiAlors?.()||[]});
+  }
   if (["source08", "essai10"].includes(champ.id)) {
     const formater = element("button", "formater-sa", "Formater");
     formater.type = "button";

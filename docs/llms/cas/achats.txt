@@ -1,6 +1,6 @@
 # Qui peut proposer une revue des achats ?
 
-Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.7 · Dossiers fictifs
 
 Un atelier achète plusieurs unités d’un même article. Dès 2 500 € au total, il veut une revue par le service achats.
 
@@ -10,7 +10,7 @@ Un module contient la multiplication. La règle contrôle les deux valeurs puis 
 
 Cinq articles à 500 € valent 2 500 €. La limite est atteinte. Sans la permission engagement, la règle demande à quelqu’un de vérifier le dossier.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/achats/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/achats/lot.csv?v=2.0.0-dev.6)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/achats/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/achats/lot.csv?v=2.0.0-dev.7)
 
 ## Comment lire la décision
 

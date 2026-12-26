@@ -1,0 +1,94 @@
+[
+  {
+    "aExaminer": 28,
+    "applicationNS": 10454125,
+    "ecritures": 56,
+    "essaiNS": 14438209,
+    "lignes": {
+      "metier_commandes": 2,
+      "metier_dossiers": 28,
+      "sa_avis": 28,
+      "sa_capacite": 1,
+      "sa_messages": 28,
+      "sa_politiques": 1,
+      "sa_requetes": 60
+    },
+    "octets": 225280,
+    "origine": "2.0.0-dev.6",
+    "outil": "sialors",
+    "pilote": "SQLite",
+    "restaurationNS": 21047500,
+    "retourNS": 21109750,
+    "sauvegardeNS": 11320833,
+    "version": "2.0.0-dev.7"
+  },
+  {
+    "aExaminer": 28,
+    "applicationNS": 10823458,
+    "ecritures": 56,
+    "essaiNS": 9413417,
+    "lignes": {
+      "metier_commandes": 2,
+      "metier_dossiers": 28,
+      "sa_avis": 28,
+      "sa_capacite": 1,
+      "sa_messages": 28,
+      "sa_politiques": 1,
+      "sa_requetes": 60
+    },
+    "octets": 225280,
+    "origine": "2.0.0-dev.6",
+    "outil": "siac",
+    "pilote": "SQLite",
+    "restaurationNS": 45161084,
+    "retourNS": 49263333,
+    "sauvegardeNS": 19679917,
+    "version": "2.0.0-dev.7"
+  },
+  {
+    "aExaminer": 28,
+    "applicationNS": 18814875,
+    "ecritures": 56,
+    "essaiNS": 42992875,
+    "lignes": {
+      "metier_commandes": 2,
+      "metier_dossiers": 28,
+      "sa_avis": 28,
+      "sa_capacite": 1,
+      "sa_messages": 28,
+      "sa_politiques": 1,
+      "sa_requetes": 60
+    },
+    "octets": 95584,
+    "origine": "2.0.0-dev.6",
+    "outil": "sialors",
+    "pilote": "PostgreSQL",
+    "restaurationNS": 47552125,
+    "retourNS": 22124417,
+    "sauvegardeNS": 55265083,
+    "version": "2.0.0-dev.7"
+  },
+  {
+    "aExaminer": 28,
+    "applicationNS": 18892708,
+    "ecritures": 56,
+    "essaiNS": 14812459,
+    "lignes": {
+      "metier_commandes": 2,
+      "metier_dossiers": 28,
+      "sa_avis": 28,
+      "sa_capacite": 1,
+      "sa_messages": 28,
+      "sa_politiques": 1,
+      "sa_requetes": 60
+    },
+    "octets": 95584,
+    "origine": "2.0.0-dev.6",
+    "outil": "siac",
+    "pilote": "PostgreSQL",
+    "restaurationNS": 79344291,
+    "retourNS": 38509333,
+    "sauvegardeNS": 32114833,
+    "version": "2.0.0-dev.7"
+  }
+]

@@ -1,0 +1,8 @@
+programme energie
+  soit releves = [18, 34, 26, 13, 29, 35, 22]
+  variable cumul = 0
+  pour chaque jour dans releves
+    cumul devient cumul + jour
+    afficher cumul
+  fin
+fin

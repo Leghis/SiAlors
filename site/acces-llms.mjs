@@ -208,6 +208,7 @@ export function annoncer(dist, base, ressources) {
   // Aucune permission supplémentaire sur le moteur ou les services.
   const entetes = lire("_headers").trimEnd().split("\n");
   const cibles = [
+    "/formation.txt",
     "/llms.txt",
     "/llms-full.txt",
     "/llms.json",
@@ -228,6 +229,10 @@ export function annoncer(dist, base, ressources) {
   // Un type sans charset donne du texte illisible pour les lecteurs qui
   // emploient Windows-1252 par défaut. Ne pas changer le MIME des CSV.
   const textes = new Set([
+    "/formation.txt",
+    "/llms/cours/*",
+    "/llms/panorama.txt",
+    "/llms/panorama/*",
     "/llms/chapitres/*",
     "/llms/chapitres.txt",
     "/llms/flux/*",
@@ -238,10 +243,8 @@ export function annoncer(dist, base, ressources) {
     "/exemples09/approbation.sialors",
     "/boutique-modele.sialors",
   ]);
-  for (const lien of lire("llms.txt").matchAll(/\]\((https:\/\/[^)]+)\)/g)) {
-    const p = new URL(lien[1]).pathname;
-    if (/^\/exemples\/[\w-]+\.(?:sialors|csv|json)$/.test(p)) textes.add(p);
-  }
+  // Chaque format garde son propre MIME lorsque le corpus grandit.
+  for (const ext of ["sialors","csv","json"]) textes.add("/exemples/*."+ext);
   for (const route of textes) {
     const type = route.endsWith(".csv") ? "text/csv" : route.endsWith(".json") ? "application/json" : "text/plain";
     const valeur = "  Content-Type: " + type + "; charset=utf-8";

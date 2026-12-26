@@ -1,5 +1,7 @@
 import { ressources, adresse } from "./contenu/ressources.mjs";
 import { comparaison } from "./contenu/comparer.mjs";
+import { lexique } from "./vocabulaire.mjs";
+import { calculerPanorama } from "./verifier-panorama.mjs";
 import { documenter } from "./llms.mjs";
 import { decision, compilateur } from "./contenu/ateliers.mjs";
 import { agents } from "./contenu/agents.mjs";
@@ -11,6 +13,7 @@ import {
   bonjour,
   libre,
 } from "./contenu/programmes.mjs";
+import { pageEcheances, sourcesEcheances } from "./contenu/echeances.mjs";
 import { pageVigilance, sourcesVigilance } from "./contenu/vigilance.mjs";
 import { pageAvis, situationsAvis } from "./contenu/avis.mjs";
 import { atelierTypes, coursTypes } from "./contenu/types.mjs";
@@ -66,6 +69,7 @@ cpSync("public", "dist", {
 });
 await import("./visuels.mjs");
 mkdirSync("dist/ressources", { recursive: true });
+save("lexique.mjs", "export "+lexique);
 mkdirSync("dist/exemples", { recursive: true });
 const paths = [];
 const contenus = ressources(save);
@@ -211,7 +215,7 @@ save(
 );
 save("exemples/expedition.sialors", coursTypes[3].source);
 save("exemples/envois.sialors", read("../projets/services/envois/principal.sialors"));
-for (const nom of ["envois","retours","achats"])
+for (const nom of ["envois","retours","achats","echeances"])
   save("exemples/"+nom+"-openapi.json", read("../docs/mesures/"+nom+"-openapi.json"));
 save("exemples/offres.json", read("../docs/mesures/offres.json"));
 save(
@@ -221,9 +225,21 @@ save(
 for (const id of ["tarifs", "plafond"])
   save("exemples/" + id + ".sialors", read("../banc/flux/" + id + ".sialors"));
 page(
+  "echeances",
+  "Après la coupure · Données et migrations · SiAlors",
+  pageEcheances + '<p class="wrap r2-note"><a class="textlink" href="/performances#donnees">Consulter les essais SQLite et PostgreSQL</a></p><script type="module" src="/echeances.mjs"></script>',
+  "Choisissez quand interrompre une migration, retrouvez les écritures tardives et exécutez des filtres par date et montant dans le moteur local.",
+);
+save("sources-echeances.mjs", "export const sourcesEcheances=" + JSON.stringify(sourcesEcheances) + ";");
+save("exemples/calendrier.sialors",sourcesEcheances.calendrier);
+save("exemples/selection.sialors",sourcesEcheances.selection);
+save("exemples/periode.sialors",read("../projets/controles/periode.sialors"));
+save("exemples/echeances.sialors",read("../projets/services/echeances/principal.sialors"));
+save("exemples/echeances-avant.sialors",read("../projets/services/echeances/avant/principal.sialors"));
+page(
   "vigilance",
   "Prévoir les retours et superviser un agent · SiAlors",
-  pageVigilance + '<p class="wrap r2-note"><a class="textlink" href="/performances#vigilance">Voir les erreurs et les relectures mesurées</a></p><script type="module" src="/vigilance.mjs"></script>',
+  pageVigilance + '<p class="wrap r2-note"><a class="textlink" href="/performances#vigilance">Voir les erreurs et les relectures mesurées</a> · <a class="textlink" href="/echeances">Suite · Ajouter une échéance</a></p><script type="module" src="/vigilance.mjs"></script>',
   "Les retours ont doublé. Testez la réaction du moteur à une pointe isolée, puis vérifiez les droits d’un agent sur une réclamation.",
 );
 save("sources-vigilance.mjs", "export const sourcesVigilance=" + JSON.stringify(sourcesVigilance) + ";");
@@ -264,6 +280,7 @@ save("exemples/quais-direct.sialors", read("../banc/v2/quais-direct.sialors"));
 save("exemples/quais.sialors", read("../banc/v2/quais.sialors"));
 for (const n of [
   "quais",
+  "donnees", "requetes", "restauration", "reprise-linux",
   "vigilance",
   "classement",
   "vigilance-temps",
@@ -283,8 +300,10 @@ for (const n of [
   "previsions",
 ])
   save(n + "-v2.json", read("../docs/mesures/" + n + "-v2.json"));
-for (const n of ["destinations", "editeurs", "avis", "continu", "rafales", "latences", "classement", "vigilance-temps"])
-  save(n + "-confirmation-v2.json", read("../docs/mesures/dev.6-confirmation/" + n + "-v2.json"));
+for (const n of ["destinations", "editeurs", "avis", "continu", "rafales", "latences", "classement", "vigilance-temps", "donnees", "requetes", "restauration", "reprise-linux"])
+  save(n + "-confirmation-v2.json", read("../docs/mesures/dev.7-confirmation/" + n + "-v2.json"));
+for (const n of ["continu", "rafales", "reprises"])
+  save(n + "-controle-v2.json", read("../docs/mesures/dev.7-controle/" + n + "-v2.json"));
 page(
   "comparer",
   "Comparer les langages · SiAlors",
@@ -325,17 +344,18 @@ page(
   priorite,
   "Suivez le passage d’une règle en français à six décisions, dossier par dossier.",
 );
+save("panorama.mjs","export const fiches = "+JSON.stringify(calculerPanorama().map(({autre,...fiche})=>fiche))+";\n");
 page(
   "index",
-  "SiAlors · Du code en français",
-  accueil(avisSalle),
-  "Découvrez un langage de programmation en français. Essayez une règle sur une salle de douze places et apprenez à écrire vos premiers programmes sans installation.",
+  "SiAlors · Langage de programmation en français",
+  accueil(),
+  "Programmez en français avec SiAlors. Essayez des algorithmes, traitez des données, explorez les services réseau et les modèles d’IA locale dans un éditeur interactif.",
 );
 page(
   "pourquoi",
   "Pourquoi choisir SiAlors ?",
   pourquoi,
-  "Voir comment un seul test permet à une équipe de se mettre d’accord sur une règle.",
+  "Découvrez l’histoire du projet, son fonctionnement, ses usages et ses limites.",
 );
 page(
   "agents",
@@ -359,7 +379,7 @@ page(
   "formation",
   "Formation SiAlors · De zéro à la pratique",
   formation,
-  "Exercices guidés, du premier affichage à la compilation. Apprenez à écrire et à vérifier vos propres règles.",
+  "Du premier programme aux services réseau. Écrivez du code en français, exécutez les exercices et apprenez à lire les diagnostics.",
 );
 page(
   "changelog",
@@ -638,6 +658,8 @@ for (const f of [
   "edition.css",
   "annexes.mjs",
   "accueil.mjs",
+  "dessins.mjs",
+  "galerie.mjs",
   "cours.mjs",
   "langages.mjs",
   "comparer.mjs",
@@ -647,16 +669,21 @@ for (const f of [
   "services.mjs",
   "premiers.mjs",
   "bases.mjs",
+  "pratiquer.mjs",
+  "lecture-cours.mjs",
   "lecture.mjs",
   "lecture.css",
   "choix.mjs",
   "ateliers.mjs",
   "coloration.mjs",
   "edition-code.mjs",
+  "suggestions.mjs",
+  "completion.mjs",
   "types.mjs",
   "retours.mjs",
   "avis.mjs",
   "vigilance.mjs",
+  "echeances.mjs",
   "editeur.mjs",
   "agents.mjs",
   "prudence.mjs",

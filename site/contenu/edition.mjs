@@ -6,6 +6,24 @@ export const edition = version.split(".").slice(0, 2).join(".");
 export const versionMesures = "1.0.1-rc.8";
 export const historique = [
   {
+    id:"2.0.0-dev.7",
+    titre:"Programmer en français, de la première fonction aux données persistantes",
+    date:"26 décembre 2026",
+    url:"/echeances",action:"Essayer la migration",
+    details:[
+      ["Découverte","Choisissez parmi 24 exemples sur l’accueil. Suivez le code et son résultat, comparez deux entrées et téléchargez le programme ou son dessin."],
+      ["Formation","42 exercices de programmation et 24 leçons sur les règles. Lisez le code ligne par ligne et essayez une autre entrée. Les exercices de fichiers et de réseau vérifient les droits dans le navigateur."],
+      ["Terminal","Avec sialors ou siac, creer mon-projet fournit une fonction, un test et un programme sans accès externe. Pour reprendre le modèle sur fichier, ajoutez devis après le nom du projet."],
+      ["Calendrier","Une date reste un jour civil dans les règles, les programmes et la base. Les durées se comparent en secondes. En modification partielle, omettre une valeur la conserve, null l’efface et zéro reste une valeur."],
+      ["Requêtes","Filtrez par période et montant au millionième. Le code départage deux échéances identiques. Une relation privée déclarée impose le même titulaire de chaque côté."],
+      ["Migration","Examinez le plan, essayez-le sur une copie puis appliquez le lot. Au retour, les lignes actuelles, les reçus et les événements restent disponibles. Les champs ajoutés sont conservés pour examen."],
+      ["Intégration","L’atelier de migration inclut un exemple d’API appelée par une application Node.js. Rejouez une demande après une réponse perdue, puis comparez les reçus."],
+      ["Éditeurs","Dès la première lettre, les éditeurs proposent du code. Compléter et Ctrl + Espace ouvrent aussi la liste. Les suggestions prennent en compte le bloc, les types et les fichiers ouverts. Tab avance dans le bloc et reporte les noms liés. Le protocole déclaré précise les opérations réseau proposées."],
+      ["Hors connexion","L’archive du site contient aussi Editeur.html. Ouvrez un programme avec ses modules, vérifiez le code et téléchargez une copie de chaque fichier modifié."],
+      ["Contrôles","Les essais sur SQLite et PostgreSQL interrompent la migration avant et après sa validation. Le comparatif sépare les recherches avec et sans index, les pages profondes et la restauration."],
+    ],
+  },
+  {
     id:"2.0.0-dev.6",
     titre:"Repérer une rupture et contrôler deux avis",
     date:"26 décembre 2026",

@@ -60,7 +60,7 @@ def lancer(moteur, profil, fichiers, sorties):
     cmd = {
         "Python": [sys.executable, "-B", "temoin.py", nom],
         "JavaScript": ["node", "temoin.mjs", nom],
-        "Dev5": [RACINE / "bin/destinations-avant", nom, "SiAlors"],
+        "Dev6": [RACINE / "bin/destinations-avant", nom, "SiAlors"],
     }.get(moteur, [RACINE / "bin/destinations", nom, moteur])
     recu = subprocess.check_output(cmd, input=json.dumps(fichiers, ensure_ascii=False).encode(),
                                    cwd=ICI, timeout=90).splitlines()
@@ -82,11 +82,11 @@ def campagne(valider=False, court=False, fichier=FICHIER):
         raise ValueError("Le tarif diffère de l'exemple livré.")
     brut = json.loads(fichier.read_text()) if valider else None
     rapport = dict(version=subprocess.check_output([RACINE/"bin/siac", "version"], text=True).strip(),
-                   reference="2.0.0-dev.5", graine=GRAINE, dossiers=TAILLE, unite="ns",
+                   reference="2.0.0-dev.6", graine=GRAINE, dossiers=TAILLE, unite="ns",
                    chauffe=2, lotsParTour=5, cas=[])
     for profil in PROFILS:
         modes = ["SiAlors", "Reference", "Go", "Python", "JavaScript"]
-        modes.append("Dev5")
+        modes.append("Dev6")
         # Deux passages, en sens inverse, avec chaque moteur à chaque position.
         ordre = [l[i:]+l[:i] for l in [modes, modes[::-1]] for i in range(len(modes))]
         mesures = {m: [] for m in modes}

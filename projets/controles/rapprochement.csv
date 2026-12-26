@@ -1,0 +1,6 @@
+id,recu,evenement,conserve,courant,supplement
+E1,vrai,vrai,12.50,12.50,faux
+E2,vrai,vrai,12.50,12.50,vrai
+E3,vrai,vrai,12.50,12.500001,faux
+E4,faux,vrai,12.50,12.50,vrai
+E5,vrai,faux,0,0,faux

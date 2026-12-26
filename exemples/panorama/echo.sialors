@@ -1,0 +1,9 @@
+fonction repondre(message : texte) : texte = "Reçu : " + message
+fonction repeter(trame : octets) : octets = trame
+
+service echo
+  écouter tcp "127.0.0.1:9082" appeler repondre
+  écouter udp "127.0.0.1:9083" appeler repeter
+  écouter http "127.0.0.1:9084"
+  écouter websocket "/direct" appeler repondre
+fin

@@ -1,7 +1,7 @@
 // Le texte source ne passe jamais par un interpréteur HTML, y compris
 // pendant la frappe, le collage et le retour d'un diagnostic.
 const mots = new Set(
-  "programme étape classe confier ajouter à fichier règle exemple fin si alors sinon et ou non dans pour chaque de tant que selon cas quand soit variable devient retourner afficher utiliser module privé test vérifier requiert entrée précondition exiger proposer conserver avec attendre fonction structure champ action service route transaction table clé initial file écran formulaire bouton liste donnée agent workflow appeler outil séparer interdire autoriser choisir classifier classer apprendre local modèle seuil intention sujet exclure message version sur parallèle refuser limite envoyer vers traiter lire écrire condition résultat exécuter trace capacité exemple défaut réponse importer type variante export sialors siac curl mkdir cd export".split(
+  "programme étape classe confier ajouter à fichier règle exemple fin si alors sinon et ou non dans pour chaque de tant que selon cas quand soit variable devient retourner afficher utiliser module privé test vérifier requiert entrée précondition exiger proposer conserver avec attendre fonction structure champ action service route transaction table clé initial file écran formulaire bouton liste donnée agent workflow appeler outil séparer interdire autoriser choisir classifier classer apprendre local modèle seuil intention sujet exclure message version sur parallèle refuser limite envoyer vers traiter lire écrire condition résultat exécuter trace capacité exemple défaut réponse importer type variante index privée fourni valide présent export sialors siac curl mkdir cd export".split(
     " ",
   ),
 );

@@ -1,8 +1,16 @@
 # Référence SiAlors 2.0
 
-Aperçu de développement · 2.0.0-dev.6 · [Grammaire des premiers programmes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.6.ebnf?v=2.0.0-dev.6)
+Aperçu de développement · 2.0.0-dev.7 · [Grammaire des premiers programmes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.7.ebnf?v=2.0.0-dev.7)
+
+SiAlors est un langage de programmation typé en français. Il permet d’écrire des programmes, des fonctions et des modules, de travailler sur des fichiers, de traiter des collections, de programmer des clients et des services réseau, de stocker des données et de lancer des tâches en parallèle. Il propose aussi des modèles d’IA locale, des règles, des tests et des workflows. Choisissez les fonctions utiles à votre projet.
 
 ## Commencer
+
+Lancez `siac creer mon-projet`, `siac tester mon-projet` puis `siac executer mon-projet` pour créer un premier fichier avec une fonction et un test. Le résultat est « Bonjour SiAlors ». Les mêmes commandes existent avec `sialors`. Depuis la dev.7, le modèle initial s’appelle `demarrage`. Pour retrouver l’ancien projet avec un CSV, demandez explicitement `sialors creer mon-projet devis`.
+
+Un autre modèle peut suivre le nom du dossier. Les modèles de programme sont `trajet`, `calendrier`, `parallele` et `devis`. Les modèles réseau et services sont `echo`, `client`, `messagerie`, `envois`, `achats`, `boutique`, `retours` et `echeances`. Vérifiez les permissions avant tout lancement. Seul un répertoire neuf peut être créé.
+
+Le plus petit exemple ci-dessous tient dans un fichier indépendant.
 
 ```sialors
 programme accueil
@@ -10,7 +18,7 @@ programme accueil
 fin
 ```
 
-Enregistrez en UTF-8 sous `bonjour.sialors`. Exécutez `siac permissions bonjour.sialors` pour vérifier les droits, puis `siac executer bonjour.sialors`. La sortie est `Bonjour`. [Guide de démarrage](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt?v=2.0.0-dev.6) · [Plateformes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/installation.md?v=2.0.0-dev.6).
+Enregistrez en UTF-8 sous `bonjour.sialors`. Exécutez `siac permissions bonjour.sialors` pour vérifier les droits, puis `siac executer bonjour.sialors`. La sortie est `Bonjour`. [Guide de démarrage](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/formation.txt?v=2.0.0-dev.7) · [Plateformes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/installation.md?v=2.0.0-dev.7).
 
 Un programme exécute une suite de consignes. Une fonction fournit une valeur. Une règle choisit une décision pour chaque dossier. Une action de service reçoit une requête. Le moteur ne mélange pas les déclarations de règles et de programmes dans une même unité. Un test de programme utilise `vérifier`. Un exemple de règle exprime la décision attendue avec `avec` et `alors`. L’index initial d’une liste en programme vaut 0. Une position de règle commence à 1.
 

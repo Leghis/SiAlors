@@ -1,0 +1,9 @@
+utiliser temps
+programme fevrier
+  soit annee = "2028"
+  soit debut = annee + "-02-01"
+  soit mars = annee + "-03-01"
+  afficher temps.jour(debut)
+  afficher temps.joursEntre(valeur(temps.lireDate(debut)), valeur(temps.lireDate(mars)))
+  afficher annee
+fin

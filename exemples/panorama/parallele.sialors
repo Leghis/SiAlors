@@ -1,0 +1,11 @@
+utiliser taches
+fonction surface(cote : entier) : entier = cote * cote
+
+programme decoupe
+  soit cotes = [3, 7, 5, 9]
+  soit pieces = taches.appliquer(cotes, surface, 2)
+  pour chaque aire dans pieces
+    afficher aire
+  fin
+  afficher somme(pieces)
+fin

@@ -1,0 +1,24 @@
+[
+  {
+    "architecture": "arm64",
+    "noyau": "ebf299aa6829b15166008db24b076ac0a8b3e778c72ed66be488742aaf05d741",
+    "octets": 225280,
+    "restaurationNS": 128674000,
+    "dossiers": 28,
+    "avis": 28,
+    "evenements": 28,
+    "recus": 60,
+    "ecritures": 56
+  },
+  {
+    "architecture": "amd64",
+    "noyau": "8ce908a8cb28d55adcacacf8a16609fa400e07a8826f0084ae5b13b8cb91b9ab",
+    "octets": 225280,
+    "restaurationNS": 192315169,
+    "dossiers": 28,
+    "avis": 28,
+    "evenements": 28,
+    "recus": 60,
+    "ecritures": 56
+  }
+]

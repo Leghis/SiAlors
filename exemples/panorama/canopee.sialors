@@ -1,0 +1,28 @@
+structure Branche
+  champ x : entier
+  champ y : entier
+  champ dx : entier
+  champ dy : entier
+fin
+
+programme canopee
+  soit profondeur = 8
+  variable etage = [Branche(0, 0, 0, -200)]
+  pour chaque niveau dans intervalle(0, profondeur)
+    variable enfants = liste(Branche)
+    pour chaque b dans etage
+      soit x = b.x + b.dx
+      soit y = b.y + b.dy
+      afficher b.x
+      afficher b.y
+      afficher x
+      afficher y
+      pour chaque sens dans [-1, 1]
+        soit dx = quotient(7*b.dx + sens*4*b.dy, 10)
+        soit dy = quotient(7*b.dy - sens*4*b.dx, 10)
+        ajouter Branche(x, y, dx, dy) à enfants
+      fin
+    fin
+    etage devient enfants
+  fin
+fin

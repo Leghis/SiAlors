@@ -13,7 +13,6 @@ import (
 	"path/filepath"
 	"sialors/compilateur"
 	"sialors/programme"
-	modeles "sialors/projets/services"
 	"sialors/services"
 	"slices"
 	"strconv"
@@ -22,26 +21,34 @@ import (
 	"time"
 )
 
-const aideProgrammes = `SiAlors 1.0 · Développer un programme en français
+const aideProgrammes = `SiAlors · Développer un programme en français
 
-  sialors creer boutique
-  sialors verifier boutique
-  sialors tester boutique
-  sialors executer boutique --lire commandes.csv
-  sialors deboguer boutique --ligne 6 --lire commandes.csv
-  sialors profiler boutique --lire commandes.csv
-  sialors construire boutique ./devis
-  sialors formater boutique
-  sialors verrouiller boutique
-  sialors publier tarif.sialors 1.0.0 tarif.paquet
-  sialors ajouter boutique tarif.paquet
+  sialors creer mon-projet
+  sialors verifier mon-projet
+  sialors tester mon-projet
+  sialors executer mon-projet
+  sialors deboguer mon-projet --ligne 6
+  sialors profiler mon-projet
+  sialors construire mon-projet ./bonjour
+  sialors formater mon-projet
+  sialors verrouiller mon-projet
+  sialors publier mesures.sialors 1.0.0 mesures.paquet
+  sialors ajouter mon-projet mesures.paquet
   sialors editeur
-  sialors creer ma-boutique boutique
-  sialors lancer ma-boutique --ecouter http://127.0.0.1:9080 --base boutique.db
-  sialors messages ma-boutique expeditions --base boutique.db
-  sialors sauvegarder ma-boutique copie.db --base boutique.db
+  sialors creer calcul parallele
+  sialors creer graphe trajet
+  sialors creer station messagerie
+  sialors lancer station --ecouter tcp://127.0.0.1:9081 --base messages.db
+  sialors messages station messages --base messages.db
+  sialors sauvegarder station copie.db --base messages.db
+  sialors migration projet plan|essayer|etat --base nom.db
+  sialors migration projet appliquer|rapprocher|retour lot --base nom.db
+  sialors migration projet relire lot [apres] --base nom.db
   sialors cle
-Modèles disponibles : boutique, achats, client, messagerie, echo, parallele.
+Sans modèle, creer fournit une fonction et un test sans droit système.
+Programmes · demarrage, trajet, calendrier, parallele, devis.
+Réseau et services · echo, client, messagerie, envois, achats, boutique,
+retours, echeances. Le modèle devis inclut un exemple de CSV.
 Accordez chaque connexion avec --connecter URL et liez la clé de messagerie
 à une seule destination avec --cle-reseau URL. Les secrets restent dans
 SIALORS_COMPTES, SIALORS_CLE_RESEAU ou SIALORS_JETON_CLIENT à l’exécution.
@@ -49,14 +56,14 @@ SIALORS_COMPTES, SIALORS_CLE_RESEAU ou SIALORS_JETON_CLIENT à l’exécution.
 Indiquez un dossier avec principal.sialors ou un fichier .sialors.
 La commande formater affiche le résultat sans écraser l’original.
 Le débogueur affiche l’état avant chaque passage sur la ligne indiquée.
-Utilisez --ligne tarif.sialors:8 pour un module, --pas pour tout suivre.
+Utilisez --ligne mesures.sialors:8 pour un module, --pas pour tout suivre.
 Avec --pause, Entrée avance, c continue et q arrête le programme.
 Les options --lire NOM, --ecrire NOM, --dossier NOM, --env NOM, --horloge,
 --hasard et --arguments accordent un accès déclaré. --budget N abaisse la
 limite. Après --, les mots sont les arguments du programme.
 Un exécutable autonome lit dans son dossier de lancement.
 La bibliothèque locale contient series, calculs, textes, fichiers, temps,
-json, maths et compression. Les calculs n’accordent aucun droit.
+json, maths, compression, taches, réseau et ia. Les calculs n’accordent aucun droit.
 Exemple
   programme bonjour
     pour chaque nom dans ["Ada", "Léon"]
@@ -67,7 +74,7 @@ Exemple
 
 func commandeProgramme(args []string) bool {
 	switch args[0] {
-	case "cle", "lancer", "messages", "sauvegarder", "reprendre", "confirmer", "creer", "créer", "executer", "exécuter", "deboguer", "déboguer", "profiler", "formater", "verrouiller", "construire", "publier", "ajouter", "editeur", "éditeur", "documentation", "doc":
+	case "cle", "lancer", "migration", "messages", "sauvegarder", "reprendre", "confirmer", "creer", "créer", "executer", "exécuter", "deboguer", "déboguer", "profiler", "formater", "verrouiller", "construire", "publier", "ajouter", "editeur", "éditeur", "documentation", "doc":
 		return true
 	case "permissions", "tester", "verifier", "vérifier":
 		if len(args) != 2 {
@@ -132,57 +139,18 @@ func piloter(args []string, out, errout io.Writer, structure bool) int {
 			return fail("dossier ou fichier attendu · sialors doc")
 		}
 		if op == "creer" || op == "créer" {
-			if len(args) == 3 {
-				if !programme.NomLocal(args[2]) {
-					return fail("nom de modèle invalide")
+			texte, err := creerProjet(args, func(path string) (programme.Projet, *programme.Programme, error) {
+				q, err := projetLocal(path)
+				if err != nil {
+					return q, nil, err
 				}
-				b, e := modeles.Sources.ReadFile(args[2] + "/principal.sialors")
-				if e != nil {
-					return fail("modèle inconnu")
-				}
-				if e = os.Mkdir(args[1], 0700); e != nil {
-					return fail(e)
-				}
-				path := fichierPrincipal(args[1])
-				if e = nouveau(path, b); e != nil {
-					return fail(e)
-				}
-				fichiers, e := modeles.Sources.ReadDir(args[2])
-				if e != nil {
-					return fail(e)
-				}
-				for _, f := range fichiers {
-					if f.Name() == "principal.sialors" || f.IsDir() || !strings.HasSuffix(f.Name(), ".sialors") {
-						continue
-					}
-					data, err := modeles.Sources.ReadFile(args[2] + "/" + f.Name())
-					if err != nil {
-						return fail(err)
-					}
-					if err = nouveau(filepath.Join(args[1], f.Name()), data); err != nil {
-						return fail(err)
-					}
-				}
-				q, e := projetLocal(path)
-				if e != nil {
-					return fail(e)
-				}
-				p, e := q.Compiler()
-				if e != nil {
-					return fail(e)
-				}
-				if _, e = verrou(path, q, p, true); e != nil {
-					return fail(e)
-				}
-				return msg("Projet créé. Droits demandés : " + listeDroits(p))
+				p, err := q.Compiler()
+				return q, p, err
+			})
+			if err != nil {
+				return fail(err)
 			}
-			if len(args) != 2 {
-				return fail("creer dossier [modèle]")
-			}
-			if e = creerProjet(args[1]); e != nil {
-				return fail(e)
-			}
-			return msg("Projet créé. Essai : sialors executer " + args[1] + " --lire commandes.csv")
+			return msg(texte)
 		}
 		path = fichierPrincipal(args[1])
 

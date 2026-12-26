@@ -23,7 +23,11 @@ try {
     ? qRoutes
     : [
         "/",
+        "/?programme=relief#comprendre",
+        "/?programme=robot#comprendre",
         "/formation",
+        "/formation#etape-41",
+        "/formation#projets",
         "/formation#lecon-1",
         "/formation#integration",
         "/comparer?langage=typescript",
@@ -38,6 +42,9 @@ try {
         "/formation?projet=types&etape=6",
         "/comparer?mesure=colis-absentes#mesures",
         "/formation?projet=retours",
+        "/formation?projet=echeances",
+        "/comparer?mesures=performances#donnees",
+        "/formation?aide=guide#dates-guide",
         "/formation?projet=vigilance",
         "/formation?projet=vigilance&activite=reclamation",
         "/comparer?mesures=performances#vigilance",
@@ -49,6 +56,7 @@ try {
         "/formation?projet=priorite",
       ]) {
     await ouvrir(p, url + route);
+    if(route.includes("?projet=echeances"))await p.waitForSelector("#ech-choix button")
     if(route.includes("?projet=vigilance")) {
       await p.waitForSelector("#vg-export:enabled");
       if(route.includes("activite=reclamation")) {

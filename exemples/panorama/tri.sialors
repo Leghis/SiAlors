@@ -1,0 +1,15 @@
+utiliser json
+programme tri
+  variable listeA = [9, 2, 11, 4, 7, 1, 5, 10, 3, 8, 6]
+  afficher json.encoder(listeA)
+  pour chaque i dans intervalle(1, taille(listeA))
+    soit valeurA = listeA[i]
+    variable j = i
+    tant que j > 0 et listeA[j-1] > valeurA
+      listeA[j] devient listeA[j-1]
+      j devient j - 1
+    fin
+    listeA[j] devient valeurA
+    afficher json.encoder(listeA)
+  fin
+fin

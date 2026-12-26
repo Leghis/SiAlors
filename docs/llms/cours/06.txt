@@ -1,0 +1,307 @@
+# SiAlors 2.0.0-dev.7 · 06 · Types et précision
+
+## Programme 24 · Distinguer deux unités
+
+Avec type, deux quantités peuvent partager la même représentation sans être interchangeables. La fonction attend des mètres. Pour calculer, elle lit le champ valeur.
+
+Corrigez le type de la distance pour calculer 350 cm sans modifier la fonction.
+
+Point de départ à modifier
+
+```text
+type Metres = entier
+type Secondes = entier
+
+fonction centimetres(d : Metres) : entier
+  retourner d.valeur * 100
+fin
+
+programme piste
+  afficher centimetres(Secondes(3)) + 50
+fin
+```
+
+Indice · Relisez la signature ligne 4. Le nom du type précède les parenthèses.
+
+Une solution
+
+```sialors
+type Metres = entier
+type Secondes = entier
+
+fonction centimetres(d : Metres) : entier
+  retourner d.valeur * 100
+fin
+
+programme piste
+  afficher centimetres(Metres(3)) + 50
+fin
+```
+
+Résultat attendu
+
+```text
+350
+```
+
+La ligne 9 donne trois mètres à la fonction, puis ajoute cinquante centimètres. La confusion avec une durée est détectée avant l’exécution.
+
+Autre essai · Dans la solution, remplacez "Metres(3)" par "Metres(7)".
+
+```text
+750
+```
+
+/formation#etape-24
+
+## Programme 25 · Lire une valeur facultative
+
+Une option distingue une valeur présente d’une valeur absente. Un zéro peut être une vraie mesure. ou_sinon ne choisit le remplacement que si la valeur est absente.
+
+Indiquez qu’une sonde a vraiment mesuré zéro, sans toucher à la valeur de remplacement.
+
+Point de départ à modifier
+
+```text
+programme sonde
+  soit mesure = option(entier)
+  afficher ou_sinon(mesure, -1)
+fin
+```
+
+Indice · Utilisez présent autour du nombre.
+
+Une solution
+
+```sialors
+programme sonde
+  soit mesure = présent(0)
+  afficher ou_sinon(mesure, -1)
+fin
+```
+
+Résultat attendu
+
+```text
+0
+```
+
+La ligne 2 contient une mesure valide. La ligne 3 lit donc 0. En l’absence de mesure elle aurait affiché −1.
+
+Autre essai · Dans la solution, remplacez "présent(0)" par "option(entier)".
+
+```text
+-1
+```
+
+/formation#etape-25
+
+## Programme 26 · Traiter toutes les variantes
+
+Une variante donne un nom à chaque forme possible. Ici un signal peut contenir une mesure ou être coupé. selon oblige à traiter les deux cas.
+
+Dans le cas Mesure, renvoyez la valeur portée par le signal.
+
+Point de départ à modifier
+
+```text
+variante Signal = Mesure(entier) ou Coupe
+
+fonction lire(s : Signal) : entier
+  selon s
+    cas Mesure(n) alors
+      retourner 0
+    cas Coupe() alors
+      retourner -1
+  fin
+fin
+
+programme radio
+  afficher lire(Mesure(8))
+fin
+```
+
+Indice · Le nom entre parenthèses à la ligne 5 n’existe que dans cette branche.
+
+Une solution
+
+```sialors
+variante Signal = Mesure(entier) ou Coupe
+
+fonction lire(s : Signal) : entier
+  selon s
+    cas Mesure(n) alors
+      retourner n
+    cas Coupe() alors
+      retourner -1
+  fin
+fin
+
+programme radio
+  afficher lire(Mesure(8))
+fin
+```
+
+Résultat attendu
+
+```text
+8
+```
+
+La ligne 6 renvoie 8. Avec Coupe, le même calcul rejoint la ligne 8. Supprimez un cas pour voir le diagnostic du compilateur.
+
+Autre essai · Dans la solution, remplacez "lire(Mesure(8))" par "lire(Coupe())".
+
+```text
+-1
+```
+
+/formation#etape-26
+
+## Programme 27 · Additionner des décimaux
+
+Le type décimal conserve jusqu’à six chiffres après le point. Il convient quand une différence d’un millionième doit rester observable. Un dépassement de précision est signalé.
+
+Ajoutez un millionième à 0,999999 et affichez si la somme vaut exactement 1.
+
+Point de départ à modifier
+
+```text
+programme laboratoire
+  soit mesure = 0.999999
+  soit correction = 0.000002
+  afficher mesure + correction = 1.00
+fin
+```
+
+Indice · Six chiffres suivent le point. Seul le dernier vaut 1.
+
+Une solution
+
+```sialors
+programme laboratoire
+  soit mesure = 0.999999
+  soit correction = 0.000001
+  afficher mesure + correction = 1.00
+fin
+```
+
+Résultat attendu
+
+```text
+vrai
+```
+
+La ligne 4 compare les valeurs sans arrondir le résultat. L’opérateur = vérifie l’égalité.
+
+Autre essai · Dans la solution, remplacez "0.999999" par "0.999998".
+
+```text
+faux
+```
+
+/formation#etape-27
+
+## Programme 28 · Traverser un 29 février
+
+Un jour civil n’a ni heure ni fuseau. lireDate vérifie le calendrier et renvoie une option. Si la date existe, ajouterJours permet de se déplacer dans ce calendrier.
+
+À partir du 28 février 2028, affichez le premier jour de mars.
+
+Point de départ à modifier
+
+```text
+utiliser temps
+programme calendrier
+  soit debut = temps.lireDate("2028-02-28")
+  si valide(debut) alors
+    afficher temps.ajouterJours(valeur(debut), 1)
+  sinon
+    afficher "Date inconnue"
+  fin
+fin
+```
+
+Indice · 2028 est bissextile. Comptez aussi le 29 février.
+
+Une solution
+
+```sialors
+utiliser temps
+programme calendrier
+  soit debut = temps.lireDate("2028-02-28")
+  si valide(debut) alors
+    afficher temps.ajouterJours(valeur(debut), 2)
+  sinon
+    afficher "Date inconnue"
+  fin
+fin
+```
+
+Résultat attendu
+
+```text
+2028-03-01
+```
+
+La ligne 4 empêche de lire une option vide. La ligne 5 ajoute deux jours en tenant compte du mois et de l’année.
+
+Autre essai · Dans la solution, remplacez "2028-02-28" par "2100-02-29".
+
+```text
+Date inconnue
+```
+
+/formation#etape-28
+
+## Programme 29 · Convertir une durée
+
+Une durée compte un nombre entier de secondes. Le module temps accepte s, min, h et j avec un nombre positif ou nul. Le calcul ne lit pas l’horloge.
+
+Convertissez un enregistrement de trois minutes en secondes.
+
+Point de départ à modifier
+
+```text
+utiliser temps
+programme audio
+  soit duree = temps.lireDuree("3 s")
+  si valide(duree) alors
+    afficher temps.secondes(valeur(duree))
+  sinon
+    afficher "Durée invalide"
+  fin
+fin
+```
+
+Indice · L’unité se trouve dans la chaîne passée à lireDuree.
+
+Une solution
+
+```sialors
+utiliser temps
+programme audio
+  soit duree = temps.lireDuree("3 min")
+  si valide(duree) alors
+    afficher temps.secondes(valeur(duree))
+  sinon
+    afficher "Durée invalide"
+  fin
+fin
+```
+
+Résultat attendu
+
+```text
+180
+```
+
+Une minute compte soixante secondes. La ligne 5 donne un entier exploitable dans un autre calcul.
+
+Autre essai · Dans la solution, remplacez "3 min" par "-1 s".
+
+```text
+Durée invalide
+```
+
+/formation#etape-29

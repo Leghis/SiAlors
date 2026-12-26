@@ -1,4 +1,4 @@
-"""Calculer les empreintes de la dev.6 et les vérifier sur une copie extraite.
+"""Calculer les empreintes de la dev.7 et les vérifier sur une copie extraite.
 
 Par défaut, lecture seule. Les conclusions d’essais externes restent distinctes
 des empreintes vérifiables sans relancer ces essais sur la machine de mesure.
@@ -14,9 +14,9 @@ RACINE = Path(__file__).resolve().parents[1]
 DONNEES = RACINE / "docs/mesures"
 SORTIE = DONNEES / "distribution-v2.json"
 SITE = RACINE / "site/dist"
-VERSION = "2.0.0-dev.6"
+VERSION = "2.0.0-dev.7"
 OUTILS = ("sialors", "siac", "siac1", "machine2")
-CONFIRMATIONS = ("destinations", "editeurs", "avis", "continu", "rafales", "latences", "classement", "vigilance-temps")
+CONFIRMATIONS = ("destinations", "editeurs", "avis", "continu", "rafales", "latences", "classement", "vigilance-temps", "donnees", "requetes", "restauration", "reprise-linux")
 
 
 def somme(f):
@@ -57,19 +57,23 @@ def inventaire():
         candidat = RACINE / racine
         return somme(candidat if candidat.is_file() else RACINE / "bin" / build)
     releves = {p.name: somme(p) for p in sorted(DONNEES.glob("*-v2.json")) if p != SORTIE}
-    confirmation = {f"{nom}-v2.json": somme(DONNEES / "dev.6-confirmation" / f"{nom}-v2.json")
+    confirmation = {f"{nom}-v2.json": somme(DONNEES / "dev.7-confirmation" / f"{nom}-v2.json")
                     for nom in CONFIRMATIONS}
-    if len(releves) != 22:
-        raise ValueError("22 relevés sont attendus")
+    if len(releves) != 26:
+        raise ValueError("26 relevés sont attendus")
     return dict(version=VERSION, amorceSIA2=somme(RACINE / "compilateur/independant.sia"),
                 sourceCompilateur=somme(RACINE / "compilateur/independant.sialors"),
                 wasm=sha256(wasm).hexdigest(), inventaireOutilsDuSite=outils,
-                validations=dict(atelierHorsLigne=atelier("Atelier.html","types.html"),
+                validations=dict(editeurLocal=atelier("Editeur.html","editeur.html"),
+                    atelierHorsLigne=atelier("Atelier.html","types.html"),
                     atelierRetours=atelier("Retours.html","atelier.html"),
                     atelierAvis=atelier("Avis.html","avis.html"),
-                    atelierVigilance=atelier("Vigilance.html","vigilance.html"), mesures=releves,
+                    atelierVigilance=atelier("Vigilance.html","vigilance.html"),
+                    atelierEcheances=atelier("Echeances.html","echeances.html"), mesures=releves,
                     confirmationProjets=confirmation,
-                    contrats={k:somme(DONNEES/k) for k in ("envois-openapi.json","offres.json","retours-openapi.json","achats-openapi.json")},
+                    controleStockage={f"{n}-v2.json": somme(DONNEES / "dev.7-controle" / f"{n}-v2.json")
+                                      for n in ("continu", "rafales", "reprises")},
+                    contrats={k:somme(DONNEES/k) for k in ("echeances-openapi.json","envois-openapi.json","offres.json","retours-openapi.json","achats-openapi.json")},
                     fichiersSite=len(distribution)-2, site=distribution))
 
 
@@ -96,6 +100,9 @@ def verifier(d):
         for nom in CONFIRMATIONS:
             if preuves["site"][nom+"-confirmation-v2.json"] != preuves["confirmationProjets"][nom+"-v2.json"]:
                 raise ValueError("Deuxième campagne différente · " + nom)
+        for nom in ("continu", "rafales", "reprises"):
+            if preuves["site"][nom+"-controle-v2.json"] != preuves["controleStockage"][nom+"-v2.json"]:
+                raise ValueError("Contrôle du stockage différent · " + nom)
     if [f["nom"] for f in d["executables"]] != list(OUTILS):
         raise ValueError("Liste d’exécutables différente")
     for f in d["executables"]:
@@ -104,8 +111,8 @@ def verifier(d):
             raise ValueError("Exécutable différent · " + f["nom"])
     if d["validations"]["C0_C1_C2"] != d["executables"][1]["sha256"]:
         raise ValueError("La reconstruction ne porte pas sur ce binaire")
-    print(VERSION, "· quatre exécutables, amorce, compilateur, WebAssembly, outils, 22 relevés, huit confirmations, trois contrats et un exemple JSON,",
-          d["validations"]["fichiersSite"], "fichiers du site, en-têtes, redirections et quatre ateliers conformes.")
+    print(VERSION, "· quatre exécutables, amorce, compilateur, WebAssembly, outils, 26 relevés, douze confirmations, trois contrôles de stockage, quatre contrats et un exemple JSON,",
+          d["validations"]["fichiersSite"], "fichiers du site, en-têtes, redirections, éditeur et cinq ateliers conformes.")
 
 
 if __name__ == "__main__":

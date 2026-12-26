@@ -29,9 +29,10 @@ const textes = new Map();
 const parcours = new Map([
   ["/", "README.md"],
   ["/comparer", "banc/README.md"],
-  ["/formation", "llms-full.txt"],
+  ["/formation", "docs/llms/formation.txt"],
   ["/formation?aide=installer", "docs/installation.md"],
-  ["/formation?projet=programmes", "projets/programmes/offres/README.md"],
+  ["/formation?projet=programmes", "projets/programmes/README.md"],
+  ["/formation?projet=echeances", "projets/services/echeances/README.md"],
   ["/formation?projet=vigilance", "projets/intelligence/reclamation/README.md"],
   ["/formation?projet=avis", "exemples/avis/README.md"],
 ]);
@@ -49,6 +50,9 @@ function declarer(route, nom, original = true) {
 
 // Conserver les programmes, CSV et contrats à leur emplacement d’origine.
 for (const [route, nom] of Object.entries({
+  "/exemples/garantie.sialors": "projets/services/echeances/garantie.sialors",
+  "/exemples/echeances-avant.sialors": "projets/services/echeances/avant/principal.sialors",
+  "/exemples/echeances.sialors": "projets/services/echeances/principal.sialors",
   "/exemples/reclamation-local.sialors":
     "projets/intelligence/reclamation/local.sialors",
   "/exemples/reclamation-second.sialors":
@@ -66,7 +70,7 @@ for (const [route, nom] of Object.entries({
   "/boutique-modele.sialors": "projets/tri/boutique.sialors",
 }))
   declarer(route, nom);
-for (const service of ["retours", "achats", "envois"])
+for (const service of ["retours", "achats", "envois", "echeances"])
   declarer(
     "/exemples/" + service + "-openapi.json",
     "docs/mesures/" + service + "-openapi.json",
@@ -78,6 +82,10 @@ for (const chemin of Object.keys(info.ressources))
     declarer(chemin, chemin.replace("/llms/", "banc/"));
 
 const programmes = {
+  calendrier: "projets/programmes/calendrier/principal.sialors",
+  echeancier: "projets/controles/echeancier.sialors",
+  periode: "projets/controles/periode.sialors",
+  rapprochement: "projets/controles/rapprochement.sialors",
   affranchissement: "projets/programmes/affranchissement/principal.sialors",
   expedition: "projets/programmes/expedition/principal.sialors",
   envois: "projets/services/envois/principal.sialors",
@@ -181,15 +189,26 @@ ${exercice}
 for (const nom of ["langage.txt", "llms.txt", "llms-full.txt", "llms.json"])
   declarer("/" + nom, nom, false);
 declarer("/llms/langage.txt", "langage.txt", false);
+declarer("/formation.txt", "docs/llms/formation.txt", false);
+declarer("/llms/panorama.txt", "docs/llms/panorama.txt", false);
+const galerie = info.galerie.map(g=>{
+  const route=new URL(g.url).pathname;
+  assert.match(route,/^\/llms\/panorama\/[a-z]+\.sialors$/);
+  const fichier="exemples/panorama/"+g.nom+".sialors";
+  assert.equal(route,"/llms/panorama/"+g.nom+".sialors");
+  declarer(route,fichier);
+  return {...g,url:lienBrut(fichier)};
+});
 for (const route of [
   "/llms/chapitres.txt",
   "/llms/modeles.txt",
   "/llms/qualification.txt",
   ...info.chapitres.map((c) => new URL(c.url).pathname),
+  ...info.formation.map((c) => new URL(c.url).pathname),
 ]) {
   assert.match(
     route,
-    /^\/llms\/(?:chapitres|modeles|qualification|chapitres\/[0-9]+)\.txt$/,
+    /^\/llms\/(?:chapitres|modeles|qualification|(?:chapitres|cours)\/[0-9]+)\.txt$/,
   );
   declarer(route, "docs" + route, false);
 }
@@ -231,6 +250,13 @@ const chapitres = info.chapitres.map((c) => {
   return { ...c, url: adresse(route) };
 });
 assert.equal(relecture, reference, "Référence incomplète");
+const formation = info.formation.map(c=>{
+  const route = new URL(c.url).pathname;
+  produire(textes.get(route), site(route));
+  return {...c,url:adresse(route)};
+});
+produire(textes.get("/formation.txt"), liens(site("/formation.txt")));
+produire(textes.get("/llms/panorama.txt"), liens(site("/llms/panorama.txt")));
 for (const chemin of [
   "/llms/chapitres.txt",
   "/llms/modeles.txt",
@@ -297,6 +323,8 @@ produire(
       guide: adresse(info.guide),
       exemples,
       chapitres,
+      formation,
+      galerie,
       ressources,
       parcours: pages,
     },

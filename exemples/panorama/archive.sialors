@@ -1,0 +1,13 @@
+utiliser compression
+utiliser textes
+programme archive
+  soit copies = 32
+  variable page = ""
+  pour chaque i dans intervalle(0, copies)
+    page devient page + "La couleur du jour est le bleu. "
+  fin
+  soit bloc = compression.compresser(page)
+  vérifier compression.decompresser(bloc) = page
+  afficher taille(textes.encoder(page))
+  afficher taille(bloc)
+fin

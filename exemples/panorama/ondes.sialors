@@ -1,0 +1,13 @@
+programme ondes
+  soit ecart = 7
+  pour chaque y dans intervalle(0, 39)
+    pour chaque x dans intervalle(0, 55)
+      soit h = (y - 19) * (y - 19)
+      soit a = x - 27 - ecart
+      soit b = x - 27 + ecart
+      soit u = (a * a + h) % 130
+      soit v = (b * b + h) % 130
+      afficher (u - 65) * (v - 65)
+    fin
+  fin
+fin

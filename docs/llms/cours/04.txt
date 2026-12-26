@@ -1,0 +1,202 @@
+# SiAlors 2.0.0-dev.7 · 04 · Organiser les données
+
+## Programme 15 · Consulter une station météo
+
+Un dictionnaire associe une clé à une valeur. Ici, la clé est le nom de la station. La fonction « chercher » renvoie une option, qui contient la température si la station existe et reste vide sinon.
+
+Demandez la température mesurée par la station « lac ». Si le nom est absent du dictionnaire, « ou_sinon » fournit la valeur 0.
+
+Point de départ à modifier
+
+```text
+programme meteo
+  variable stations = dictionnaire(texte, entier)
+  stations["lac"] devient 7
+  afficher ou_sinon(chercher(stations, "colline"), 0)
+fin
+```
+
+Indice · La clé doit correspondre au nom placé entre les premiers crochets.
+
+Une solution
+
+```sialors
+programme meteo
+  variable stations = dictionnaire(texte, entier)
+  stations["lac"] devient 7
+  afficher ou_sinon(chercher(stations, "lac"), 0)
+fin
+```
+
+Résultat attendu
+
+```text
+7
+```
+
+Si la clé est absente, 0 est notre valeur de remplacement. Une absence et une température de zéro ont des sens différents.
+
+Autre essai · Dans la solution, remplacez "stations, \"lac\"" par "stations, \"colline\"".
+
+```text
+0
+```
+
+/formation#etape-15
+
+## Programme 16 · Décrire une fiche
+
+Une structure regroupe des informations appelées champs. Ici, la fiche « Mesure » contient un texte et un nombre. Le point permet de lire un champ précis.
+
+Affichez la température à la place du nom de la station.
+
+Point de départ à modifier
+
+```text
+structure Mesure
+  champ nom : texte
+  champ degres : entier
+fin
+
+programme station
+  soit releve = Mesure("Lac", 6)
+  afficher releve.nom
+fin
+```
+
+Indice · Remplacez le nom de champ qui vient après le point.
+
+Une solution
+
+```sialors
+structure Mesure
+  champ nom : texte
+  champ degres : entier
+fin
+
+programme station
+  soit releve = Mesure("Lac", 6)
+  afficher releve.degres
+fin
+```
+
+Résultat attendu
+
+```text
+6
+```
+
+La fiche conserve les deux valeurs. Après le point, « degres » sélectionne la température à afficher.
+
+Autre essai · Dans la solution, remplacez "\"Lac\", 6" par "\"Lac\", 8".
+
+```text
+8
+```
+
+/formation#etape-16
+
+## Programme 17 · Lire une réponse JSON
+
+Le format JSON permet à deux applications d’échanger des données. Le module « json » vérifie que les champs reçus correspondent à votre structure. Un résultat peut contenir une valeur ou expliquer un échec.
+
+La température arrive sous forme de texte. Corrigez le nombre entre guillemets dans le message. Les barres inverses servent à écrire des guillemets à l’intérieur du texte.
+
+Point de départ à modifier
+
+```text
+utiliser json
+structure Mesure
+  champ degres : entier
+fin
+
+programme station
+  soit message = "{\"degres\":\"6\"}"
+  soit lu = json.decoder(message, "Mesure")
+  si valide(lu) alors
+    afficher valeur(lu).degres
+  sinon
+    afficher raison(lu)
+  fin
+fin
+```
+
+Indice · Remplacez uniquement les cinq caractères autour du 6 par le chiffre 6.
+
+Une solution
+
+```sialors
+utiliser json
+structure Mesure
+  champ degres : entier
+fin
+
+programme station
+  soit message = "{\"degres\":6}"
+  soit lu = json.decoder(message, "Mesure")
+  si valide(lu) alors
+    afficher valeur(lu).degres
+  sinon
+    afficher raison(lu)
+  fin
+fin
+```
+
+Résultat attendu
+
+```text
+6
+```
+
+Un nombre JSON et un texte contenant un chiffre sont deux valeurs de types différents.
+
+Autre essai · Dans la solution, remplacez "degres\\\":6" par "degres\\\":8".
+
+```text
+8
+```
+
+/formation#etape-17
+
+## Programme 18 · La taille d’une image
+
+Page blanche. Chaque image rectangulaire est une grille de pixels. Calculez le nombre de pixels à partir de ses dimensions.
+
+Déclarez une structure « Image » avec deux champs entiers, « largeur » puis « hauteur ». Écrivez une fonction « total » qui reçoit cette fiche et multiplie les champs. Affichez le total de Image(3, 8).
+
+Partez d’une page blanche.
+
+Indice · Dans « fonction total(grille : Image) : entier », lisez « grille.largeur » et « grille.hauteur ».
+
+Une solution
+
+```sialors
+structure Image
+  champ largeur : entier
+  champ hauteur : entier
+fin
+
+fonction total(grille : Image) : entier
+  retourner grille.largeur * grille.hauteur
+fin
+
+programme ecran
+  afficher total(Image(3, 8))
+fin
+```
+
+Résultat attendu
+
+```text
+24
+```
+
+La fonction renvoie 24 pour une grille de 3 par 8 et 0 si la largeur est nulle.
+
+Autre essai · Dans la solution, remplacez "Image(3, 8)" par "Image(2, 5)".
+
+```text
+10
+```
+
+/formation#etape-18

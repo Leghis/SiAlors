@@ -1,0 +1,11 @@
+programme trajectoire
+  soit gravite = 10
+  soit vitesse = 22
+  pour chaque pas dans intervalle(0, 161)
+    soit hauteur = 20 * vitesse * pas - gravite * pas * pas
+    si hauteur >= 0 alors
+      afficher 300 * pas
+      afficher hauteur
+    fin
+  fin
+fin

@@ -1,6 +1,21 @@
 // Dans chaque série, l'ordre est celui des tests du programme.
 // La situation reste compréhensible sans notation informatique.
 export const situations = {
+  echeancier: [
+    "Le client se manifeste le 29 février, après 119 minutes dans la file.",
+    "La même demande attend exactement deux heures.",
+    "La demande arrive le 1er mars, sans attente.",
+  ],
+  periode: [
+    "Le premier jour de la période, le retour atteint exactement dix euros.",
+    "Le 31 mars, le montant dépasse la limite d’un millionième.",
+    "Le retour est dans la période mais appartient à un autre compte.",
+  ],
+  rapprochement: [
+    "Le reçu et l’événement sont présents. Les deux sommes sont identiques.",
+    "Une échéance enregistrée après la migration doit être relue.",
+    "Les deux sommes diffèrent d’un millionième.",
+  ],
   vigilance: [
     "La boutique vient de passer de 100 à 200 demandes en une journée.",
     "Deux jours de suite, 200 puis 202 retours ont été comptés.",

@@ -1,0 +1,11 @@
+programme relief
+  soit mer = 5
+  pour chaque y dans intervalle(0, 19)
+    pour chaque x dans intervalle(0, 19)
+      soit a = (x - 7) * (x - 7) + (y - 10) * (y - 10)
+      soit b = (x - 13) * (x - 13) + (y - 6) * (y - 6)
+      soit roche = (x * 3 + y * 7 + x * y) % 4
+      afficher quotient(240, 12 + a) + quotient(120, 8 + b) + roche - mer
+    fin
+  fin
+fin

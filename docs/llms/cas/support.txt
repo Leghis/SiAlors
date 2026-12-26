@@ -1,6 +1,6 @@
 # Prioriser les demandes sans réponse
 
-Service client · SiAlors 2.0.0-dev.6 · Dossiers fictifs
+Service client · SiAlors 2.0.0-dev.7 · Dossiers fictifs
 
 Un responsable souhaite raccourcir le délai de quatre à deux heures. Son équipe veut d’abord savoir combien de demandes supplémentaires elle devra traiter.
 
@@ -10,7 +10,7 @@ La règle distingue les réponses humaines des messages automatiques. On peut la
 
 Sur les six demandes fictives, seules les 43 et 44 changent de file. La 47 reste à vérifier car la nature de la réponse est inconnue.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/apres.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/tickets.csv?v=2.0.0-dev.6)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/apres.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/tickets.csv?v=2.0.0-dev.7)
 
 ## Comment lire la décision
 

@@ -1,4 +1,6 @@
 // Le même index peut servir un site publié plus ancien et le site du paquet.
+import { panorama, familles } from "./contenu/panorama.mjs";
+import { coursTexte } from "./cours-texte.mjs";
 import { references, annoncer } from "./acces-llms.mjs";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -17,6 +19,10 @@ function programme(nom) {
 }
 const exemples = {
   bonjour: programme("accueil"),
+  calendrier: lire("projets/programmes/calendrier/principal.sialors"),
+  echeancier: lire("projets/controles/echeancier.sialors"),
+  periode: lire("projets/controles/periode.sialors"),
+  rapprochement: lire("projets/controles/rapprochement.sialors"),
   garantie: lire("exemples/avis/regle.sialors"),
   inclusive: lire("exemples/avis/inclusive.sialors"),
   expedition: lire("projets/programmes/expedition/principal.sialors"),
@@ -75,12 +81,27 @@ export function documenter(dist, moteur, catalogue) {
   if (moteur === version) {
     for (const fichier of ["exemples/reclamation-local.sialors","exemples/reclamation-second.sialors","exemples/reclamation-equilibre.sialors",
       "exemples/controle.sialors","exemples09/approbation.sialors",
+      "exemples/echeances-avant.sialors","exemples/echeances.sialors","exemples/garantie.sialors","exemples/echeances-openapi.json",
       "exemples/retours-openapi.json","exemples/achats-openapi.json","exemples/envois-openapi.json"]){
       ecrire("/"+fichier,readFileSync(join(dist,fichier),"utf8"));
     }
   }
   ecrire("/llms-full.txt", guide);
   ecrire("/llms/grammaire.txt", grammaire);
+  mkdirSync(join(dist, "llms/panorama"),{recursive:true});
+  const galerie = panorama.map(c=>{
+    const route="/llms/panorama/"+c.nom+".sialors";
+    ecrire(route,c.source+"\n");
+    return {titre:c.titre,domaine:familles[c.groupe],nom:c.nom,commande:c.verifier?"verifier":"executer",url:base+route};
+  });
+  const lireGalerie = [
+    "# SiAlors "+version+" · Programmer par l’exemple", "",
+    "Les images de la galerie représentent les données calculées par les programmes. Le module de dessin du site les présente. Le terminal affiche les valeurs du calcul. Les fichiers sont indépendants. Les deux services demandent des permissions. Utiliser la commande verifier pour lire leurs déclarations sans ouvrir de port.","",
+    ...familles.flatMap((famille,i)=>["## "+famille,"",...galerie.flatMap((g,k)=>g.domaine===famille?
+       ["- ["+g.titre+"]("+g.url+") · siac "+g.commande+" "+g.nom+".sialors","  "+panorama[k].detail+" "+panorama[k].consigne]:[]),""]),
+  ].join("\n");
+  ecrire("/llms/panorama.txt",lireGalerie);
+  const formation = coursTexte({dist, base, version, ecrire});
   const chapitres = references({dist,base,source,lire,ecrire,moteur,version});
   for (const [i, entree] of index.entries()) {
     const chemin = "/llms/exemples/" + entree.fichier;
@@ -92,6 +113,8 @@ export function documenter(dist, moteur, catalogue) {
 > Langage en français pour les programmes, les règles métier, les services et l’IA locale. Documentation de développement ${version}. Moteur des ateliers de cette distribution ou de ce site · ${moteur}. Commencer par vérifier la version réellement installée avec « siac version » ou « sialors --version ».
 
 ## Accès direct sans HTML
+- [Galerie de 24 programmes indépendants en français](${base}/llms/panorama.txt)
+- [Formation en 11 chapitres · 42 programmes et 24 règles avec leurs tests](${base}/formation.txt)
 - [Référence par chapitres de 12 Kio au plus](${base}/llms/chapitres.txt)
 - [Guide autonome, commandes, limites et ${index.length} sources complètes](${base}/llms-full.txt)
 - [Sommaire JSON, versions, lignes et empreintes SHA-256](${base}/llms.json)
@@ -111,6 +134,7 @@ ${index.map((entree) => `- [${entree.fichier}](${entree.url})`).join("\n")}
 - 2.0 dev.4 · projets avec modules, fonctions génériques en argument, JSON typé et contrats de service imbriqués.
 - 2.0 dev.5 · conserver un reçu, vérifier le calcul et comparer deux règles avec la commande avis.
 - 2.0 dev.6 · prévoir une rupture avec ia.surveiller, confronter deux avis datés et suspendre un agent avant son outil.
+- 2.0 dev.7 · traiter les jours civils et les secondes, filtrer par date et montant, essayer une migration et rapprocher les écritures.
 - Dans un doute sur la cible, utiliser le socle commun. Une demande de permission ne vaut jamais un accord. Ne pas copier de jetons ou de données privées dans le code.
 
 ## Comparer deux règles sur les mêmes faits
@@ -127,15 +151,22 @@ ${moteur===version?`- [Contrôle des achats](${base}/exemples09/approbation.sial
 - [Premier avis enrichi](${base}/exemples/reclamation-local.sialors)
 - [Second avis prudent](${base}/exemples/reclamation-second.sialors)
 - [Variante élargie avec des erreurs connues](${base}/exemples/reclamation-equilibre.sialors)
-- [Atelier interactif](${base}/formation?projet=avis)`:"- La version des ateliers de cette copie précède la commande avis. Utiliser les exemples du guide dans la dev.6."}
+- [Atelier interactif](${base}/formation?projet=avis)`:"- La version des ateliers de cette copie précède la commande avis. Utiliser les exemples du guide dans la dev.7."}
 
+${moteur===version?`## Données et migrations
+- [Service initial à enregistrer comme principal.sialors](${base}/exemples/echeances-avant.sialors)
+- [Service cible à enregistrer comme principal.sialors](${base}/exemples/echeances.sialors)
+- [Règle commune à placer dans les deux dossiers](${base}/exemples/garantie.sialors)
+- [Contrat OpenAPI des échéances](${base}/exemples/echeances-openapi.json)
+- [Atelier de reprise](${base}/formation?projet=echeances)
+`:""}
 ## Cas pratiques du site · ${moteur}
 ${catalogue.split("## Exemples exécutables\n").at(-1).trim()}
 `);
   ecrire("/llms.json", JSON.stringify({
     schema: 1, langage: "SiAlors", version, moteurAteliers: moteur, statut: "développement",
     encodage: "UTF-8", premiereLigne: 1, guide: "/llms-full.txt",
-    sections, chapitres, exemples: index, ressources: { ...annexes },
+    sections, chapitres, formation, galerie, exemples: index, ressources: { ...annexes },
   }, null, 2) + "\n");
   annoncer(dist, base, annexes);
 }

@@ -1,0 +1,332 @@
+# SiAlors 2.0.0-dev.7 · 09 · Prendre une décision
+
+## Règle 1 · Écrire une condition
+
+La ligne « entrée » donne un nom à la durée du trajet. Avec « si », on pose une question. Quand la réponse est vraie, SiAlors demande une vérification. Sinon, il laisse passer le trajet.
+
+Signalez les trajets de plus d’une heure. Retirez le signe = pour que la règle laisse passer le train à 60 minutes et le signale à 61.
+
+Partie à modifier
+
+```text
+trajet >= 1 h
+```
+
+Indice · Le signe > signifie « plus que ». Le signe >= ajoute « ou autant ». À 60 minutes, le trajet dure exactement une heure.
+
+Corrigé
+
+```sialors
+règle leçon_1
+  entrée trajet : durée
+  si trajet > 1 h alors vérifier
+  sinon conserver
+fin
+
+exemple "Situation 1"
+  avec trajet = 60 min
+  alors conserver
+fin
+
+exemple "Situation 2"
+  avec trajet = 61 min
+  alors vérifier
+fin
+```
+
+À 60 minutes, la réponse est non. À 61 minutes, elle est oui. Vous venez d’écrire une condition.
+
+60 minutes représentent exactement une heure. La première situation conserve le résultat. La minute supplémentaire du second trajet fait passer à vérifier.
+
+/formation#lecon-1
+
+## Règle 2 · Combiner deux faits
+
+Un booléen vaut vrai ou faux. Le mot « et » exige que les deux conditions soient vraies. Le mot « non » inverse une réponse.
+
+Un ticket devient prioritaire après deux heures incluses, seulement si une personne n’a pas répondu. Utilisez et, puis non.
+
+Partie à modifier
+
+```text
+attente >= 2 h
+```
+
+Indice · La durée suffit dans les deux cas. C’est la présence d’une réponse humaine qui change. Ajoutez « et non réponse ».
+
+Corrigé
+
+```sialors
+règle leçon_2
+  entrée attente : durée
+  entrée réponse : booléen
+  si attente >= 2 h et non réponse alors vérifier
+  sinon conserver
+fin
+
+exemple "Situation 1"
+  avec attente = 2 h, réponse = vrai
+  alors conserver
+fin
+
+exemple "Situation 2"
+  avec attente = 2 h, réponse = faux
+  alors vérifier
+fin
+```
+
+Le ticket de deux heures reste à vérifier seulement si personne n’a répondu.
+
+L’attente vaut deux heures dans les deux essais. Le premier message a déjà reçu une réponse. Le second demande une vérification. Les deux conditions doivent être vraies ensemble.
+
+/formation#lecon-2
+
+## Règle 3 · Comparer des champs
+
+Un champ est une information nommée. Ici, chaque salle possède sa propre capacité. Le signe $ précise qu’on lit un autre champ. Ici, on peut aussi écrire capacité seul. Avec un choix, utilisez $ pour distinguer un champ d’une valeur du choix.
+
+Une salle est trop petite si l’effectif dépasse sa capacité. Remplacez la constante par la valeur du champ capacité, précédée de $. Ici, écrire capacité sans $ fonctionne aussi. Le signe précise que vous lisez un autre champ.
+
+Partie à modifier
+
+```text
+invités > 12
+```
+
+Indice · Remplacez le nombre fixe 12 par $capacité. Laissez le signe > entre les deux valeurs.
+
+Corrigé
+
+```sialors
+règle leçon_3
+  entrée invités : entier
+  entrée capacité : entier
+  si invités > $capacité alors vérifier
+  sinon conserver
+fin
+
+exemple "Situation 1"
+  avec invités = 13, capacité = 14
+  alors conserver
+fin
+
+exemple "Situation 2"
+  avec invités = 7, capacité = 6
+  alors vérifier
+fin
+```
+
+La règle fonctionne aussi bien avec 14 places qu’avec 6. Un seul fichier couvre les deux salles.
+
+Un groupe de 13 personnes tient dans une salle de 14. Sept personnes ne tiennent pas dans une salle de six. La capacité doit provenir de chaque ligne.
+
+/formation#lecon-3
+
+## Règle 4 · Calculer un montant
+
+Un décimal représente un nombre à virgule. En SiAlors, on utilise un point dans le code. Le signe + ajoute deux montants.
+
+Ajoutez 2,50 € de frais à chaque devis. Vérifiez si le total dépasse 55 €. Les décimaux s’écrivent avec un point.
+
+Partie à modifier
+
+```text
+prix > 55
+```
+
+Indice · Ajoutez les frais avant de comparer. Le résultat qui vaut exactement 55 € reste accepté.
+
+Corrigé
+
+```sialors
+règle leçon_4
+  entrée prix : décimal
+  si prix + 2.50 > 55 alors vérifier
+  sinon conserver
+fin
+
+exemple "Situation 1"
+  avec prix = 52.50
+  alors conserver
+fin
+
+exemple "Situation 2"
+  avec prix = 52.51
+  alors vérifier
+fin
+```
+
+52,50 € plus les frais donne 55 €. Ajouter un centime suffit à dépasser le plafond.
+
+52,50 plus 2,50 donne 55. Le premier total atteint la limite. Un centime supplémentaire la dépasse.
+
+/formation#lecon-4
+
+## Règle 5 · Additionner une liste
+
+Des crochets entourent plusieurs valeurs. taille compte les éléments. somme additionne les montants.
+
+Une liste rassemble le coût de plusieurs interventions. Utilisez somme(lignes) pour repérer les devis dont le total dépasse 50 €. La taille indique le nombre de lignes.
+
+Partie à modifier
+
+```text
+taille(lignes) > 50
+```
+
+Indice · Les deux listes contiennent deux montants. Cherchez la différence entre leur total et le seuil de 50 €. Utilisez somme(lignes).
+
+Corrigé
+
+```sialors
+règle leçon_5
+  entrée lignes : liste(décimal)
+  si somme(lignes) > 50 alors vérifier
+  sinon conserver
+fin
+
+exemple "Situation 1"
+  avec lignes = [20.00, 30.00]
+  alors conserver
+fin
+
+exemple "Situation 2"
+  avec lignes = [10.00, 41.00]
+  alors vérifier
+fin
+```
+
+Le premier devis atteint exactement 50 €. Le second dépasse le seuil d’un euro.
+
+Les deux listes donnent 50 et 51. La somme de la liste entière est comparée au seuil de 50.
+
+/formation#lecon-5
+
+## Règle 6 · Réutiliser une fonction
+
+Une fonction est un calcul auquel on donne un nom. Un module est un fichier qui regroupe des fonctions. Le point sépare le module de la fonction.
+
+Un module regroupe des fonctions réutilisables. Celui qui se nomme frais propose la fonction ajouter. Appelez frais.ajouter(prix) avant de comparer au plafond de 40 €.
+
+Partie à modifier
+
+```text
+prix > 40
+```
+
+Indice · Écrivez frais.ajouter(prix) à la place du prix brut pour réutiliser le calcul défini au-dessus de la règle.
+
+Corrigé
+
+```sialors
+module frais
+fonction ajouter(x : décimal) : décimal = x + 2.50
+fin
+utiliser frais
+règle leçon_6
+  entrée prix : décimal
+  si frais.ajouter(prix) > 40 alors vérifier
+  sinon conserver
+fin
+
+exemple "Situation 1"
+  avec prix = 37.50
+  alors conserver
+fin
+
+exemple "Situation 2"
+  avec prix = 38.00
+  alors vérifier
+fin
+```
+
+Les deux devis utilisent la même fonction. Changer ses frais en un seul endroit changera les deux calculs.
+
+Le module frais ajoute 2,50. Les totaux deviennent 40 et 40,50. Seul le second dépasse 40.
+
+/formation#lecon-6
+
+## Règle 7 · Lire une structure
+
+Une structure décrit plusieurs champs liés. Le point de article.stock signifie « le stock de cet article ». Le signe moins permet de calculer ce qui reste.
+
+Le type Article regroupe les quantités. Vérifiez la réserve si le stock après la commande tombe sous cinq. Les champs se lisent avec un point.
+
+Partie à modifier
+
+```text
+article.stock < 5
+```
+
+Indice · Soustrayez article.demande de article.stock, puis comparez la différence à cinq.
+
+Corrigé
+
+```sialors
+structure Article
+champ stock : entier
+champ demande : entier
+fin
+règle leçon_7
+  entrée article : Article
+  si article.stock - article.demande < 5 alors vérifier
+  sinon conserver
+fin
+
+exemple "Situation 1"
+  avec article.stock = 12, article.demande = 7
+  alors conserver
+fin
+
+exemple "Situation 2"
+  avec article.stock = 12, article.demande = 8
+  alors vérifier
+fin
+```
+
+La réserve vaut cinq dans le premier cas et quatre dans le second. Seul le second demande une vérification.
+
+Lire les deux champs d’une même fiche donne 12 − 7 = 5 puis 12 − 8 = 4. Le deuxième calcul passe sous 5.
+
+/formation#lecon-7
+
+## Règle 8 · Prévoir une erreur
+
+La forme essayer(calcul, repli) permet de choisir une valeur de secours. Le signe / divise. Une division par zéro est impossible. essayer demande un autre résultat si le calcul échoue. Une cadence normale ne peut pas être négative.
+
+Si la division exacte échoue, la mesure doit être vérifiée. Donnez à essayer le calcul et une valeur de repli négative, puis testez cette valeur.
+
+Partie à modifier
+
+```text
+pièces / heures < 0
+```
+
+Indice · Placez la division et la valeur de secours −1 dans essayer, séparées par une virgule. Comparez le résultat à zéro.
+
+Corrigé
+
+```sialors
+règle leçon_8
+  entrée pièces : entier
+  entrée heures : entier
+  si essayer(pièces / heures, -1) < 0 alors vérifier
+  sinon conserver
+fin
+
+exemple "Situation 1"
+  avec pièces = 44, heures = 4
+  alors conserver
+fin
+
+exemple "Situation 2"
+  avec pièces = 44, heures = 0
+  alors vérifier
+fin
+```
+
+Le calcul donne onze quand la durée est connue. Quand elle vaut zéro, la règle repère la valeur de secours.
+
+44 divisé par 4 donne 11. Quand le nombre d’heures vaut zéro, essayer fournit −1 pour signaler le calcul impossible.
+
+/formation#lecon-8

@@ -10,7 +10,7 @@ import (
 var priorite = map[string]int{"ou": 1, "et": 2, "=": 3, "!=": 3, "<": 3, ">": 3, ">=": 3, "<=": 3, "+": 4, "-": 4, "*": 5, "/": 5, "%": 5}
 
 func comparable(t string) bool {
-	return cle(t) || t == "décimal" || t == "flottant" || t == "booléen"
+	return cle(t) || Temporel(t) || t == "décimal" || t == "flottant" || t == "booléen"
 }
 func (a *analyse) expr(min int) int {
 	a.prof++

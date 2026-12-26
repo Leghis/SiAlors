@@ -1,0 +1,13 @@
+utiliser textes
+programme couleurs
+  soit phrase = "ambre jade ciel ambre ciel jade jade corail ambre jade"
+  variable compte = dictionnaire(texte, entier)
+  pour chaque mot dans textes.decouper(phrase, " ")
+    soit deja = ou_sinon(chercher(compte, mot), 0)
+    compte[mot] devient deja + 1
+  fin
+  pour chaque couleur dans clés(compte)
+    afficher couleur
+    afficher compte[couleur]
+  fin
+fin

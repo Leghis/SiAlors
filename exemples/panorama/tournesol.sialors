@@ -1,0 +1,6 @@
+programme tournesol
+  soit angle = 1375
+  pour chaque graine dans intervalle(0, 410)
+    afficher (graine * angle) % 3600
+  fin
+fin

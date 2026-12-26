@@ -31,7 +31,7 @@ cmp "$atelier/lot.csv" exemples/reparation/lot.csv
 ./bin/sialors --module "$atelier/atelier.sialors" tester "$atelier/devis.sialors"
 ./bin/sialors --module "$atelier/atelier.sialors" tester "$atelier/suivi.sialors"
 ./bin/sialors --module "$atelier/atelier.sialors" comparer "$atelier/devis.sialors" "$atelier/suivi.sialors" "$atelier/lot.csv"
-for id in reserve diffusion rendement echeance export qualite location entretien achats tri recours colisage relais; do
+for id in reserve diffusion rendement echeance export qualite location entretien achats tri recours colisage relais echeancier periode rapprochement; do
  cmp "projets/controles/$id.sialors" "exemples/$id/regle.sialors"
  cmp "projets/controles/$id.csv" "exemples/$id/lot.csv"
 done

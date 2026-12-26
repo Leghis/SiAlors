@@ -1,4 +1,6 @@
-import { bases, autreEssai } from "./bases.mjs";
+import { bases, autreEssai, chapitres, finsChapitres } from "./bases.mjs";
+import { autreVersion } from "./pratiquer.mjs";
+import { expliquerLignes } from "./lecture-cours.mjs";
 const $ = (id) => document.getElementById(id);
 const cle = "sialors.bases.1";
 const champ = $("essai-base"),
@@ -11,6 +13,24 @@ let faits = new Set(),
   delai,
   version = 0,
   aide = false;
+const lireCode = $("lecture-base"),
+  variation = $("variation-base");
+function selection(i) {
+  const lignes = champ.value.split("\n");
+  if (!i || i > lignes.length) return;
+  const debut = lignes.slice(0, i - 1).reduce((n, l) => n + l.length + 1, 0);
+  champ.focus();
+  champ.setSelectionRange(debut, debut + lignes[i - 1].length);
+  const ligne = document.querySelectorAll('[data-seance="etape"] .texte-sa')[
+    i - 1
+  ];
+  if (ligne)
+    champ.scrollTop = Math.max(0, ligne.offsetTop - champ.clientHeight / 2);
+}
+function relire() {
+  if (lireCode.open) expliquerLignes($("pas-base"), champ.value, selection);
+}
+lireCode.ontoggle = relire;
 try {
   const stock = JSON.parse(localStorage.getItem(cle));
   if (Array.isArray(stock))
@@ -52,10 +72,13 @@ export function arret() {
   travail?.terminate();
   travail = null;
   $("lancer-base").disabled = false;
+  $("autre-base").disabled = false;
 }
 function modifier() {
   arret();
   brouillons.set(num, champ.value);
+  variation.hidden = true;
+  relire();
   sortie(
     "À vous de lancer.",
     "Votre code a changé. Exécutez-le pour vérifier la nouvelle réponse.",
@@ -68,9 +91,26 @@ export function choisir(n) {
   champ.readOnly = false;
   const x = bases[n];
   $("chap-base").textContent =
-    "Les bases · Étape " + (n + 1) + " / " + bases.length;
+    chapitres[finsChapitres.findIndex((fin) => n < fin)] +
+    " · " +
+    (n + 1) +
+    " / " +
+    bases.length;
+  $("lancer-base").lastChild.textContent = x.verifier
+    ? " Vérifier les droits"
+    : " Exécuter";
+  $("parcours-intro").hidden = n !== 0;
+  lireCode.open = false;
+  $("pas-base").replaceChildren();
+  variation.hidden = true;
+  $("detail-variation").textContent = "";
+  $("lien-base").hidden = !x.lien;
+  $("lien-base").textContent = x.action ?? "";
+  if (x.lien) $("lien-base").href = x.lien;
+  else $("lien-base").removeAttribute("href");
   $("nom-base").textContent =
-    (x.source.match(/programme (\S+)/)?.[1] || "essai") + ".sialors";
+    (x.source.match(/(?:programme|service) (\S+)/)?.[1] || "essai") +
+    ".sialors";
   $("but-base").textContent = x.titre;
   $("notion-base").textContent = x.notion;
   $("defi-base").textContent = x.consigne;
@@ -90,7 +130,9 @@ export function choisir(n) {
     x.controle ? "Page blanche." : "À vous de lancer.",
     x.controle
       ? "Écrivez le programme en entier. Besoin d’aide ? Ouvrez l’indice."
-      : "Le code s’exécute ici, sans installation.",
+      : x.verifier
+        ? "Vérifiez les droits sans ouvrir de fichier, de port ou de base."
+        : "Le code s’exécute ici, sans installation.",
   );
   progression();
 }
@@ -100,22 +142,11 @@ function erreurLigne(texte) {
   const bouton = $("ligne-base");
   bouton.textContent = "Corriger la ligne " + numero;
   bouton.hidden = false;
-  bouton.onclick = () => {
-    const lignes = champ.value.split("\n");
-    const debut = lignes
-      .slice(0, numero - 1)
-      .reduce((s, l) => s + l.length + 1, 0);
-    champ.focus();
-    champ.setSelectionRange(debut, debut + lignes[numero - 1].length);
-    const ligne = document.querySelectorAll('[data-seance="etape"] .texte-sa')[
-      numero - 1
-    ];
-    if (ligne)
-      champ.scrollTop = Math.max(0, ligne.offsetTop - champ.clientHeight / 2);
-  };
+  bouton.onclick = () => selection(numero);
 }
 function lancer() {
   arret();
+  variation.hidden = true;
   const s = champ.value,
     x = bases[num],
     id = version;
@@ -129,7 +160,12 @@ function lancer() {
     return;
   }
   $("lancer-base").disabled = true;
-  sortie("En cours…", "Le programme s’exécute dans votre navigateur.");
+  sortie(
+    "En cours…",
+    x.verifier
+      ? "Le moteur vérifie les accès demandés."
+      : "Le programme s’exécute dans votre navigateur.",
+  );
   const echec = () => {
     if (id !== version) return;
     arret();
@@ -165,7 +201,18 @@ function lancer() {
         if (r.erreur) erreurLigne(r.erreur);
         return;
       }
-      const lu = r.sortie.trim();
+      const lu = x.verifier
+        ? (r.droits ?? []).join("\n")
+        : (r.sortie?.trim() ?? "");
+      if (x.verifier && (!r.valide || !lu)) {
+        arret();
+        sortie(
+          "Droits à vérifier",
+          "Conservez le programme et les accès indiqués dans la consigne.",
+          "erreur",
+        );
+        return;
+      }
       if (num === 0 && lu === "Bonjour" && !controle) {
         arret();
         sortie(
@@ -177,7 +224,7 @@ function lancer() {
       }
       if (
         lu !== (controle ? controle[1] : x.sortie) ||
-        (num === 11 && !r.tests)
+        (r.tests ?? 0) < (x.tests ?? (num === 11 ? 1 : 0))
       ) {
         arret();
         sortie(
@@ -186,11 +233,13 @@ function lancer() {
             ? "Le deuxième essai attendait " +
                 controle[1] +
                 ". Relisez l’indice."
-            : num === 11 && !r.tests
-              ? "Gardez le test dans votre fichier."
-              : "Essayez encore. Vous cherchez à afficher « " +
-                x.sortie +
-                " ».",
+            : (r.tests ?? 0) < (x.tests ?? (num === 11 ? 1 : 0))
+              ? "Gardez les tests dans votre fichier."
+              : x.verifier
+                ? "Comparez les accès indiqués à ceux de la consigne."
+                : "Essayez encore. Vous cherchez à afficher « " +
+                  x.sortie +
+                  " ».",
           "erreur",
         );
         return;
@@ -211,6 +260,9 @@ function lancer() {
       }
       arret();
       sortie(x.sortie, x.preuve, aide ? "solution" : "ok");
+      variation.hidden = false;
+      $("detail-variation").textContent =
+        "Le second essai utilise la solution de référence avec une donnée différente. Votre code reste dans l’éditeur.";
       if (!aide) {
         faits.add(num);
         try {
@@ -222,7 +274,7 @@ function lancer() {
           " Reprenez votre essai pour valider cette étape.";
       }
     };
-    travail.postMessage({ id, programme: s });
+    travail.postMessage({ id, programme: s, verifier: !!x.verifier });
   } catch {
     echec();
   }
@@ -261,6 +313,7 @@ $("corrige-base").onclick = () => {
     champ.readOnly = false;
     modifier();
   }
+  relire();
   $("corrige-base").textContent = aide
     ? "Revenir à mon essai"
     : "Voir une solution";
@@ -270,4 +323,49 @@ $("reset-base").onclick = () => {
   brouillons.delete(num);
   choisir(num);
   champ.focus();
+};
+
+$("autre-base").onclick = () => {
+  const x = bases[num],
+    [programme, attendu] = autreVersion(x, x.solution);
+  const [depart, arrivee] = x.variante;
+  arret();
+  const id = version,
+    info = $("detail-variation");
+  $("autre-base").disabled = true;
+  info.textContent = "Deuxième essai en cours…";
+  function fin(message) {
+    if (version !== id) return;
+    arret();
+    info.textContent = message;
+  }
+  try {
+    travail = new Worker("/calcul.mjs");
+    travail.onerror = () => fin("Moteur indisponible. Réessayez.");
+    delai = setTimeout(() => fin("Le délai est dépassé. Réessayez."), 14000);
+    travail.onmessage = ({ data }) => {
+      if (version !== id || data.id !== id) return;
+      const r = data.resultat;
+      const vu = x.verifier ? (r.droits ?? []).join("\n") : r.sortie?.trim();
+      if (r.erreur || r.limite || vu !== attendu)
+        return fin(
+          r.erreur ||
+            r.limite ||
+            "Résultat inattendu. Vérifiez la version du moteur.",
+        );
+      fin(
+        "Dans la solution, « " +
+          depart +
+          " » devient « " +
+          arrivee +
+          " ». " +
+          (x.verifier ? "Droits vérifiés" : "Résultat obtenu") +
+          " · " +
+          vu,
+      );
+    };
+    travail.postMessage({ id, programme, verifier: !!x.verifier });
+  } catch {
+    fin("Le moteur ne s’est pas ouvert. Réessayez.");
+  }
 };

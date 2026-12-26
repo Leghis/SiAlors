@@ -121,6 +121,24 @@ func (a *analyse) signatureEffet(n string, literal func() string) (instruction, 
 			case "apres":
 				ts = []string{"texte", "entier"}
 				sortie = typeDe("liste", t.Type)
+			case "filtrer":
+				champs := literal()
+				debut, montant, ok := strings.Cut(champs, ",")
+				if !ok || TypeColonne(champType(t.Champs, debut)) != "date" || TypeColonne(champType(t.Champs, montant)) != "décimal" {
+					a.err("filtrer attend les noms littéraux d’une date et d’un montant séparés par une virgule")
+				}
+				i.k.p = &objet{nom: champs}
+				ts = []string{"date", "date", "décimal", "décimal", "option(date)", "texte", "entier", "booléen"}
+				sortie = typeDe("liste", t.Type)
+			case "joindre":
+				champ := literal()
+				index := slices.IndexFunc(t.Relations, func(r Relation) bool { return r.Champ == champ })
+				if index < 0 || ac.Role == "public" {
+					a.err("jointure privée non déclarée pour %s.%s", t.Nom, champ)
+				}
+				i.k.p = &objet{nom: champ}
+				ts = []string{"texte", "entier"}
+				sortie = typeDe("liste", t.Relations[index].Vue)
 			case "chercher", "entre":
 				champ := literal()
 				typ := TypeColonne(champType(t.Champs, champ))
@@ -129,8 +147,8 @@ func (a *analyse) signatureEffet(n string, literal func() string) (instruction, 
 				}
 				i.k.p = &objet{nom: champ}
 				if op == "entre" {
-					if typ != "entier" && typ != "décimal" {
-						a.err("intervalle numérique attendu")
+					if typ != "entier" && typ != "décimal" && !Temporel(typ) {
+						a.err("intervalle numérique ou temporel attendu")
 					}
 					ts = []string{typ, typ, "entier", "entier"}
 				} else {
@@ -187,6 +205,10 @@ func (m *machine) versNiveau(niveau int, t string, v valeur, nomme bool) any {
 		panic("valeur échangée avec l’hôte trop profonde")
 	}
 	switch t {
+	case "date", "durée":
+		s := formater(v, t)
+		m.reserve(len(s))
+		return s
 	case "décimal":
 		return json.Number(formater(v, t))
 	case "texte", "octets":
@@ -250,6 +272,13 @@ func (m *machine) depuisNiveau(niveau int, t string, v any, nomme bool) valeur {
 		return m.option(m.depuisNiveau(niveau+1, parts(t)[0], v, nomme), true)
 	}
 	switch t {
+	case "date", "durée":
+		if s, ok := v.(string); ok {
+			if x, ok := lireSimple(t, s); ok {
+				return x
+			}
+		}
+		panic(t + " invalide")
 	case "décimal":
 		if s, ok := v.(json.Number); ok {
 			if x, ok := lireSimple(t, s.String()); ok {
@@ -326,16 +355,26 @@ func (m *machine) depuisNiveau(niveau int, t string, v any, nomme bool) valeur {
 	}
 	fields := m.p.champs[t]
 	obj, ok := v.(map[string]any)
-	if !ok || len(fields) == 0 || len(fields) != len(obj) {
+	if !ok || len(fields) == 0 || len(fields) < len(obj) {
 		panic("champs invalides pour " + t)
 	}
 	o := m.objet(len(fields), false)
+	lus := 0
 	for i, ch := range fields {
 		x, ok := obj[ch.nom]
+		if !ok && nomme && niveau == 1 && est(ch.t, "option") {
+			o.seq[i] = m.option(valeur{}, false)
+			o.seq[i].n = -1
+			continue
+		}
+		lus++
 		if !ok {
 			panic("champ absent " + ch.nom)
 		}
 		o.seq[i] = m.depuisNiveau(niveau+1, ch.t, x, nomme)
+	}
+	if lus != len(obj) {
+		panic("champ inattendu pour " + t)
 	}
 	return valeur{p: o}
 }

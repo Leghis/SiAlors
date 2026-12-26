@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-// EntreeAvis préserve les distinctions que le pont scalaire transporte en texte.
+// EntreeAvis préserve les types des faits et les étiquettes des choix.
 type EntreeAvis struct {
 	Nom   string   `json:"nom"`
 	Type  string   `json:"type"`

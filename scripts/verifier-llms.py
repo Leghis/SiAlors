@@ -21,8 +21,8 @@ if index["moteurAteliers"] == index["version"]:
     )
     assert index["version"] in (racine / "llms.txt").read_text().splitlines()[0]
 assert index["moteurAteliers"] in (site / "langage.txt").read_text()[:180]
-assert len(index["sections"]) == 18 and len(index["exemples"]) == 15
-assert len({e["fichier"] for e in index["exemples"]}) == 15
+assert len(index["sections"]) == 23 and len(index["exemples"]) == 19
+assert len({e["fichier"] for e in index["exemples"]}) == 19
 for s in index["sections"]:
     assert lignes[s["ligne"] - 1] == "## " + s["titre"]
 for chemin, res in index["ressources"].items():
@@ -37,6 +37,7 @@ assert re.findall(blocs, ref, re.DOTALL) == re.findall(
 )
 attendu = {
     "bonjour": "Bonjour",
+    "calendrier": '2028-02-29\n7200\n{"code":"R12","achat":"2028-01-30","attente":"7200 s","montant":100.000001}',
     "transmettre": '[{"Tarif":{"Centimes":290}},{"AVerifier":null}]',
     "affranchissement": "290 centimes\n490 centimes\nPlus de 2 kg\nPesée à vérifier",
     "plafond": "24\nLyon\n3.250000",
@@ -165,6 +166,11 @@ def verifier_depot():
     )
     for c in depot["chapitres"]:
         assert reference.splitlines()[c["ligne"] - 1].startswith("#")
+    assert len(depot["formation"]) == len(index["formation"]) == 11
+    assert sum(chapitre["exercices"] for chapitre in depot["formation"]) == 66
+    for a, b in zip(index["formation"], depot["formation"], strict=True):
+        assert a["titre"] == b["titre"] and a["exercices"] == b["exercices"]
+        assert lire_brut(b["url"]) == (site / a["url"].split("://")[1].split("/", 1)[1]).read_bytes()
     for exemple in depot["exemples"]:
         assert sha256(lire_brut(exemple["url"])).hexdigest() == exemple["sha256"]
 
@@ -173,7 +179,7 @@ def verifier_depot():
         for chemin, res in depot["parcours"].items()
         if chemin.startswith("/formation?exemple=")
     ]
-    assert len(fiches) == 34
+    assert len(fiches) == 37
 
     def executer(outil, *args):
         exe = racine / "bin" / outil

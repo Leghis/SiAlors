@@ -1,3 +1,4 @@
+import { correspondanceEntete } from "../entetes.mjs";
 // Contrôle en lecture seule du déploiement. Aucune clé ni aucun cookie.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -42,7 +43,7 @@ for (const ligne of headers.split("\n")) {
 }
 function verifierEntetes(r, chemin) {
   for (const [route, nom, attendu] of directives)
-    if (route === chemin || (route.endsWith("/*") && chemin.startsWith(route.slice(0, -1))))
+    if (correspondanceEntete(route, chemin))
       assert.equal(r.headers.get(nom), attendu, chemin + " · " + nom);
 }
 async function recevoir(path) {
@@ -136,7 +137,7 @@ try {
       ),
       "Version du pied de page de " + doc,
     );
-  for (const nom of ["envois","retours","achats"]) {
+  for (const nom of ["envois","retours","achats","echeances"]) {
     const contrat=JSON.parse(lirePublic("exemples/"+nom+"-openapi.json"));
     assert.equal(contrat.info.version,version);
     if(nom!=="envois")assert.equal(contrat.paths["/_avis/{regle}/{reference}/simuler"].post["x-lecture-seule"],true);
@@ -146,10 +147,37 @@ try {
     assert.equal(releve.moteur,version);
     assert.equal(releve.cas.length,6);
   }
+  for (const [nom, tours] of [["continu", 24], ["rafales", 12]]) {
+    const serie = JSON.parse(lirePublic(nom + "-controle-v2.json"));
+    assert.equal(serie.version, "SiAlors " + version);
+    for (const pilote of ["Dev6", "Dev7", "GoMultiple"]) {
+      assert.equal(serie.cas[pilote].length, tours);
+      assert.ok(serie.cas[pilote].every(x => x.verifies === 10000 && x.conflits === 0));
+    }
+  }
+  const controles = JSON.parse(lirePublic("reprises-controle-v2.json"));
+  assert.deepEqual(Object.keys(controles).sort(), ["A", "B"]);
+  for (const serie of Object.values(controles)) {
+    assert.equal(serie.restauration.length, 4);
+    assert.ok(serie.restauration.every(c => c.version === version && c.ecritures === 56 && c.lignes.sa_requetes === 60 && c.restaurationNS > 0));
+    assert.equal(serie["reprise-linux"].length, 2);
+    assert.ok(serie["reprise-linux"].every(c => c.ecritures === 56 && c.dossiers === 28 && c.recus === 60 && c.restaurationNS > 0));
+  }
   const suivi=JSON.parse(lirePublic("vigilance-v2.json"));
   assert.equal(suivi.version,version);
   assert.equal(suivi.controle.global.tous.n,6000);
   for(const suffixe of ["","-confirmation"]){
+    const q=JSON.parse(lirePublic("requetes"+suffixe+"-v2.json"))
+    assert.equal(q.lignes,48000)
+    for(const x of Object.values(q.pilotes))assert.equal(x.mesures["profonde-avec"].empreinte,x.mesures["decalage-sans"].empreinte)
+    const restaurations=JSON.parse(lirePublic("restauration"+suffixe+"-v2.json"))
+    assert.equal(restaurations.length,4)
+    assert.ok(restaurations.every(v=>v.version===version&&v.ecritures===56&&v.lignes.sa_requetes===60))
+    const linux=JSON.parse(lirePublic("reprise-linux"+suffixe+"-v2.json"))
+    assert.deepEqual(linux.map(v=>v.architecture),["arm64","amd64"])
+    const donnees=JSON.parse(lirePublic("donnees"+suffixe+"-v2.json"))
+    assert.equal(donnees.version,version)
+    assert.equal(Object.values(donnees.cas).reduce((s,v)=>s+v.dossiers,0),30000)
     const c=JSON.parse(lirePublic("classement"+suffixe+"-v2.json"));
     const t=JSON.parse(lirePublic("vigilance-temps"+suffixe+"-v2.json"));
     assert.equal(c.version,version);

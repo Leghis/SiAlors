@@ -44,7 +44,7 @@ func (p *Programme) typeJSON(t string) bool {
 		if nom, _, _ := strings.Cut(t, "("); d > profondeurJSON || p.prive[nom] {
 			return profondeurJSON + 1
 		}
-		if simple(t) || t == "décimal" {
+		if simple(t) || t == "décimal" || Temporel(t) {
 			return 1
 		}
 		if h, ok := vus[t]; ok {
@@ -222,6 +222,12 @@ func (l *lecteurJSON) valeur(x json.Token, t string, n int) (valeur, error) {
 				return vrai(z), nil
 			}
 		case string:
+			if Temporel(t) {
+				if v, ok := lireSimple(t, z); ok {
+					return v, nil
+				}
+				return vide, fmt.Errorf("%s invalide", t)
+			}
 			if t == "texte" {
 				if l.http && (len(z) > 4096 || strings.IndexByte(z, 0) >= 0) {
 					return vide, fmt.Errorf("texte HTTP incorrect ou trop long")
@@ -286,6 +292,7 @@ func (l *lecteurJSON) structure(cs []symbole, n int) (valeur, error) {
 				return vide, fmt.Errorf("champ %s absent", c.nom)
 			}
 			p.seq[j] = l.m.option(vide, false)
+			p.seq[j].n = -1 // champ omis, distinct de la valeur explicite null
 		}
 	}
 	return valeur{p: p}, nil
@@ -372,6 +379,8 @@ func (m *machine) encoderJSON(t string, v valeur, nomme bool) valeur {
 			return
 		}
 		switch typ {
+		case "date", "durée":
+			chaine(formater(z, typ))
 		case "texte":
 			chaine(z.s)
 		case "booléen":

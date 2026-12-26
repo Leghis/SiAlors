@@ -4,6 +4,10 @@
 
 ## 01 · Choisir la version et la commande
 
+SiAlors est un langage de programmation en français. Partir du domaine demandé. Une fonction, un algorithme sur des listes, un lecteur de fichier, une API, un client réseau, une file et une prévision sont des projets distincts. N’introduire une règle, un agent ou un modèle que si la tâche en a besoin.
+
+Avec la dev.7, `siac creer mon-projet` puis `siac tester mon-projet` et `siac executer mon-projet` donnent un premier projet sans droit externe. `sialors` accepte les mêmes commandes. Pour démarrer un graphe, choisir `siac creer carte trajet`. Pour reprendre l’ancien exemple sur CSV, choisir le modèle explicite `devis`. Le navigateur exécute les programmes sans accès système et vérifie les déclarations de services sans ouvrir de port.
+
 Depuis la racine du paquet, lancer `./bin/siac version` et `./bin/sialors --version`. Si les versions divergent, utiliser un seul paquet cohérent. Le premier chemin utilise le compilateur écrit en SiAlors. Le second sert de référence et pilote aussi les services. La machine d’exécution est commune. Aucun code Go à écrire dans un fichier .sialors.
 
 - 1.0.1-rc.8 et {{version}} partagent ici bonjour, tri, relais et messagerie. Sans version connue, partir de ces fichiers.
@@ -13,6 +17,7 @@ Depuis la racine du paquet, lancer `./bin/siac version` et `./bin/sialors --vers
 - La dev.4 permet de passer une fonction générique comme argument quand sa signature se déduit de l’appel. Elle ajoute les échanges JSON avec unités et variantes, les corps de requêtes imbriqués et les diagnostics de projets ouverts.
 - La dev.5 ajoute la conservation explicite d’un avis dans une action protégée et la comparaison détaillée en lecture seule.
 - En dev.6, utiliser `ia.surveiller` pour distinguer le premier écart d’un nouveau niveau. `ia.confronter` vérifie deux avis datés. La commande `supervision` conserve leur version et exige un visa séparé avant l’outil.
+- En dev.7, `date` et `durée` sont typées jusqu’à la base. Utiliser `fourni` et `valide` pour un PATCH. Les migrations suivies exigent un essai sur copie.
 - Sauf indication contraire, les exemples ciblent {{version}}. Chaque bloc sialors est un fichier complet et indépendant, à enregistrer sous le nom donné dans son titre. Les chemins de projets de la référence détaillée partent de la racine du paquet.
 
 Choisir un `programme` pour une suite d’instructions, une `règle` pour décider sur un dossier, un `workflow` pour enchaîner des étapes et un `service` pour écouter et persister. Isoler les effets externes des calculs. Ne pas coller une règle au milieu d’un programme.
@@ -143,7 +148,33 @@ Les trois premiers appels rendent respectivement un désaccord, un avis périmé
 
 Le test typé est une fonction pure. Pour le parcours avec registre, lire `./bin/siac supervision aide` puis vérifier les deux workflows locaux. La durée maximale est de 900 secondes. Garder les secrets, les droits et le registre dans l’application hôte. Utiliser des messages fictifs au terminal. Un score n’écarte ni une exclusion, ni un sujet contradictoire, ni la nécessité d’un visa habilité.
 
-## 18 · Contrôle final et accès direct
+## 18 · calendrier.sialors · date et durée typées
+
+{{exemple:calendrier}}
+
+Lancer `siac tester calendrier.sialors` et `siac executer calendrier.sialors`. Le résultat comporte le 29 février 2028, 7200 secondes et le montant 100.000001. Valider les options renvoyées par `temps.lireDate` et `temps.lireDuree` avant de lire des saisies libres. Une date est un jour civil de 0001 à 9999, sans fuseau. Une durée est un entier de secondes non négatif. Une option décodée permet de distinguer une clé JSON absente avec `fourni` d’une clé explicitement nulle avec `fourni` vrai et `valide` faux. Zéro est une valeur.
+
+## 19 · echeancier.sialors · date limite incluse
+
+{{exemple:echeancier}}
+
+## 20 · periode.sialors · titulaire, dates et montants
+
+{{exemple:periode}}
+
+## 21 · rapprochement.sialors · vérifier une écriture tardive
+
+{{exemple:rapprochement}}
+
+Pour ces trois règles, exécuter `siac tester nom.sialors` en remplaçant le nom. Chaque exemple est fictif. Le contrôle métier ne confère aucun accès à une base.
+
+## 22 · Évolution d’une base privée
+
+Le service complet utilise `principal.sialors` avec `garantie.sialors` dans le même dossier. Lire les sources de la rubrique Données et migrations du sommaire. `dossiers.filtrer("echeance,montant", debut, finPeriode, minimum, maximum, apresDate, apresCode, limite, inverse)` utilise des bornes inclusives puis un curseur exclusif sur le jour et le code. La première page utilise `option(date)` et `""`. Pour les suivantes, passer une date présente et un code non vide. Une page contient de 1 à 200 lignes au plus. Une jointure entre tables privées exige une relation déclarée et le même titulaire.
+
+Arrêter le service et conserver une sauvegarde restaurable. Sur une copie, examiner `siac migration suivi plan --base retours.db` puis `siac migration suivi essayer --base retours.db`. Seuls les ajouts facultatifs en fin de structure sont réversibles. Utiliser le champ `lot` de l’essai pour `appliquer LOT`. Après interruption, consulter `etat`. Vérifier `rapprocher LOT` et `relire LOT`. Les détails du journal sont privés. Une décision humaine est nécessaire avant `retour LOT`. Le retour conserve les changements ultérieurs et les champs retirés à part. Il n’annule ni une suppression métier ni un effet externe. Consulter le guide d’exploitation du projet pour les limites.
+
+## 23 · Contrôle final et accès direct
 
 - Ouvrir ensemble les fichiers du projet dans le même dossier. Le serveur de langage relit uniquement les documents ouverts et les modules intégrés. `siac --json verifier chemin` et `sialors --json verifier chemin` précisent le fichier, la ligne et la colonne quand la position est connue. LSP compte en unités UTF-16 depuis zéro.
 

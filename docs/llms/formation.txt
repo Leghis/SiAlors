@@ -1,0 +1,19 @@
+# Apprendre SiAlors · 2.0.0-dev.7
+
+Commencez par le premier programme ou choisissez un chapitre. Chaque exercice comprend une consigne, une solution en français et deux essais. Les instructions de départ peuvent contenir une erreur à corriger. Les blocs sialors donnent les solutions complètes.
+
+Pour participer, ouvrez le chemin indiqué sous l’exercice sur le site SiAlors. Une première lettre ou un point après un module importé suffit à afficher des propositions. Ctrl + Espace ouvre la liste. Entrée insère la proposition. Tab avance dans un modèle et Échap ferme la liste.
+
+Les cinq derniers programmes déclarent des permissions. Le navigateur vérifie les droits demandés sans accéder aux fichiers, à une base ni au réseau.
+
+- [01 · Les premières lignes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cours/01.txt?v=2.0.0-dev.7) · 5 exercices
+- [02 · Répéter et choisir](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cours/02.txt?v=2.0.0-dev.7) · 5 exercices
+- [03 · Réutiliser un calcul](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cours/03.txt?v=2.0.0-dev.7) · 4 exercices
+- [04 · Organiser les données](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cours/04.txt?v=2.0.0-dev.7) · 4 exercices
+- [05 · Textes et collections](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cours/05.txt?v=2.0.0-dev.7) · 5 exercices
+- [06 · Types et précision](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cours/06.txt?v=2.0.0-dev.7) · 6 exercices
+- [07 · Calcul, IA et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cours/07.txt?v=2.0.0-dev.7) · 8 exercices
+- [08 · Fichiers et réseau](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cours/08.txt?v=2.0.0-dev.7) · 5 exercices
+- [09 · Prendre une décision](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cours/09.txt?v=2.0.0-dev.7) · 8 exercices
+- [10 · Vérifier une règle](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cours/10.txt?v=2.0.0-dev.7) · 8 exercices
+- [11 · Classer des messages](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cours/11.txt?v=2.0.0-dev.7) · 8 exercices

@@ -1,65 +1,80 @@
 
-## Prévision, avis datés et supervision · Dev.6
+## Calendrier, requêtes et migrations · Dev.7
 
-### Faut-il changer le planning ?
+Un retour acheté le 30 janvier 2028 peut être demandé jusqu’au 29 février inclus. Calculer le jour civil sans horloge, conserver une durée en secondes et garder les six décimales du montant évite une conversion en heure locale ou en nombre approché.
 
-Dans `projets/intelligence/retours/principal.sialors`, une boutique passe d’environ 100 à 200 demandes. `ia.surveiller(serie, horizon)` rend un `ia.Diagnostic`. `ia.tendance` conserve sa signature et retourne la partie prévision de ce calcul. Les fonctions sont locales et déterministes. Elles ne chargent aucun modèle externe.
+```sialors
+utiliser temps
+utiliser json
 
-| Champs du diagnostic | Interprétation |
-| --- | --- |
-| `valeur`, `bas`, `haut` | Total prévu pour le prochain bloc et fourchette fondée sur le pire écart de contrôle. La borne inférieure est limitée à zéro. Ce ne sont pas des quantiles garantis de la demande future. |
-| `erreur`, `temoins`, `methode` | Erreur absolue moyenne entière sur les témoins, leur nombre de 0 à 6 et méthode retenue. Zéro sans témoin ne mesure aucune précision. |
-| `dernier`, `mediane` | Total du bloc complet le plus récent et médiane des douze derniers blocs au plus. |
-| `suite`, `motif`, `incertain` | Nombre de blocs atypiques cohérents retenus, de 0 à 8, raison éventuelle et demande de relecture. |
-| `version`, `politique` | Version de la série et version du réglage, ici `vigilance-1`. |
+structure Retour
+  champ code : texte
+  champ achat : date
+  champ attente : durée
+  champ montant : décimal
+fin
 
-Fournir une `ia.Serie` du plus ancien au plus récent. L’horizon vaut de 1 à 90 observations. Le moteur utilise de 9 à 23 blocs complets alignés à droite. Il compare la médiane, le dernier point, une pente robuste et des cycles avant d’examiner les témoins. Il faut au moins trois témoins pour se passer d’une relecture. Au premier écart atypique, vérifier le relevé. Deux ou trois blocs de suite demandent encore confirmation. Un niveau cohérent peut être retenu à partir du quatrième. Le manque de recul et une erreur récente importante sur un petit volume peuvent encore imposer une relecture. Une prévision retenue ne valide aucune commande.
+fonction echeance(r : Retour) : date
+  retourner temps.ajouterJours(r.achat, 30)
+fin
 
-Sur les ruptures synthétiques de contrôle, le dernier point reste plus précis toutes cibles confondues. Si la rupture est connue indépendamment du calcul, comparer d’abord avec ce repère. Sinon, vérifier l’origine du changement avant toute action. Une pointe et une hausse durable peuvent commencer par le même relevé.
+programme calendrier
+  soit achat = valeur(temps.lireDate("2028-01-30"))
+  soit delai = valeur(temps.lireDuree("2 h"))
+  soit retour = Retour("R12", achat, delai, 100.000001)
+  afficher echeance(retour)
+  afficher temps.secondes(retour.attente)
+  afficher json.encoder(retour)
+fin
 
-### Confronter deux avis en mémoire
-
-`ia.confronter(local, second, controle, politique)` rend un `ia.Orientation` avec `classe`, `motif` et `relire`. Pour rejouer le cas complet, exécuter `./bin/siac executer projets/intelligence/validation`.
-
-- `ia.AvisDate(avis, reference, politique, emis)` associe un `ia.Avis(classe, score, relire, version)` à un dossier et à une politique. `emis` est un entier en secondes UTC fourni par l’hôte.
-- `ia.Controle(classes, autorise, ambigu, minimum)` fixe les classes admises, le résultat du contrôle métier, l’ambiguïté et le seuil. Utiliser de 2 à 64 noms distincts et un seuil de 1 à 100.
-- `ia.Politique(reference, version, local, second, maintenant, validite)` fixe le dossier, la version de politique, les versions attendues des deux modèles, l’instant de contrôle et une durée de 1 à 900 secondes. Les deux versions de modèle doivent être distinctes.
-- Une date future, un âge supérieur ou égal à la durée, un refus, une ambiguïté, une relecture déjà demandée, une discordance de référence ou de version, un score insuffisant ou des classes différentes empêchent l’orientation. Le score mesure une marge. Deux modèles peuvent se tromper ensemble.
-
-### Suspendre l’agent avant son outil
-
-Les commandes `siac supervision aide` et `sialors supervision aide` décrivent le même parcours. La syntaxe commune est la suivante.
-
-```text
-supervision opération local.sialors second.sialors registre id revision auteur politique seuil secondes champ=valeur ...
+test "Février compte 29 jours en 2028"
+  soit debut = valeur(temps.lireDate("2028-01-30"))
+  soit limite = valeur(temps.lireDate("2028-02-29"))
+  vérifier temps.joursEntre(debut, limite) = 30
+  vérifier temps.ajouterJours(debut, 30) = limite
+fin
+test "Un siècle ordinaire"
+  vérifier non valide(temps.lireDate("2100-02-29"))
+fin
+test "Zéro seconde est une durée"
+  vérifier valide(temps.lireDuree("0 s"))
+  vérifier non valide(temps.lireDuree("-1 h"))
+fin
 ```
 
-Les deux workflows ont le même nom d’agent, la même liste ordonnée de classes et une seule capacité commune. Le répertoire de registre doit déjà exister, en dehors des fichiers publics. L’hôte d’essai emploie `SIALORS_CLE_FLUX`, une clé propre de 32 à 256 octets, et simule les droits avec `SIALORS_RELECTEUR` et `SIALORS_CAPACITE`. Ne mettre aucun secret dans les arguments. Le terminal est réservé aux dossiers fictifs. Une application doit authentifier ses utilisateurs et protéger le registre.
+`siac tester projets/programmes/calendrier` vérifie trois cas. `siac executer projets/programmes/calendrier` affiche `2028-02-29`, `7200` puis le dossier JSON. Dans un éditeur du site, taper `temps.` pour afficher les signatures locales ou utiliser Compléter et Ctrl + Espace. Les suggestions dépendent de la position et des fichiers du projet ouverts dans l’exercice. Les flèches parcourent la liste, Entrée insère, Tab avance dans un bloc et Échap ferme la liste.
 
-1. `lancer` classe deux fois sans droit, avant les arguments de l’outil. Une exclusion, deux sujets incompatibles ou un avis insuffisant laissent le dossier à relire. Un accord admissible attend un visa.
-2. `etat` consulte le dossier sans relancer l’outil. `valider` ou `refuser` exige une autre personne habilitée. Cette même personne peut retirer son visa avec `revoquer` avant consommation.
-3. `reprendre` vérifie à nouveau les sources, les versions, le dossier, la révision, l’échéance et les droits. Le registre arbitre la consommation du visa. Seul le gagnant reçoit `nouveau=true`. Un outil local pur peut être calculé par plusieurs concurrents. Une proposition ne réalise aucun effet externe. L’hôte reste responsable de l’idempotence et de la livraison.
-4. En cas de modification, d’expiration ou de refus, recommencer avec un dossier distinct après examen. Ne jamais déduire une autorisation d’un reçu, d’un score ou d’une relecture.
+### Conversions explicites
 
-## Reçus et changements de règle · Dev.5
+- `temps.lireDate(texte)` renvoie `option(date)`. Le format accepté est `AAAA-MM-JJ`, de `0001-01-01` à `9999-12-31`, en calendrier grégorien. Les heures, les fuseaux, l’année zéro et les jours inexistants sont refusés. `temps.lireDuree(texte)` renvoie `option(durée)`. Utiliser un nombre entier non négatif et une unité `s`, `min`, `h` ou `j`. Un jour représente 86 400 secondes. Les fractions et les dépassements de l’entier signé à 64 bits sont refusés.
+- Vérifier avec `valide` avant de lire une entrée incertaine avec `valeur`. `temps.secondes(attente)` donne un entier. `temps.joursEntre(debut, finPeriode)` donne le nombre signé de jours de la première date à la seconde. `temps.ajouterJours(debut, -1)` donne la veille. Sortir du calendrier est une erreur. Les anciennes fonctions `temps.date` et `temps.jour` conservent leur représentation textuelle ou entière.
+- Les règles importées conservent la nature de leurs entrées `date` et `durée`. Les faits du programme doivent avoir ces mêmes types. Une chaîne JSON représente un jour ou une durée dans le format attendu. Les sorties de durée sont normalisées en secondes, par exemple `"7200 s"`. En SQL, le jour est un entier AAAAMMJJ, la durée un entier de secondes et le décimal un entier de millionièmes.
+- Sur une option décodée depuis un champ JSON, `fourni(x.frais)` est faux si la clé manque. Pour `null`, `fourni` est vrai et `valide` faux. Pour `0`, les deux sont vrais. Ces trois cas permettent de conserver, d’effacer ou de fixer des frais avec PATCH. Relire une ligne SQL ou encoder une option vide en JSON ne restitue pas l’absence initiale de la clé. L’encodage écrit `null`.
 
-Une boutique accepte les retours jusqu’au trentième jour. Elle veut vérifier les achats dès 100 €, au lieu de vérifier seulement ceux qui dépassent 100 €. L’[atelier des reçus](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/README.md?v=2.0.0-dev.6) présente les dossiers un par un. Voici la comparaison reproductible dans le terminal.
+### Recherche et relation autorisée
+
+Le client de démonstration `exemples/retours-web/boutique.mjs` appelle le service depuis un serveur Node.js. `python3 -B scripts/boutique_retours.py` vérifie le double clic, le conflit de clé et le cas hors connexion sur une base de test.
+
+Le service `projets/services/echeances` traite `POST /commandes`, `POST /retours`, `GET /retours/{code}`, `PATCH /retours/{code}`, `GET /echeances` et `GET /rapprochements`. Chaque titulaire possède ses dossiers et ses commandes. Les contrôles portent sur les deux côtés de la relation. Le rôle `gestion` est nécessaire. Les écritures exigent aussi une clé d’idempotence.
+
+- `dossiers.filtrer("echeance,montant", debut, finPeriode, minimum, maximum, apresDate, apresCode, limite, inverse)` combine un champ date et un champ décimal connus à la compilation. Les deux intervalles sont inclusifs. Les lignes sans date ou sans montant sont exclues. Pour la première page, fournir `option(date)` et `""` comme curseur. Transmettre ensuite `présent(dernierJour)` et le dernier code. Le tri se fait par date et code en ordre binaire UTF-8. `inverse` renverse les deux clés. La limite est comprise entre 1 et 200. Le couple départage les égalités mais la pagination ne fige pas les données. Une modification de la clé de tri impose une nouvelle lecture pour obtenir un inventaire cohérent.
+- Déclarer `index echeance` pour accélérer le parcours par titulaire, date et code. Déclarer `index commande vers commandes avec Rapprochement` pour utiliser `dossiers.joindre("commande", apres, limite)`. Les deux tables sont privées. La structure de résultat déclare `source : Retour` et `cible : Commande`. Une ligne sans correspondance reste absente du résultat. La relation n’effectue ni suppression en cascade ni écriture. Aucun texte SQL libre n’est accepté.
+
+### Changer de schéma
+
+Arrêter le service et disposer d’une sauvegarde restaurable. Travailler sur une copie. L’outil local `siac` ou `sialors` utilise le projet cible, une autorisation `--base` et le verrou du pilote. L’essai exige un accès en écriture. La base SQLite ou le serveur PostgreSQL restent à la charge de l’opérateur. Le navigateur ne possède aucune de ces permissions.
 
 ```sh
-./bin/siac avis comparer exemples/avis/regle.sialors exemples/avis/inclusive.sialors exemples/avis/retours.csv
-./bin/sialors --json avis comparer exemples/support/avant.sialors exemples/support/apres.sialors exemples/support/tickets.csv
+siac migration suivi plan --base retours.db
+siac migration suivi essayer --base retours.db
+siac migration suivi appliquer LOT --base retours.db
+siac migration suivi etat --base retours.db
+siac migration suivi rapprocher LOT --base retours.db
+siac migration suivi relire LOT --base retours.db
 ```
 
-- À J30, R1 vaut exactement 100 €. La revue simplifiée de la ligne 6 devient une vérification en ligne 5. R2 à 100,01 € exige déjà cette vérification. R3 à J31 sort à la ligne 4 dans les deux politiques. Les montants de R4 et R5 encadrent le seuil à un millionième près.
-- Pour le support, les tickets 43 et 44 deviendraient prioritaires. Une réponse humaine a déjà arrêté l’attente du 46. Il reste en place.
-- Les deux lecteurs acceptent `--json` et `--jsonl` avant `avis comparer`. JSON donne le moteur, les deux schémas, les empreintes des politiques, les effectifs et tous les `details`. JSONL livre une paire par ligne. Un dossier inchangé apparaît aussi, à sa place dans le CSV. La commande historique `comparer` conserve son format.
-- Chaque paire contient `id`, `avant`, `apres`, `ecarts` et `nature`. L’action, le motif proposé, le numéro de branche et la ligne sont comparés indépendamment. Pour compter une seule fois par dossier, `nature` retient le premier écart dans cet ordre ou `identique`. Branches et lignes commencent à 1. Le `sinon` suit la dernière branche. Un décalage de ligne à lui seul ne change pas le traitement.
-- Cette comparaison lit deux règles de décision et une entrée CSV commune. Elle exige des schémas scalaires compatibles et ignore toute autorisation, même accordée à une autre exécution. Le terminal résout les modules de chaque règle dans son propre répertoire. Il n’exécute aucune action de service.
+Le plan compare la déclaration et la base sans démarrer le service. L’essai transforme des copies temporaires dans une transaction annulée. Remplacer `LOT` par le champ `lot` renvoyé après l’essai. Toute dérive de l’inventaire invalide l’essai. Après interruption, `etat` indique `initial`, `appliqué` ou `revenu`. Répéter une application déjà validée avec le même lot conserve son état. Un lot revenu ne peut pas être réactivé.
 
-### Conserver explicitement une décision
+`rapprocher` contrôle le journal des mutations de tables et les reçus. `relire` montre les lignes, leurs états antérieurs et leurs réponses privées. Ajouter la valeur `suite` après le lot pour la page suivante. Ne jamais publier ces sorties. Sur décision de l’opérateur, `siac migration suivi retour LOT --base retours.db` conserve les lignes complètes avant de retirer les colonnes ajoutées du schéma actif. Les créations, changements et suppressions intervenus depuis l’application sont respectés. `aExaminer` compte les lignes avec au moins une valeur ajoutée à examiner. Une personne décide de la suite. L’inventaire d’un lot revenu est celui du retour. Les effets externes restent à rapprocher séparément.
 
-Dans une action d’écriture protégée en transaction, `garantie.consigner(faits, x.code)` rend la même structure `garantie.Decision` que `garantie.decider(faits)` et demande à l’hôte de garder la preuve. La seconde forme reste pure. Une référence texte de 1 à 96 caractères ASCII parmi les lettres, chiffres, tiret et souligné identifie un reçu par service, titulaire et règle. L’application peut restreindre encore ce format. Un conflit de référence annule la transaction. Une reprise avec la même clé d’idempotence et la même demande restitue le résultat initial.
-
-La base conserve les instructions SIA2 de la règle et de ses modules, le schéma des entrées, les seuls faits utilisés par la règle, la référence, le moteur, l’horodatage, l’expiration, l’action, le motif, la branche et la ligne. Les faits et les instructions restent dans la base. L’empreinte détecte une incohérence accidentelle. Une personne qui contrôle le stockage pourrait réécrire aussi les empreintes. Protéger la base et les sauvegardes, séparer les comptes et ne conserver que le nécessaire. Le reçu ne contient aucun droit et ne remplace pas une preuve signée par un tiers.
-
-Le paramètre `SIALORS_AVIS_JOURS` vaut 90 par défaut et accepte un entier de 1 à 3650. Un nouveau délai s’applique aux nouveaux reçus. L’accès cesse à l’échéance. La base élimine les reçus expirés et les politiques inutilisées lors de la prochaine ouverture du service concerné ou de la prochaine consignation. Les tables métier, les réponses d’idempotence et les sauvegardes ont leur propre cycle de vie. Les anciens dossiers sans preuve ne sont pas reconstitués.
+Un seul lot actif. La voie réversible accepte des colonnes facultatives ajoutées en fin de structure. Elle refuse les changements de clé, de visibilité, de nom, d’ordre, de type ou les suppressions. Pour rester compatible avec les anciens projets, l’ouverture ordinaire sait encore ajouter certains champs scalaires non temporels avec leurs valeurs initiales. Cette voie historique ne produit aucun lot de retour. Préférer le plan explicite. Les copies et les journaux ont besoin d’une politique de conservation distincte de l’expiration des avis.

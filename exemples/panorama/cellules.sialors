@@ -1,0 +1,18 @@
+programme cellules
+  soit regle = [0, 1, 1, 1, 1, 0, 0, 0]
+  variable ligne = liste(entier)
+  pour chaque i dans intervalle(0, 63)
+    ajouter 0 à ligne
+  fin
+  ligne[31] devient 1
+  pour chaque tour dans intervalle(0, 31)
+    variable suite = [0]
+    pour chaque i dans intervalle(1, 62)
+      afficher ligne[i]
+      soit motif = 4 * ligne[i-1] + 2 * ligne[i] + ligne[i+1]
+      ajouter regle[motif] à suite
+    fin
+    ajouter 0 à suite
+    ligne devient suite
+  fin
+fin

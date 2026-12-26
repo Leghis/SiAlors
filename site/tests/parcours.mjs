@@ -113,6 +113,9 @@ try {
     assert.equal(await p.locator(".ligne").count(), 1);
     assert.ok((await p.locator(".ligne").textContent()).includes("#44"));
     await voir("/performances");
+    assert.equal(await p.inputValue("#sujet-actif"), "donnees");
+    assert.ok(await p.locator("#donnees").isVisible());
+    await p.selectOption("#sujet-actif", "duel");
     await p.click("#duel ~ .aide-longue summary");
     assert.ok(
       (await p.locator(".chrono-hero").innerText()).includes(

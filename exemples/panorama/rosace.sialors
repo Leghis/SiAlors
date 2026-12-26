@@ -1,0 +1,6 @@
+programme rosace
+  soit facteur = 5
+  pour chaque point dans intervalle(0, 160)
+    afficher (point * facteur) % 160
+  fin
+fin

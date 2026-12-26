@@ -1,3 +1,4 @@
+import { approfondir } from "./pratiquer.mjs";
 // Les numéros restent stables. Les quatre ateliers sans amorce demandent
 // de construire un programme complet, puis de le faire varier.
 const exemple = (
@@ -40,11 +41,21 @@ const projet = (
   preuve,
   controle,
 });
+export const finsChapitres = [5, 10, 14, 18, 23, 29, 37, 42];
+export const chapitresRegles = [
+  "Prendre une décision",
+  "Vérifier une règle",
+  "Classer des messages",
+];
 export const chapitres = [
   "Les premières lignes",
   "Répéter et choisir",
   "Réutiliser un calcul",
   "Organiser les données",
+  "Textes et collections",
+  "Types et précision",
+  "Calcul, IA et tests",
+  "Fichiers et réseau",
 ];
 export const bases = [
   exemple(
@@ -62,33 +73,33 @@ fin`,
   ),
   exemple(
     "Donner un nom à un nombre",
-    "Le mot « soit » donne un nom à une valeur qui reste fixe. Une place coûte 4 €. Le signe * multiplie le prix par le nombre de places.",
-    "Calculez le prix de trois places en changeant uniquement la quantité.",
-    `programme billet
-  soit prix = 4
-  soit places = 1
-  afficher prix * places
+    "Le mot « soit » donne un nom à une valeur qui reste fixe. Un robot avance de 4 mètres à chaque pas. Le signe * multiplie la longueur d’un pas par le nombre de pas.",
+    "Calculez la distance après trois pas en changeant uniquement le nombre de pas.",
+    `programme robot
+  soit longueur = 4
+  soit pas = 1
+  afficher longueur * pas
 fin`,
-    "places = 1",
-    "places = 3",
+    "pas = 1",
+    "pas = 3",
     "12",
-    "Le prix d’une place reste le même. Changez le 1.",
-    "Le calcul utilise 4 pour prix et 3 pour places. Si le prix change, une seule ligne sera à modifier.",
+    "La longueur d’un pas reste la même. Changez le 1.",
+    "La ligne 4 multiplie 4 mètres par 3. Pour simuler un pas plus court, changez la longueur à la ligne 2.",
   ),
   exemple(
     "Modifier une quantité",
     "Une variable est une valeur qui peut changer. L’ordinateur calcule ce qui est écrit à droite de « devient », puis range le résultat dans la variable à gauche.",
-    "Il reste 10 billets. Deux personnes achètent chacune une place. Affichez le stock restant.",
-    `programme guichet
-  variable stock = 10
-  stock devient stock + 2
-  afficher stock
+    "Le réservoir contient 10 litres. Le robot utilise 2 litres. Affichez le volume restant.",
+    `programme reservoir
+  variable litres = 10
+  litres devient litres + 2
+  afficher litres
 fin`,
     "+ 2",
     "- 2",
     "8",
-    "Une vente retire des billets du stock.",
-    "La ligne qui modifie le stock lit 10, retire 2 et range 8 sous le même nom.",
+    "Le robot consomme du liquide. Il faut soustraire.",
+    "La ligne 3 lit 10, retire 2 et range 8 sous le même nom.",
   ),
   exemple(
     "Prendre une décision",
@@ -110,47 +121,47 @@ fin`,
     "Avec 3 places pour 3 personnes, la réponse est vraie. Le premier « fin » termine le choix et le second termine le programme.",
   ),
   projet(
-    "Le guichet",
+    "Assembler des images",
     "Page blanche. Utilisez ce que vous venez d’apprendre pour faire un calcul sans modèle.",
-    "Créez un programme. Donnez la valeur 4 au nom « places ». Une place coûte 6 €. Affichez le total, sans le symbole €. Nous essaierons aussi avec 2 places.",
-    `programme spectacle
-  soit places = 4
-  afficher places * 6
+    "Une petite animation montre 6 images par seconde. Donnez la valeur 4 au nom « secondes ». Affichez le nombre d’images à préparer. Nous essaierons aussi avec 2 secondes.",
+    `programme animation
+  soit secondes = 4
+  afficher secondes * 6
 fin`,
     "24",
-    "Commencez par « programme spectacle ». Ajoutez « soit places = 4 ». Utilisez « afficher » et le signe * pour le calcul. Terminez par « fin ».",
-    "Le calcul fonctionne pour 4 places et pour 2 places. Afficher directement 24 ne suffit pas.",
-    ["places", 4, 2, "12"],
+    "Commencez par « programme animation ». Ajoutez « soit secondes = 4 ». Utilisez « afficher » et le signe * pour le calcul. Terminez par « fin ».",
+    "Le calcul fonctionne pour 4 secondes et pour 2 secondes. Afficher directement 24 ne suffit pas.",
+    ["secondes", 4, 2, "12"],
   ),
   exemple(
     "Lire une liste",
     "Une liste garde plusieurs valeurs dans l’ordre. Les crochets entourent les valeurs. Dans un programme, la première position porte le numéro 0.",
-    "Les arrivages comptent 2, 5 et 7 caisses. Affichez le deuxième arrivage.",
-    `programme depot
-  soit caisses = [2, 5, 7]
-  afficher caisses[0]
+    "Il est tombé 2, puis 5, puis 7 millimètres de pluie. Affichez la mesure du deuxième jour.",
+    `programme meteo
+  soit mesures = [2, 5, 7]
+  afficher mesures[0]
 fin`,
-    "caisses[0]",
-    "caisses[1]",
+    "mesures[0]",
+    "mesures[1]",
     "5",
     "Comptez les positions à partir de zéro.",
     "La position 0 donne 2. La position 1 donne 5. La position 2 donne 7.",
   ),
   exemple(
-    "Parcourir les arrivages",
-    "Une boucle répète une consigne. Ici, « pour chaque » la répète pour chaque arrivage. Le nom « lot » vaut d’abord 2, puis 5, puis 7.",
-    "Gardez ce qui a déjà été reçu à chaque passage et affichez la somme des arrivages.",
-    `programme reception
+    "Additionner les relevés",
+    "Une boucle répète une consigne. Ici, « pour chaque » la répète pour chaque mesure. Le nom « jour » vaut d’abord 2, puis 5, puis 7.",
+    "Gardez le cumul de pluie à chaque passage de la boucle et affichez le total sur les trois jours.",
+    `programme pluie
   variable total = 0
-  pour chaque lot dans [2, 5, 7]
-    total devient lot
+  pour chaque jour dans [2, 5, 7]
+    total devient jour
   fin
   afficher total
 fin`,
-    "devient lot",
-    "devient total + lot",
+    "devient jour",
+    "devient total + jour",
     "14",
-    "Ajoutez chaque lot au total précédent.",
+    "Ajoutez chaque jour au total précédent.",
     "Le compteur passe de 0 à 2, puis à 7 et enfin à 14. L’affichage placé après la boucle n’a lieu qu’une fois.",
   ),
   exemple(
@@ -210,46 +221,46 @@ fin`,
   exemple(
     "Créer une fonction",
     "Une fonction permet de réutiliser un calcul. Ici, elle reçoit un nombre entier, donc sans virgule. Le mot « retourner » donne le résultat du calcul.",
-    "Chaque carton contient 12 bouteilles. Corrigez le calcul pour retrouver le contenu de 3 cartons.",
-    `fonction bouteilles(nombre : entier) : entier
+    "À 12 images par seconde, combien d’images faut-il pour 3 secondes de film ? Corrigez le calcul.",
+    `fonction images(nombre : entier) : entier
   retourner nombre + 12
 fin
 
-programme depot
-  afficher bouteilles(3)
+programme film
+  afficher images(3)
 fin`,
     "nombre + 12",
     "nombre * 12",
     "36",
-    "Il y a douze bouteilles dans chacun des trois cartons.",
-    "Une seule fonction calcule le contenu de n’importe quel nombre de cartons.",
+    "Chacune des trois secondes compte douze images.",
+    "La fonction multiplie la durée par 12. Pour 3 secondes, elle renvoie 36.",
   ),
   exemple(
     "Vérifier un calcul",
     "Un test décrit le résultat attendu. Si la condition qui suit « vérifier » est fausse, SiAlors signale une erreur. Ici, le test a lieu avant l’affichage.",
-    "Le test indique que quatre cartons doivent donner 48 bouteilles. Réparez la fonction et gardez le test.",
-    `fonction bouteilles(n : entier) : entier
+    "Le test indique que quatre secondes doivent donner 48 images. Réparez la fonction et gardez le test.",
+    `fonction images(n : entier) : entier
   retourner n * 10
 fin
 
-programme depot
-  afficher bouteilles(2)
+programme film
+  afficher images(2)
 fin
 
-test "Quatre cartons"
-  vérifier bouteilles(4) = 48
+test "Quatre secondes"
+  vérifier images(4) = 48
 fin`,
     "* 10",
     "* 12",
     "24",
-    "Le test utilise quatre cartons. L’affichage en utilise deux.",
-    "Le test valide 48 pour quatre cartons. Le programme affiche 24 pour deux cartons.",
+    "Le test utilise quatre secondes. L’affichage en utilise deux.",
+    "Le test valide 48 pour quatre secondes. Le programme affiche 24 pour deux secondes.",
   ),
   exemple(
     "Diviser sans arrondir",
     "Le signe / demande un résultat exact. La fonction « quotient » garde la partie entière. Le symbole % donne le reste.",
-    "Pour 17 bouteilles, affichez le nombre de cartons pleins, puis les bouteilles restantes. Essayez la division avant de la corriger.",
-    `programme expedition
+    "Pour 17 images, affichez le nombre de secondes complètes, puis le nombre d’images restantes. Essayez la division avant de la corriger.",
+    `programme dureeFilm
   afficher 17 / 12
   afficher 17 % 12
 fin`,
@@ -257,13 +268,13 @@ fin`,
     "quotient(17, 12)",
     "1\n5",
     "Remplacez la division par quotient(17, 12).",
-    "Un carton complet utilise 12 bouteilles. Il en reste 5. On retrouve bien 17 en calculant 1 × 12 + 5.",
+    "Une seconde complète prend 12 images. Il en reste 5. On retrouve bien 17 en calculant 1 × 12 + 5.",
   ),
   projet(
-    "Les cartons à commander",
+    "La durée d’une vidéo",
     "Page blanche. Une fonction peut poser une question puis retourner une réponse différente selon le cas.",
-    "Écrivez une fonction cartons qui reçoit un entier positif ou nul et renvoie le nombre de cartons de 12 nécessaires. Affichez cartons(13). Nous testerons aussi 0, 12, 24 et 25.",
-    `fonction cartons(n : entier) : entier
+    "À 12 images par seconde, écrivez une fonction secondes qui reçoit le nombre d’images et renvoie la durée arrondie à la seconde supérieure. Affichez secondes(13). Nous testerons aussi 0, 12, 24 et 25.",
+    `fonction secondes(n : entier) : entier
   soit pleins = quotient(n, 12)
   si n % 12 > 0 alors
     retourner pleins + 1
@@ -271,62 +282,62 @@ fin`,
   retourner pleins
 fin
 
-programme envoi
-  afficher cartons(13)
+programme projection
+  afficher secondes(13)
 fin`,
     "2",
-    "Commencez par fonction cartons(n : entier) : entier. Si le reste dépasse zéro, ajoutez un carton au quotient.",
-    "Treize bouteilles occupent deux cartons. On ajoute un carton seulement quand il reste des bouteilles.",
-    "vérifier cartons(0) = 0 et cartons(12) = 1 et cartons(24) = 2 et cartons(25) = 3",
+    "Commencez par fonction secondes(n : entier) : entier. Si le reste dépasse zéro, ajoutez une seconde au quotient.",
+    "Avec 13 images, la première seconde est pleine et la suivante est entamée. Avec 24 images, les deux secondes sont complètes.",
+    "vérifier secondes(0) = 0 et secondes(12) = 1 et secondes(24) = 2 et secondes(25) = 3",
   ),
   exemple(
-    "Chercher un article",
-    "Un dictionnaire associe une clé à une valeur. Ici, la clé est le nom de l’article. La fonction « chercher » renvoie une option, qui contient le stock si l’article existe et reste vide sinon.",
-    "Demandez le stock de lampes. Si le nom est absent du dictionnaire, « ou_sinon » fournit la valeur 0.",
-    `programme stock
-  variable produits = dictionnaire(texte, entier)
-  produits["lampe"] devient 7
-  afficher ou_sinon(chercher(produits, "livre"), 0)
+    "Consulter une station météo",
+    "Un dictionnaire associe une clé à une valeur. Ici, la clé est le nom de la station. La fonction « chercher » renvoie une option, qui contient la température si la station existe et reste vide sinon.",
+    "Demandez la température mesurée par la station « lac ». Si le nom est absent du dictionnaire, « ou_sinon » fournit la valeur 0.",
+    `programme meteo
+  variable stations = dictionnaire(texte, entier)
+  stations["lac"] devient 7
+  afficher ou_sinon(chercher(stations, "colline"), 0)
 fin`,
-    '"livre"',
-    '"lampe"',
+    '"colline"',
+    '"lac"',
     "7",
     "La clé doit correspondre au nom placé entre les premiers crochets.",
-    "Si la clé est absente, 0 est notre valeur de remplacement. Une absence et un stock de zéro ont des sens différents.",
+    "Si la clé est absente, 0 est notre valeur de remplacement. Une absence et une température de zéro ont des sens différents.",
   ),
   exemple(
     "Décrire une fiche",
-    "Une structure regroupe des informations appelées champs. Ici, la fiche « Article » contient un texte et un nombre. Le point permet de lire un champ précis.",
-    "Affichez la quantité de lampes à la place du nom du produit.",
-    `structure Article
+    "Une structure regroupe des informations appelées champs. Ici, la fiche « Mesure » contient un texte et un nombre. Le point permet de lire un champ précis.",
+    "Affichez la température à la place du nom de la station.",
+    `structure Mesure
   champ nom : texte
-  champ stock : entier
+  champ degres : entier
 fin
 
-programme inventaire
-  soit produit = Article("Lampe", 6)
-  afficher produit.nom
+programme station
+  soit releve = Mesure("Lac", 6)
+  afficher releve.nom
 fin`,
-    "produit.nom",
-    "produit.stock",
+    "releve.nom",
+    "releve.degres",
     "6",
     "Remplacez le nom de champ qui vient après le point.",
-    "La fiche conserve les deux valeurs. Après le point, « stock » sélectionne la quantité à afficher.",
+    "La fiche conserve les deux valeurs. Après le point, « degres » sélectionne la température à afficher.",
   ),
   exemple(
     "Lire une réponse JSON",
     "Le format JSON permet à deux applications d’échanger des données. Le module « json » vérifie que les champs reçus correspondent à votre structure. Un résultat peut contenir une valeur ou expliquer un échec.",
-    "Le stock arrive sous forme de texte. Corrigez le nombre entre guillemets dans le message. Les barres inverses servent à écrire des guillemets à l’intérieur du texte.",
+    "La température arrive sous forme de texte. Corrigez le nombre entre guillemets dans le message. Les barres inverses servent à écrire des guillemets à l’intérieur du texte.",
     String.raw`utiliser json
-structure Article
-  champ stock : entier
+structure Mesure
+  champ degres : entier
 fin
 
-programme livraison
-  soit message = "{\"stock\":\"6\"}"
-  soit lu = json.decoder(message, "Article")
+programme station
+  soit message = "{\"degres\":\"6\"}"
+  soit lu = json.decoder(message, "Mesure")
   si valide(lu) alors
-    afficher valeur(lu).stock
+    afficher valeur(lu).degres
   sinon
     afficher raison(lu)
   fin
@@ -338,27 +349,54 @@ fin`,
     "Un nombre JSON et un texte contenant un chiffre sont deux valeurs de types différents.",
   ),
   projet(
-    "Le bon de livraison",
-    "Page blanche. Une fiche sert à calculer combien d’articles ont été livrés.",
-    "Déclarez une structure « Livraison » avec deux champs entiers, « cartons » puis « pieces ». Écrivez une fonction « total » qui reçoit cette fiche et multiplie les champs. Affichez le total de Livraison(3, 8).",
-    `structure Livraison
-  champ cartons : entier
-  champ pieces : entier
+    "La taille d’une image",
+    "Page blanche. Chaque image rectangulaire est une grille de pixels. Calculez le nombre de pixels à partir de ses dimensions.",
+    "Déclarez une structure « Image » avec deux champs entiers, « largeur » puis « hauteur ». Écrivez une fonction « total » qui reçoit cette fiche et multiplie les champs. Affichez le total de Image(3, 8).",
+    `structure Image
+  champ largeur : entier
+  champ hauteur : entier
 fin
 
-fonction total(lot : Livraison) : entier
-  retourner lot.cartons * lot.pieces
+fonction total(grille : Image) : entier
+  retourner grille.largeur * grille.hauteur
 fin
 
-programme reception
-  afficher total(Livraison(3, 8))
+programme ecran
+  afficher total(Image(3, 8))
 fin`,
     "24",
-    "Dans « fonction total(lot : Livraison) : entier », lisez « lot.cartons » et « lot.pieces ».",
-    "La même fonction traite un lot vide ou plusieurs cartons de tailles différentes.",
-    "vérifier total(Livraison(0, 8)) = 0 et total(Livraison(2, 5)) = 10",
+    "Dans « fonction total(grille : Image) : entier », lisez « grille.largeur » et « grille.hauteur ».",
+    "La fonction renvoie 24 pour une grille de 3 par 8 et 0 si la largeur est nulle.",
+    "vérifier total(Image(0, 8)) = 0 et total(Image(2, 5)) = 10",
   ),
+  ...approfondir,
 ];
+
+// Seule la donnée d'essai varie. La solution et la saisie de l'élève restent
+// distinctes. La seconde sortie est vérifiée sur les deux chaînes de lecture.
+const essais = [
+  ["Bonjour Léa", "Bonjour Sam", "Bonjour Sam"],
+  ["pas = 3", "pas = 5", "20"],
+  ["litres = 10", "litres = 12", "10"],
+  ["demande = 3", "demande = 4", "Complet"],
+  ["secondes = 4", "secondes = 2", "12"],
+  ["2, 5, 7", "2, 9, 7", "9"],
+  ["2, 5, 7", "2, 3, 4", "9"],
+  ["n = 3", "n = 2", "2\n1"],
+  ["code = 2", "code = 4", "Accueil"],
+  ["n <= 3", "n <= 2", "1\n2"],
+  ["images(3)", "images(4)", "48"],
+  ["images(2)", "images(3)", "36"],
+  ["17", "25", "2\n1"],
+  ["secondes(13)", "secondes(24)", "2"],
+  ['stations, "lac"', 'stations, "colline"', "0"],
+  ['"Lac", 6', '"Lac", 8', "8"],
+  ['degres\\":6', 'degres\\":8', "8"],
+  ["Image(3, 8)", "Image(2, 5)", "10"],
+];
+essais.forEach((v, i) => {
+  bases[i].variante = v;
+});
 export function autreEssai(x, src) {
   const test = x.controle;
   if (typeof test === "string")

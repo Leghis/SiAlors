@@ -198,7 +198,7 @@ func (l *liaison) nomLie(n string) string {
 func (l *liaison) typeLie(t string, depth int) string {
 	l.exigeImage(depth < maxProfondeurType && len(t) <= maxOctetsType)
 	switch t {
-	case "entier", "décimal", "booléen", "texte", "flottant", "octets":
+	case "entier", "décimal", "booléen", "texte", "flottant", "octets", "date", "durée":
 		return t
 	}
 	if l.variablesType().indice(t) >= 0 {

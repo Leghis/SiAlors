@@ -9,7 +9,7 @@ const dossier = el("dossier"),
   variante = el("variante"),
   masquer = el("masquer");
 const editeur = document.getElementById("code-r2");
-const { colorer } = editeurSiAlors(editeur);
+const { colorer } = editeurSiAlors(editeur,{regle:()=>true});
 const libre = () => variante.value === "libre";
 let brouillon = false;
 let recus,

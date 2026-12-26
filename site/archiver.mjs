@@ -29,10 +29,12 @@ try {
   for (const chemin of [...Object.keys(manifest), "/_headers", "/_redirects"]) {
     cpSync("dist" + chemin, join(dossier, "dist" + chemin));
   }
-  for (const chemin of ["serveur.mjs", "Ouvrir SiAlors.command"])
+  for (const chemin of ["serveur.mjs", "entetes.mjs", "Ouvrir SiAlors.command"])
     cpSync(chemin, join(dossier, chemin));
   node("hors-ligne.mjs", join(dossier, "Remboursement.html"));
+  node("hors-ligne.mjs", join(dossier, "Editeur.html"), "--editeur");
   node("hors-ligne.mjs", join(dossier, "Colis.html"), "--types");
+  node("hors-ligne.mjs", join(dossier, "Echeances.html"), "--echeances");
   node("hors-ligne.mjs", join(dossier, "Vigilance.html"), "--vigilance");
   node("hors-ligne.mjs", join(dossier, "Avis.html"), "--avis");
   writeFileSync(
@@ -45,7 +47,7 @@ Sur Mac avec Node.js, ouvrez « Ouvrir SiAlors.command ». Le site s’ouvre sur
 
 Sur les autres systèmes avec Node.js, placez-vous dans ce dossier, lancez « node serveur.mjs » et ouvrez l’adresse indiquée dans votre navigateur. Le serveur écoute uniquement sur 127.0.0.1. Utilisez Ctrl + C pour l’arrêter.
 
-Sans Node.js, ouvrez « Vigilance.html », « Avis.html », « Colis.html » ou « Remboursement.html » dans un navigateur récent. Ces quatre ateliers sont autonomes. Chacun contient le moteur, ses fichiers et ses polices.
+Pour programmer sans installation, ouvrez « Editeur.html ». Vous pouvez charger vos propres fichiers, modifier 24 exemples et télécharger chaque fichier de travail. Vos modifications sont en mémoire jusqu’à la fermeture.\n\nPour les exercices autonomes, ouvrez « Echeances.html », « Vigilance.html », « Avis.html », « Colis.html » ou « Remboursement.html » dans un navigateur récent. Ces cinq ateliers sont autonomes. Chacun contient le moteur, ses fichiers et ses polices.
 
 Les programmes d’essai s’exécutent dans votre navigateur. N’utilisez que des données fictives. SiAlors est en développement.
 `,

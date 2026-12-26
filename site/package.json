@@ -1,20 +1,23 @@
 {
   "name": "site-sialors",
-  "version": "2.0.0-dev.6",
+  "version": "2.0.0-dev.7",
   "directories": {
     "test": "tests"
   },
   "scripts": {
-    "test": "python3 -B ../scripts/verifier-llms.py && node tests/llms.mjs && node tests/recherche.mjs && node tests/langages.mjs sialors && node tests/site.mjs && node tests/version.mjs && node tests/avis.mjs && node tests/vigilance.mjs",
+    "test": "python3 -B ../scripts/verifier-llms.py && node tests/llms.mjs && node tests/recherche.mjs && node tests/langages.mjs sialors && node tests/site.mjs && node tests/version.mjs && node tests/avis.mjs && node tests/vigilance.mjs && node tests/echeances.mjs && node tests/suggestions.mjs && node tests/completion.mjs && node tests/panorama.mjs",
     "build": "node build.mjs",
     "start": "node serveur.mjs",
     "format": "prettier --write *.mjs contenu/*.mjs src tests/*.mjs",
     "archive": "npm run build && node archiver.mjs",
     "test:langages": "node tests/langages.mjs",
     "test:archive": "node tests/archive.mjs",
-    "test:publication": "node tests/publication.mjs && node tests/llms.mjs && node tests/recherche.mjs && node tests/projets.mjs && node tests/favoris.mjs && node tests/version.mjs && node tests/avis.mjs && node tests/vigilance.mjs",
+    "test:publication": "node tests/publication.mjs && node tests/llms.mjs && node tests/recherche.mjs && node tests/projets.mjs && node tests/favoris.mjs && node tests/version.mjs && node tests/avis.mjs && node tests/vigilance.mjs && node tests/echeances.mjs && node tests/suggestions.mjs && node tests/completion.mjs && node tests/panorama.mjs",
+    "test:panorama": "node tests/panorama.mjs",
     "test:lecture": "node tests/lecture-directe.mjs",
     "test:depot": "node guide-depot.mjs --public",
+    "test:completion": "node tests/suggestions.mjs && node tests/completion.mjs",
+    "test:echeances": "node tests/echeances.mjs",
     "test:vigilance": "node tests/vigilance.mjs",
     "test:avis": "node tests/avis.mjs",
     "test:version": "node tests/version.mjs",

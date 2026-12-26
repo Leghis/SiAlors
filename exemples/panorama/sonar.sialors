@@ -1,0 +1,12 @@
+utiliser ia
+programme sonar
+  soit passe = [18, 20, 19, 20, 21, 20, 22, 19]
+  soit historique = ia.Serie("nord", passe)
+  soit mesure = 60
+  soit alerte = ia.anomalie(historique, mesure, 2)
+  pour chaque distance dans passe
+    afficher distance
+  fin
+  afficher mesure
+  afficher alerte.anormale
+fin

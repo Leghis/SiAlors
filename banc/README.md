@@ -412,3 +412,75 @@ mkdir -p bin/relecture
 python3 -B banc/vigilance/bilan.py bin/relecture/Comparatif.html bin/relecture/bilan.md
 node banc/destinations/imprimer.mjs bin/relecture/Comparatif.html bin/relecture/Bilan.pdf
 ```
+
+## Données, migrations et éditeurs · 2.0.0-dev.7
+
+La [dev.6](../docs/mesures/dev.6) et ses [confirmations](../docs/mesures/dev.6-confirmation) restent disponibles. Les séries de la dev.7 ajoutent trois règles aux comparaisons de la dev.6, deux pilotes de stockage et deux exercices de restauration. Les temps de règle excluent le service et les lectures SQL.
+
+| Cas | 10 000 entrées fictives par cas | Vérification individuelle |
+| --- | --- | --- |
+| `echeancier` | Date de départ, échéance et secondes | Jour négatif, délai de trente jours, seuil à deux heures |
+| `periode` | Titulaire, date, montant en millionièmes | Année bissextile, bornes inclusives, montant distant d’un millionième |
+| `rapprochement` | Reçu, événement, montant avant et après, complément | Pièce absente, différence d’une unité minimale, complément à examiner |
+
+[Le générateur](donnees/mesurer.py) prépare une vérité de référence distincte. SiAlors, Go, [Python](donnees/temoin.py) et [JavaScript](donnees/temoin.mjs) exécutent les mêmes lignes. Chaque action, proposition et numéro de ligne est comparé après le chronométrage, y compris quand le programme conserve la ligne. Les deux séries alternent les ordres, avec trois chauffes et quinze mesures par ordre. Voir les [résultats](../docs/mesures/donnees-v2.json) et leur [répétition](../docs/mesures/dev.7-confirmation/donnees-v2.json).
+
+### Reproduire sur des copies de travail
+
+Les écritures qui suivent remplacent les mesures dans la copie. Préparer les deux arbres dans un dossier neuf. Prévoir Go, Python 3, Node et les dépendances locales décrites dans [les éditions](../docs/editions.md).
+
+```sh
+essai=$(mktemp -d)
+mkdir "$essai/dev6" "$essai/dev7"
+git archive 78fa391 | tar -xf - -C "$essai/dev6"
+git archive HEAD | tar -xf - -C "$essai/dev7"
+(cd "$essai/dev6" && make executable)
+cd "$essai/dev7"
+make vigilance
+./scripts/mesurer-v2.sh ../dev6
+make avis
+python3 -B banc/destinations/confirmer.py ../dev6
+python3 -B banc/services/rafales.py ../dev6/bin/siac --confirmation
+python3 -B banc/services/rafales.py ../dev6/bin/siac --continu --confirmation
+python3 -B banc/flux/latences.py ../dev6/bin/mesurer-flux --confirmation
+make donnees
+python3 -B banc/services/rafales.py ../dev6/bin/siac --controle
+python3 -B banc/services/rafales.py ../dev6/bin/siac --continu --controle
+```
+
+Le [contrôle du stockage](../docs/mesures/dev.7-controle) se fait sans autre banc en parallèle. Les deux premières campagnes ont partagé ponctuellement la machine avec d’autres travaux. Par rapport à la dev.6, le débit SQLite en rafales change d’environ −0,2 %, −9,1 % et +1,1 %. En continu, les variations sont de −7,5 %, +0,01 % et −0,6 %. Ces chiffres locaux ne permettent pas d’isoler une cause. Vérifier aussi les P99 et les conflits. Chaque série garde 24 passages continus et 12 en rafales de 10 000 demandes pour chaque implémentation.
+
+### Requêtes et reprise
+
+En plus des deux campagnes, les [reprises pendant les tests du site](../docs/mesures/dev.7-controle/reprises-v2.json) regroupent deux séries de quatre restaurations HTTP locales et de deux redémarrages sous Linux. Le protocole de lecture et les valeurs attendues sont identiques. Les durées de ces séries sont présentées séparément. Le nombre de passages ne permet pas d’attribuer tous les écarts à la charge.
+
+Sur une instance PostgreSQL **jetable**, fournir `SIALORS_PG_ESSAI` avec `sslmode` explicite et, pour la création et la restauration de bases isolées, `PGHOST` (répertoire du socket Unix), `PGPORT` et `PGUSER`. Placer les outils du serveur, dont `pg_dump` et `pg_restore`, dans le chemin de recherche. L’édition utilise PostgreSQL 16.16. Sans cette instance, le script HTTP peut tester uniquement SQLite en omettant `--postgres-temporaire` et en gardant la sortie hors des séries publiées.
+
+```sh
+make requetes
+python3 -B scripts/echeances.py --ancienne ../dev6 --postgres-temporaire --copie "$essai/copie" --sortie docs/mesures/restauration-v2.json
+python3 -B scripts/echeances.py --ancienne ../dev6 --postgres-temporaire --sortie docs/mesures/dev.7-confirmation/restauration-v2.json
+```
+
+[Les requêtes](../services/mesures_donnees_test.go) portent sur 48 000 lignes et deux titulaires. Pour chaque rang et sens de lecture, 60 durées avec index et 60 sans, par pilote et par campagne. Les pages de 50 sont comparées au tri de référence, y compris après 18 000 lignes. Le témoin avec décalage sert au contrôle du résultat et suit son propre chemin SQL. Le [premier essai](../docs/mesures/dev.7-pilote) précède le resserrement de la borne de date. La [reprise HTTP](../scripts/echeances.py) inclut la restauration locale et la première réponse. Les copies ne contiennent que des retours fictifs.
+
+Pour le changement de machine virtuelle, fournir dans `NOYAUX` les deux noyaux de référence et disposer de QEMU et d’un compilateur C statique pour la cible (Zig 0.14.1 lors du relevé). Les invités n’ont pas de réseau. Le temps couvre la copie locale dans l’invité, le contrôle et le premier appel direct au service, hors démarrage et transfert. Les deux mesures de chaque série sont réunies dans l’ordre arm64, amd64.
+
+```sh
+for serie in docs/mesures docs/mesures/dev.7-confirmation; do
+  for arch in aarch64 x86_64; do
+    CC="zig cc -target $arch-linux-musl" python3 -B scripts/qualification_linux.py "$NOYAUX" "$arch" --copie "$essai/copie" --sortie "$essai/$arch.json"
+  done
+  python3 -c 'import json,sys,pathlib as p; print(json.dumps([json.loads((p.Path(sys.argv[1])/f"{a}.json").read_text())[0] for a in ("aarch64","x86_64")], indent=2))' "$essai" > "$serie/reprise-linux-v2.json"
+done
+python3 -B scripts/preuves-v2.py
+python3 -B banc/destinations/confirmer.py
+```
+
+Le [bilan](../docs/bilan-2.0-dev.7.md) est généré depuis les relevés publiés et les preuves de distribution, avec les dépendances du site installées.
+
+```sh
+mkdir -p bin/relecture
+python3 -B banc/donnees/bilan.py bin/relecture/Comparatif.html bin/relecture/bilan.md
+node banc/destinations/imprimer.mjs bin/relecture/Comparatif.html bin/relecture/Bilan.pdf
+```

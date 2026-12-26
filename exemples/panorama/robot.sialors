@@ -1,0 +1,24 @@
+utiliser textes
+programme robot
+  soit trajet = "N N E E S E E N N O N E E"
+  variable x = 1
+  variable y = 5
+  afficher x
+  afficher y
+  pour chaque ordre dans textes.decouper(trajet, " ")
+    selon ordre
+    cas "N" alors
+      y devient y - 1
+    cas "S" alors
+      y devient y + 1
+    cas "O" alors
+      x devient x - 1
+    cas "E" alors
+      x devient x + 1
+    sinon
+      vérifier faux
+    fin
+    afficher x
+    afficher y
+  fin
+fin

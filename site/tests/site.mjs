@@ -3,7 +3,6 @@ import { lancerNavigateur, ouvrir } from "./ouvrir.mjs";
 import assert from "node:assert/strict";
 import { readFileSync, mkdirSync } from "node:fs";
 import { exemples, exemple, noms } from "../src/langages.mjs";
-import { tous } from "../contenu/bibliotheque.mjs";
 mkdirSync("test-results", { recursive: true });
 const serveur = process.env.PUBLIC_URL ? null : await local(0);
 const url =
@@ -23,10 +22,12 @@ const avis = JSON.parse(readFileSync("../docs/mesures/avis-v2.json","utf8")).cas
   })));
 const ia = Object.entries(JSON.parse(readFileSync("../docs/mesures/vigilance-temps-v2.json","utf8")).cas).map(([id,c])=>({ ...c, id:"ia-"+id,lots:120 }));
 const colis = JSON.parse(readFileSync("../docs/mesures/destinations-v2.json","utf8"));
-const reservation = readFileSync(
-  "../exemples/reservation/regle.sialors",
-  "utf8",
-).split("\n");
+const donnees = Object.entries(
+  JSON.parse(readFileSync("../docs/mesures/donnees-v2.json", "utf8")).cas,
+).map(([id, c]) => ({ ...c, id: "donnees-" + id, lots: 120 }));
+const comparaisons = [...releves.cas, ...colis.cas, ...avis, ...ia, ...donnees];
+assert.equal(comparaisons.length, 33);
+
 // Les programmes affichés dans la comparaison sont également exécutables
 // par le même moteur que la formation. Vérifier les deux branches en Wasm.
 async function verifierProgrammes(page) {
@@ -136,41 +137,28 @@ try {
     );
     await image("accueil");
     await click('a[href="#comprendre"]');
-    for (const n of [11, 12, 13]) {
-      await click('[data-invites="' + n + '"]');
-      const i = n === 13 ? 5 : 6;
-      assert.equal(
-        await p.getAttribute("[data-branche].retenue:visible", "data-branche"),
-        String(i),
-      );
-      assert.match(
-        await p.innerText("[data-lecture]:visible strong"),
-        n === 13 ? /Chercher/ : /Garder/,
-      );
-      await click('[data-lire="code"]');
-      assert.equal(
-        await p.innerText("[data-branche].retenue:visible code"),
-        reservation[i - 1].trim(),
-      );
+    assert.equal(await p.locator("#exemples article").count(), 12);
+    for (const [nom, resultat] of [["rosace", "160 points"],["energie", "177 kWh"],["velos","27 locations"],["signal","Déclaration valide"]]) {
+      await click('[data-essai="'+nom+'"]');
+      assert.equal((await p.inputValue("#direct-code")).trim(), readFileSync("../exemples/panorama/"+nom+".sialors","utf8").trim());
+      await click("#direct-executer");
+      await p.waitForSelector("#comprendre[data-etat=execute]");
+      assert.ok((await p.innerText("#direct-bilan")).includes(resultat));
+      if(nom==="signal") assert.match(await p.innerText("#direct-graphe"), /9080/);
+      await click("#direct-variante");
+      await p.waitForSelector("#comprendre[data-etat=execute]");
       await verifier();
-      await click('[data-lire="phrase"]');
+      if(nom==="signal") assert.match(await p.innerText("#direct-graphe"), /9081/);
+      if(nom==="energie") assert.match(await p.innerText("#direct-bilan"), /197 kWh/);
     }
-    for (const id of ["ia", "qualite", "support"]) {
-      await click('[data-cas="' + id + '"]');
-      assert.equal(
-        await p.getAttribute("[data-usage]:visible", "data-usage"),
-        id,
-      );
-      const c = tous.find((x) => x.id === id);
-      assert.ok(
-        (await p.innerText("[data-usage]:visible summary")).includes("ligne"),
-      );
-      assert.equal(
-        await p.getAttribute("[data-usage]:visible a", "href"),
-        "/formation?exemple=" + c.id,
-      );
-      await verifier();
-    }
+    await click('[data-essai="rosace"]');
+    assert.match(await p.inputValue("#direct-code"), /facteur = 3/);
+    await p.fill("#direct-code","programme testeur\n  afficher inconnu\nfin");
+    await click("#direct-executer");
+    await p.waitForSelector("#comprendre[data-etat=erreur]");
+    assert.equal(await p.locator("#direct-graphe svg").count(),0);
+    await click("#direct-retablir");
+    assert.equal(await p.locator("#direct-graphe line").count(),160);
     await click("#questions summary");
     await p.waitForSelector("#questions details[open]");
     await click('[data-palette="sombre"]');
@@ -284,7 +272,7 @@ try {
       }
     }
     await p.waitForSelector("#mesures");
-    for (const c of [...releves.cas,...colis.cas,...avis,...ia]) {
+    for (const c of comparaisons) {
       await p.selectOption("#scenario-mesure", c.lots===60 ? "colis-"+c.id : c.id);
       for (const [i, k] of ["p50", "p95"].entries()) {
         await click('[data-stat="' + i + '"]');
@@ -308,7 +296,7 @@ try {
         localStorage.setItem("sialors.appris.04", "[0,2,35]");
       });
       await voir("/formation");
-      assert.equal(await p.innerText("#score-total"), "5 / 42");
+      assert.equal(await p.innerText("#score-total"), "5 / 66");
       await click("#continuer");
       await p.waitForURL("**/formation#etape-3");
       await p.keyboard.press("/");
@@ -337,7 +325,7 @@ try {
     console.log(
       nav,
       w,
-      "px · navigation, salle, recherche, formation, export, 14 langages et 30 mesures",
+      "px · navigation, 4 programmes, recherche, formation, export, 14 langages et 33 mesures",
     );
   }
   assert.deepEqual(erreurs, []);

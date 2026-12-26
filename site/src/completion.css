@@ -1,0 +1,360 @@
+/* La liste reste hors du défilement du code et ne déplace ni la marge
+   ni le résultat. La largeur et la hauteur suivent le clavier à l'écran. */
+.sa-mesure-code,
+.sa-statut-code {
+  position: fixed !important;
+  inset: 0 auto auto 0;
+  box-sizing: border-box;
+  visibility: hidden;
+  pointer-events: none;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  text-align: left;
+  overflow: hidden;
+  max-height: 1px;
+}
+.sa-statut-code {
+  visibility: visible;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.sa-bande-code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  width: 100%;
+  min-width: 0;
+  border-top: 1px solid #31544a;
+  background: #0d352b;
+  color: #c1edd7;
+  padding: 0.15rem 0.7rem;
+  font:
+    500 0.825rem/1.32 DM,
+    sans-serif;
+}
+.sa-bande-code,
+.outils-sa:has(.sa-completer) {
+  container-type: inline-size;
+}
+body .sa-bande-code .sa-completer,
+body .outils-sa button.sa-completer {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  cursor: pointer;
+  color: #d2f3df;
+  font:
+    550 0.86rem/1.35 DM,
+    sans-serif;
+  letter-spacing: 0;
+  border: 0;
+  border-radius: 0.48rem;
+  min-height: 38px;
+  gap: 0.45rem;
+  padding: 0.25rem 0.55rem;
+  margin: 0 auto 0 0;
+  white-space: nowrap;
+}
+body .sa-bande-code button.sa-completer:is(:hover, :focus-visible),
+body .outils-sa button.sa-completer[aria-expanded="true"],
+body .sa-bande-code button.sa-completer[aria-expanded="true"] {
+  background: #235745;
+  color: white;
+}
+body .sa-bande-code button.sa-completer:focus-visible {
+  outline: 2px solid #ffb190;
+  outline-offset: 1px;
+}
+body .sa-completer .sa-signe {
+  font: 600 1rem/1 var(--mono);
+  color: #ffb393;
+}
+body .sa-completer kbd {
+  font: 400 0.69rem/1.35 var(--mono);
+  color: #c4dfd5;
+  border: 1px solid #518276;
+  border-radius: 0.32rem;
+  padding: 0.1rem 0.32rem;
+}
+body .sa-conseil-code {
+  color: #bdd5cc;
+  font:
+    430 0.8rem/1.25 DM,
+    sans-serif;
+  padding-right: 0.4rem;
+}
+body .outils-sa:has(.sa-completer) {
+  flex-wrap: wrap;
+}
+body .sa-completer:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+@container (max-width: 27rem) {
+  body .sa-completer kbd {
+    display: none;
+  }
+}
+@container (max-width: 19rem) {
+  body .sa-bande-code .sa-conseil-code,
+  body .sa-completer .sa-signe {
+    display: none;
+  }
+  body .outils-sa:has(.sa-completer) button {
+    font-size: 0.79rem;
+    padding-inline: 0.35rem;
+  }
+}
+.sa-completion {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  width: 24rem;
+  max-width: calc(100vw - 16px);
+  border: 1px solid #598071;
+  border-radius: 0.83rem;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: #0d3128;
+  color: #faf9f3;
+  text-align: left;
+  font:
+    450 0.88rem/1.38 DM,
+    sans-serif;
+  letter-spacing: 0;
+  box-shadow:
+    0 10px 32px #001e1750,
+    0 2px 7px #001e1729;
+}
+.sa-completion[hidden] {
+  display: none !important;
+}
+.sa-propositions {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: 12.8rem;
+  min-height: 0;
+  scrollbar-color: #629283 #0d3128;
+  scrollbar-width: thin;
+}
+.sa-candidat {
+  cursor: pointer;
+  min-height: 2.5rem;
+  padding: 0.36rem 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  justify-content: space-between;
+  border-left: 0.23rem solid transparent;
+  user-select: none;
+}
+.sa-candidat[aria-selected="true"] {
+  background: #c1edd7;
+  color: #093328;
+  border-color: #ff754a;
+}
+body .sa-completion .sa-libelle-code,
+body .sa-completion .sa-signature {
+  display: block;
+  font: 500 0.88rem/1.4 var(--mono);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  min-width: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.sa-libelle-code strong {
+  font-weight: 650;
+  color: #ffbc97;
+}
+.sa-candidat[aria-selected="true"] strong {
+  color: #883008;
+}
+.sa-categorie {
+  font:
+    500 0.75rem/1.34 DM,
+    sans-serif;
+  color: #c2dace;
+  flex-shrink: 0;
+}
+.sa-candidat[aria-selected="true"] .sa-categorie {
+  color: #225c45;
+}
+.sa-precision {
+  padding: 0.64rem 0.96rem;
+  border-top: 1px solid #456b5f;
+  background: #092820;
+  min-width: 0;
+}
+body .sa-completion .sa-signature {
+  color: #ffcca9;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+body .sa-completion .sa-description {
+  font:
+    450 0.84rem/1.4 DM,
+    sans-serif;
+  color: #e3f4ed;
+  margin: 0.23rem 0 0;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.sa-raccourcis {
+  padding: 0.42rem 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  border-top: 1px solid #34574a;
+  background: #092820;
+  color: #c2dace;
+  font:
+    500 0.74rem/1.38 DM,
+    sans-serif;
+}
+.sa-vide .sa-raccourcis,
+.sa-peu-haut .sa-raccourcis,
+.sa-peu-haut .sa-description,
+.sa-tres-bas:not(.sa-vide) .sa-precision {
+  display: none !important;
+}
+.sa-peu-haut .sa-precision {
+  padding: 0.44rem 0.75rem;
+}
+@media (pointer: coarse) {
+  .sa-candidat {
+    min-height: 44px;
+  }
+  .sa-raccourcis,
+  body .sa-completer kbd {
+    display: none;
+  }
+  body .sa-bande-code button.sa-completer,
+  body .outils-sa button.sa-completer {
+    min-height: 44px;
+  }
+}
+@media (forced-colors: active) {
+  .sa-candidat[aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  .sa-completion {
+    border-color: CanvasText;
+  }
+}
+
+body .sa-bande-code .sa-completer,
+body .outils-sa button.sa-completer {
+  margin-right: 0;
+}
+body .sa-bande-code button.sa-auto-code,
+body .outils-sa button.sa-auto-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  background: none;
+  border: 0;
+  border-radius: 0.4rem;
+  color: #cff0dc;
+  font:
+    520 0.76rem/1.2 DM,
+    sans-serif;
+  margin-right: auto;
+  min-height: 38px;
+  padding-inline: 0.5rem;
+  cursor: pointer;
+}
+body button.sa-auto-code::before {
+  content: "";
+  width: 1.56rem;
+  height: 0.91rem;
+  border-radius: 1.2rem;
+  background:
+    radial-gradient(circle at 31% 50%, #ecf6f0 0.26rem, transparent 0.29rem),
+    #416657;
+  box-shadow: inset 0 0 0 1px #a5c5b5;
+}
+body button.sa-auto-code[aria-checked="true"]::before {
+  background:
+    radial-gradient(circle at 69% 50%, #133d30 0.27rem, transparent 0.3rem),
+    #b8eacf;
+  box-shadow: none;
+}
+body .sa-bande-code .sa-auto-code:focus-visible,
+body .outils-sa button.sa-auto-code:focus-visible {
+  outline: 2px solid #ffbc92;
+  outline-offset: 1px;
+}
+body .sa-argument-code {
+  display: block;
+  font:
+    550 0.82rem/1.38 DM,
+    sans-serif;
+  color: #d3f5df;
+  margin: 0 0 0.24rem;
+}
+.sa-argument-code[hidden],
+.sa-appel-code .sa-propositions {
+  display: none !important;
+}
+.sa-appel-code .sa-precision {
+  border: 0;
+}
+@media (pointer: coarse) {
+  body .sa-bande-code button.sa-auto-code,
+  body .outils-sa button.sa-auto-code {
+    min-height: 44px;
+  }
+}
+@container (max-width: 27rem) {
+  .sa-bande-code .sa-conseil-code {
+    display: none;
+  }
+  body .outils-sa button.sa-auto-code {
+    padding-inline: 0.28rem;
+  }
+}
+@container (max-width: 21.5rem) {
+  body .outils-sa button.sa-auto-code {
+    font-size: 0;
+    gap: 0;
+    padding-inline: 0.48rem;
+  }
+  body .outils-sa button.sa-auto-code::before {
+    flex: none;
+  }
+  body .outils-sa:has(.sa-completer) button {
+    padding-inline: 0.35rem;
+  }
+}
+@media (forced-colors: active) {
+  body button.sa-auto-code::before {
+    outline: 1px solid ButtonText;
+  }
+  body button.sa-auto-code[aria-checked="true"]::before {
+    background: Highlight;
+    forced-color-adjust: none;
+    outline: 2px solid Highlight;
+  }
+}
+
+.sa-propositions:focus-visible {
+  outline: 2px solid #ffac8d;
+  outline-offset: -2px;
+}

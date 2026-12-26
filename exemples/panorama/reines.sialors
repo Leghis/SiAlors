@@ -1,0 +1,37 @@
+fonction libre(cols : liste(entier), ligne : entier, x : entier) : booléen
+  pour chaque i dans intervalle(0, ligne)
+    soit d = x - cols[i]
+    si d = 0 ou d = ligne - i ou d = i - ligne alors
+      retourner faux
+    fin
+  fin
+  retourner vrai
+fin
+
+programme reines
+  soit n = 8
+  variable colonnes = liste(entier)
+  pour chaque i dans intervalle(0, n)
+    ajouter 0 à colonnes
+  fin
+  variable y = 0
+  tant que y >= 0 et y < n
+    si colonnes[y] = n alors
+      colonnes[y] devient 0
+      y devient y - 1
+      si y >= 0 alors
+        colonnes[y] devient colonnes[y] + 1
+      fin
+    sinon
+      si libre(colonnes, y, colonnes[y]) alors
+        y devient y + 1
+      sinon
+        colonnes[y] devient colonnes[y] + 1
+      fin
+    fin
+  fin
+  vérifier y = n
+  pour chaque col dans colonnes
+    afficher col
+  fin
+fin

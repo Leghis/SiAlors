@@ -1,8 +1,16 @@
 # Référence SiAlors 2.0
 
-Aperçu de développement · 2.0.0-dev.6 · [Grammaire des premiers programmes](grammaire-2.0.0-dev.6.ebnf)
+Aperçu de développement · 2.0.0-dev.7 · [Grammaire des premiers programmes](grammaire-2.0.0-dev.7.ebnf)
+
+SiAlors est un langage de programmation typé en français. Il permet d’écrire des programmes, des fonctions et des modules, de travailler sur des fichiers, de traiter des collections, de programmer des clients et des services réseau, de stocker des données et de lancer des tâches en parallèle. Il propose aussi des modèles d’IA locale, des règles, des tests et des workflows. Choisissez les fonctions utiles à votre projet.
 
 ## Commencer
+
+Lancez `siac creer mon-projet`, `siac tester mon-projet` puis `siac executer mon-projet` pour créer un premier fichier avec une fonction et un test. Le résultat est « Bonjour SiAlors ». Les mêmes commandes existent avec `sialors`. Depuis la dev.7, le modèle initial s’appelle `demarrage`. Pour retrouver l’ancien projet avec un CSV, demandez explicitement `sialors creer mon-projet devis`.
+
+Un autre modèle peut suivre le nom du dossier. Les modèles de programme sont `trajet`, `calendrier`, `parallele` et `devis`. Les modèles réseau et services sont `echo`, `client`, `messagerie`, `envois`, `achats`, `boutique`, `retours` et `echeances`. Vérifiez les permissions avant tout lancement. Seul un répertoire neuf peut être créé.
+
+Le plus petit exemple ci-dessous tient dans un fichier indépendant.
 
 ```sialors
 programme accueil
@@ -145,6 +153,86 @@ Le premier ajout crée le groupe. La sortie est 400 puis 1 000. La copie précé
 Une à huit lettres majuscules distinctes de A à Z, à déduire entièrement des paramètres ou des champs. Une lettre liée conserve le même type pendant tout l’appel. Une fonction générique passée en argument acquiert sa signature à cet appel. Chaque occurrence a ses propres lettres. Les types fixés par l’appelant restent distincts. Une relation circulaire, une contrainte non prouvée ou une lettre libre produit un diagnostic. Les structures paramétrées peuvent contenir les structures déjà définies. Pour décrire un arbre, `structure Noeud[T]` peut contenir `champ enfants : liste(Noeud(T))`. La liste peut être vide. Une référence à soi-même conserve les mêmes paramètres et doit passer par une liste, une option ou un dictionnaire. Les schémas JSON cycliques sont refusés. Les échanges avec l’hôte restent limités à 32 niveaux. Aucune conversion implicite entre deux structures de noms différents. Pas de fonction générique en guise d’action HTTP. Les contrôles de droits s’appliquent après résolution des types.
 
 Limites de cet aperçu par projet, 256 instances de structures paramétrées et 4 096 champs matérialisés. Un type occupe au plus 1 024 octets avec 48 niveaux en comptant la feuille. La résolution est bornée à 1 048 576 unités de travail, comptées à partir des longueurs de types visitées. Pour une erreur de type, comparez le type déclaré et celui du résultat. Pour un doublon dans `indexer`, corrigez la donnée ou choisissez `regrouper` si les répétitions sont normales.
+
+## Calendrier, requêtes et migrations · Dev.7
+
+Un retour acheté le 30 janvier 2028 peut être demandé jusqu’au 29 février inclus. Calculer le jour civil sans horloge, conserver une durée en secondes et garder les six décimales du montant évite une conversion en heure locale ou en nombre approché.
+
+```sialors
+utiliser temps
+utiliser json
+
+structure Retour
+  champ code : texte
+  champ achat : date
+  champ attente : durée
+  champ montant : décimal
+fin
+
+fonction echeance(r : Retour) : date
+  retourner temps.ajouterJours(r.achat, 30)
+fin
+
+programme calendrier
+  soit achat = valeur(temps.lireDate("2028-01-30"))
+  soit delai = valeur(temps.lireDuree("2 h"))
+  soit retour = Retour("R12", achat, delai, 100.000001)
+  afficher echeance(retour)
+  afficher temps.secondes(retour.attente)
+  afficher json.encoder(retour)
+fin
+
+test "Février compte 29 jours en 2028"
+  soit debut = valeur(temps.lireDate("2028-01-30"))
+  soit limite = valeur(temps.lireDate("2028-02-29"))
+  vérifier temps.joursEntre(debut, limite) = 30
+  vérifier temps.ajouterJours(debut, 30) = limite
+fin
+test "Un siècle ordinaire"
+  vérifier non valide(temps.lireDate("2100-02-29"))
+fin
+test "Zéro seconde est une durée"
+  vérifier valide(temps.lireDuree("0 s"))
+  vérifier non valide(temps.lireDuree("-1 h"))
+fin
+```
+
+`siac tester projets/programmes/calendrier` vérifie trois cas. `siac executer projets/programmes/calendrier` affiche `2028-02-29`, `7200` puis le dossier JSON. Dans un éditeur du site, taper `temps.` pour afficher les signatures locales ou utiliser Compléter et Ctrl + Espace. Les suggestions dépendent de la position et des fichiers du projet ouverts dans l’exercice. Les flèches parcourent la liste, Entrée insère, Tab avance dans un bloc et Échap ferme la liste.
+
+### Conversions explicites
+
+- `temps.lireDate(texte)` renvoie `option(date)`. Le format accepté est `AAAA-MM-JJ`, de `0001-01-01` à `9999-12-31`, en calendrier grégorien. Les heures, les fuseaux, l’année zéro et les jours inexistants sont refusés. `temps.lireDuree(texte)` renvoie `option(durée)`. Utiliser un nombre entier non négatif et une unité `s`, `min`, `h` ou `j`. Un jour représente 86 400 secondes. Les fractions et les dépassements de l’entier signé à 64 bits sont refusés.
+- Vérifier avec `valide` avant de lire une entrée incertaine avec `valeur`. `temps.secondes(attente)` donne un entier. `temps.joursEntre(debut, finPeriode)` donne le nombre signé de jours de la première date à la seconde. `temps.ajouterJours(debut, -1)` donne la veille. Sortir du calendrier est une erreur. Les anciennes fonctions `temps.date` et `temps.jour` conservent leur représentation textuelle ou entière.
+- Les règles importées conservent la nature de leurs entrées `date` et `durée`. Les faits du programme doivent avoir ces mêmes types. Une chaîne JSON représente un jour ou une durée dans le format attendu. Les sorties de durée sont normalisées en secondes, par exemple `"7200 s"`. En SQL, le jour est un entier AAAAMMJJ, la durée un entier de secondes et le décimal un entier de millionièmes.
+- Sur une option décodée depuis un champ JSON, `fourni(x.frais)` est faux si la clé manque. Pour `null`, `fourni` est vrai et `valide` faux. Pour `0`, les deux sont vrais. Ces trois cas permettent de conserver, d’effacer ou de fixer des frais avec PATCH. Relire une ligne SQL ou encoder une option vide en JSON ne restitue pas l’absence initiale de la clé. L’encodage écrit `null`.
+
+### Recherche et relation autorisée
+
+Le client de démonstration `exemples/retours-web/boutique.mjs` appelle le service depuis un serveur Node.js. `python3 -B scripts/boutique_retours.py` vérifie le double clic, le conflit de clé et le cas hors connexion sur une base de test.
+
+Le service `projets/services/echeances` traite `POST /commandes`, `POST /retours`, `GET /retours/{code}`, `PATCH /retours/{code}`, `GET /echeances` et `GET /rapprochements`. Chaque titulaire possède ses dossiers et ses commandes. Les contrôles portent sur les deux côtés de la relation. Le rôle `gestion` est nécessaire. Les écritures exigent aussi une clé d’idempotence.
+
+- `dossiers.filtrer("echeance,montant", debut, finPeriode, minimum, maximum, apresDate, apresCode, limite, inverse)` combine un champ date et un champ décimal connus à la compilation. Les deux intervalles sont inclusifs. Les lignes sans date ou sans montant sont exclues. Pour la première page, fournir `option(date)` et `""` comme curseur. Transmettre ensuite `présent(dernierJour)` et le dernier code. Le tri se fait par date et code en ordre binaire UTF-8. `inverse` renverse les deux clés. La limite est comprise entre 1 et 200. Le couple départage les égalités mais la pagination ne fige pas les données. Une modification de la clé de tri impose une nouvelle lecture pour obtenir un inventaire cohérent.
+- Déclarer `index echeance` pour accélérer le parcours par titulaire, date et code. Déclarer `index commande vers commandes avec Rapprochement` pour utiliser `dossiers.joindre("commande", apres, limite)`. Les deux tables sont privées. La structure de résultat déclare `source : Retour` et `cible : Commande`. Une ligne sans correspondance reste absente du résultat. La relation n’effectue ni suppression en cascade ni écriture. Aucun texte SQL libre n’est accepté.
+
+### Changer de schéma
+
+Arrêter le service et disposer d’une sauvegarde restaurable. Travailler sur une copie. L’outil local `siac` ou `sialors` utilise le projet cible, une autorisation `--base` et le verrou du pilote. L’essai exige un accès en écriture. La base SQLite ou le serveur PostgreSQL restent à la charge de l’opérateur. Le navigateur ne possède aucune de ces permissions.
+
+```sh
+siac migration suivi plan --base retours.db
+siac migration suivi essayer --base retours.db
+siac migration suivi appliquer LOT --base retours.db
+siac migration suivi etat --base retours.db
+siac migration suivi rapprocher LOT --base retours.db
+siac migration suivi relire LOT --base retours.db
+```
+
+Le plan compare la déclaration et la base sans démarrer le service. L’essai transforme des copies temporaires dans une transaction annulée. Remplacer `LOT` par le champ `lot` renvoyé après l’essai. Toute dérive de l’inventaire invalide l’essai. Après interruption, `etat` indique `initial`, `appliqué` ou `revenu`. Répéter une application déjà validée avec le même lot conserve son état. Un lot revenu ne peut pas être réactivé.
+
+`rapprocher` contrôle le journal des mutations de tables et les reçus. `relire` montre les lignes, leurs états antérieurs et leurs réponses privées. Ajouter la valeur `suite` après le lot pour la page suivante. Ne jamais publier ces sorties. Sur décision de l’opérateur, `siac migration suivi retour LOT --base retours.db` conserve les lignes complètes avant de retirer les colonnes ajoutées du schéma actif. Les créations, changements et suppressions intervenus depuis l’application sont respectés. `aExaminer` compte les lignes avec au moins une valeur ajoutée à examiner. Une personne décide de la suite. L’inventaire d’un lot revenu est celui du retour. Les effets externes restent à rapprocher séparément.
+
+Un seul lot actif. La voie réversible accepte des colonnes facultatives ajoutées en fin de structure. Elle refuse les changements de clé, de visibilité, de nom, d’ordre, de type ou les suppressions. Pour rester compatible avec les anciens projets, l’ouverture ordinaire sait encore ajouter certains champs scalaires non temporels avec leurs valeurs initiales. Cette voie historique ne produit aucun lot de retour. Préférer le plan explicite. Les copies et les journaux ont besoin d’une politique de conservation distincte de l’expiration des avis.
 
 ## Prévision, avis datés et supervision · Dev.6
 
@@ -295,7 +383,7 @@ Pour le même calcul avec deux fichiers, ouvrez `projets/programmes/offres/princ
 - Une écriture peut recevoir des structures, listes, variantes, unités et options imbriquées dans le corps JSON. Le chemin fournit seul sa clé. Un corps ne dépasse pas 65 536 octets. Un texte reçu ne dépasse pas 4 096 octets et ne contient pas NUL. Le serveur vérifie le corps avant d’ouvrir la transaction. Les champs supplémentaires, répétés, hors limites ou de type incorrect sont refusés. Les paramètres de GET restent scalaires, éventuellement facultatifs.
 - Une action dont l’entrée contient un champ composé ou facultatif utilise les unités nommées. Les actions à entrée scalaire déjà admises gardent leur représentation historique, y compris `{"valeur":500}` pour une unité en sortie. Une variante contient toujours un seul cas et ses unités portent leur nom. Le document OpenAPI 3.1 de `GET /_contrat` distingue le corps du chemin, les choix exclusifs et les champs obligatoires des champs facultatifs.
 - Dans `projets/services/envois`, la route `POST /envois/A17` reçoit par exemple `{"colis":[{"masse":{"Grammes":400}}]}`. Avec le rôle gestion et une clé d’idempotence, elle renvoie `{"code":"A17","masse":{"Grammes":400},"offre":{"Tarif":{"Centimes":290}}}`. Un poids nul demande une vérification. Un colis trop lourd ou un plafond dépassé produit un refus. Aucune expédition réelle.
-- Les entrées d’API acceptent un décimal exact. Les tables acceptent aussi `option(texte)`, `option(entier)`, `option(booléen)` et `option(décimal)`. Un champ absent en base devient une option vide. La clé demeure un texte non vide. Le formulaire automatique reste limité aux entrées texte, entier ou booléen d’une route POST fixe.
+- Les entrées d’API acceptent un décimal exact. Les tables acceptent aussi `option(texte)`, `option(entier)`, `option(booléen)`, `option(décimal)`, `option(date)` et `option(durée)`. Un champ absent en base devient une option vide. La clé demeure un texte non vide. Le formulaire automatique reste limité aux entrées texte, entier ou booléen d’une route POST fixe.
 - `dossiers.apres("", 20)` commence par les 20 premières clés. Remplacer le texte vide par la dernière clé reçue pour continuer dans l’ordre de la base. `dossiers.compter()` compte les lignes accessibles. `dossiers.chercher("montant", 12.50, 20, 0)` applique une égalité. `dossiers.entre("montant", 5.00, 25.00, 20, 0)` inclut les bornes. La taille d’une page va de 1 à 200. Les filtres gardent la séparation des titulaires. Deux pages successives ne figent pas un instantané si les données changent.
 - `ia.tendance(serie, horizon)` prévoit le total de la prochaine période à partir de 9 à 23 périodes complètes récentes. Une période couvre de 1 à 90 observations. Inspecter `incertain` et `temoins` avant d’agir. `ia.arbitrer(avis, cadre)` examine la liste des classes, le seuil, l’ambiguïté et l’accord métier. Un avis ne donne jamais une permission. Voir `projets/intelligence/suivi`.
 

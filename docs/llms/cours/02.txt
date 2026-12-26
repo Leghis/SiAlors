@@ -1,0 +1,239 @@
+# SiAlors 2.0.0-dev.7 · 02 · Répéter et choisir
+
+## Programme 6 · Lire une liste
+
+Une liste garde plusieurs valeurs dans l’ordre. Les crochets entourent les valeurs. Dans un programme, la première position porte le numéro 0.
+
+Il est tombé 2, puis 5, puis 7 millimètres de pluie. Affichez la mesure du deuxième jour.
+
+Point de départ à modifier
+
+```text
+programme meteo
+  soit mesures = [2, 5, 7]
+  afficher mesures[0]
+fin
+```
+
+Indice · Comptez les positions à partir de zéro.
+
+Une solution
+
+```sialors
+programme meteo
+  soit mesures = [2, 5, 7]
+  afficher mesures[1]
+fin
+```
+
+Résultat attendu
+
+```text
+5
+```
+
+La position 0 donne 2. La position 1 donne 5. La position 2 donne 7.
+
+Autre essai · Dans la solution, remplacez "2, 5, 7" par "2, 9, 7".
+
+```text
+9
+```
+
+/formation#etape-6
+
+## Programme 7 · Additionner les relevés
+
+Une boucle répète une consigne. Ici, « pour chaque » la répète pour chaque mesure. Le nom « jour » vaut d’abord 2, puis 5, puis 7.
+
+Gardez le cumul de pluie à chaque passage de la boucle et affichez le total sur les trois jours.
+
+Point de départ à modifier
+
+```text
+programme pluie
+  variable total = 0
+  pour chaque jour dans [2, 5, 7]
+    total devient jour
+  fin
+  afficher total
+fin
+```
+
+Indice · Ajoutez chaque jour au total précédent.
+
+Une solution
+
+```sialors
+programme pluie
+  variable total = 0
+  pour chaque jour dans [2, 5, 7]
+    total devient total + jour
+  fin
+  afficher total
+fin
+```
+
+Résultat attendu
+
+```text
+14
+```
+
+Le compteur passe de 0 à 2, puis à 7 et enfin à 14. L’affichage placé après la boucle n’a lieu qu’une fois.
+
+Autre essai · Dans la solution, remplacez "2, 5, 7" par "2, 3, 4".
+
+```text
+9
+```
+
+/formation#etape-7
+
+## Programme 8 · Savoir quand s’arrêter
+
+Avec « tant que », le programme vérifie une condition avant chaque tour. Dès qu’elle devient fausse, la boucle s’arrête.
+
+Faites un compte à rebours de 3 jusqu’à 1 inclus, avec un nombre par ligne.
+
+Point de départ à modifier
+
+```text
+programme depart
+  variable n = 3
+  tant que n > 1
+    afficher n
+    n devient n - 1
+  fin
+fin
+```
+
+Indice · Arrêtez la boucle lorsque n atteint zéro.
+
+Une solution
+
+```sialors
+programme depart
+  variable n = 3
+  tant que n > 0
+    afficher n
+    n devient n - 1
+  fin
+fin
+```
+
+Résultat attendu
+
+```text
+3
+2
+1
+```
+
+Après l’affichage de 1, n devient 0. La condition est fausse et la boucle s’arrête.
+
+Autre essai · Dans la solution, remplacez "n = 3" par "n = 2".
+
+```text
+2
+1
+```
+
+/formation#etape-8
+
+## Programme 9 · Choisir entre plusieurs cas
+
+Le mot « selon » permet de choisir quoi faire en fonction d’une valeur. Chaque « cas » décrit un choix. « sinon » couvre les autres valeurs.
+
+Le code 2 correspond au quai B. Corrigez le numéro du deuxième cas.
+
+Point de départ à modifier
+
+```text
+programme quai
+  soit code = 2
+  selon code
+  cas 1 alors
+    afficher "A"
+  cas 3 alors
+    afficher "B"
+  sinon
+    afficher "Accueil"
+  fin
+fin
+```
+
+Indice · Conservez la valeur du code et changez le cas qui mène à B.
+
+Une solution
+
+```sialors
+programme quai
+  soit code = 2
+  selon code
+  cas 1 alors
+    afficher "A"
+  cas 2 alors
+    afficher "B"
+  sinon
+    afficher "Accueil"
+  fin
+fin
+```
+
+Résultat attendu
+
+```text
+B
+```
+
+La valeur 2 sélectionne uniquement la ligne qui affiche B.
+
+Autre essai · Dans la solution, remplacez "code = 2" par "code = 4".
+
+```text
+Accueil
+```
+
+/formation#etape-9
+
+## Programme 10 · Un compteur de départ
+
+Page blanche. Utilisez une boucle pour afficher plusieurs nombres.
+
+Nommez votre compteur n. Commencez à 1 et affichez 1, 2 puis 3 sur trois lignes. Nous vérifierons ensuite un départ à 2.
+
+Partez d’une page blanche.
+
+Indice · Dans la boucle « tant que n <= 3 », écrivez « afficher n » avant « n devient n + 1 ».
+
+Une solution
+
+```sialors
+programme compteur
+  variable n = 1
+  tant que n <= 3
+    afficher n
+    n devient n + 1
+  fin
+fin
+```
+
+Résultat attendu
+
+```text
+1
+2
+3
+```
+
+Le compteur s’arrête à 4. En commençant à 2, on ne lit que 2 puis 3.
+
+Autre essai · Dans la solution, remplacez "n <= 3" par "n <= 2".
+
+```text
+1
+2
+```
+
+/formation#etape-10

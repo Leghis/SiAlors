@@ -11,16 +11,22 @@ from statistics import median
 root = Path(__file__).resolve().parents[1]
 def lire(nom):
     return json.loads((root/"docs/mesures"/(nom+"-v2.json")).read_text())
-dev="2.0.0-dev.6"
+dev="2.0.0-dev.7"
 version="SiAlors "+dev
 synthese=runpy.run_path(str(root/"banc/autonomie/repliquer.py"))["synthese"]
 for brut,bilan in (("repetitions","mediane160"),("confirmation","seconde")):
-    assert synthese(lire(brut),("2.0.0-dev.5",dev))==lire(bilan)
+    assert synthese(lire(brut),("2.0.0-dev.6",dev))==lire(bilan)
 for version_id in ("A","B"):
     for etape in ("autonomie","phases"):
         a,b=[lire(k)[version_id][etape]["cas"] for k in ("mediane160","seconde")]
         assert [(x["Nom"],x["Empreinte"]) for x in a]==[(x["Nom"],x["Empreinte"]) for x in b]
-print("Deux campagnes de compilation, chacune avec 4 séries de 40 par chemin et par version.")
+for bilan in ("mediane160", "seconde"):
+    campagne = lire(bilan)
+    for etape in ("autonomie", "phases"):
+        avant, apres = (campagne[v][etape]["cas"] for v in ("A", "B"))
+        for a, b in zip(avant, apres, strict=True):
+            assert (a["Nom"], a["Empreinte"]) == (b["Nom"], b["Empreinte"]), (bilan, etape, a["Nom"])
+print("Deux campagnes de compilation, chacune avec 4 séries de 40 par chemin et par version. Empreintes identiques entre les versions.")
 
 def durees(t,n):
     assert len(t)==n and all(isfinite(v) and v>0 for v in t)
@@ -46,7 +52,7 @@ def verifier_stockage(nom, n, source):
     test=lire(source+nom)
     assert test["version"]==version and test["tours"]==n
     assert (test["demandes"], test["connexions"]) == (10000, 100)
-    assert test["ordre"]==[list(p) for p in permutations(("Dev5","Dev6","GoMultiple"))]*(n//6)
+    assert test["ordre"]==[list(p) for p in permutations(("Dev6","Dev7","GoMultiple"))]*(n//6)
     assert set(test["cas"])==set(test["ordre"][0])
     for mesures in test["cas"].values():
         assert len(mesures)==n
@@ -69,9 +75,13 @@ def verifier_stockage(nom, n, source):
     return test
 
 for nom, n in (("continu", 24), ("rafales", 12)):
-    depart, retour = [verifier_stockage(nom, n, prefixe) for prefixe in ("", "dev.6-confirmation/")]
+    depart, retour = [verifier_stockage(nom, n, prefixe) for prefixe in ("", "dev.7-confirmation/")]
     assert depart.pop("cas") != retour.pop("cas")
     assert depart == retour
+    controle=verifier_stockage(nom,n,"dev.7-controle/")
+    del controle["cas"]
+    assert controle==depart
+print("1 080 000 reçus supplémentaires au contrôle isolé.")
 print("2 160 000 reçus vérifiés en deux campagnes, avec les rangs des rafales.")
 
 quais=runpy.run_path(str(root/"banc/v2/quais.py"))["campagne"](valider=True)
@@ -87,7 +97,7 @@ for nom,n,graine in [("flux",40,10391),("latences",1200,471619)]:
     assert tuple(x["id"]for x in test["cas"])==banc["CAS"]
     assert test["version"]==version and test["graine"]==graine and test["unite"]=="ns"
     if n==1200:
-        assert test["ordre"]==[list(c)for c in permutations(("Dev5","Dev6","GoCompact"))]*10
+        assert test["ordre"]==[list(c)for c in permutations(("Dev6","Dev7","GoCompact"))]*10
     for c in test["cas"]:
         rng=random.Random(graine)
         entrees,sorties=hashlib.sha256(),hashlib.sha256()
@@ -99,7 +109,7 @@ for nom,n,graine in [("flux",40,10391),("latences",1200,471619)]:
                 entrees.update(x.encode())
                 sorties.update(y.encode())
         assert c["entrees"]==entrees.hexdigest() and c["decisions"]==sorties.hexdigest()
-        modes={"Dev5","Dev6","GoCompact"} if n==1200 else {"SiAlors","Reference","Go","JavaScript","Python","GoCompact"}
+        modes={"Dev6","Dev7","GoCompact"} if n==1200 else {"SiAlors","Reference","Go","JavaScript","Python","GoCompact"}
         if n==40 and c["id"]=="capteurs":
             modes.add("GoPrepare")
         assert set(c["mesures"])==set(c["stats"])==modes
@@ -113,7 +123,7 @@ for nom,n,graine in [("flux",40,10391),("latences",1200,471619)]:
 # Garder la première série comme référence. Les données de cette série viennent
 # d’être régénérées ligne à ligne. La seconde doit avoir les mêmes empreintes.
 initial=lire("latences")
-deuxieme=lire("dev.6-confirmation/latences")
+deuxieme=lire("dev.7-confirmation/latences")
 anciens=initial.pop("cas")
 nouveaux=deuxieme.pop("cas")
 assert initial==deuxieme and initial["echauffement"]==5 and initial["mesures"]==20
@@ -134,7 +144,7 @@ assert runpy.run_path(str(root/"banc/v2/memoire.py"))["synthese"](allocations["m
 print("Compteurs mémoire des quatre programmes vérifiés sur cinq séries.")
 
 nouveaux=runpy.run_path(str(root/"banc/destinations/mesurer.py"))["campagne"](valider=True)
-assert nouveaux["version"]==version+" · SIA2" and nouveaux["reference"]=="2.0.0-dev.5"
+assert nouveaux["version"]==version+" · SIA2" and nouveaux["reference"]=="2.0.0-dev.6"
 runpy.run_path(str(root/"banc/destinations/editeurs.py"))["campagne"]()
 print("240 lots de colis et de tarifs, positions et délais sur 480 sessions d'édition vérifiés.")
 runpy.run_path(str(root/"banc/destinations/memoire.py"))["profil"]()
@@ -147,7 +157,7 @@ def protocole_avis(fichier):
         assert c["erreurs"]==0 and c["avis"]==2*c["dossiers"]
         del c["mesures"],c["stats"]
     return r
-assert protocole_avis("avis-v2.json")==protocole_avis("dev.6-confirmation/avis-v2.json")
+assert protocole_avis("avis-v2.json")==protocole_avis("dev.7-confirmation/avis-v2.json")
 print("Calcul et JSON sur deux métiers, six tailles et quatre langages, deux campagnes conformes.")
 
 # Les cibles restent chez le contrôleur de prévisions.
@@ -155,3 +165,4 @@ import subprocess
 import sys
 for script in ("qualifier.py","verifier.py"):
     subprocess.run([sys.executable,"-B",root / "banc/vigilance" / script],cwd=root,check=True)
+subprocess.run([sys.executable,"-B",root / "banc/donnees/verifier.py"],cwd=root,check=True)

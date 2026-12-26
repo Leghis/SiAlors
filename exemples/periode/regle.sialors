@@ -1,0 +1,24 @@
+règle periode
+  entrée memeCompte : booléen
+  entrée echeance : date
+  entrée montant : décimal
+  si non memeCompte alors conserver
+  si echeance < "2028-02-29" ou echeance > "2028-03-31" alors conserver
+  si montant < 10.00 ou montant > 100.000001 alors conserver
+  sinon proposer "Inclure"
+fin
+
+exemple "Le premier jour"
+  avec memeCompte = vrai, echeance = "2028-02-29", montant = 10.00
+  alors proposer "Inclure"
+fin
+
+exemple "Un millionième de trop"
+  avec memeCompte = vrai, echeance = "2028-03-31", montant = 100.000002
+  alors conserver
+fin
+
+exemple "Un autre titulaire"
+  avec memeCompte = faux, echeance = "2028-03-01", montant = 12.50
+  alors conserver
+fin

@@ -1,0 +1,240 @@
+{
+  "components": {
+    "schemas": {
+      "Entree-Nomme-Centimes": {
+        "additionalProperties": false,
+        "properties": {
+          "Centimes": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "Centimes"
+        ],
+        "type": "object"
+      },
+      "Entree-Nomme-Colis": {
+        "additionalProperties": false,
+        "properties": {
+          "masse": {
+            "$ref": "#/components/schemas/Entree-Nomme-Grammes"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "x-max-utf8-bytes": 4096
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "masse"
+        ],
+        "type": "object"
+      },
+      "Entree-Nomme-Grammes": {
+        "additionalProperties": false,
+        "properties": {
+          "Grammes": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "Grammes"
+        ],
+        "type": "object"
+      },
+      "Nomme-Centimes": {
+        "additionalProperties": false,
+        "properties": {
+          "Centimes": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "Centimes"
+        ],
+        "type": "object"
+      },
+      "Nomme-Grammes": {
+        "additionalProperties": false,
+        "properties": {
+          "Grammes": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "Grammes"
+        ],
+        "type": "object"
+      },
+      "Nomme-Offre": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "Tarif": {
+                "$ref": "#/components/schemas/Nomme-Centimes"
+              }
+            },
+            "required": [
+              "Tarif"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "Refus": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "Refus"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "AVerifier": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "AVerifier"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "Nomme-Simulation": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "masse": {
+            "$ref": "#/components/schemas/Nomme-Grammes"
+          },
+          "offre": {
+            "$ref": "#/components/schemas/Nomme-Offre"
+          }
+        },
+        "required": [
+          "code",
+          "masse",
+          "offre"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "jeton": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "envois",
+    "version": "2.0.0-dev.6"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/envois/{code}": {
+      "post": {
+        "operationId": "proposer_tarif",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "colis": {
+                    "items": {
+                      "$ref": "#/components/schemas/Entree-Nomme-Colis"
+                    },
+                    "type": "array"
+                  },
+                  "plafond": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/Entree-Nomme-Centimes"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "colis"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Nomme-Simulation"
+                }
+              }
+            },
+            "description": "Succès"
+          },
+          "default": {
+            "description": "Erreur, vérifier le statut HTTP"
+          }
+        },
+        "security": [
+          {
+            "jeton": []
+          }
+        ],
+        "x-role": "gestion"
+      }
+    }
+  }
+}

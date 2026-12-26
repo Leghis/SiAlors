@@ -1,4 +1,5 @@
 import { aides } from "./pedagogie.mjs";
+import { expliquerLignes, exemplesRegles } from "./lecture-cours.mjs";
 import { lecons, programme } from "./lecons.mjs";
 const q = (s) => document.querySelector(s),
   cle = "sialors.appris.04",
@@ -41,7 +42,15 @@ export function progression() {
     index === lecons.length - 1 ? "Écrire un test " : "Leçon suivante ";
   document.dispatchEvent(new Event("progression-cours"));
 }
+const lireRegle = q("#lecture-regle");
+function montrerRegle() {
+  if (!lireRegle.open) return;
+  const x = lecons[index];
+  expliquerLignes(q("#pas-regle"), x.debut + q("#reponse").value + x.fin);
+}
+lireRegle.ontoggle = montrerRegle;
 function statut(texte, etat = "") {
+  montrerRegle();
   q("#acquis-explication").hidden = etat !== "ok";
   q("#retour").textContent = texte;
   q("#retour").dataset.etat = etat;
@@ -89,6 +98,9 @@ export function charger(n) {
   q("#reponse").readOnly = false;
   q("#avant-regle").href = n ? "#lecon-" + n : "#depart";
   const l = lecons[index];
+  lireRegle.open = false;
+  q("#pas-regle").replaceChildren();
+  q("#sens-regle").textContent = exemplesRegles[n];
   q("#rang").textContent =
     "Les règles · Leçon " + (index + 1) + " / " + lecons.length;
   q("#objectif").textContent = l.titre;

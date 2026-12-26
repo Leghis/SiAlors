@@ -116,14 +116,24 @@ func (l *liaison) ressourceImage(v []string, ls *[]pasImage) {
 				l.exigeImage(a == 2 && i == 0)
 				table.Cle = l.id(u[1])
 			case "@index":
-				l.exigeImage(a == 2 && len(table.Initial) == 0)
-				table.Index = append(table.Index, l.id(u[1]))
+				l.exigeImage(len(table.Initial) == 0 && (a == 2 || a == 6 && u[2] == "vers" && u[4] == "avec"))
+				champ := l.id(u[1])
+				table.Index = append(table.Index, champ)
+				if a == 6 {
+					table.Relations = append(table.Relations, Relation{champ, l.id(u[3]), l.id(u[5])})
+				}
 			case "@initial":
 				l.exigeImage(!table.Privee && a == 1+len(table.Champs))
 				row := map[string]any{}
 				for j, c := range table.Champs {
 					t := u[j+1]
 					switch c.Type {
+					case "date", "durée":
+						s, err := TempsCanonique(c.Type, l.lit(t))
+						if err != nil {
+							l.err("%s", err)
+						}
+						row[c.Nom] = s
 					case "texte":
 						row[c.Nom] = l.lit(t)
 					case "décimal":

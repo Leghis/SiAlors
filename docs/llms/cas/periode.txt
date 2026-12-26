@@ -1,0 +1,56 @@
+# Quelles lignes entrent dans le relevé ?
+
+Commerce et opérations · SiAlors 2.0.0-dev.7 · Dossiers fictifs
+
+La gestionnaire prépare le relevé de son compte du 29 février au 31 mars 2028. Elle inclut les montants de 10 à 100,000001.
+
+Le même code peut désigner un autre dossier sur un autre compte. Un arrondi peut faire entrer une ligne de trop.
+
+Chaque borne est incluse. Le montant est comparé au millionième après la période et le titulaire.
+
+À 100,000002 la ligne 7 écarte le retour. À 100,000001 la ligne 8 l’inclut si le compte et la date conviennent.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/periode/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/periode/lot.csv?v=2.0.0-dev.7)
+
+## Comment lire la décision
+
+### Inclure · ligne 8
+
+Le premier jour de la période, le retour atteint exactement dix euros.
+
+`memeCompte = vrai, echeance = "2028-02-29", montant = 10.00`
+
+`sinon proposer "Inclure"`
+
+Les deux bornes basses sont incluses.
+
+### Conserver · ligne 7
+
+Le 31 mars, le montant dépasse la limite d’un millionième.
+
+`memeCompte = vrai, echeance = "2028-03-31", montant = 100.000002`
+
+`si montant < 10.00 ou montant > 100.000001 alors conserver`
+
+La somme dépasse la limite d’un millionième.
+
+### Conserver · ligne 5
+
+Le retour est dans la période mais appartient à un autre compte.
+
+`memeCompte = faux, echeance = "2028-03-01", montant = 12.50`
+
+`si non memeCompte alors conserver`
+
+Le titulaire est différent.
+
+## Limite et exercice
+
+Cette règle illustre les conditions. Le service impose lui-même le compte à partir de la session.
+
+Essayer le lendemain de la dernière date puis la limite exacte.
+
+```sh
+./bin/siac tester exemples/periode/regle.sialors
+./bin/siac simuler exemples/periode/regle.sialors exemples/periode/lot.csv
+```

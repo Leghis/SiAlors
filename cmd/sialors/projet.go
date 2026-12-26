@@ -11,6 +11,7 @@ import (
 	"regexp"
 	"sialors/programme"
 	"sialors/projets/programmes"
+	modeles "sialors/projets/services"
 	"slices"
 	"strings"
 	"syscall"
@@ -57,31 +58,60 @@ func projetLocal(path string) (programme.Projet, error) {
 	}
 	return programme.Charger(s, func(n string) (string, error) { return contenuLocal(root, n+".sialors", programme.MaxSource) })
 }
-func creerProjet(dest string) error {
-	if e := os.Mkdir(dest, 0755); e != nil {
-		return e
+
+// Les modèles fournis sont les mêmes sources que les projets vérifiés par
+// le terminal et la machine web. Un nom inconnu ne crée aucun répertoire.
+func creerProjet(args []string, lire func(string) (programme.Projet, *programme.Programme, error)) (string, error) {
+	if len(args) < 2 || len(args) > 3 {
+		return "", fmt.Errorf("creer dossier [modèle]")
 	}
-	for _, n := range []string{"principal.sialors", "tarif.sialors", "commandes.csv"} {
-		b, e := programmes.Modele.ReadFile("devis/" + n)
-		if e != nil {
-			return e
+	dest, modele := args[1], "demarrage"
+	if len(args) == 3 {
+		modele = args[2]
+	}
+	if !programme.NomLocal(modele) || modele == "." || modele == ".." {
+		return "", fmt.Errorf("nom de modèle invalide")
+	}
+	source := programmes.Modele
+	fichiers, err := source.ReadDir(modele)
+	if err != nil {
+		source = modeles.Sources
+		fichiers, err = source.ReadDir(modele)
+		if err != nil {
+			return "", fmt.Errorf("modèle inconnu")
 		}
-		if e := nouveau(filepath.Join(dest, n), b); e != nil {
-			return e
+	}
+	if _, err = source.ReadFile(modele + "/principal.sialors"); err != nil {
+		return "", fmt.Errorf("programme principal absent du modèle")
+	}
+	if err = os.Mkdir(dest, 0700); err != nil {
+		return "", err
+	}
+	for _, f := range fichiers {
+		n := f.Name()
+		if f.IsDir() || !(strings.HasSuffix(n, ".sialors") || strings.HasSuffix(n, ".csv")) {
+			continue
+		}
+		b, err := source.ReadFile(modele + "/" + n)
+		if err != nil {
+			return "", err
+		}
+		if err = nouveau(filepath.Join(dest, n), b); err != nil {
+			return "", err
 		}
 	}
 	path := fichierPrincipal(dest)
-	q, e := projetLocal(path)
-	if e != nil {
-		return e
+
+	q, p, err := lire(path)
+	if err != nil {
+		return "", err
 	}
-	p, e := q.Compiler()
-	if e != nil {
-		return e
+	if _, err = verrou(path, q, p, true); err != nil {
+		return "", err
 	}
-	_, e = verrou(path, q, p, true)
-	return e
+	return "Projet créé. Droits demandés : " + listeDroits(p), nil
 }
+
 func nouveau(n string, b []byte) error {
 	f, e := os.OpenFile(n, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
 	if e != nil {

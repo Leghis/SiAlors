@@ -153,6 +153,14 @@ func contrat(p *programme.Programme) string {
 			return description{"type": "string"}
 		case "booléen":
 			return description{"type": "boolean"}
+		case "date":
+			return description{"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "Jour civil valide, de 0001 à 9999."}
+		case "durée":
+			motif := "^[0-9]+ s$"
+			if entree {
+				motif = "^[0-9]+ *(s|min|h|j)$"
+			}
+			return description{"type": "string", "pattern": motif, "description": "Durée non négative, rendue en secondes entières."}
 		case "décimal":
 			return description{"type": "number", "multipleOf": json.Number("0.000001"), "x-exposant": false}
 		}
@@ -289,6 +297,12 @@ func parametres(r *http.Request, p *programme.Programme, a *programme.Action) (m
 				return nil, ErrEntree
 			}
 			switch programme.TypeColonne(c.Type) {
+			case "date", "durée":
+				z, err := programme.TempsCanonique(programme.TypeColonne(c.Type), v[0])
+				if err != nil {
+					return nil, ErrEntree
+				}
+				obj[c.Nom] = z
 			case "texte":
 				obj[c.Nom] = v[0]
 			case "entier":

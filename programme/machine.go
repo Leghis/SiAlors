@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"sialors/moteur"
 	"slices"
 	"strconv"
 	"strings"
@@ -312,6 +313,12 @@ func ordre(a, b valeur, t string) int {
 }
 func formater(v valeur, t string) string {
 	switch t {
+	case "date", "durée":
+		s, ok := moteur.EcrireTemps(t, v.n)
+		if !ok {
+			panic("valeur temporelle invalide")
+		}
+		return s
 	case "entier":
 		return strconv.FormatInt(v.n, 10)
 	case "décimal":

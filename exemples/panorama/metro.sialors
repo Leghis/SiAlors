@@ -1,0 +1,28 @@
+structure Lien
+  champ de : entier
+  champ vers : entier
+  champ minutes : entier
+fin
+
+programme metro
+  soit travaux = 12
+  soit lignes = [Lien(0,1,4), Lien(1,2,3), Lien(2,5,travaux), Lien(0,3,7), Lien(3,4,4), Lien(4,5,3), Lien(1,4,8)]
+  variable temps = [0, 99, 99, 99, 99, 99]
+  variable parents = [0, 0, 0, 0, 0, 0]
+  pour chaque tour dans intervalle(0, 5)
+    pour chaque arc dans lignes
+      soit duree = temps[arc.de] + arc.minutes
+      si duree < temps[arc.vers] alors
+        temps[arc.vers] devient duree
+        parents[arc.vers] devient arc.de
+      fin
+    fin
+  fin
+  afficher temps[5]
+  variable station = 5
+  tant que station > 0
+    afficher station
+    station devient parents[station]
+  fin
+  afficher 0
+fin

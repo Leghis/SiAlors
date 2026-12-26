@@ -1,6 +1,8 @@
 @import "tailwindcss" source(none);
+@import "./choix.css";
 @import "./accueil.css";
 @import "./cours.css";
+@import "./completion.css";
 @import "./comparer.css";
 @source inline("sr-only");
 @font-face {

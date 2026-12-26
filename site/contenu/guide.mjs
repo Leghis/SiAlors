@@ -7,19 +7,28 @@ import { e, arrow } from "./outils.mjs";
 const live = true;
 const parties=[
  ["soit","mot","Donnez un nom à une valeur. On pourra la réutiliser sans réécrire le nombre."],
- ["stock","nom","C’est le nom que vous choisissez. Ici, stock représente le nombre de lampes disponibles."],
+ ["heures","nom","Vous choisissez le nom. Ici, heures désigne la durée à convertir en minutes."],
  ["=","op","Dans cette ligne, on associe le nom à la valeur située à droite. Dans une condition, ce signe compare deux valeurs."],
- ["12","nombre","Douze est un entier. Si vous écrivez 20 − stock dans un calcul, il restera 8 lampes à commander."]
+ ["12","nombre","Douze est un entier. Le calcul heures * 60 donne 720 minutes."]
 ];
-const lire=`<div class="syntaxe10"><p>Choisissez un mot ou un symbole</p><div role="group" aria-label="Les quatre parties de la ligne">${parties.map(([mot,c,s],i)=>`<button type="button" class="sa-${c}" data-mot="${e(s)}" aria-pressed="${i===0}">${mot}</button>`).join("")}</div><p id="sens" aria-live="polite">${parties[0][2]}</p><a href="/compilateur#compiler">Essayer la ligne ${arrow("ne")}</a></div>`;
+const lire=`<div class="syntaxe10"><p>Choisissez un mot ou un symbole</p><div role="group" aria-label="Les quatre parties de la ligne">${parties.map(([mot,c,s],i)=>`<button type="button" class="sa-${c}" data-mot="${e(s)}" aria-pressed="${i===0}">${mot}</button>`).join("")}</div><p id="sens" aria-live="polite">${parties[0][2]}</p><a href="/formation?projet=programmes#libre">Écrire dans l’éditeur ${arrow("ne")}</a></div>`;
 export const guideBody = `<section class="guide"><div class="guidebody">
 <article id="debut"><h2>Commencer par trois lignes.</h2>
 <p>Un programme donne une suite de consignes. Le nom accueil identifie le programme. L’instruction afficher écrit le texte situé entre les guillemets. Le mot fin marque la fin du programme.</p>
 <pre><code>programme accueil
   afficher "Bonjour"
 fin</code></pre>
-<div class="actions">${action("/debuter","Apprendre en pratiquant")}${action("/installer","Installer SiAlors","textlink")}</div>
+<div class="actions">${action("/formation#etape-1","Modifier le message")}${action("/installer","Installer SiAlors","textlink")}</div>
+<h3>Nommer une valeur et s’en servir</h3><p>La ligne ci-dessous se place entre <code>programme</code> et <code>fin</code>. Touchez chaque élément pour en lire le sens.</p>
 ${lire}
+<pre><code>programme horloge
+  soit heures = 12
+  afficher heures * 60
+fin</code></pre>
+<p>Le programme affiche 720. Que donnera le calcul si la durée passe à 3 heures ?</p>
+<details class="aide-longue"><summary>Voir le calcul</summary><p>À la ligne 2, remplacez 12 par 3. À la ligne 3, l’ordinateur lit 3 à la place de <code>heures</code>. Il affiche 180.</p></details>
+<h3>Que voulez-vous programmer ?</h3>
+<p>Apprenez à <a class="textlink" href="/formation#etape-11">écrire une fonction</a>, <a class="textlink" href="/formation#etape-21">indexer des données</a>, <a class="textlink" href="/formation#etape-33">répartir un calcul</a>, <a class="textlink" href="/formation#etape-34">faire une prévision</a> ou <a class="textlink" href="/formation#etape-41">décrire une API</a>. L’éditeur de chaque exercice vous propose du code pendant la saisie.</p>
 <p><a class="textlink" href="/langage.txt">Lire la référence complète</a></p></article>
 <article id="trajet-guide"><h2 id="deux-formes">Un trajet, deux écritures.</h2>
 <p>Votre question est la même dans les deux cas. Le trajet dépasse-t-il une heure ? À exactement 60 minutes, la réponse est non. Essayez d’abord ce programme, qui affiche une réponse pour 61 minutes.</p>
@@ -46,39 +55,39 @@ fin</code></pre>
 <tr><th>Tester</th><td>test contient les vérifications.</td><td>exemple donne les entrées et la décision attendue.</td></tr>
 </tbody></table></div>
 </article>
-<article id="programme-guide"><h2 id="programmes">Passer de la règle au programme</h2>
-<p>Une règle répond à une question. Un programme peut préparer les données, répéter un calcul et afficher le résultat. Lisez ce programme de haut en bas.</p>
-<pre><code>programme colis
+<article id="programme-guide"><h2 id="programmes">Parcourir une liste</h2>
+<p>Un programme exécute une suite d’instructions. Une boucle répète les mêmes instructions pour chaque valeur. Ici, un pluviomètre mesure la pluie en millimètres pendant trois jours.</p>
+<pre><code>programme pluie
   variable total = 0
-  pour chaque arrivage dans [2, 5, 7]
-    total devient total + arrivage
+  pour chaque jour dans [2, 5, 7]
+    total devient total + jour
   fin
   afficher total
 fin</code></pre>
-<p>Au départ, le compteur vaut zéro. Les arrivages font passer le total à 2, puis à 7 et enfin à 14. Le premier <code>fin</code> ferme la boucle, le second ferme le programme.</p>
+<p>Au départ, le compteur vaut zéro. Les trois relevés font passer le total à 2, puis à 7 et enfin à 14. Le premier <code>fin</code> ferme la boucle, le second ferme le programme.</p>
 <h3>Que faire du reste d’une division ?</h3>
-<p>Pour ranger 17 bouteilles dans des cartons de 12, on remplit un carton et il reste 5 bouteilles. Avec des entiers, <code>17 / 12</code> signale que le résultat serait inexact. Choisissez quelle partie du calcul vous intéresse.</p>
-<pre><code>programme livraison
+<p>À 12 images par seconde, 17 images correspondent à une seconde entière suivie de 5 images. Avec des entiers, <code>17 / 12</code> signale que le résultat serait inexact. Choisissez quelle partie du calcul vous intéresse.</p>
+<pre><code>programme film
   afficher quotient(17, 12)
   afficher 17 % 12
 fin</code></pre>
 </article>
 <article id="reponse-json"><h2 id="json-type">Lire des données envoyées par une application</h2>
-<p>Le service renvoie <code>{"stock":6}</code>. Dans le programme, décrivez ce que vous attendez. Les barres inverses permettent d’insérer des guillemets dans un texte.</p>
+<p>Le service renvoie <code>{"degres":6}</code>. Dans le programme, décrivez ce que vous attendez. Les barres inverses permettent d’insérer des guillemets dans un texte.</p>
 <pre><code>utiliser json
-structure Article
-  champ stock : entier
+structure Mesure
+  champ degres : entier
 fin
 programme reception
-  soit message = "{\\"stock\\":6}"
-  soit lu = json.decoder(message, "Article")
+  soit message = "{\\"degres\\":6}"
+  soit lu = json.decoder(message, "Mesure")
   si valide(lu) alors
-    afficher valeur(lu).stock
+    afficher valeur(lu).degres
   sinon
     afficher raison(lu)
   fin
 fin</code></pre>
-<p>La réponse est 6. Si le stock est un texte, <code>valide</code> est faux et <code>raison</code> explique l’erreur. <code>json.decoder</code> refuse les champs inattendus. Utilisez <code>json.projeter</code> quand le fournisseur envoie aussi d’autres informations. <code>json.encoder</code> réalise le trajet inverse.</p>
+<p>La réponse est 6. Si le nombre de degrés est un texte, <code>valide</code> est faux et <code>raison</code> explique l’erreur. <code>json.decoder</code> refuse les champs inattendus. Utilisez <code>json.projeter</code> quand le fournisseur envoie aussi d’autres informations. <code>json.encoder</code> réalise le trajet inverse.</p>
 <p>À partir de la dev.4, <code>json.encoderType</code> conserve aussi les unités d’un tarif. Avec <code>json.decoderType(document, "liste(port.Offre)")</code>, chaque élément doit contenir un seul cas. Un prix porte la clé <code>port.Centimes</code>. La clé <code>port.Grammes</code> à sa place signale une erreur. <a href="/types?etape=6">Essayer les deux fichiers ↗</a> · <a href="/exemples/offres.json" download>Télécharger les réponses JSON</a></p>
 <p>Dans l’exemple météo, on cherche une ville, puis on utilise les deux coordonnées reçues pour demander la température. Chaque adresse est autorisée séparément. Seules les valeurs marquées <code>{valeur}</code> peuvent changer.</p>
 <div class="actions">${action("/debuter#etape-17","Essayer le JSON")}<a href="/exemples/meteo.sialors" download class="textlink">Télécharger le programme météo</a></div>
@@ -87,7 +96,7 @@ fin</code></pre>
 <p><code>tant que</code> répète une action tant que la réponse est vraie. Modifiez le compteur à chaque passage. <code>selon</code> permet de choisir parmi plusieurs cas, puis de prévoir un cas de secours avec <code>sinon</code>.</p>
 <div class="actions">${action("/debuter#etape-8","Tester la boucle","textlink")}${action("/debuter#etape-9","Tester selon","textlink")}</div>
 <p>Un dictionnaire associe un nom à une valeur. Quand une clé peut manquer, la fonction <code>chercher</code> retourne une option. Les fonctions <code>valide(x)</code> et <code>valeur(x)</code> permettent de vérifier sa présence puis de la lire.</p>
-${action("/debuter#etape-15","Chercher un article","textlink")}
+${action("/debuter#etape-15","Consulter une station météo","textlink")}
 <h3>Quand écrire « soit » ?</h3><p>Utilisez <code>soit</code> pour une valeur fixe. Seule une <code>variable</code> peut changer avec <code>devient</code>. Pour retrouver chaque étape, lancez <code>sialors deboguer colis.sialors --pas</code>.</p>
 ${action("/programmes#exercices","Faire les quatre exercices")}
 </article>
@@ -304,6 +313,22 @@ variante Offre = Tarif(Centimes) ou Refus(texte) ou AVerifier</code></pre>
 <p>Une fonction générique peut aussi servir d’argument. Si <code>copier[A]</code> reçoit une valeur et la renvoie, <code>series.appliquer(prix, copier)</code> déduit le type de chaque valeur à partir de la liste. Si la signature reste ambiguë, précisez-la avec <code>soit f : fonction(entier,entier) = copier</code>.</p>
 <a class="textlink" href="/types">Corriger six erreurs de type ↗</a></article>
 <article id="version-20"><p class="eyebrow">Aperçu 2.0 · Application</p><h2>Pourquoi séparer le calcul de la règle ?</h2><p>Si la boutique change son délai de retour, modifiez <code>garantie.sialors</code>. Le programme qui présente la demande reste le même. <code>Faits(montant: 100.00, jours: 30)</code> donne un nom à chaque valeur. <code>garantie.decider(achat)</code> retourne la décision, sa proposition, sa ligne et une empreinte des instructions.</p><p>Le montant est conservé au millionième. Le nom et le type de chaque champ doivent être exacts. Les trois exemples de la règle sont contrôlés par la commande <code>tester</code>. Aucune proposition n’effectue un remboursement.</p><a class="textlink" href="/retours">Ouvrir les deux fichiers et tester une limite</a></article>
+<article id="dates-guide"><p class="eyebrow">Aperçu 2.0 · Calendrier</p><h2>Un retour le 29 février.</h2>
+<p>La boutique attend une demande au plus tard trente jours après l’achat. Le 30 janvier 2028 plus trente jours donne le 29 février. L’année 2100 n’aura pas de 29 février.</p>
+<pre><code>utiliser temps
+
+programme delai
+  soit achat = temps.lireDate("2028-01-30")
+  si valide(achat) alors
+    afficher temps.ajouterJours(valeur(achat), 30)
+  fin
+fin</code></pre>
+<p>À la ligne 4, <code>lireDate</code> renvoie une option. La ligne 5 empêche de lire une date invalide. La ligne 6 affiche le jour civil. Une durée s’écrit avec son unité, par exemple <code>temps.lireDuree("2 h")</code>. Sa valeur représente 7 200 secondes. Un jour de calendrier ne dépend pas du fuseau horaire.</p>
+<h3>Clef absente, valeur effacée ou zéro&nbsp;?</h3>
+<p>Sur le retour R01, une mise à jour partielle sans le champ <code>frais</code> garde la valeur courante. Avec <code>"frais": null</code>, elle l’efface. Avec <code>"frais": 0</code>, elle enregistre zéro. <code>fourni</code> vérifie si la clé figure dans la demande, <code>valide</code> si elle porte une valeur.</p>
+<h3>Écrire avec les suggestions</h3>
+<p>Tapez <code>temps.</code> après avoir importé le module. La liste montre la signature et la valeur de retour. En tapant une parenthèse ou une virgule dans un appel connu, repérez l’argument à compléter. Si vous préférez faire apparaître la liste à la demande, désactivez Auto et utilisez Ctrl + Espace ou Compléter.</p>
+<div class="actions">${action("/echeances#retour-boutique","Intégrer une règle à une boutique")}${action("/echeances#calendrier","Modifier les trente jours","textlink")}${action("/programmes#libre","Écrire librement","textlink")}</div></article>
 <article id="vigilance-guide"><p class="eyebrow">Aperçu 2.0 · IA locale</p><h2>Comment lire une prévision ?</h2>
 <p>La liste va du jour le plus ancien au plus récent. L’horizon de 1 signifie que l’on veut prévoir la journée suivante. Le résultat de <code>ia.surveiller</code> conserve le dernier relevé, la médiane et la raison d’une alerte.</p>
 <pre><code>${e(readFileSync(new URL("../../projets/intelligence/retours/principal.sialors",import.meta.url),"utf8").split("\ntest ")[0].trim())}</code></pre>

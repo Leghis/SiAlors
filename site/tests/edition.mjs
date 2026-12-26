@@ -49,7 +49,9 @@ try {
     assert.ok(await symbole.isVisible());
     assert.equal(await symbole.locator("g path").count(), 14);
     assert.equal(await symbole.locator("circle").count(), 1);
-    assert.equal(await p.locator(".objet img").count(),3);
+    assert.equal(await p.locator("#comprendre [data-essai]").count(), 4);
+    assert.equal(await p.locator("#exemples article").count(),12);
+    assert.equal(await p.locator("#principe img").count(),1);
     assert.equal(await p.locator("#navigation a:visible").count(),3);
     if (largeur === 1440) await p.waitForTimeout(1480);
     await capture("accueil");
@@ -172,6 +174,10 @@ try {
       await p.waitForSelector("#retour[data-etat=erreur]");
       for (const [i, l] of lecons.entries()) {
         assert.equal(await p.locator("#objectif").innerText(), l.titre);
+        await p.click("#lecture-regle summary");
+        await p.waitForSelector("#pas-regle li");
+        assert.ok((await p.innerText("#sens-regle")).length > 50);
+        await p.click("#lecture-regle summary");
         await p.click(".exercice .indice summary");
         assert.ok(await p.locator("#indice").isVisible());
         if (i > 0) {

@@ -20,7 +20,7 @@ def lancement(*args, code=0, commande=SI, dossier=RACINE):
 def essai(d):
     app, cible = d / "boutique", d / "destinataire"
     cible.mkdir()
-    lancement("creer", app)
+    lancement("creer", app, "devis")
     assert "valide" in lancement("verifier", app)
     assert "2 test" in lancement("tester", app)
     assert "refusé" in lancement("executer", app, code=2)
@@ -127,9 +127,39 @@ def editeur():
     print("Éditeur LSP, diagnostic, définition, trois références, renommage, type, format et complétion OK")
 
 
+
+def modeles(d):
+    noms = "demarrage trajet calendrier parallele devis echo client messagerie envois achats boutique retours echeances".split()
+    for exe in [SI, SI.with_name("siac")]:
+        projet = d / ("debut-" + exe.name)
+        lancement("creer", projet, commande=exe)
+        initial = (projet / "principal.sialors").read_bytes()
+        assert initial == (RACINE / "projets/programmes/demarrage/principal.sialors").read_bytes()
+        assert lancement("executer", projet, commande=exe) == "Bonjour SiAlors"
+        assert "1 test" in lancement("tester", projet, commande=exe)
+        lancement("creer", projet, commande=exe, code=2)
+        assert (projet / "principal.sialors").read_bytes() == initial
+        for refuse in ["../devis", "introuvable", ".", "devis/../demarrage"]:
+            absente = d / "introuvable"
+            lancement("creer", absente, refuse, code=2, commande=exe)
+            assert not absente.exists()
+        for nom in noms:
+            cible = d / (nom + "-" + exe.name)
+            reponse = json.loads(lancement("--json", "creer", cible, nom, commande=exe))
+            assert "Projet créé" in reponse["message"]
+            for lecteur in (SI, SI.with_name("siac")):
+                assert "valide" in lancement("verifier", cible, commande=lecteur)
+            contenu = {p.name: p.read_bytes() for p in cible.iterdir()}
+            if exe.name == "siac":
+                origine = d / (nom + "-sialors")
+                assert contenu == {p.name: p.read_bytes() for p in origine.iterdir()}, nom
+    print("Démarrage, refus et 13 modèles identiques et vérifiés par les deux lecteurs.")
+
+
 if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
         d = Path(tmp)
+        modeles(d)
         essai(d)
         paquets(d)
         environnement(d)

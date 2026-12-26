@@ -1,0 +1,76 @@
+utiliser garantie
+utiliser textes
+
+structure Commande
+  champ code : texte
+  champ article : texte
+fin
+structure Demande
+  champ code : texte
+  champ commande : texte
+  champ montant : décimal
+  champ jours : entier
+fin
+structure Faits
+  champ montant : décimal
+  champ jours : entier
+fin
+structure Recu
+  champ code : texte
+  champ action : texte
+  champ motif : texte
+  champ ligne : entier
+fin
+structure Retour
+  champ code : texte
+  champ commande : texte
+  champ montant : décimal
+  champ action : texte
+  champ motif : texte
+  champ ligne : entier
+  champ empreinte : texte
+fin
+structure Reference
+  champ code : texte
+fin
+
+table commandes de Commande privée
+  clé code
+fin
+table dossiers de Retour privée
+  clé code
+  index commande
+fin
+
+fonction preparer(r : Recu) : texte = r.code + " · " + r.action
+file controles de Recu
+  conserver sur disque
+  limite 10000 messages
+  ordre par code
+  à chaque avis appeler preparer(avis)
+fin
+
+action inscrire(x : Commande) : booléen requiert gestion
+  route POST "/commandes" en transaction
+  vérifier textes.correspond(x.code, "^[a-zA-Z0-9_-]{1,40}$") et taille(x.article) > 0
+  retourner commandes.creer(x)
+fin
+action enregistrer(x : Demande) : Recu requiert gestion
+  route POST "/retours" en transaction
+  vérifier textes.correspond(x.code, "^[a-zA-Z0-9_-]{1,40}$") et x.jours >= 0 et x.montant >= 0.00
+  vérifier commandes.lire(x.commande).code = x.commande
+  soit d = garantie.consigner(Faits(x.montant, x.jours), x.code)
+  soit r = Recu(x.code, d.action, d.proposition, d.ligne)
+  vérifier dossiers.creer(Retour(x.code, x.commande, x.montant, r.action, r.motif, r.ligne, d.empreinte))
+  vérifier controles.envoyer(r)
+  retourner r
+fin
+action consulter(x : Reference) : Retour requiert gestion
+  route GET "/retours/{code}"
+  retourner dossiers.lire(x.code)
+fin
+
+service suivi
+  écouter http "127.0.0.1:9091"
+  base sqlite "retours.db"
+fin

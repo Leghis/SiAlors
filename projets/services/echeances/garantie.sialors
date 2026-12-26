@@ -1,0 +1,20 @@
+règle garantie
+  entrée montant : décimal
+  entrée jours : entier
+  si jours > 30 alors proposer "Hors délai"
+  si montant > 100.00 alors vérifier
+  sinon proposer "Revue simplifiée"
+fin
+
+exemple "Le dernier jour est inclus"
+  avec montant = 100.00, jours = 30
+  alors proposer "Revue simplifiée"
+fin
+exemple "Un centime de plus nécessite une vérification"
+  avec montant = 100.01, jours = 1
+  alors vérifier
+fin
+exemple "Le délai est dépassé"
+  avec montant = 12.50, jours = 31
+  alors proposer "Hors délai"
+fin

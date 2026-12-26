@@ -25,7 +25,23 @@ try {
       assert.equal(await p.getAttribute("html", "data-theme"), t);
     };
     const capture = async (nom) => {
-      await p.evaluate(() => document.fonts.ready);
+      // Un saut à une ancre peut précéder le chargement de l’illustration.
+      // Ne forcer que les images réellement visibles dans la fenêtre.
+      await p.evaluate(async () => {
+        await document.fonts.ready;
+        const visibles = Array.from(document.images).filter((img) => {
+          const r = img.getBoundingClientRect();
+          return (
+            r.width > 0 &&
+            r.height > 0 &&
+            r.top < innerHeight &&
+            r.bottom > 0 &&
+            r.left < innerWidth &&
+            r.right > 0
+          );
+        });
+        await Promise.all(visibles.map((img) => img.decode()));
+      });
       assert.ok(
         await p.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth + 1,
@@ -70,14 +86,29 @@ try {
         ["agents", "formation?projet=agents#visa-ia"],
         ["vigilance", "formation?projet=vigilance"],
         ["reclamation", "formation?projet=vigilance&activite=reclamation"],
+        ["echeances", "formation?projet=echeances"],
+        ["periode", "formation?projet=echeances#selection"],
+        ["calendrier", "formation?projet=echeances#calendrier"],
+        ["migration", "formation?aide=technique#migration"],
+        ["donnees", "comparer?mesures=performances#donnees"],
         ["journal", "formation?aide=changelog"],
       ].entries()) {
+        // Cliquer le sélecteur après le saut à une ancre peut ramener la page en haut.
+        const palette = i % 2 ? "sombre" : "clair";
+        await theme(palette);
         await ouvrir(p, url + "/" + chemin);
-        await theme(i % 2 ? "sombre" : "clair");
+        assert.equal(await p.getAttribute("html", "data-theme"), palette);
+        if (chemin.includes("projet=echeances"))
+          await p.waitForSelector("#ech-choix button");
         if (chemin.includes("projet=vigilance"))
           await p.waitForSelector("#vg-export:enabled");
         if (chemin.includes("#"))
           await p.waitForSelector("#" + chemin.split("#")[1] + ":visible");
+        if (["periode", "calendrier"].includes(nom)) {
+          const cible = p.locator("#" + chemin.split("#")[1] + " h2").first();
+          const { y } = await cible.boundingBox();
+          assert.ok(y >= 0 && y < p.viewportSize().height / 2, nom);
+        }
         await capture(nom);
       }
     }

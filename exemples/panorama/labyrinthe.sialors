@@ -1,0 +1,21 @@
+programme labyrinthe
+  variable graine = 57
+  variable chemins = [0]
+  pour chaque i dans intervalle(1, 225)
+    graine devient (43 * graine + 7) % 997
+    si i % 15 = 0 ou (i >= 15 et graine % 2 = 0) alors
+      ajouter 15 à chemins
+    sinon
+      ajouter 1 à chemins
+    fin
+  fin
+  pour chaque mur dans chemins
+    afficher mur
+  fin
+  variable caseCourante = 224
+  tant que caseCourante > 0
+    afficher caseCourante
+    caseCourante devient caseCourante - chemins[caseCourante]
+  fin
+  afficher 0
+fin

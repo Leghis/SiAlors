@@ -1,0 +1,345 @@
+# SiAlors 2.0.0-dev.7 · 10 · Vérifier une règle
+
+## Règle 9 · Protéger une proposition
+
+Une capacité est le nom donné à une permission. Le logiciel qui utilise SiAlors décide de l’accorder. Sans elle, le résultat d’une proposition protégée devient « vérifier ».
+
+proposer prépare une réponse à valider. Ici, une capacité est une permission. Le message externe avec pièce jointe exige la permission diffusion_externe. Complétez la décision avec requiert diffusion_externe. Ici, le moteur n’a reçu aucun droit.
+
+Partie à modifier
+
+```text
+proposer "Relecture"
+```
+
+Indice · Après le nom de la proposition, ajoutez requiert puis le nom diffusion_externe.
+
+Corrigé
+
+```sialors
+règle leçon_9
+  entrée externe : booléen
+  entrée fichiers : entier
+  si externe et fichiers > 0 alors proposer "Relecture" requiert diffusion_externe
+  sinon conserver
+fin
+
+exemple "Situation 1"
+  avec externe = vrai, fichiers = 1
+  alors vérifier
+fin
+
+exemple "Situation 2"
+  avec externe = faux, fichiers = 1
+  alors conserver
+fin
+```
+
+Un fichier externe déclenche un contrôle sans autorisation. Une pièce interne ne suit pas cette branche.
+
+Un fichier destiné à une personne extérieure exige le droit de diffusion. Si le droit manque, le moteur demande une relecture. Un fichier interne reste inchangé.
+
+/formation#lecon-9
+
+## Règle 10 · Lire une date
+
+Le type date oblige à fournir un jour qui existe. Écrivez une année, un mois puis un jour. Dans la règle, les guillemets encadrent la date.
+
+Repérez les contrats à relire au plus tard le 31 mars 2027. Incluez le dernier jour du trimestre. La date s’écrit entre guillemets, année en premier.
+
+Partie à modifier
+
+```text
+expiration < "2027-03-31"
+```
+
+Indice · Le signe < s’arrête la veille de la limite. Ajoutez = pour inclure le dernier jour du mois.
+
+Corrigé
+
+```sialors
+règle trimestre
+  entrée expiration : date
+  si expiration <= "2027-03-31" alors vérifier
+  sinon conserver
+fin
+
+exemple "Dernier jour"
+  avec expiration = "2027-03-31"
+  alors vérifier
+fin
+
+exemple "Lendemain"
+  avec expiration = "2027-04-01"
+  alors conserver
+fin
+```
+
+Le dernier jour du trimestre est inclus. Le lendemain appartient déjà au trimestre suivant.
+
+Le 31 mars est inclus dans la période. Le 1er avril vient après. La comparaison porte sur des jours civils.
+
+/formation#lecon-10
+
+## Règle 11 · Tester un refus
+
+Une précondition est un contrôle obligatoire au début de la règle. Avec exiger, le calcul s’arrête si cette condition est fausse. Un code nomme la cause de l’arrêt.
+
+L’atelier contrôle 200 pièces. Exigez que le nombre de pièces défectueuses ne dépasse pas le total, avec le code COMPTAGE. Le second test attend précisément cette erreur.
+
+Partie à modifier
+
+```text
+defauts >= 0
+```
+
+Indice · Vérifiez deux limites avec et. Les défauts doivent être au moins zéro et au plus $total.
+
+Corrigé
+
+```sialors
+règle refus
+  entrée total : entier
+  entrée defauts : entier
+  exiger defauts >= 0 et defauts <= $total sinon erreur COMPTAGE "Revoir la saisie."
+  si defauts > 0 alors vérifier
+  sinon conserver
+fin
+
+exemple "Lot entier"
+  avec total = 200, defauts = 200
+  alors vérifier
+fin
+
+exemple "Impossible"
+  avec total = 200, defauts = 201
+  alors erreur COMPTAGE
+fin
+```
+
+Une erreur peut être la bonne réponse. Le test attend COMPTAGE et échoue si le programme accepte une saisie impossible.
+
+200 défauts pour 200 unités est possible. Le nombre 201 est incompatible avec ce total. Le refus COMPTAGE précède l’évaluation du taux.
+
+/formation#lecon-11
+
+## Règle 12 · Protéger un export
+
+Commencez par lire les conditions dans l’ordre. La règle s’arrête si des données restent visibles. Pour un extrait masqué, elle regarde ensuite le nombre de lignes.
+
+Un fichier masqué de 100 lignes ou plus doit être relu. Protégez la proposition avec la capacité partage. Le moteur travaille ici sans autorisation.
+
+Partie à modifier
+
+```text
+proposer "Relecture du fichier"
+```
+
+Indice · Conservez la proposition et ajoutez la permission requise après ses guillemets. Le nom du droit est partage.
+
+Corrigé
+
+```sialors
+règle extrait
+  entrée masque : booléen
+  entrée lignes : entier
+  si non masque alors vérifier
+  si lignes >= 100 alors proposer "Relecture du fichier" requiert partage
+  sinon conserver
+fin
+
+exemple "Accord absent"
+  avec masque = vrai, lignes = 100
+  alors vérifier
+fin
+
+exemple "Sous le seuil"
+  avec masque = vrai, lignes = 99
+  alors conserver
+fin
+```
+
+Le gros export masqué requiert un contrôle. Le petit export est conservé. Dans une application, un accord peut aussi être limité à une seule version du fichier.
+
+Cent lignes masquées atteignent la limite. Sans droit de partage, le moteur demande une relecture. À 99 lignes, la règle conserve la situation.
+
+/formation#lecon-12
+
+## Règle 13 · Compter les jours
+
+Le mot soit nomme ici une durée calculée. Une fonction est un calcul auquel on donne des valeurs entre parenthèses. jours_entre soustrait la première date de la seconde. L’ordre compte.
+
+Proposez une prolongation après cinq jours de prêt. Retrouvez le nombre de jours du départ au retour. Le premier jour vaut zéro.
+
+Partie à modifier
+
+```text
+jours_entre(retour, depart)
+```
+
+Indice · Mettez depart avant la virgule et retour après.
+
+Corrigé
+
+```sialors
+règle prêt
+  entrée depart : date
+  entrée retour : date
+  soit duree = jours_entre(depart, retour)
+  si duree > 5 alors proposer "Prolongation"
+  sinon conserver
+fin
+
+exemple "Cinq jours"
+  avec depart = "2028-02-27", retour = "2028-03-03"
+  alors conserver
+fin
+
+exemple "Six jours"
+  avec depart = "2028-02-27", retour = "2028-03-04"
+  alors proposer "Prolongation"
+fin
+```
+
+Le mois de février 2028 a 29 jours. Du 27 février au 3 mars, cinq jours s’écoulent.
+
+Le calendrier tient compte du 29 février 2028. Entre le 27 février et le 3 mars, cinq jours se sont écoulés. Le 4 mars donne six jours.
+
+/formation#lecon-13
+
+## Règle 14 · Calculer une échéance
+
+ajouter_jours renvoie une nouvelle date. Donnez d’abord la date connue, puis le nombre de jours à ajouter.
+
+Une visite impose une vérification dès le soixantième jour après la révision. Calculez la date de cette limite.
+
+Partie à modifier
+
+```text
+ajouter_jours(revision, 59)
+```
+
+Indice · Le lendemain vaut 1. La limite vaut donc 60.
+
+Corrigé
+
+```sialors
+règle visite
+  entrée revision : date
+  entrée controle : date
+  soit limite = ajouter_jours(revision, 60)
+  si controle >= $limite alors vérifier
+  sinon conserver
+fin
+
+exemple "La veille"
+  avec revision = "2028-01-01", controle = "2028-02-29"
+  alors conserver
+fin
+
+exemple "Jour inclus"
+  avec revision = "2028-01-01", controle = "2028-03-01"
+  alors vérifier
+fin
+```
+
+Le contrôle est demandé le jour même de la limite grâce à >=.
+
+Soixante jours après le 1er janvier 2028, nous arrivons au 1er mars. Le 29 février précède l’échéance d’un jour.
+
+/formation#lecon-14
+
+## Règle 15 · Classer un message
+
+Chaque ligne classe associe une phrase à un sujet. Le modèle apprend quels mots apparaissent le plus souvent avec chaque sujet. La fonction classer lui donne un message et un seuil.
+
+L’équipe a fixé un seuil de 80. Une phrase sous ce seuil doit rester à relire. Modifiez le dernier nombre dans l’appel au modèle.
+
+Partie à modifier
+
+```text
+classer(accueil, message, 60)
+```
+
+Indice · Avec 60, « colis » suffit. Remplacez cette valeur par 80.
+
+Corrigé
+
+```sialors
+modèle accueil
+  classe livraison "colis livraison retard"
+  classe livraison "commande colis suivi"
+  classe facture "facture paiement montant"
+  classe facture "facture paiement reçu"
+fin
+règle tri
+  entrée message : texte
+  soit motif = classer(accueil, message, 80)
+  si motif = inconnu alors vérifier
+  si motif = livraison alors proposer "Logistique"
+  sinon proposer "Facturation"
+fin
+
+exemple "Un seul indice"
+  avec message = "colis"
+  alors vérifier
+fin
+
+exemple "Deux indices"
+  avec message = "colis en retard"
+  alors proposer "Logistique"
+fin
+```
+
+« colis » obtient 75 et devient inconnu. Avec « retard », le score atteint 86 et la règle propose la logistique.
+
+Un seul mot laisse la demande incertaine. L’expression « colis en retard » apporte assez d’indices pour proposer la logistique dans ce modèle.
+
+/formation#lecon-15
+
+## Règle 16 · Interpréter le score
+
+score_ia donne un entier de 0 à 100. Une égalité donne zéro. Un score élevé peut accompagner une erreur, notamment quand un message contient une négation.
+
+Un score strictement inférieur à 75 demande une relecture. Lisez le score calculé pour chaque phrase au lieu de donner une note fixe.
+
+Partie à modifier
+
+```text
+75
+```
+
+Indice · Appelez score_ia avec le nom du modèle accueil, puis le texte message.
+
+Corrigé
+
+```sialors
+modèle accueil
+  classe livraison "colis livraison retard"
+  classe livraison "commande colis suivi"
+  classe facture "facture paiement montant"
+  classe facture "facture paiement reçu"
+fin
+règle tri
+  entrée message : texte
+  soit score = score_ia(accueil, message)
+  si score < 75 alors vérifier
+  sinon conserver
+fin
+
+exemple "Deux sujets à égalité"
+  avec message = "colis facture"
+  alors vérifier
+fin
+
+exemple "À la limite"
+  avec message = "colis"
+  alors conserver
+fin
+```
+
+« colis » atteint exactement 75. « colis facture » laisse le modèle à égalité. Faites varier ces phrases sur la page IA.
+
+Un score sert à évaluer une proposition. Une demande qui mélange colis et facture exige de conserver le doute.
+
+/formation#lecon-16

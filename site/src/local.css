@@ -1,0 +1,215 @@
+.local-code {
+  padding-bottom: 3rem;
+}
+.local-titre,
+.local-outils,
+.local-barre,
+.local-liste,
+.local-code .r2-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.62rem;
+}
+.local-titre {
+  justify-content: space-between;
+  margin: 2.25rem 0 1.8rem;
+}
+.local-marque {
+  font: 500 0.86rem/1.4 var(--mono);
+  letter-spacing: 0.056em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin: 0;
+}
+.local-code h1 {
+  font:
+    665 clamp(2rem, 4.2vw, 3.8rem)/1.09 DM,
+    sans-serif;
+  letter-spacing: -0.061em;
+  margin: 0.2em 0 0;
+}
+.local-code button,
+.local-code select {
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.54rem 0.84rem;
+  min-height: 2.8rem;
+  cursor: pointer;
+  font:
+    550 1rem/1.3 DM,
+    sans-serif;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.local-code :is(button, select):hover {
+  border-color: var(--rust);
+}
+.local-code [aria-pressed="true"],
+.local-code #sauver-local {
+  color: var(--paper);
+  background: var(--ink);
+}
+.local-travail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  align-items: start;
+}
+.local-liste {
+  font-weight: 600;
+  flex-wrap: wrap;
+  margin-bottom: 0.8rem;
+}
+.local-liste select {
+  min-width: 0;
+  flex: 1;
+}
+.local-code .r2-code {
+  margin-top: 0.72rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  min-width: 0;
+  background: #092921;
+  color: #eefaf5;
+}
+.local-code .r2-ed {
+  height: clamp(17rem, 48vh, 38rem);
+}
+.local-barre {
+  justify-content: space-between;
+  border-bottom: 1px solid #456456;
+  padding: 0.48rem 0.9rem;
+  color: #d8eddf;
+  font: 0.9rem var(--mono);
+  overflow-wrap: anywhere;
+}
+#aide-locale {
+  display: flex;
+  container-type: normal;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0;
+  gap: 0.42rem;
+}
+#aide-locale button {
+  min-height: 44px;
+  min-width: 44px;
+  margin: 0;
+}
+@media (max-width: 1090px) {
+  #aide-locale kbd {
+    display: none;
+  }
+}
+@media (max-width: 460px) {
+  #aide-locale .sa-signe {
+    display: none;
+  }
+  #aide-locale button {
+    padding-inline: 0.52rem;
+    font-size: 0.87rem;
+  }
+  #aide-locale .sa-auto-code {
+    gap: 0.35rem;
+  }
+}
+.local-code .r2-actions {
+  margin: 0;
+  padding: 0.66rem 1rem;
+  gap: 0.48rem;
+}
+.local-code .r2-code button {
+  background: #174c3f;
+  border-color: #568272;
+  color: #fffcf6;
+  min-height: 2.75rem;
+}
+.local-code #run-r2 {
+  margin: 0;
+  background: #ffb184;
+  color: #082b22;
+}
+.local-code .r2-code button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+#position-locale {
+  margin-left: auto;
+  font: 0.83rem/1.4 var(--mono);
+}
+.local-reponse {
+  margin-top: 0;
+  border-block: 1px solid var(--line);
+  padding: 1.35rem 0;
+  overflow-wrap: anywhere;
+}
+.local-code h2 {
+  font-size: 1.76rem;
+  margin: 0 0 0.8rem;
+}
+.local-note,
+.local-reponse p,
+.local-aide p {
+  font-size: 1.03rem;
+  color: var(--mute);
+  line-height: 1.5;
+}
+.local-aide p {
+  max-width: 72ch;
+}
+#dessin-local {
+  background: #0b392f;
+  border-radius: 1rem;
+  margin: 1.1rem 0;
+  padding: 1rem;
+}
+#dessin-local svg {
+  width: 100%;
+  max-height: 36vh;
+  display: block;
+}
+.local-reponse pre {
+  max-height: 31vh;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--pale);
+  color: var(--ink);
+  padding: 1rem;
+  font: 1rem/1.6 var(--mono);
+  overflow: auto;
+  border-radius: 0.7rem;
+}
+.local-aide {
+  border-top: 1px solid var(--line);
+  margin: 1.65rem 0;
+  padding-block: 1rem;
+}
+.local-aide summary {
+  font-weight: 600;
+}
+.local-code [hidden] {
+  display: none !important;
+}
+@media (max-width: 840px) {
+  .local-travail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .local-titre {
+    margin-top: 1.25rem;
+    gap: 1rem;
+  }
+  .local-liste select {
+    flex: 1 1 15rem;
+  }
+  .local-code .r2-code button {
+    padding: 0.52rem 0.7rem;
+  }
+  .local-code .r2-actions {
+    padding: 0.55rem 0.65rem;
+  }
+}

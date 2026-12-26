@@ -200,8 +200,31 @@ func embarquer(args []string, img programme.Image, mode byte, e error) int {
 	if len(args) > 0 && args[0] == "avis" {
 		return commanderAvis(p, nil, args[1:], os.Stdout, os.Stderr, structure, false)
 	}
+	if len(args) > 0 && (args[0] == "creer" || args[0] == "créer") {
+		texte, err := creerProjet(args, func(path string) (programme.Projet, *programme.Programme, error) {
+			img, q, e := imageLocale(p, path)
+			if e != nil {
+				return q, nil, e
+			}
+			app, e := programme.Lier(img)
+			return q, app, e
+		})
+		if err != nil {
+			if structure {
+				_ = json.NewEncoder(os.Stdout).Encode(programme.RapportErreur(err))
+				return 2
+			}
+			return fail(err)
+		}
+		if structure {
+			_ = json.NewEncoder(os.Stdout).Encode(map[string]string{"message": texte})
+		} else {
+			fmt.Println(texte)
+		}
+		return 0
+	}
 	if len(args) < 2 {
-		return fail("siac editeur, siac supervision aide, siac avis aide ou siac [--json] verifier|permissions|tester|instructions|compiler|reconstruire|executer chemin [sortie ou droits]")
+		return fail("siac creer dossier [modèle], siac editeur, siac supervision aide, siac avis aide ou siac [--json] verifier|permissions|tester|instructions|compiler|reconstruire|executer chemin [sortie ou droits]")
 	}
 	return actionCompilateur(p, args[0], fichierPrincipal(args[1]), args[2:], os.Stdout, os.Stderr, structure)
 }

@@ -1,4 +1,9 @@
-import { bases, chapitres } from "../src/bases.mjs";
+import {
+  bases,
+  chapitres,
+  finsChapitres,
+  chapitresRegles,
+} from "../src/bases.mjs";
 import { lecons } from "../src/lecons.mjs";
 import { e } from "./outils.mjs";
 import { icone } from "./cadre.mjs";
@@ -26,27 +31,20 @@ const sommaire = `<aside class="chemin" id="chapitres" aria-label="Plan du cours
 <div class="progression-cours"><div><span>Exercices réussis</span><strong id="score-total">0 / ${bases.length + lecons.length}</strong></div><progress id="progression-cours" aria-label="Exercices réussis" max="${bases.length + lecons.length}" value="0"></progress>
 <button id="continuer" hidden>Reprendre le cours ${icone("suivant", 17)}</button></div>
 <nav id="plan-cours" aria-label="Chapitres">
-<div class="etiquette-plan">Les bases <span id="score-bases">0 / ${bases.length}</span></div>
-${[
-  [0, 5],
-  [5, 10],
-  [10, 14],
-  [14, 18],
-]
-  .map(([debut, fin], i) => section(chapitres[i], i + 1, debut, fin))
+<div class="etiquette-plan">Programmes <span id="score-bases">0 / ${bases.length}</span></div>
+${finsChapitres
+  .map((fin, i) => section(chapitres[i], i + 1, finsChapitres[i - 1] ?? 0, fin))
   .join("")}
 <div id="cours-index">
 <div class="etiquette-plan">Les règles <span id="avance">0 / ${lecons.length}</span></div>
 <a class="passage" href="#depart">${icone("livre", 18)} Une question pour débuter</a>
-${section("Prendre une décision", 5, 0, 8, true)}
-${section("Vérifier une règle", 6, 8, 16, true)}
-${section("Classer des messages", 7, 16, 24, true)}
+${chapitresRegles.map((nom, i) => section(nom, chapitres.length + i + 1, 8 * i, 8 * (i + 1), true)).join("")}
 </div>
 <div class="etiquette-plan">Mise en pratique</div>
 <a class="passage" href="#exemple-libre">${icone("code", 18)} Écrire un test</a>
 <a class="passage" href="#integration">${icone("fichier", 18)} Relier une application</a>
 <a class="passage" href="#projets">${icone("liste", 18)} Tous les projets</a>
-<details class="memoire-cours"><summary>Mes résultats sur cet appareil</summary><p>Les numéros des exercices réussis sont enregistrés ici. Vos réponses restent dans cet onglet jusqu’au rechargement.</p>
+<details class="memoire-cours"><summary>Mes résultats sur cet appareil</summary><p>Le réglage Auto des suggestions est local. Les numéros des exercices réussis sont enregistrés ici. Vos réponses restent dans cet onglet jusqu’au rechargement.</p>
 <button id="oublier-bases">Effacer mes résultats</button><button id="confirmer-bases" hidden>Confirmer la remise à zéro</button><button id="garder-bases" hidden>Annuler</button></details></nav>
 </aside>`;
 
@@ -57,6 +55,10 @@ const ecrire = `<article class="lecon" data-seance="etape">
 <p class="notation" id="chap-base">Les premières lignes</p>
 <h2 tabindex="-1" id="but-base">${premier.titre}</h2>
 <p class="explication" id="notion-base">${premier.notion}</p>
+<details class="explication-code chemin-depart" id="parcours-intro"><summary>Choisir mon parcours</summary>
+<p>Avancez dans l’ordre ou choisissez un point de départ. Chaque exercice se fait dans le navigateur, sans installation. <a class="textlink" href="/formation.txt">Lire les 11 chapitres en texte simple</a></p>
+<div><a href="#etape-1">Découvrir les bases</a><a href="#etape-11">Créer une fonction</a><a href="#etape-19">Traiter des textes</a><a href="#etape-24">Comprendre les types</a><a href="#etape-32">Tracer une figure</a><a href="#etape-34">Essayer l’IA locale</a><a href="#etape-38">Fichiers et réseau</a><a href="#lecon-1">Écrire des règles</a><a href="#projets">Construire un projet</a></div>
+<p>Les propositions apparaissent dès la première lettre ou après un point. Ctrl + Espace ouvre aussi la liste. Entrée insère le choix et Échap ferme la liste.</p></details>
 <div class="consigne-cours"><h3>À vous</h3><p id="defi-base">${premier.consigne}</p></div>
 <div class="carnet">
   <div class="commandes-cours"><label for="essai-base">${icone("code", 18)}<span id="nom-base">accueil.sialors</span></label><button id="reset-base" aria-label="Rétablir le programme initial">${icone("reset", 17)} Rétablir</button></div>
@@ -71,6 +73,11 @@ const ecrire = `<article class="lecon" data-seance="etape">
 </div>
 <div class="indices-cours"><details id="conseil-base"><summary>${icone("indice", 19)} Un indice</summary><p id="indice-base"></p></details>
 <button id="corrige-base">Voir une solution</button></div>
+<details class="explication-code" id="lecture-base"><summary>Lire mon code ligne par ligne</summary>
+<p>Choisissez une ligne pour la retrouver dans l’éditeur. Les explications suivent votre saisie. Le moteur vérifie le programme entier à l’exécution.</p>
+<ol id="pas-base"></ol></details>
+<div class="cas-cours" id="variation-base" hidden><button id="autre-base" type="button">Simuler une autre entrée</button><p id="detail-variation" role="status"></p></div>
+<a id="lien-base" class="texte-action" hidden></a>
 <div class="suite-lecon"><button class="texte-action" id="avant-base">${icone("retour")} Précédent</button>${suivant("apres-base", "Étape suivante")}</div>
 </article>`;
 
@@ -80,7 +87,7 @@ const prevoir = `<section data-seance="depart" class="lecon premier-pas" hidden>
 <img src="/trajet-560.webp" srcset="/trajet-560.webp 560w, /trajet-1140.webp 1140w" alt="Un train à quai près d’une horloge." width="1140" height="760" loading="lazy">
 <div class="prediction" role="group" aria-label="Faut-il signaler le trajet ?"><button type="button" data-reponse="oui" class="discret" aria-pressed="false">Oui</button><button type="button" data-reponse="non" class="discret" aria-pressed="false">Non</button></div>
 <p class="retour-base" id="raison-trajet" aria-live="polite">Choisissez une réponse. Vous pouvez réessayer.</p>
-<div class="suite-lecon"><a href="#etape-18" class="texte-action">${icone("retour")} Précédent</a><a href="#lecon-1" class="bouton">Écrire la condition ${icone("suivant")}</a></div></section>`;
+<div class="suite-lecon"><a href="#etape-42" class="texte-action">${icone("retour")} Précédent</a><a href="#lecon-1" class="bouton">Écrire la condition ${icone("suivant")}</a></div></section>`;
 
 const decider = `<article class="lecon exercice" id="exercice" data-seance="lecon" hidden>
 <p class="notation" id="rang"></p><h2 id="objectif" tabindex="-1"></h2>
@@ -91,6 +98,8 @@ const decider = `<article class="lecon exercice" id="exercice" data-seance="leco
 <div class="lancer-cours"><span class="raccourci">Entrée pour tester</span><button class="bouton soleil" id="corriger">${icone("lecture", 18)} Vérifier ma ligne</button></div></div>
 <div class="bilan-lecon"><div id="retour" role="status"></div><div id="situations"></div><p id="acquis-explication" hidden></p></div>
 <div class="indices-cours"><details class="indice"><summary>${icone("indice", 19)} Un indice</summary><p id="indice"></p></details><button id="solution">Voir une solution</button></div>
+<details class="explication-code" id="lecture-regle"><summary>Comprendre cette règle</summary>
+<p id="sens-regle"></p><ol id="pas-regle"></ol></details>
 <div class="suite-lecon"><a class="texte-action" id="avant-regle">${icone("retour")} Précédent</a>${suivant("suivant", "Leçon suivante")}</div>
 <a id="approfondir" class="texte-action">Voir l’exemple complet ${icone("suivant")}</a>
 <div id="certitude" hidden><h3>Les ${lecons.length} règles sont validées.</h3><a class="texte-action" href="#integration">Passer à l’intégration ${icone("suivant")}</a></div>
@@ -151,33 +160,33 @@ const ateliers = [
   [
     "programmes#exercices",
     "Écrire un programme",
-    "Calculez un prix, additionnez des quantités et testez le résultat.",
+    "Calculez une distance, additionnez les observations du ciel et programmez un témoin de température.",
     "programmes.08",
   ],
   [
     "types",
-    "Affranchir un colis",
+    "Distinguer deux unités",
     "Calculez un tarif en centimes puis transmettez-le en JSON.",
   ],
   [
     "projet-achats",
-    "Contrôler une commande",
+    "Assembler deux fichiers",
     "Écrivez deux fichiers puis vérifiez huit cas.",
   ],
   [
     "retours",
-    "Rembourser un achat",
+    "Appeler une règle depuis une fonction",
     "Reliez une règle au programme qui l’utilise.",
   ],
   [
     "services#apprendre",
-    "Créer une application",
+    "Tester deux accès concurrents",
     "Simulez deux réservations et une coupure réseau.",
     "services.09",
   ],
   [
     "decision",
-    "Superviser un achat",
+    "Combiner une prévision et un budget",
     "Comparez les offres puis vérifiez le budget et les accords.",
     "10.decision",
   ],
@@ -199,8 +208,13 @@ const ateliers = [
   ],
   [
     "vigilance",
-    "Prévoir les retours et contrôler deux avis",
+    "Comparer des modèles locaux",
     "Changez le dernier relevé, puis retirez un droit à un agent avant de reprendre une réclamation.",
+  ],
+  [
+    "echeances",
+    "Reprendre après une coupure",
+    "Ajoutez une échéance, retrouvez les écritures tardives puis filtrez cinq retours par date et par montant.",
   ],
 ];
 const niveaux = [
@@ -211,7 +225,10 @@ const niveaux = [
 const projet = ([url, nom, t, cle], i) =>
   `<a href="/formation?projet=${e(url)}"><span>${nombres(i + 1)}</span><div><strong>${nom}</strong><p>${t}</p>${cle ? `<b data-progres="${cle}">0 / 4</b>` : ""}</div>${icone("suivant")}</a>`;
 const pratiquer = `<section class="lecon" data-seance="projets" hidden>
-<p class="notation">Mise en pratique</p><h2 tabindex="-1">Choisissez un projet</h2><p class="explication">Essayez d’abord un petit changement sur des données fictives. Pour un projet complet, reliez deux fichiers ou simulez une boutique.</p>
+<p class="notation">Mise en pratique</p><h2 tabindex="-1">Choisissez un projet</h2><p class="explication">Démarrez par un exemple court ou assemblez plusieurs fichiers dans un atelier. Tout se fait ici avec des données fictives.</p>
+<details class="explication-code chemin-depart" open><summary>Explorer par domaine</summary>
+<div><a href="/?programme=rosace#comprendre">Dessiner par le calcul</a><a href="#etape-18">Compter des pixels</a><a href="#etape-23">Compresser un texte</a><a href="#etape-33">Répartir un calcul</a><a href="#etape-35">Détecter une anomalie</a><a href="#etape-36">Classer des messages</a><a href="#etape-39">Préparer un client TCP</a><a href="#etape-41">Déclarer une API HTTP</a><a href="#etape-42">Stocker des données</a></div>
+<p>Les exercices de réseau et de stockage vérifient les déclarations et les permissions. Pour démarrer un serveur, passez dans le terminal.</p></details>
 <div class="liste-projets">${niveaux
   .map(
     (

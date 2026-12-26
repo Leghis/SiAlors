@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"crypto/rand"
+	"encoding/json"
 	"fmt"
 	"io"
 	"os"
@@ -47,6 +48,31 @@ func piloterService(p *programme.Programme, op, dir string, args []string, out i
 	defer fin()
 	if app.Pilote == "postgres" {
 		cfg.DSN = os.Getenv(app.Base)
+	}
+	if op == "migration" {
+		if len(autres) == 0 || len(autres) > 3 || len(autres) == 3 && autres[0] != "relire" || len(permis) != 1 || app.Base == "" {
+			return fmt.Errorf("migration projet plan|essayer|etat|appliquer|rapprocher|relire|retour [lot] [apres] --base nom")
+		}
+		var id string
+		var apres int64
+		if len(autres) > 1 {
+			id = autres[1]
+			if id == "" {
+				return services.ErrEntree
+			}
+		}
+		if len(autres) == 3 {
+			n, e := strconv.ParseInt(autres[2], 10, 64)
+			if e != nil || n < 0 {
+				return services.ErrEntree
+			}
+			apres = n
+		}
+		r, e := services.Migrer(ctx, p, dir, cfg.DSN, autres[0], id, apres)
+		if e != nil {
+			return e
+		}
+		return json.NewEncoder(out).Encode(r)
 	}
 	if op == "sauvegarder" || op == "messages" || op == "reprendre" || op == "confirmer" {
 		b, e := services.Ouvrir(ctx, p, dir, cfg.DSN)

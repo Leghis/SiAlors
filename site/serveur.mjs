@@ -1,3 +1,4 @@
+import { correspondanceEntete } from "./entetes.mjs";
 import { execFile } from "node:child_process";
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -52,7 +53,7 @@ export async function local(port = 4173) {
       const requete = new URL(req.url, "http://127.0.0.1");
       let path = requete.pathname;
       for (const [route, k, v] of headers)
-        if (route === path || (route.endsWith("/*") && path.startsWith(route.slice(0, -1)))) res.setHeader(k, v);
+        if (correspondanceEntete(route, path)) res.setHeader(k, v);
       if (!/^\/[a-zA-Z0-9_./-]*$/.test(path) || path.includes(".."))
         throw Error();
       if (anciens.has(path)) {

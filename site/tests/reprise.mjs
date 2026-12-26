@@ -49,14 +49,14 @@ try {
   assert.deepEqual(etat, { lien: "#etape-7", visible: true });
   await p.keyboard.press("Enter");
   await p.waitForURL("**/formation#etape-7");
-  await p.waitForSelector("#but-base:text('Parcourir les arrivages')");
+  await p.waitForSelector("#but-base:text('Additionner les relevés')");
   await p.locator(".saut").press("Enter");
   assert.equal(await p.evaluate(() => document.activeElement.id), "contenu");
   assert.equal(new URL(p.url()).hash, "#etape-7");
   await p.locator("footer a[href='#haut']").press("Enter");
   assert.equal(new URL(p.url()).hash, "#etape-7");
   await p.reload();
-  await p.waitForSelector("#but-base:text('Parcourir les arrivages')");
+  await p.waitForSelector("#but-base:text('Additionner les relevés')");
   await p.setViewportSize({ width: 390, height: 830 });
   await p.route("**/ressources/projet-types.json", (r) => r.abort(), {
     times: 1,
@@ -98,7 +98,7 @@ try {
   );
   await p.click("#lancer-base");
   await p.waitForSelector('.retour-base[data-etat="solution"]');
-  assert.equal(await p.innerText("#score-total"), "0 / 42");
+  assert.equal(await p.innerText("#score-total"), "0 / 66");
   await p.click("#corrige-base");
   assert.equal(await p.inputValue("#essai-base"), brouillon);
   await p.route(

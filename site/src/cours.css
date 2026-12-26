@@ -701,3 +701,30 @@ body .lecon .carnet .outils-sa button {
     padding-inline: 0.4rem;
   }
 }
+
+.lecon .explication-code,.lecon .cas-cours {
+  margin: 1rem 0;
+  border-block: 1px solid var(--line);
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.lecon .explication-code summary {
+  cursor:pointer; min-height:3rem; font-weight:630; padding:.84rem .15rem; font-size:1.04rem;
+}
+.lecon .explication-code summary::marker {color: var(--rust)}
+.lecon :is(.explication-code,.cas-cours) p {color:var(--mute);font-size:1.02rem;line-height:1.54;margin:.25rem 0 1rem;}
+.lecon .explication-code ol {padding:0;margin:1rem 0;list-style:none}
+.explication-code li {border-top:1px solid var(--line);padding:.72rem 0 0}
+.explication-code li :is(button,code){
+  white-space:pre-wrap; display:block; padding:.4rem 0; font:.94rem/1.54 var(--mono);
+  background:none;color:var(--ink); text-align:left; overflow-wrap:anywhere; max-width:100%;
+}
+.explication-code li button {min-height:2.75rem}
+.chemin-depart div {display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:.28rem 1rem;margin-bottom:1.2rem}
+.chemin-depart a,.lecon .cas-cours button {font-size:1rem;font-weight:610;display:flex;align-items:center;min-height:2.8rem;line-height:1.35;padding-block:.35rem}
+.chemin-depart a {border-bottom:1px solid var(--line)}
+.lecon .cas-cours button {color:var(--rust)}
+.lecon .cas-cours {padding-block:.42rem;border-bottom:0}
+.lecon #detail-variation {white-space:pre-line}
+.lecon :is(.explication-code,.cas-cours) :is(button,a,summary):hover {text-decoration:underline;text-underline-offset:.25rem}
+@media (max-width:34rem){.chemin-depart div{grid-template-columns:1fr}}

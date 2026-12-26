@@ -1,5 +1,7 @@
 import { couleur, element } from "./coloration.mjs";
-export function editeurSiAlors(ed) {
+import { installerCompletion } from "./completion.mjs";
+export function editeurSiAlors(ed, options) {
+  installerCompletion(ed,options);
   const miroir = ed.parentElement.querySelector(".r2-miroir");
   const numeros = ed.parentElement.querySelector(".r2-lignes");
   function vue() {

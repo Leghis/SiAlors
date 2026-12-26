@@ -1,0 +1,263 @@
+# SiAlors 2.0.0-dev.7 · 08 · Fichiers et réseau
+
+## Programme 38 · Déclarer la lecture d’un fichier
+
+Un programme précise le fichier qu’il veut lire. Le vérificateur compare son contenu aux droits demandés. Le navigateur peut faire ce contrôle sans ouvrir votre disque.
+
+La lecture porte sur mesures.txt. Corrigez la déclaration de droit, puis vérifiez le programme.
+
+Point de départ à modifier
+
+```text
+utiliser fichiers
+programme sismographe
+  requiert lecture "autre.txt"
+  soit lignes = fichiers.lignes("mesures.txt")
+  afficher taille(lignes)
+fin
+```
+
+Indice · Le nom entre guillemets des lignes 3 et 4 doit être identique.
+
+Une solution
+
+```sialors
+utiliser fichiers
+programme sismographe
+  requiert lecture "mesures.txt"
+  soit lignes = fichiers.lignes("mesures.txt")
+  afficher taille(lignes)
+fin
+```
+
+Droits à vérifier au terminal
+
+```text
+lecture:mesures.txt
+```
+
+Le terminal peut maintenant demander ce seul accès avec --lire mesures.txt. Le navigateur a vérifié la déclaration sans lire le fichier.
+
+Autre essai · Dans la solution, remplacez "mesures.txt" par "serie.txt".
+
+```text
+lecture:serie.txt
+```
+
+/formation#etape-38
+
+## Programme 39 · Préparer un client TCP
+
+Un client initie la connexion avec un serveur. Le protocole tcp transporte un flux ordonné. Le droit connexion précise l’adresse exacte. 127.0.0.1 désigne la machine locale.
+
+Déclarez le même port que celui de la ligne 5, puis vérifiez le droit demandé.
+
+Point de départ à modifier
+
+```text
+utiliser réseau
+programme client
+  requiert connexion "tcp://127.0.0.1:9082"
+  soit mesures = ["nord", "sud"]
+  soit recus = réseau.lot("tcp://127.0.0.1:9081", "lot", mesures, 2)
+  afficher taille(recus)
+fin
+```
+
+Indice · Une adresse autorisée pour un port ne donne aucun droit sur un autre.
+
+Une solution
+
+```sialors
+utiliser réseau
+programme client
+  requiert connexion "tcp://127.0.0.1:9081"
+  soit mesures = ["nord", "sud"]
+  soit recus = réseau.lot("tcp://127.0.0.1:9081", "lot", mesures, 2)
+  afficher taille(recus)
+fin
+```
+
+Droits à vérifier au terminal
+
+```text
+connexion:tcp://127.0.0.1:9081
+```
+
+La vérification associe la destination à la permission. Pour exécuter le lot sur la machine, le serveur de messagerie doit être lancé et le client autorisé.
+
+Autre essai · Dans la solution, remplacez "9081" par "9092".
+
+```text
+connexion:tcp://127.0.0.1:9092
+```
+
+/formation#etape-39
+
+## Programme 40 · Distinguer un flux et un datagramme
+
+Le serveur attend une connexion TCP pour recevoir du texte. En UDP, il traite un message d’octets indépendant. Le protocole impose ici la signature de la fonction appelée.
+
+Le serveur TCP doit écouter sur 9082 et le serveur UDP sur 9083. Corrigez le second port.
+
+Point de départ à modifier
+
+```text
+fonction echo(message : texte) : texte = message
+fonction renvoi(d : octets) : octets = d
+service onde
+  écouter tcp "127.0.0.1:9082" appeler echo
+  écouter udp "127.0.0.1:9085" appeler renvoi
+fin
+```
+
+Indice · La ligne 5 déclare l’entrée UDP. Conservez le nom de la fonction renvoi.
+
+Une solution
+
+```sialors
+fonction echo(message : texte) : texte = message
+fonction renvoi(d : octets) : octets = d
+service onde
+  écouter tcp "127.0.0.1:9082" appeler echo
+  écouter udp "127.0.0.1:9083" appeler renvoi
+fin
+```
+
+Droits à vérifier au terminal
+
+```text
+écoute:tcp://127.0.0.1:9082
+écoute:udp://127.0.0.1:9083
+```
+
+Les deux adresses figurent dans les droits. Le vérificateur contrôle aussi que la fonction de chaque port reçoit le bon type de donnée. Aucun port n’est ouvert ici.
+
+Autre essai · Dans la solution, remplacez "9082" par "9182".
+
+```text
+écoute:tcp://127.0.0.1:9182
+écoute:udp://127.0.0.1:9083
+```
+
+/formation#etape-40
+
+## Programme 41 · Vérifier une API HTTP
+
+Une route associe une méthode et une adresse à une action. GET permet de lire une information. Dans ce projet local, l’action publique renvoie un texte et le service déclare sa base SQLite.
+
+Faites écouter le service sur le port 9080. Vérifiez que le fichier radio.db figure toujours dans les permissions.
+
+Point de départ à modifier
+
+```text
+action lire() : texte requiert public
+  route GET "/signal"
+  retourner "Station en service"
+fin
+
+service radio
+  écouter http "127.0.0.1:9081"
+  base sqlite "radio.db"
+fin
+```
+
+Indice · Le chemin /signal est celui de la requête. Le port, lui, se trouve à la ligne 7.
+
+Une solution
+
+```sialors
+action lire() : texte requiert public
+  route GET "/signal"
+  retourner "Station en service"
+fin
+
+service radio
+  écouter http "127.0.0.1:9080"
+  base sqlite "radio.db"
+fin
+```
+
+Droits à vérifier au terminal
+
+```text
+base:radio.db
+écoute:http://127.0.0.1:9080
+```
+
+Sur le serveur démarré au terminal, GET /signal demande le texte de la ligne 3. Ici vous avez seulement vérifié le service et ses deux permissions.
+
+Autre essai · Dans la solution, remplacez "radio.db" par "onde.db".
+
+```text
+base:onde.db
+écoute:http://127.0.0.1:9080
+```
+
+/formation#etape-41
+
+## Programme 42 · Organiser des données privées
+
+Une structure décrit chaque station. La table associe les lignes à leur titulaire. La clé distingue les stations d’un même compte. Une action protégée compte uniquement les lignes visibles.
+
+Rétablissez la clé code, de type texte, pour vérifier le service qui lit la table des stations.
+
+Point de départ à modifier
+
+```text
+structure Station
+  champ code : texte
+  champ niveau : entier
+fin
+table stations de Station privée
+  clé niveau
+fin
+action nombre() : entier requiert recherche
+  route GET "/nombre"
+  retourner stations.compter()
+fin
+service releves
+  écouter http "127.0.0.1:9090"
+  base sqlite "sondes.db"
+fin
+```
+
+Indice · La clé doit désigner un champ texte. Le niveau peut être identique pour plusieurs stations.
+
+Une solution
+
+```sialors
+structure Station
+  champ code : texte
+  champ niveau : entier
+fin
+table stations de Station privée
+  clé code
+fin
+action nombre() : entier requiert recherche
+  route GET "/nombre"
+  retourner stations.compter()
+fin
+service releves
+  écouter http "127.0.0.1:9090"
+  base sqlite "sondes.db"
+fin
+```
+
+Droits à vérifier au terminal
+
+```text
+base:sondes.db
+écoute:http://127.0.0.1:9090
+```
+
+La structure, la clé, la route et les droits sont vérifiés ensemble. La base et les comptes doivent être préparés sur la machine avant toute requête.
+
+Autre essai · Dans la solution, remplacez "sondes.db" par "science.db".
+
+```text
+base:science.db
+écoute:http://127.0.0.1:9090
+```
+
+/formation#etape-42

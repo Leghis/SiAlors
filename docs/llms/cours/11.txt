@@ -1,0 +1,410 @@
+# SiAlors 2.0.0-dev.7 · 11 · Classer des messages
+
+## Règle 17 · Enchaîner deux étapes
+
+Un workflow est une suite d’étapes. Chaque étape donne un nom à son résultat. La suivante peut utiliser ce nom pour continuer le calcul.
+
+Une palette commence à quatre cartons pleins. Utilisez le nombre de cartons calculé à la première étape. Toutes les pièces de cet exercice remplissent des cartons entiers.
+
+Partie à modifier
+
+```text
+pieces >= 4
+```
+
+Indice · La palette dépend du nombre de cartons, pas du nombre de pièces. Gardez le signe >= pour inclure le quatrième carton.
+
+Corrigé
+
+```sialors
+workflow emballage
+  entrée pieces : entier
+  entrée capacite : entier
+  étape cartons = pieces / capacite
+  étape palette = cartons >= 4
+  si palette alors proposer "Palette"
+  sinon conserver
+fin
+
+exemple "Trois cartons"
+  avec pieces = 30, capacite = 10
+  alors conserver
+fin
+
+exemple "Quatre cartons"
+  avec pieces = 40, capacite = 10
+  alors proposer "Palette"
+fin
+```
+
+30 pièces à 10 par carton donnent 3 cartons. Avec 40 pièces, on atteint la limite de 4.
+
+Trente pièces remplissent trois cartons de dix. Quarante en remplissent quatre. Le nombre de cartons calculé par la première étape détermine la suivante.
+
+/formation#lecon-17
+
+## Règle 18 · Choisir un outil
+
+Lisez le code en trois temps. Les deux fonctions calculent un délai. Le modèle choisit un sujet. L’agent associe ce sujet à une fonction. Une fonction appelée par un agent est un outil. Le modèle reconnaît le sujet. La ligne outil indique quel calcul effectuer pour ce sujet. Le texte reçu reste une donnée.
+
+Un colis bénéficie de 48 heures. Une facture doit être revue dès 24 heures. Corrigez le nom de la fonction que l’agent doit appeler pour une facture.
+
+Partie à modifier
+
+```text
+suivi
+```
+
+Indice · Regardez les deux fonctions du haut. Laquelle retire 24 heures ? Écrivez seulement son nom.
+
+Corrigé
+
+```sialors
+fonction suivi(h : entier) : entier = h - 48
+fonction comptes(h : entier) : entier = h - 24
+modèle sujet
+  classe livraison "colis livraison retard"
+  classe livraison "commande colis suivi"
+  classe facture "facture paiement montant"
+  classe facture "facture paiement reçu"
+fin
+agent accueil
+  modèle sujet seuil 80
+  outil livraison = suivi
+  outil facture = comptes
+fin
+workflow reclamation
+  entrée message : texte
+  entrée heures : entier
+  exiger heures >= 0 sinon erreur DELAI "Durée négative."
+  étape ecart = confier(accueil, message, heures)
+  étape hors_delai = ecart >= 0
+  si hors_delai alors proposer "Ouvrir un dossier"
+  sinon conserver
+fin
+
+exemple "Colis après 30 heures"
+  avec message = "colis retard", heures = 30
+  alors conserver
+fin
+
+exemple "Facture après 30 heures"
+  avec message = "montant paiement", heures = 30
+  alors proposer "Ouvrir un dossier"
+fin
+```
+
+Après 30 heures, l’écart vaut 6 pour une facture et −18 pour un colis. La même règle décide à partir du signe du résultat.
+
+Le premier texte relève du transport. Seul le texte sur le montant et le paiement doit déclencher la demande destinée aux comptes.
+
+/formation#lecon-18
+
+## Règle 19 · S’arrêter en cas de doute
+
+Le score du modèle peut être insuffisant. Dans ce cas, confier arrête les étapes et rend vérifier. Le programme ne choisit aucun outil par défaut.
+
+« colis » seul vaut 75 sur 100. L’équipe demande une relecture en dessous de 80. Relevez le seuil de l’agent pour appliquer cette consigne.
+
+Partie à modifier
+
+```text
+60
+```
+
+Indice · La limite voulue est 80. Changez uniquement le nombre de la ligne modèle sujet seuil.
+
+Corrigé
+
+```sialors
+fonction suivi(h : entier) : entier = h - 48
+fonction comptes(h : entier) : entier = h - 24
+modèle sujet
+  classe livraison "colis livraison retard"
+  classe livraison "commande colis suivi"
+  classe facture "facture paiement montant"
+  classe facture "facture paiement reçu"
+fin
+agent accueil
+  modèle sujet seuil 80
+  outil livraison = suivi
+  outil facture = comptes
+fin
+workflow reclamation
+  entrée message : texte
+  entrée heures : entier
+  exiger heures >= 0 sinon erreur DELAI "Durée négative."
+  étape ecart = confier(accueil, message, heures)
+  étape hors_delai = ecart >= 0
+  si hors_delai alors proposer "Ouvrir un dossier"
+  sinon conserver
+fin
+
+exemple "Mot isolé"
+  avec message = "colis", heures = 60
+  alors vérifier
+fin
+
+exemple "Facture après 30 heures"
+  avec message = "montant paiement", heures = 30
+  alors proposer "Ouvrir un dossier"
+fin
+```
+
+Un indice faible impose une relecture, même après 60 heures. Un message classé avec un score de 86 permet au calcul de continuer.
+
+Un message ancien reste incertain si son sujet manque de précision. Le seuil s’applique au score du modèle et le délai s’applique au message.
+
+/formation#lecon-19
+
+## Règle 20 · Suspendre une proposition
+
+La réponse vérifier a deux causes possibles. L’agent peut manquer d’indices ou le programme peut avoir besoin d’une autorisation que l’application n’a pas encore fournie.
+
+Le délai est dépassé. Faites dépendre la proposition du droit escalade. Le navigateur teste votre programme sans ce droit.
+
+Partie à modifier
+
+```text
+proposer "Ouvrir un dossier"
+```
+
+Indice · Gardez le libellé et ajoutez requiert suivi de la capacité escalade après les guillemets.
+
+Corrigé
+
+```sialors
+fonction suivi(h : entier) : entier = h - 48
+fonction comptes(h : entier) : entier = h - 24
+modèle sujet
+  classe livraison "colis livraison retard"
+  classe livraison "commande colis suivi"
+  classe facture "facture paiement montant"
+  classe facture "facture paiement reçu"
+fin
+agent accueil
+  modèle sujet seuil 80
+  outil livraison = suivi
+  outil facture = comptes
+fin
+workflow reclamation
+  entrée message : texte
+  entrée heures : entier
+  exiger heures >= 0 sinon erreur DELAI "Durée négative."
+  étape ecart = confier(accueil, message, heures)
+  étape hors_delai = ecart >= 0
+  si hors_delai alors proposer "Ouvrir un dossier" requiert escalade
+  sinon conserver
+fin
+
+exemple "Facture après 30 heures"
+  avec message = "montant paiement", heures = 30
+  alors vérifier
+fin
+
+exemple "Colis après 30 heures"
+  avec message = "colis retard", heures = 30
+  alors conserver
+fin
+```
+
+Le dossier en retard attend l’accord d’une personne habilitée. Dans le projet guidé sur les agents, modifiez la révision après l’accord pour vérifier qu’il devient inutilisable sur la nouvelle version.
+
+La proposition d’ouverture d’un dossier exige un droit. En son absence, le moteur demande une vérification même si le classement correspond.
+
+/formation#lecon-20
+
+## Règle 21 · Reconnaître une formulation exclue
+
+Un message peut contenir le bon mot et dire le contraire de ce que l’on croit. Le modèle peut réserver certaines expressions à une personne.
+
+Lorsqu’une personne écrit « ce n’est pas », le sujet qui suit risque d’être trompeur. Ajoutez une expression à écarter pour demander une relecture.
+
+Partie à modifier
+
+```text
+écarter "annuler"
+```
+
+Indice · Écrivez écarter suivi de « ce n’est pas » entre guillemets droits.
+
+Corrigé
+
+```sialors
+modèle support
+  classe papier "imprimante impression papier"
+  classe papier "imprimer une feuille"
+  classe reseau "connexion internet wifi"
+  classe reseau "réseau routeur sans fil"
+  écarter "ce n’est pas"
+fin
+règle equipe
+  entrée message : texte
+  soit sujet = classer(support, message, 0)
+  si sujet = papier alors proposer "Impression"
+  si sujet = reseau alors proposer "Réseau"
+  sinon vérifier
+fin
+
+exemple "Demande simple"
+  avec message = "imprimante"
+  alors proposer "Impression"
+fin
+
+exemple "Un sujet écarté"
+  avec message = "Ce n’est pas l’imprimante"
+  alors vérifier
+fin
+```
+
+Une expression réservée empêche le classement automatique. Il reste d’autres façons de formuler une négation.
+
+Le mot imprimante est un indice. La phrase « Ce n’est pas l’imprimante » l’exclut explicitement, ce qui empêche de suivre cet indice seul.
+
+/formation#lecon-21
+
+## Règle 22 · Séparer deux sujets
+
+L’impression peut concerner deux objets. Si le réseau est aussi en cause, il faut examiner les deux questions ensemble.
+
+Une demande contient deux indices d’impression et un indice de réseau. Déclarez les deux sujets incompatibles pour éviter qu’une majorité de mots impose un choix.
+
+Partie à modifier
+
+```text
+écarter "annuler"
+```
+
+Indice · Remplacez la ligne par séparer, puis les deux noms de classe, papier et reseau.
+
+Corrigé
+
+```sialors
+modèle support
+  classe papier "imprimante impression papier"
+  classe papier "imprimer une feuille"
+  classe reseau "connexion internet wifi"
+  classe reseau "réseau routeur sans fil"
+  séparer papier reseau
+fin
+règle equipe
+  entrée message : texte
+  soit sujet = classer(support, message, 0)
+  si sujet = papier alors proposer "Impression"
+  si sujet = reseau alors proposer "Réseau"
+  sinon vérifier
+fin
+
+exemple "Deux sujets"
+  avec message = "imprimante papier et wifi"
+  alors vérifier
+fin
+
+exemple "Connexion"
+  avec message = "internet"
+  alors proposer "Réseau"
+fin
+```
+
+Un mot propre à chaque catégorie suffit à déclencher une relecture, indépendamment du nombre de répétitions.
+
+Le papier et le wifi renvoient à deux domaines différents. La demande mélangée reste à examiner, une demande sur Internet seul peut être classée.
+
+/formation#lecon-22
+
+## Règle 23 · Reconnaître une faute de frappe
+
+Le mode enrichi apprend aussi des fragments de trois et quatre caractères. Il peut reconnaître un mot malgré une lettre manquante.
+
+Il manque une lettre dans « imprimnte ». Ajoutez le mot enrichi après le nom du modèle pour utiliser aussi des fragments de mots.
+
+Partie à modifier
+
+```text
+support
+```
+
+Indice · Conservez support et ajoutez enrichi, séparé par une espace.
+
+Corrigé
+
+```sialors
+modèle support enrichi
+  classe papier "imprimante impression papier"
+  classe papier "imprimer une feuille"
+  classe reseau "connexion internet wifi"
+  classe reseau "réseau routeur sans fil"
+fin
+règle equipe
+  entrée message : texte
+  soit sujet = classer(support, message, 20)
+  si sujet = papier alors proposer "Impression"
+  si sujet = reseau alors proposer "Réseau"
+  sinon vérifier
+fin
+
+exemple "Une lettre oubliée"
+  avec message = "imprimnte"
+  alors proposer "Impression"
+fin
+
+exemple "Sans aucun mot"
+  avec message = "..."
+  alors vérifier
+fin
+```
+
+La faute ne bloque plus ce classement. Une ressemblance peut également provoquer une erreur.
+
+Le modèle enrichi reconnaît des fragments dans « imprimnte ». Une suite de signes sans mot reste indéterminée.
+
+/formation#lecon-23
+
+## Règle 24 · Choisir quand relire
+
+Un seuil élevé augmente les relectures. Un seuil faible laisse passer davantage de dossiers, y compris des erreurs. Le score ne donne pas un pourcentage de réussite.
+
+Le règlement impose un minimum de 60. Le seuil 100 empêche même les propositions bien étayées. Corrigez cette valeur sans désactiver la séparation des deux sujets.
+
+Partie à modifier
+
+```text
+100
+```
+
+Indice · Remplacez 100 par 60. Le conflit entre papier et reseau reste prioritaire.
+
+Corrigé
+
+```sialors
+modèle support enrichi
+  classe papier "imprimante impression papier"
+  classe papier "imprimer une feuille"
+  classe reseau "connexion internet wifi"
+  classe reseau "réseau routeur sans fil"
+  séparer papier reseau
+fin
+règle equipe
+  entrée message : texte
+  soit sujet = classer(support, message, 60)
+  si sujet = papier alors proposer "Impression"
+  si sujet = reseau alors proposer "Réseau"
+  sinon vérifier
+fin
+
+exemple "Plusieurs indices"
+  avec message = "imprimer une feuille"
+  alors proposer "Impression"
+fin
+
+exemple "Deux services"
+  avec message = "imprimante et internet"
+  alors vérifier
+fin
+```
+
+Le programme traite une demande claire et laisse la demande mixte à une personne. Il faut encore essayer ce réglage sur de nouveaux messages.
+
+Un seuil plus bas laisse passer « imprimer une feuille ». La séparation des sujets reste active pour « imprimante et internet ».
+
+/formation#lecon-24

@@ -1,49 +1,235 @@
+import "./choix.mjs";
+import { editeurSiAlors } from "./edition-code.mjs";
+
 const q = (s) => document.querySelector(s);
-const tous = (s) => document.querySelectorAll(s);
-const salle = q("#comprendre");
-function afficher(n) {
-  for (const b of tous("[data-invites]"))
-    b.setAttribute("aria-pressed", String(b.dataset.invites === n));
-  let ligne;
-  for (const lecture of tous("[data-lecture]")) {
-    lecture.hidden = lecture.dataset.lecture !== n;
-    if (!lecture.hidden) ligne = lecture.dataset.ligne;
+const ed = q("#direct-code"),
+  lancer = q("#direct-executer");
+const graphe = q("#direct-graphe"),
+  bilan = q("#direct-bilan"),
+  etat = q("#direct-etat");
+const sortie = q("#direct-sortie"),
+  variante = q("#direct-variante");
+import { fiches } from "./panorama.mjs";
+import {
+  installerGalerie,
+  effacerDessin,
+  tracer,
+  telecharger,
+} from "./galerie.mjs";
+const synchroniser = installerGalerie(fiches, choisir);
+const brouillons = new Map();
+const { colorer, miroir } = editeurSiAlors(ed, { barre: q("#direct-outils") });
+function texteBrut(s) {
+  const el = document.createElement("samp");
+  el.textContent = s;
+  el.tabIndex = 0;
+  graphe.replaceChildren(el);
+}
+let fiche,
+  machine,
+  numero = 0,
+  minuteur;
+function nettoyer() {
+  clearTimeout(minuteur);
+  numero++;
+  lancer.disabled = false;
+  effacerDessin();
+  bilan.textContent = etat.textContent = "";
+  sortie.querySelector("samp").textContent = "";
+  sortie.hidden = true;
+  sortie.open = false;
+}
+function resultat(texte, initial = false) {
+  nettoyer();
+  if (tracer(fiche, texte, initial)) {
+    sortie.querySelector("samp").textContent = texte;
+    sortie.hidden = false;
+  } else {
+    texteBrut(texte || "Aucun texte affiché.");
+    bilan.textContent = fiche.verifier
+      ? "Déclaration valide"
+      : "Sortie du programme";
+    etat.textContent = fiche.verifier
+      ? "Aucun port ouvert."
+      : "Le format de la sortie a changé.";
   }
-  for (const part of tous("[data-branche]"))
-    part.classList.toggle("retenue", part.dataset.branche === ligne);
-  salle.dataset.nombre = n;
+  q("#comprendre").dataset.etat = initial ? "apercu" : "execute";
 }
-for (const b of tous("[data-invites]")) {
-  b.disabled = false;
-  b.onclick = () => afficher(b.dataset.invites);
+function erreur(message, ligne) {
+  nettoyer();
+  bilan.textContent = ligne
+    ? "À corriger · ligne " + ligne
+    : "Vérifier le programme";
+  etat.textContent = message;
+  colorer(ligne);
+  q("#comprendre").dataset.etat = "erreur";
 }
-afficher("12");
-for (const b of tous("[data-lire]")) {
-  b.onclick = () => {
-    for (const autre of tous("[data-lire]"))
-      autre.setAttribute("aria-pressed", String(b === autre));
-    for (const version of tous("[data-langue]"))
-      version.hidden = version.dataset.langue !== b.dataset.lire;
+function executer() {
+  nettoyer();
+  colorer();
+  const programme = ed.value,
+    id = numero;
+  if (!programme.trim())
+    return erreur("Écrivez quelques lignes ou rétablissez l’exemple.");
+  if (programme.length > 32768 || programme.split("\n").length > 1024)
+    return erreur("Ce programme dépasse la taille admise dans cet éditeur.");
+  bilan.textContent = fiche.verifier ? "Vérification…" : "Exécution…";
+  lancer.disabled = true;
+  q("#comprendre").dataset.etat = "calcul";
+  const stopper = () => {
+    if (id !== numero) return;
+    machine?.terminate();
+    machine = null;
+    erreur(
+      "Le moteur local ne répond pas. Réessayez ou vérifiez votre connexion.",
+    );
+  };
+  try {
+    machine ??= new Worker("/calcul.mjs");
+    machine.onmessage = ({ data }) => {
+      if (data.id !== numero || data.id !== id) return;
+      const r = data.resultat;
+      if (!r) return erreur("Le moteur n’a pas fourni de résultat. Réessayez.");
+      if (r.erreur || r.limite) return erreur(r.erreur || r.limite, r.ligne);
+      if (fiche.verifier) {
+        if (!r.valide || !r.service)
+          return erreur("Cet onglet attend la déclaration d’un service.");
+        return resultat((r.droits || []).join("\n"));
+      }
+      resultat(r.sortie || "");
+    };
+    machine.onerror = stopper;
+    minuteur = setTimeout(stopper, 12000);
+    machine.postMessage({
+      id,
+      programme,
+      modules: {},
+      verifier: fiche.verifier,
+    });
+  } catch {
+    stopper();
+  }
+}
+const selection = q("#direct-selection");
+const resultatDirect = q(".direct-reponse");
+q("#direct-vers-dessin").onclick = () => {
+  resultatDirect.focus({ preventScroll: true });
+  resultatDirect.scrollIntoView({ block: "start", behavior: "instant" });
+};
+q("#direct-vers-code").onclick = () => {
+  ed.focus({ preventScroll: true });
+  ed.scrollIntoView({ block: "center", behavior: "instant" });
+};
+function trouverValeur() {
+  const variante = fiche.source.replace(fiche.avant, fiche.apres);
+  if (ed.value !== fiche.source && ed.value !== variante) {
+    selection.hidden = true;
+    return;
+  }
+  const a = ed.value === fiche.source ? fiche.avant : fiche.apres;
+  const base = ed.value.indexOf(a, fiche.source.indexOf(fiche.avant));
+  if (base < 0) {
+    selection.hidden = true;
+    return;
+  }
+  // Une liste qui change en entier reste sélectionnée. Pour un scalaire,
+  // garder l’opérateur, la déclaration et les délimiteurs autour de la valeur.
+  const partie = a.match(/^(?:[a-zA-Z]+ = |[^,]+,\s*)?(\d+)\]?$/);
+  const valeur = partie?.[1] ?? (/^[<>] /.test(a) ? a[0] : a);
+  const position = base + a.lastIndexOf(valeur);
+  const i = ed.value.slice(0, position).split("\n").length - 1;
+  selection.hidden = false;
+  selection.textContent = "Modifier la ligne " + (i + 1);
+  selection.onclick = () => {
+    ed.focus({ preventScroll: true });
+    ed.setSelectionRange(position, position + valeur.length);
+    ed.scrollTop = Math.max(
+      0,
+      (miroir.children[i]?.offsetTop ?? 0) - ed.clientHeight / 2,
+    );
+    ed.scrollIntoView({ block: "center", behavior: "instant" });
   };
 }
-for (const b of tous("[data-cas]")) {
-  b.onclick = () => {
-    for (const autre of tous("[data-cas]"))
-      autre.setAttribute("aria-pressed", String(b === autre));
-    for (const chapitre of tous("[data-usage]"))
-      chapitre.hidden = chapitre.dataset.usage !== b.dataset.cas;
-    try {
-      history.replaceState(null, "", "/?cas=" + b.dataset.cas + "#exemples");
-    } catch {}
-  };
+function changer(code) {
+  ed.value = code;
+  ed.scrollTop = ed.scrollLeft = 0;
+  ed.setSelectionRange(0, 0);
+  colorer();
+  trouverValeur();
+  if (code === fiche.source) resultat(fiche.sortie, true);
+  else modification();
 }
-const choix = new URLSearchParams(location.search).get("cas");
-if (choix) {
-  const b = [...tous("[data-cas]")].find((x) => x.dataset.cas === choix);
-  if (b) b.click();
-  else if (/^[a-z0-9-]+$/.test(choix))
-    location.replace("/formation?exemple=" + choix);
+function modification() {
+  trouverValeur();
+  if (lancer.disabled) {
+    machine?.terminate();
+    machine = null;
+  }
+  nettoyer();
+  colorer();
+  bilan.textContent = fiche.verifier ? "À vérifier" : "À exécuter";
+  etat.textContent = "Le code a changé. Ctrl ou ⌘ + Entrée pour relancer.";
+  q("#comprendre").dataset.etat = "modifie";
 }
+function choisir(nom) {
+  if (fiche) brouillons.set(fiche.nom, ed.value);
+  if (lancer.disabled) {
+    machine?.terminate();
+    machine = null;
+  }
+  fiche = fiches.find((c) => c.nom === nom) || fiches[0];
+  for (const b of document.querySelectorAll("[data-essai]"))
+    b.setAttribute("aria-pressed", String(b.dataset.essai === fiche.nom));
+  q("#direct-titre").textContent = fiche.titre;
+  q("#direct-detail").textContent = fiche.detail;
+  q("#direct-consigne").textContent = fiche.consigne;
+  q("label[for=direct-code]").textContent = fiche.nom + ".sialors";
+  lancer.querySelector("span").textContent = fiche.verifier
+    ? "Vérifier"
+    : "Exécuter";
+  ed.closest(".r2-ed").classList.toggle(
+    "longue",
+    fiche.source.split("\n").length > 9,
+  );
+  synchroniser(fiche);
+  changer(brouillons.get(fiche.nom) ?? fiche.source);
+}
+ed.addEventListener("input", modification);
+ed.addEventListener("keydown", (event) => {
+  if (
+    !event.isComposing &&
+    (event.ctrlKey || event.metaKey) &&
+    event.key === "Enter"
+  ) {
+    event.preventDefault();
+    executer();
+  }
+});
+lancer.onclick = executer;
+q("#direct-retablir").onclick = () => changer(fiche.source);
+variante.onclick = () => {
+  // Préserver une création libre si la personne a quitté le modèle.
+  const modele = fiche.source.replace(fiche.avant, fiche.apres);
+  if (ed.value !== fiche.source && ed.value !== modele) {
+    erreur(
+      "Rétablissez l’exemple avant d’essayer sa variante. Votre code est conservé.",
+    );
+    return;
+  }
+  changer(modele);
+  executer();
+};
+q("#direct-export").onclick = () =>
+  telecharger(
+    fiche.nom + ".sialors",
+    ed.value + "\n",
+    "text/plain;charset=utf-8",
+  );
+const params = new URLSearchParams(location.search);
+choisir(params.get("programme"));
+const choix = params.get("cas");
+if (choix && /^[a-z0-9-]+$/.test(choix))
+  location.replace("/formation?exemple=" + choix);
 if (location.hash === "#essai")
   location.replace("/formation?projet=priorite#essai");
 

@@ -1,0 +1,554 @@
+/* Le visiteur voit le registre et l'effet d'une seule opération à la fois. */
+.ech {
+  --fond-lecture: #0a2b23;
+  --texte-lecture: #f0f7ed;
+  --accent-lecture: #c1edd7;
+}
+.ech [hidden] {
+  display: none !important;
+}
+.ech .ech-simu {
+  border-block: 1px solid var(--line);
+}
+.ech .ech-frise {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  list-style: none;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+.ech-frise li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--mute);
+  font-size: clamp(1rem, 1.6vw, 1.23rem);
+  padding: 1.2rem 0;
+  letter-spacing: -0.03em;
+}
+.ech-frise b {
+  font: 500 0.78rem/1 var(--mono);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  min-width: 2.18rem;
+  aspect-ratio: 1;
+}
+.ech-frise li[aria-current] {
+  font-weight: 650;
+  color: var(--ink);
+}
+.ech-frise li[aria-current] b {
+  background: #ff7546;
+  color: #12251b;
+  border-color: #ff7546;
+}
+.ech-frise .ech-fait b {
+  background: var(--pale);
+  color: var(--ink);
+}
+.ech-frise li[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 92%;
+  height: 3px;
+  background: #ff6b38;
+}
+.ech-action,
+.ech-lecture {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5.7vw, 5.5rem);
+  padding: clamp(1.35rem, 3vw, 2.65rem) 0;
+  align-items: start;
+}
+.ech-action > * {
+  min-width: 0;
+}
+.ech .ech-guide h2 {
+  font-size: clamp(2.1rem, 3.35vw, 3.35rem);
+  line-height: 1.07;
+  font-weight: 615;
+  letter-spacing: -0.05em;
+  margin: 0.78rem 0 1rem;
+}
+.ech-guide p:not(.r2-sur),
+.ech-etude > p:not(.r2-sur, .r2-note, .ech-total) {
+  font-size: clamp(1.09rem, 1.4vw, 1.24rem);
+  line-height: 1.53;
+  margin: 0;
+  max-width: 60ch;
+}
+.ech fieldset {
+  border: none;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+}
+.ech fieldset legend {
+  font-weight: 650;
+  padding: 0;
+  margin-bottom: 0.25rem;
+}
+.ech fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.ech [type="radio"] {
+  margin: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--rust);
+}
+.ech-commandes,
+.ech-variantes {
+  display: flex;
+  gap: 0.5rem 1.15rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 1.45rem;
+}
+.ech-variantes {
+  margin-top: 0.35rem;
+}
+.ech .ech-commandes button,
+.ech .ech-variantes button {
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.35;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.22rem;
+  text-decoration-color: var(--rust);
+}
+.ech #ech-suite,
+.ech #ech-criteres button {
+  padding: 0.9rem 1.42rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.04rem;
+  border-radius: 2rem;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.ech #ech-suite:hover,
+.ech #ech-criteres button:hover {
+  background: var(--rust);
+}
+.ech-livre,
+.ech-regle {
+  position: relative;
+  background: var(--fond-lecture);
+  color: var(--texte-lecture);
+  padding: clamp(1.4rem, 2.5vw, 2rem);
+  border-radius: 1.12rem;
+  box-shadow: inset 0 0 0 1px #2b4a41;
+}
+.ech .ech-livre .r2-sur,
+.ech .ech-regle .r2-sur {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  color: var(--accent-lecture);
+  font-size: 0.79rem;
+}
+.ech-livre table {
+  margin: 1rem 0;
+  width: 100%;
+  border-collapse: collapse;
+  color: inherit;
+  font: clamp(0.875rem, 1.2vw, 1.08rem)/1.45 var(--mono);
+}
+.ech-livre :is(th, td) {
+  padding: 0.68rem 0;
+  border-bottom: 1px solid #416055;
+  text-align: left;
+  font-weight: 450;
+  background: none;
+}
+.ech-livre :is(th, td):nth-child(n + 2) {
+  text-align: right;
+  padding-left: 0.38rem;
+}
+.ech-livre th[scope="col"] {
+  color: #bad3c7;
+  font:
+    500 0.96rem DM,
+    sans-serif;
+  padding-block: 0.45rem;
+}
+.ech-livre .ech-change th {
+  color: #ffa77b;
+}
+.ech #ech-info p {
+  color: #ffa77b;
+  font-size: 1rem;
+  font-weight: 560;
+  margin: 0.95rem 0 0.42rem;
+}
+.ech #ech-info :is(code, samp),
+.ech-regle :is(#ech-texte, #ech-politique),
+.ech-procedure pre {
+  display: block;
+  font: clamp(0.82rem, 1.08vw, 1rem)/1.55 var(--mono);
+  background: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: inherit;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+.ech-terminal {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  padding: 1rem 0 1.25rem;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 0.98rem;
+}
+.ech-terminal code,
+.ech .ech-procedure pre {
+  color: var(--ink);
+  font: 0.92rem/1.55 var(--mono);
+  overflow-wrap: anywhere;
+}
+.ech .ech-procedure {
+  margin-top: 1.4rem;
+}
+.ech .ech-procedure p {
+  max-width: 76ch;
+}
+.ech .ech-procedure pre {
+  margin: 1rem 0;
+  background: var(--pale);
+  border-radius: 0.6rem;
+  padding: 1rem;
+}
+.ech .ech-etude {
+  margin-top: clamp(3rem, 7vw, 7rem);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(1.7rem, 3.5vw, 3rem);
+}
+.ech-etude > h2 {
+  font-size: clamp(2.5rem, 5.4vw, 5.3rem);
+  font-weight: 610;
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+  margin: 1rem 0 1.25rem;
+  max-width: 18ch;
+}
+.ech-etude .r2-plan {
+  margin-top: 2rem;
+}
+.ech #ech-criteres {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 1rem;
+  margin-top: 1.9rem;
+}
+.ech #ech-criteres label {
+  font-size: 1rem;
+  font-weight: 540;
+  min-width: 0;
+}
+.ech #ech-criteres input {
+  display: block;
+  font: 1rem/1.3 var(--mono);
+  border: 1px solid var(--line);
+  padding: 0.74rem 0.8rem;
+  background: var(--paper);
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  min-height: 3.2rem;
+  margin-top: 0.45rem;
+  border-radius: 0.5rem;
+}
+.ech #ech-criteres [aria-invalid] {
+  border-color: var(--rust);
+}
+.ech .ech-total {
+  font-size: 1.14rem;
+  line-height: 1.4;
+  font-weight: 650;
+  margin: 1rem 0 0.8rem;
+}
+.ech-lecture {
+  gap: clamp(1.2rem, 3vw, 3.25rem);
+  padding: 0.35rem 0 0;
+  align-items: stretch;
+}
+.ech-lecture:has(#ech-choix:empty) {
+  display: none;
+}
+.ech #ech-choix {
+  min-width: 0;
+}
+.ech #ech-choix button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 1.22rem 0.92rem;
+  font: clamp(0.83rem, 1.04vw, 1rem)/1.25 var(--mono);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.ech #ech-choix button strong {
+  font:
+    600 0.94rem/1.3 DM,
+    sans-serif;
+}
+.ech #ech-choix button[aria-pressed="true"],
+.ech #ech-choix button:hover {
+  background: var(--pale);
+}
+.ech #ech-choix button[aria-pressed="true"] {
+  box-shadow: inset 4px 0 #ff6732;
+}
+.ech .ech-regle :is(#ech-texte, #ech-politique) {
+  margin: 1.1rem 0;
+  letter-spacing: -0.01em;
+}
+.ech-regle :is(#ech-texte, #ech-politique) span {
+  display: block;
+  padding-left: 2.25em;
+  text-indent: -2.25em;
+}
+.ech-regle .ech-execute {
+  background: var(--accent-lecture);
+  color: #092921;
+  border-radius: 0.18rem;
+  box-shadow: 0 0 0 0.16rem var(--accent-lecture);
+}
+.ech :is(#ech-motif, #ech-suite-achat) {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.47;
+  border-top: 1px solid #416055;
+  padding-top: 0.8rem;
+  color: #ffe1cc;
+}
+.ech .r2-tabs > span {
+  padding: 0.9rem 0.45rem;
+  line-height: 1.4;
+  font: 0.94rem var(--mono);
+  border-bottom: 3px solid #ff7142;
+}
+.ech .r2-ed {
+  height: calc(15 * var(--pas) + 2.4rem);
+}
+.ech #ech-sortie {
+  display: block;
+  font: 0.92rem/1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 19rem;
+  overflow: auto;
+}
+.ech .r2-recu {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ech .r2-recu h2 {
+  font-size: clamp(1.8rem, 3.4vw, 3rem);
+}
+.ech kbd {
+  font: 0.87em var(--mono);
+}
+.ech :is(input, button, summary):focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 3px;
+}
+@media (max-width: 1000px) {
+  .ech #ech-criteres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ech #ech-criteres button {
+    justify-self: start;
+  }
+  .ech .ech-lecture {
+    grid-template-columns: 1fr;
+  }
+  .ech-frise li {
+    gap: 0.45rem;
+  }
+  .ech-action {
+    gap: 1.6rem;
+  }
+  .ech .ech-livre {
+    padding: 1rem;
+  }
+}
+@media (max-width: 830px) {
+  .ech .ech-action {
+    grid-template-columns: 1fr;
+  }
+  .ech .ech-frise li {
+    flex-direction: column;
+    align-items: center;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    padding: 0.9rem 0;
+    text-align: center;
+  }
+  .ech .ech-frise li[aria-current]::after {
+    left: 4%;
+    width: 92%;
+  }
+  .ech .ech-guide p {
+    max-width: 50ch;
+  }
+  .ech #ech-choix button {
+    padding: 0.95rem 1rem;
+    gap: 1.1rem;
+  }
+}
+@media (max-width: 515px) {
+  .ech .ech-frise {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+    padding: 0.7rem 0;
+  }
+  .ech .ech-frise li {
+    flex-direction: row;
+    padding: 0.4rem 0;
+    font-size: 0.9rem;
+  }
+  .ech-frise b {
+    min-width: 1.8rem;
+    font-size: 0.72rem;
+  }
+  .ech .ech-frise li[aria-current]::after {
+    display: none;
+  }
+  .ech #ech-criteres {
+    grid-template-columns: 1fr;
+  }
+  .ech .ech-commandes {
+    gap: 0.4rem 0.9rem;
+  }
+  .ech .ech-livre :is(th, td) {
+    font-size: clamp(0.71rem, 3.2vw, 0.9rem);
+  }
+  .ech .ech-regle {
+    padding: 1rem;
+  }
+  .ech #ech-choix button {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: 1fr 1fr;
+    column-gap: 0.86rem;
+    row-gap: 0.25rem;
+    font-size: 0.87rem;
+  }
+  .ech #ech-choix button b,
+  .ech #ech-choix button strong {
+    grid-row: span 2;
+  }
+  .ech #ech-choix button span:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .ech #ech-choix button strong {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  .ech .r2-ed {
+    height: 22rem;
+  }
+  .ech .r2-recu h2 {
+    font-size: 1.85rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ech button {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+.ech .ech-panier {
+  margin-block: 1.5rem 2rem;
+  align-items: start;
+}
+.ech-panier > div {
+  min-width: 0;
+}
+.ech #ech-achats {
+  margin-top: 0.92rem;
+}
+.ech #ech-achats button {
+  display: grid;
+  grid-template-columns: 3.3em 1fr auto;
+  gap: 0.2em;
+  align-items: center;
+  min-height: 3.6rem;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding: 0.68rem clamp(0.68rem, 1.45vw, 1rem);
+  font: clamp(0.84rem, 1.5vw, 1rem)/1.4 var(--mono);
+  text-align: left;
+  color: inherit;
+}
+.ech #ech-achats button:hover,
+.ech #ech-achats button[aria-pressed="true"] {
+  background: var(--pale);
+}
+.ech #ech-achats button[aria-pressed="true"] {
+  box-shadow: inset 4px 0 #ff6732;
+}
+.ech #ech-difference {
+  padding: 0.8rem 0 0;
+  margin: 0.5rem 0 0;
+  line-height: 1.5;
+}
+.ech .ech-echange {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+  padding-block: 1.4rem;
+  gap: 1.6rem;
+  margin-top: 1.5rem;
+}
+.ech-echange samp {
+  display: block;
+  font: clamp(0.86rem, 1.12vw, 1rem)/1.55 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ech-echange p + p {
+  font-weight: 625;
+  font-size: 1.24rem;
+  margin: 0.6rem 0;
+}
+.ech #ech-node code {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .ech .ech-echange {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ech .ech-echange > div + div {
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+  }
+}
