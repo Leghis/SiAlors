@@ -1,0 +1,56 @@
+# Quand proposer une prolongation ?
+
+Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Un loueur prête du matériel cinq jours. Il souhaite repérer les retours tardifs, y compris lorsque le prêt traverse le mois de février.
+
+Soustraire les numéros des jours donne un résultat faux dès que le mois change. Un retour enregistré à l’envers peut aussi passer inaperçu.
+
+Le programme refuse les dates inversées puis compte les jours écoulés. Le jour de départ vaut zéro.
+
+Du 27 février au 3 mars 2028, cinq jours s’écoulent, dont le 29 février. Rendre le matériel le 4 mars ajoute un sixième jour.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/location/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/location/lot.csv)
+
+## Comment lire la décision
+
+### Conserver · ligne 7
+
+Le prêt court du 27 février au 3 mars 2028.
+
+`depart = "2028-02-27", retour = "2028-03-03"`
+
+`sinon conserver`
+
+Cinq jours sont inclus dans le prêt.
+
+### Prolongation · ligne 6
+
+Le même matériel est rendu le 4 mars 2028.
+
+`depart = "2028-02-27", retour = "2028-03-04"`
+
+`si jours > 5 alors proposer "Prolongation"`
+
+Le retour dépasse la limite d’un jour.
+
+### Erreur DATES · ligne 4
+
+Le départ est saisi en mars et le retour en février de la même année.
+
+`depart = "2028-03-04", retour = "2028-02-27"`
+
+`exiger retour >= $depart sinon erreur DATES "Retour avant le départ."`
+
+Le retour précède le départ. Corrigez la saisie.
+
+## Limite et exercice
+
+Le contrat doit préciser si les week-ends comptent et si une prolongation est facturée. Le calcul porte sur les jours du calendrier.
+
+Comparer cinq et sept jours sur les prêts clôturés et compter les demandes de prolongation à relire.
+
+```sh
+./bin/siac tester exemples/location/regle.sialors
+./bin/siac simuler exemples/location/regle.sialors exemples/location/lot.csv
+```

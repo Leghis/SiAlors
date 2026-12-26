@@ -1,0 +1,13 @@
+utiliser json
+utiliser series
+type Centimes = entier
+variante Offre = Tarif(Centimes) ou AVerifier
+fonction copier[A](x : A) : A = x
+programme transmettre
+  soit prix = [Tarif(Centimes(290)), AVerifier()]
+  soit copie = series.appliquer(prix, copier)
+  soit document = json.encoderType(copie)
+  soit lu = json.decoderType(document, "liste(Offre)")
+  vérifier valide(lu)
+  afficher json.encoderType(valeur(lu))
+fin

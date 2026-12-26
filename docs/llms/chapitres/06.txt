@@ -1,0 +1,141 @@
+
+## Nouveau dans la 0.5
+
+### Dates civiles
+
+Une `date` est un jour du calendrier grégorien entre le 1er janvier 0001 et le 31 décembre 9999. Les années bissextiles sont vérifiées. Utilisez exactement dix caractères AAAA-MM-JJ, sans espaces, heure ni fuseau. Le moteur n’utilise jamais la date du système. Fournissez la date de référence comme entrée ou comme constante dans la règle.
+
+```text
+règle calendrier
+  entrée expiration : date
+  entrée renouvele : booléen
+  si renouvele alors conserver
+  si expiration <= "2027-03-31" alors proposer "Prévenir le responsable"
+  sinon conserver
+fin
+
+exemple "Dernier jour du trimestre"
+  avec expiration = "2027-03-31", renouvele = faux
+  alors proposer "Prévenir le responsable"
+fin
+```
+
+Dans le CSV, écrivez `C1,2027-03-31,faux` sous `id,expiration,renouvele`. En source, la valeur entre guillemets prend le type date dans un contexte qui attend une date, notamment à droite d’un champ date. Une chaîne isolée conserve le type texte. Les comparaisons entre dates, `entre` et `dans` sont permises. Les opérations arithmétiques et les déclarations `liste(date)` ne font pas partie de cette version. Une structure personnalisée qui portait le nom `date` doit être renommée.
+
+### Tester un refus métier
+
+```text
+règle inspection
+  entrée controlees : entier
+  entrée defauts : entier
+  exiger controlees entre 1 et 1000000 et defauts >= 0 et defauts <= $controlees sinon erreur COMPTAGE "Comptage incohérent."
+  si defauts * 100 >= controlees * 2 alors proposer "Inspection"
+  sinon conserver
+fin
+
+exemple "Comptage impossible"
+  avec controlees = 200, defauts = 201
+  alors erreur COMPTAGE
+fin
+```
+
+`alors erreur COMPTAGE` ne réussit que si la précondition portant le code COMPTAGE échoue. Un code inconnu est rejeté à la compilation. Une décision ordinaire, un autre code ou une erreur de calcul font échouer ce test. Dans le résultat JSON de `tester`, l’action de test `erreur` indique le code dans `proposition` et la ligne de la précondition dans `obtenu.ligne`. Le champ `ok` signale le résultat. Lors d’une évaluation réelle, l’erreur reste `METIER.COMPTAGE` et un lot invalide est refusé en entier.
+
+### Préparer un lot réutilisable en Go
+
+`lot, err := avant.Preparer(csv)` contrôle les identifiants, les colonnes et les valeurs scalaires. Après vérification de l’erreur, `lot.Comparer(avant, apres)` ou `lot.Simuler(apres)` rejoue toutes les préconditions et applique les droits de chaque programme. Les règles doivent avoir exactement les mêmes entrées dans le même ordre, avec les mêmes types et le même ordre des choix. Le CSV peut réorganiser ses colonnes. Les listes utilisent le traitement direct.
+
+Le lot reste en mémoire tant que l’application le conserve. Il est immuable et utilisable concurremment. Limites cumulatives de 8 Mio, 100 000 dossiers, 400 000 valeurs, puis budget de calcul à chaque passage. Le stockage supplémentaire n’est utile que pour rejouer les mêmes données. La préparation n’atteste pas que le contenu satisfait les préconditions métier.
+
+### Accord local de l’application hôte
+
+Le paquet Go `sialors/hote` offre `Approuver(programme, demande, duree)`. La demande porte un `Sujet` et une `Revision` de 1 à 128 caractères ASCII parmi les lettres, chiffres et `._-:`, une `Capacite` et les `Donnees` exactes. L’hôte doit authentifier le sujet, choisir une règle de confiance, vérifier le droit et attribuer au document complet une révision immuable. Le moteur vérifie que la proposition atteinte demande effectivement ce seul droit.
+
+Le résultat `Accord` est local au processus, sans sérialisation des droits. `accord.Utiliser(programme, demande)` ne retourne la proposition qu’une fois. Une copie de l’accord ne donne aucune utilisation supplémentaire. Une différence de sujet, de révision, de droit, d’empreinte des sources ou de données brutes rend cette tentative et les suivantes impossibles. `accord.Revoquer()` annule un accord encore disponible. La durée doit être positive et ne peut dépasser quinze minutes. À l’échéance l’utilisation échoue, même si l’hôte a conservé la poignée. L’hôte doit libérer ses accords inutilisés, limiter leur nombre et vérifier à nouveau les droits au moment d’une action réelle. Le démonstrateur du site utilise deux minutes et une identité fictive.
+
+L’option `--autoriser` et le sélecteur de l’atelier permettent une simulation répétée de capacités sur une règle. L’accord à usage unique est une interface distincte destinée à l’application hôte.
+
+## Types et expressions
+
+| Type | Valeur d’exemple | Contrainte |
+| --- | --- | --- |
+| `date` | `"2028-02-29"` | Jour civil valide de 0001 à 9999 |
+| `entier` | `-4` | Entier signé sur 64 bits, sans séparateur de milliers |
+| `décimal` | `-2.50` | Nombre exact au millionième, avec un point si la partie fractionnaire est présente |
+| `durée` | `120 min` | Entier positif ou nul avec s, min, h ou j. Un jour vaut 86 400 secondes |
+| `booléen` | `vrai` | vrai ou faux |
+| `texte` | `"commande web"` | Chaîne UTF-8 entre guillemets doubles dans la règle, texte brut dans le CSV |
+| `liste(entier)` | `[1, 2, 3]` | Zéro à 32 éléments du même type. Les listes imbriquées et les listes de choix ne sont pas admises |
+| `choix(a, b)` | `a` | Liste fermée de deux identifiants distincts au minimum |
+
+Les opérateurs `=` et `!=` comparent deux valeurs scalaires de même type. Le préfixe `$` rend la référence à une variable explicite. À droite d’une comparaison avec un choix, il distingue le nom d’un champ d’une valeur littérale du choix. Une comparaison entre choix exige les mêmes libellés dans le même ordre. Les champs `entier` et `décimal` ont des types distincts. Les opérateurs `<`, `<=`, `>`, `>=` s’appliquent aux nombres, aux dates et aux durées. Les comparaisons sont évaluées avant `non`, puis viennent `et` et `ou`. Utilisez des parenthèses pour lever une ambiguïté. Les connecteurs évaluent le second membre uniquement si nécessaire. Toutes les données d’entrée sont validées, y compris celles des branches non retenues.
+
+## Version 0.4 · Dossiers, contrôles et capacités
+
+```text
+structure Message
+  champ externe : booléen
+  champ fichiers : entier
+fin
+règle diffusion
+  entrée message : Message
+  exiger message.fichiers >= 0 sinon erreur INVENTAIRE "Vérifiez le nombre de fichiers."
+  si message.externe et message.fichiers > 0 alors proposer "Relecture externe" requiert diffusion_externe
+  sinon conserver
+fin
+
+exemple "À relire sans autorisation"
+  avec message.externe = vrai, message.fichiers = 1
+  alors vérifier
+fin
+```
+
+### Structures personnalisées
+
+Une structure décrit les champs obligatoires d’une entrée. Placez-la après les modules, imports et fonctions, avant la règle. Un champ peut utiliser tout type de valeur ou une structure déjà déclarée. Les structures peuvent servir plusieurs fois. Les cycles sont impossibles dans cet ordre. Limites de 16 structures, quatre niveaux et 32 champs élémentaires après dépliage de toutes les entrées. Les structures ne sont pas des paramètres de fonctions en 0.4. Passez leurs champs individuellement.
+
+Le CSV, les exemples et l’API Go emploient les noms complets comme `message.externe`. Une structure imbriquée peut donner `commande.client.nom`. Les colonnes manquantes ou supplémentaires et les champs mal typés invalident le dossier.
+
+```text
+id,message.externe,message.fichiers
+D2,vrai,1
+D1,faux,1
+D3,vrai,0
+```
+
+### Erreurs explicites
+
+Placez les préconditions `exiger` après les entrées et avant les variables. La première précondition fausse arrête l’évaluation et le lot entier. Le code est un identifiant distinct par précondition, le message est un texte constant de 256 octets au plus. Avec `--json`, le champ `code` vaut ici `METIER.INVENTAIRE`. En Go, `errors.As` permet de retrouver `*moteur.ErreurMetier`. Le plafond est de 32 préconditions par règle.
+
+`essayer(expression, repli)` évalue le second argument uniquement en cas de division par zéro, de perte de précision, de dépassement arithmétique ou de durée négative. Les deux expressions doivent avoir le même type. Une erreur du repli remonte normalement. Un champ manquant, un index de liste hors limites, un quota dépassé ou une capacité absente ne peuvent être contournés ainsi. Exemple avec une cadence négative réservée aux calculs impossibles.
+
+```text
+règle cadence
+  entrée pièces : entier
+  entrée heures : entier
+  exiger pièces >= 0 et heures >= 0 sinon erreur MESURE "Vérifiez les valeurs."
+  soit rythme = essayer(pièces / heures, -1)
+  si rythme < 0 alors vérifier
+  sinon conserver
+fin
+
+exemple "Durée nulle"
+  avec pièces = 12, heures = 0
+  alors vérifier
+fin
+```
+
+Le nom de fonction `essayer` est désormais réservé à cette opération. Si un ancien projet a déclaré sa propre fonction de ce nom, renommez-la. Les nouveaux mots en tête de déclaration restent utilisables comme noms de champs dans les contextes appropriés.
+
+### Capacité d’une proposition
+
+Seule une décision `proposer` peut se terminer par `requiert nom`. Quand la condition est vraie et la capacité absente, le programme rend immédiatement `vérifier` à cette ligne. La règle ne reçoit aucun droit par défaut. En Go, `p.Capacites()` énumère les capacités requises, `p.AvecCapacites("diffusion_externe")` retourne une nouvelle vue et `q.AvecCapacites()` révoque les droits sur une autre copie. Un droit inconnu ou répété est refusé. Les fonctions et les modules ne peuvent pas accorder de droits.
+
+Dans le terminal, répétez `--autoriser` si plusieurs capacités sont nécessaires. Cette option s’applique aux commandes `evaluer`, `simuler` et `comparer`. En comparaison locale, les deux programmes doivent reconnaître tous les droits demandés. Dans l’atelier, les exemples et la référence restent sans droit, seule la règle de travail reçoit la capacité simulée. Une modification du programme ou un changement de scénario retire la capacité.
+
+```sh
+./bin/sialors --json --trace evaluer exemples/diffusion/regle.sialors message.externe=vrai message.fichiers=1
+./bin/sialors --autoriser diffusion_externe simuler exemples/diffusion/regle.sialors exemples/diffusion/lot.csv
+```
+
+Cette capacité régit une proposition de la branche annotée. L’hôte reste responsable du choix de la règle approuvée, de l’authentification et de la vérification réelle avant tout effet externe. Une règle modifiable librement pourrait omettre la clause. Aucun programme SiAlors n’envoie de message.

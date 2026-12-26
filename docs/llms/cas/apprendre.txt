@@ -1,0 +1,56 @@
+# Comprendre ce qui se passe à la limite
+
+Formation · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Dans une formation à la programmation, on demande si un trajet de 60 minutes dure plus d’une heure. Le piège est dans le mot « plus ».
+
+Un cours théorique décrit les symboles. Il est plus facile de constater l’erreur quand un exemple affiche le résultat inattendu.
+
+La règle compare directement des durées. Les trois exemples encadrent la limite, à 59, 60 et 61 minutes.
+
+Avec le signe >, le trajet de 60 minutes relève de l’égalité. Passez à >= sur la première ligne pour faire échouer l’exemple central.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/apprendre/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/apprendre/lot.csv)
+
+## Comment lire la décision
+
+### Moins d’une heure · ligne 5
+
+Le bus a mis 59 minutes. Le trajet a-t-il dépassé une heure ?
+
+`trajet = 59 min`
+
+`sinon proposer "Moins d’une heure"`
+
+Les deux conditions sont fausses. La ligne « sinon » donne le résultat.
+
+### Une heure pile · ligne 4
+
+Le trajet a duré 60 minutes exactement. Est-ce plus d’une heure ?
+
+`trajet = 60 min`
+
+`si trajet = 1 h alors proposer "Une heure pile"`
+
+Soixante minutes valent une heure. Le signe > exclut l’égalité, la deuxième condition la reconnaît.
+
+### Plus d’une heure · ligne 3
+
+Le bus a mis 61 minutes pour rejoindre le terminus.
+
+`trajet = 61 min`
+
+`si trajet > 1 h alors proposer "Plus d’une heure"`
+
+Le trajet dépasse une heure. La première condition est vraie.
+
+## Limite et exercice
+
+Ce programme compare des durées fournies. Il ne calcule ni les horaires de transport ni le trafic.
+
+Demander à un élève de prédire les trois réponses, puis d’expliquer l’exemple qui échoue après modification.
+
+```sh
+./bin/siac tester exemples/apprendre/regle.sialors
+./bin/siac simuler exemples/apprendre/regle.sialors exemples/apprendre/lot.csv
+```

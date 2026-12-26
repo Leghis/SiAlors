@@ -1,0 +1,56 @@
+# Proposer le bon module de formation
+
+Formation · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Une équipe prépare une initiation au logiciel de gestion. Les participants choisissent un parcours de découverte ou un exercice pratique selon ce qu’ils ont déjà réalisé.
+
+Envoyer le même parcours à tout le monde oblige des utilisateurs expérimentés à refaire une introduction.
+
+La règle vérifie les étapes déjà terminées. Elle propose le prochain module et laisse la personne choisir son parcours.
+
+Une personne qui a terminé l’introduction mais pas l’exercice peut passer à la pratique. Un exercice déclaré sans introduction appelle une vérification.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/formation/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/formation/lot.csv)
+
+## Comment lire la décision
+
+### Découverte · ligne 5
+
+La personne commence sa formation et n’a terminé aucun module.
+
+`introduction = faux, exercice = faux`
+
+`si non introduction alors proposer "Découverte"`
+
+Commencer par la découverte.
+
+### Atelier pratique · ligne 6
+
+La personne a terminé l’introduction. L’exercice reste à faire.
+
+`introduction = vrai, exercice = faux`
+
+`si non exercice alors proposer "Atelier pratique"`
+
+Le premier module est fait.
+
+### À vérifier · ligne 4
+
+La plateforme signale un exercice terminé alors que l’introduction obligatoire manque.
+
+`introduction = faux, exercice = vrai`
+
+`si exercice et non introduction alors vérifier`
+
+Deux informations semblent incohérentes.
+
+## Limite et exercice
+
+L’exemple oriente une activité volontaire. Il ne décide ni de l’accès à un poste ni d’une qualification professionnelle.
+
+Compter les modules proposés en double et recueillir les corrections demandées par les participants.
+
+```sh
+./bin/siac tester exemples/formation/regle.sialors
+./bin/siac simuler exemples/formation/regle.sialors exemples/formation/lot.csv
+```

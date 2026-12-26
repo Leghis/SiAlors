@@ -1,0 +1,56 @@
+# Réduire les alertes répétées
+
+Données et logiciels · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Une plateforme en ligne reçoit des alertes quand un service de test ralentit. Le responsable veut distinguer une pointe brève d’un problème qui dure.
+
+Une notification à chaque détection interrompt l’équipe pour des incidents déjà en cours de traitement.
+
+Chaque signal est évalué avec sa durée et son état de suivi. L’équipe peut mesurer combien d’alertes supplémentaires résulteraient d’un nouveau seuil.
+
+Un ralentissement de dix minutes déjà suivi ne déclenche pas de nouvelle proposition. Cinq minutes sans suivi suffisent à demander une analyse.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/incidents/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/incidents/lot.csv)
+
+## Comment lire la décision
+
+### Conserver · ligne 4
+
+Le service ralentit depuis dix minutes. Une équipe suit déjà l’incident.
+
+`déjà_suivi = vrai, durée_signal = 10 min`
+
+`si déjà_suivi alors conserver`
+
+Aucune seconde analyse à proposer.
+
+### Ouvrir une analyse · ligne 5
+
+Le service ralentit depuis exactement cinq minutes sans aucun suivi.
+
+`déjà_suivi = faux, durée_signal = 5 min`
+
+`si durée_signal >= 5 min alors proposer "Ouvrir une analyse"`
+
+Cinq minutes sans suivi.
+
+### Conserver · ligne 6
+
+Le ralentissement a commencé il y a 45 secondes. Aucun dossier n’est ouvert.
+
+`déjà_suivi = faux, durée_signal = 45 s`
+
+`sinon conserver`
+
+Le signal est encore trop court.
+
+## Limite et exercice
+
+Le calcul de la durée et le suivi des incidents appartiennent à la supervision. Ce scénario concerne un service de test.
+
+Comparer le nombre d’alertes en double et examiner manuellement les événements écartés.
+
+```sh
+./bin/siac tester exemples/incidents/regle.sialors
+./bin/siac simuler exemples/incidents/regle.sialors exemples/incidents/lot.csv
+```

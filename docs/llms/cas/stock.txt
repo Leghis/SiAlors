@@ -1,0 +1,56 @@
+# Éviter une double commande de stock
+
+Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Une librairie envisage de commander à nouveau un titre dès que son stock passe sous cinq exemplaires. Une livraison peut déjà être en route.
+
+Une simple alerte de stock bas ignore les commandes qui ne sont pas encore réceptionnées.
+
+La règle consulte le stock et la présence d’une livraison confirmée. Le libraire peut modifier le seuil et observer les propositions différentes.
+
+Avec deux livres en rayon et une livraison annoncée, la commande supplémentaire est écartée. Avec les mêmes deux livres sans livraison, un réassort est proposé.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/stock/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/stock/lot.csv)
+
+## Comment lire la décision
+
+### Conserver · ligne 6
+
+Il reste deux exemplaires en boutique. Le fournisseur a déjà confirmé une livraison.
+
+`stock = 2, livraison = vrai`
+
+`sinon conserver`
+
+Une livraison est déjà en route.
+
+### Étudier le réassort · ligne 5
+
+Il reste deux exemplaires et aucune livraison n’est prévue.
+
+`stock = 2, livraison = faux`
+
+`si stock < 5 et non livraison alors proposer "Étudier le réassort"`
+
+Aucun réassort confirmé.
+
+### Conserver · ligne 6
+
+Il reste exactement cinq exemplaires. Aucun réassort n’est en cours.
+
+`stock = 5, livraison = faux`
+
+`sinon conserver`
+
+Le seuil est strictement inférieur à cinq.
+
+## Limite et exercice
+
+Le fichier de stock doit être à jour. Une personne reste responsable des quantités, du fournisseur et de l’achat.
+
+Compter les réassorts que le responsable écarte à cause d’une commande existante.
+
+```sh
+./bin/siac tester exemples/stock/regle.sialors
+./bin/siac simuler exemples/stock/regle.sialors exemples/stock/lot.csv
+```

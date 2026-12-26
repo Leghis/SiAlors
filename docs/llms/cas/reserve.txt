@@ -1,0 +1,56 @@
+# Combien restera-t-il après la commande ?
+
+Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Une librairie prépare une commande. Dès qu’il reste moins de cinq exemplaires, elle souhaite étudier un réassort.
+
+Une alerte qui ne regarde que le stock avant la vente arrive trop tard. Une commande impossible peut aussi être prise pour une simple rupture imminente.
+
+La structure Article associe stock et quantité. Une précondition écarte une demande nulle. Une seule soustraction calcule la réserve après la commande.
+
+Sur douze livres, huit sont demandés. Les quatre restants passent sous le seuil de cinq. Une demande de treize exige d’abord une vérification.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reserve/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reserve/lot.csv)
+
+## Comment lire la décision
+
+### Conserver · ligne 11
+
+Sur douze exemplaires en stock, un client en commande sept.
+
+`article.stock = 12, article.quantite = 7`
+
+`sinon conserver`
+
+Cinq exemplaires restent disponibles.
+
+### Réassort · ligne 10
+
+Un client commande huit exemplaires sur les douze disponibles.
+
+`article.stock = 12, article.quantite = 8`
+
+`si reste < 5 alors proposer "Réassort"`
+
+Quatre exemplaires restent en rayon.
+
+### À vérifier · ligne 9
+
+Un client demande treize exemplaires. Il n’y en a que douze.
+
+`article.stock = 12, article.quantite = 13`
+
+`si reste < 0 alors vérifier`
+
+Le stock ne suffit pas.
+
+## Limite et exercice
+
+L’équipe doit vérifier les commandes simultanées et les livraisons en cours. Le stock n’est pas modifié.
+
+Comparer le nombre de réassorts proposés avec les seuils de deux et de cinq exemplaires.
+
+```sh
+./bin/siac tester exemples/reserve/regle.sialors
+./bin/siac simuler exemples/reserve/regle.sialors exemples/reserve/lot.csv
+```

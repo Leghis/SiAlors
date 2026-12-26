@@ -1,0 +1,121 @@
+
+### Un projet à plusieurs fichiers
+
+```text
+utiliser fichiers
+utiliser tarif
+programme devis
+  requiert lecture "commandes.csv"
+  soit lignes = fichiers.lire_csv("commandes.csv", tarif.Ligne)
+  soit montant = tarif.total(lignes)
+  afficher monnaie(montant, "EUR")
+fin
+```
+
+`utiliser tarif` charge le fichier voisin `tarif.sialors`. Celui-ci commence par `module tarif`, contient des structures ou fonctions et termine par `fin`. `privé fonction` réserve une fonction au module. Les dépendances sont directes. Cette édition ne résout pas une chaîne d’imports imbriqués. Les bibliothèques `series` et `calculs` sont écrites en SiAlors et embarquées dans le terminal.
+
+```text
+utiliser series
+fonction positif(n : entier) : booléen = n > 0
+programme tri
+  soit valeurs = series.filtrer([0, 5, 3], positif)
+  afficher somme(valeurs)
+fin
+```
+
+### Bibliothèque disponible
+
+| Module | Fonctions |
+|---|---|
+| `series` | `premier`, `filtrer` et `appliquer` sur les listes. |
+| `calculs` | `minimum`, `maximum` et `borner` sur les entiers. |
+| `textes` | `majuscules`, `minuscules`, `contient`, `decouper`, `joindre`, `entier`, `encoder`, `decoder`, `correspond` avec motif de 512 octets au plus. |
+| `json` | `lire` et `ecrire` pour un objet de textes, sans clés répétées. Pour les objets imbriqués, utilisez les nouveaux appels typés décrits ci-dessus. |
+| `temps` | `date` transforme des secondes Unix en date UTC. `jour("2026-12-21")` donne 1 pour lundi, jusqu’à 7 pour dimanche. |
+| `maths` | `racine` et `arrondir` pour les flottants. |
+| `compression` | `compresser` et `decompresser` pour du texte UTF-8 au format gzip. |
+| `fichiers` | `lire`, `lignes`, `lire_csv`, `contenu` pour lister un dossier et `creer` pour un nouveau fichier. L’en-tête CSV reprend les noms de champs, dans n’importe quel ordre. |
+
+### Qui autorise quoi ?
+
+Le bloc `programme` énumère les droits avant toute instruction. Le lanceur exige les autorisations correspondantes. Les noms sont littéraux, locaux, sans séparateur de dossier, point initial ni lien symbolique. Le terminal lit depuis le dossier du fichier source. Un exécutable autonome utilise le dossier courant.
+
+| Déclaration | Au lancement | Dans le programme |
+|---|---|---|
+| `requiert lecture "prix.csv"` | `--lire prix.csv` | `fichiers.lire("prix.csv")` |
+| `requiert écriture "total.txt"` | `--ecrire total.txt` | `vérifier fichiers.creer("total.txt", "24")`, création exclusive |
+| `requiert répertoire "rapports"` | `--dossier rapports` | `fichiers.contenu("rapports")` |
+| `requiert environnement "REGION"` | `--env REGION` | `environnement("REGION")` |
+| `requiert arguments` | `--arguments -- bonjour` | `arguments()` |
+| `requiert horloge` | `--horloge` | `horloge()` en secondes Unix |
+| `requiert hasard` | `--hasard` | `hasard(10)` entre 0 inclus et 10 exclu |
+
+Les fichiers déjà créés restent présents après une erreur ultérieure. N’accordez aucun droit inutile. Une donnée autorisée peut être affichée, envoyée à une sortie autorisée ou visible dans le débogueur. Utilisez des données fictives pour les tests et gardez le débogage privé.
+
+### Limites et diagnostics
+
+Le terminal accepte jusqu’à 256 Kio de sources au total, 32 modules, des lignes de 2 048 octets, 64 appels imbriqués, 100 000 éléments par collection, 128 interactions avec le système, 8 Mio par fichier et 1 Mio de sortie. Chaque exécution dispose de 10 millions d’opérations et de 64 Mio d’allocations logiques. Ce compteur ne mesure pas la mémoire totale du processus. `--budget 5000` abaisse le plafond. Le navigateur limite le fichier à 64 Kio, l’exécution du programme à 2 millions d’opérations et la sortie à 32 Kio. Il refuse tous les droits système.
+
+`sialors doc` présente les commandes. `sialors deboguer dossier --ligne 6 --pause` attend une touche avant la ligne. Entrée avance, `c` continue et `q` arrête. Les points d’arrêt de module prennent la forme `--ligne tarif.sialors:8`. Le profilage comptabilise les opérations et la mémoire logique hors compilation. Le diagnostic indique la ligne à examiner.
+
+## Une règle
+
+```text
+règle suivi
+  entrée canal : choix(web, boutique)
+  entrée attente : durée
+  entrée confirmé : booléen
+  soit en_retard = attente >= 2 h
+  si non confirmé alors vérifier
+  si canal = web et en_retard alors proposer "Prioritaire"
+  sinon conserver
+fin
+
+exemple "La borne compte"
+  avec canal = web, attente = 120 min, confirmé = vrai
+  alors proposer "Prioritaire"
+fin
+```
+
+La source est en UTF-8. Les identifiants sont sensibles aux accents et à la casse. Ils commencent par une lettre latine ou un souligné et peuvent ensuite inclure des chiffres. Le nom `id` est réservé à l’identifiant du CSV dans les entrées et les variables. Utilisez des accents précomposés. Le langage ignore les lignes vides et le texte après `#` hors chaînes. L’indentation facilite la lecture. Chaque déclaration ou branche occupe une ligne.
+
+Une règle commence par les entrées et, éventuellement, les variables immuables `soit` dont le type est déduit de leur expression. Une variable peut lire les entrées et les variables précédentes. Le programme évalue les branches dans l’ordre et s’arrête à la première correspondance. Le dernier `sinon` couvre les autres cas. Une réponse contient l’action, la proposition éventuelle et le numéro de la ligne retenue.
+
+## Complément 0.7.1
+
+### Méthode enrichie
+
+La déclaration `modèle demande enrichi` change le mode d’apprentissage pour le seul bloc nommé. Les mêmes mots `classe`, `écarter`, `séparer`, `classer`, `score_ia` et `confier` restent disponibles. Omettre `enrichi` conserve le classement classique.
+
+```text
+modèle support enrichi
+  classe papier "imprimante impression papier"
+  classe papier "imprimer une feuille"
+  classe reseau "connexion internet wifi"
+  classe reseau "réseau routeur sans fil"
+  séparer papier reseau
+fin
+règle equipe
+  entrée message : texte
+  soit sujet = classer(support, message, 60)
+  si sujet = papier alors proposer "Impression"
+  si sujet = reseau alors proposer "Réseau"
+  sinon vérifier
+fin
+exemple "Imprimer"
+  avec message = "imprimer une feuille"
+  alors proposer "Impression"
+fin
+exemple "Deux équipes"
+  avec message = "imprimante et internet"
+  alors vérifier
+fin
+```
+
+La méthode enrichie distingue les catégories à partir des mots, de paires consécutives et de fragments de trois ou quatre caractères. Elle conserve les marques combinatoires au sein des mots. Le score est une transformation de la marge entre les deux premiers résultats. Il n’est pas interchangeable avec le score du modèle classique. Revalider le seuil sur des demandes hors apprentissage. À score nul, sans signal, en cas d’égalité ou de conflit explicite, la classe est `inconnu`. Un fragment ressemblant à un mot connu peut tromper le moteur. Les précautions détectent les termes déclarés, pas toutes leurs déformations.
+
+Une règle peut utiliser 64 classes, 128 exemples d’apprentissage et 512 mots distincts par modèle. La méthode enrichie ajoute 2 304 unités de coût par appel, même si son résultat est réutilisé. Une règle avec un classifieur coûteux peut nécessiter des lots plus petits. La bibliothèque Go `sialors/classement` est une interface séparée qui accepte jusqu’à 64 classes. Elle ne gère ni droits ni outils.
+
+### Lots
+
+Les grands CSV simples peuvent être répartis en quatre tranches au plus. L’ordre des lignes et la vérification des doublons restent globaux. Des identifiants ambigus, des formes non canoniques ou un diagnostic nécessitant une ligne précise peuvent ramener au lecteur de référence. Le coût maximal anticipe une seconde lecture. Le détail complet et les petits fichiers restent séquentiels. Les lots numériques préparés peuvent aussi être rejoués en parallèle.

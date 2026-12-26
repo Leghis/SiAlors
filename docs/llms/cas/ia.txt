@@ -1,0 +1,56 @@
+# Relire les e-mails rédigés par une IA
+
+IA et contenu · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Le service commercial prépare une réponse à un client. L’assistant rédige le texte et propose un compte rendu en pièce jointe. Qui doit vérifier le tout ?
+
+Une consigne dans le texte envoyé au modèle ne permet pas de savoir quels fichiers le logiciel de messagerie a réellement joints.
+
+La messagerie fournit le nombre de fichiers. La règle oriente le brouillon vers son auteur ou un responsable. Un inventaire inconnu ou incohérent demande un contrôle.
+
+Même si le courriel annonce « aucun document joint », la présence d’un PDF suffit pour demander une seconde lecture.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/lot.csv)
+
+## Comment lire la décision
+
+### Auteur · ligne 6
+
+Le brouillon est prêt. La messagerie confirme qu’il ne contient aucun fichier.
+
+`inventaire = connu, pièces_jointes = 0`
+
+`sinon proposer "Auteur"`
+
+La personne qui a demandé le brouillon peut le relire.
+
+### Responsable · ligne 5
+
+La messagerie trouve un PDF joint au brouillon de réponse.
+
+`inventaire = connu, pièces_jointes = 1`
+
+`si pièces_jointes > 0 alors proposer "Responsable"`
+
+Le compte rendu est joint. Un responsable doit le relire avant tout envoi.
+
+### À vérifier · ligne 4
+
+La messagerie ne parvient pas à vérifier la présence de pièces jointes.
+
+`inventaire = inconnu, pièces_jointes = 0`
+
+`si inventaire = inconnu ou pièces_jointes < 0 alors vérifier`
+
+Le service ne confirme pas la liste des pièces jointes. La première condition bloque la suite.
+
+## Limite et exercice
+
+Le moteur ne lit pas le fichier, ne contacte pas de modèle et n’envoie aucun message. Toute intégration doit vérifier à nouveau le contenu après modification.
+
+Vérifier sur des brouillons fictifs que toute pièce jointe entraîne une relecture, même si le texte de l’IA la contredit.
+
+```sh
+./bin/siac tester exemples/ia/regle.sialors
+./bin/siac simuler exemples/ia/regle.sialors exemples/ia/lot.csv
+```

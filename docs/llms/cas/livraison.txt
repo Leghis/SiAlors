@@ -1,0 +1,56 @@
+# Prévenir le client avant un retard de livraison
+
+Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Une équipe de transport suit les colis à l’approche de la dernière tournée. Elle veut contacter les clients quand le créneau promis devient difficile à tenir.
+
+Avertir dès qu’un camion a du retard génère aussi des alertes pour les colis déjà livrés.
+
+Le statut du colis passe avant le retard estimé. L’équipe peut essayer un seuil de 30 minutes, puis de 45, et compter les notifications qui changeraient.
+
+Un colis déjà remis avec 50 minutes de retard reste clos. Un colis en transit avec 30 minutes de retard mérite un message.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/livraison/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/livraison/lot.csv)
+
+## Comment lire la décision
+
+### Conserver · ligne 5
+
+Le colis est arrivé avec 50 minutes de retard. La remise est confirmée.
+
+`état = livré, retard = 50 min`
+
+`si état = livré alors conserver`
+
+Le colis a déjà été remis.
+
+### Préparer un message · ligne 6
+
+Le colis est encore en route. Le livreur prévoit 30 minutes de retard.
+
+`état = transit, retard = 30 min`
+
+`si retard >= 30 min alors proposer "Préparer un message"`
+
+Le seuil est atteint avant la remise.
+
+### À vérifier · ligne 4
+
+Le retard estimé est de 45 minutes, mais le suivi du colis est indisponible.
+
+`état = inconnu, retard = 45 min`
+
+`si état = inconnu alors vérifier`
+
+Vérifier le suivi avant de prévenir le client.
+
+## Limite et exercice
+
+La prévision vient du transporteur. Le moteur ne localise aucun véhicule et n’envoie aucun SMS.
+
+Comparer les notifications proposées aux retards avérés et relever les alertes inutiles.
+
+```sh
+./bin/siac tester exemples/livraison/regle.sialors
+./bin/siac simuler exemples/livraison/regle.sialors exemples/livraison/lot.csv
+```

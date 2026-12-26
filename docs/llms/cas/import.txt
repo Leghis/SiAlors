@@ -1,0 +1,56 @@
+# Écarter les lignes incomplètes d’un catalogue
+
+Données et logiciels · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Un distributeur reçoit une nouvelle liste de produits de ses fournisseurs. Certains articles n’ont pas de référence ou pas de désignation.
+
+Un import qui échoue au premier oubli bloque aussi les articles complets. Un import permissif peut laisser passer des fiches vides.
+
+L’équipe définit ses critères de contrôle. Sur les lignes correctement formées, la règle signale séparément chaque fiche à compléter.
+
+Sans référence, un article repart au fournisseur. Avec référence mais sans nom, il passe à la rédaction.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/import/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/import/lot.csv)
+
+## Comment lire la décision
+
+### Retour au fournisseur · ligne 4
+
+La fiche contient un nom de produit, mais aucune référence fournisseur.
+
+`référence = faux, nom = vrai`
+
+`si non référence alors proposer "Retour au fournisseur"`
+
+La référence manque.
+
+### Compléter la fiche · ligne 5
+
+La référence est disponible. Le nom du produit manque.
+
+`référence = vrai, nom = faux`
+
+`si non nom alors proposer "Compléter la fiche"`
+
+L’équipe peut compléter la fiche.
+
+### Conserver · ligne 6
+
+Le nom du produit et sa référence sont tous les deux présents.
+
+`référence = vrai, nom = vrai`
+
+`sinon conserver`
+
+Les deux éléments sont disponibles.
+
+## Limite et exercice
+
+Un fichier CSV mal formé est refusé en entier. Le système source fournit les indicateurs de présence des champs.
+
+Comparer les motifs de retour par fournisseur et les erreurs détectées après publication.
+
+```sh
+./bin/siac tester exemples/import/regle.sialors
+./bin/siac simuler exemples/import/regle.sialors exemples/import/lot.csv
+```

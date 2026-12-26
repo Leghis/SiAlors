@@ -1,0 +1,56 @@
+# Prioriser les demandes sans réponse
+
+Service client · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Un responsable souhaite raccourcir le délai de quatre à deux heures. Son équipe veut d’abord savoir combien de demandes supplémentaires elle devra traiter.
+
+Dans une liste triée par date de dernière réponse, l’accusé d’un robot peut faire disparaître la demande de Lina.
+
+La règle distingue les réponses humaines des messages automatiques. On peut la rejouer sur les mêmes dossiers, avec deux délais différents.
+
+Sur les six demandes fictives, seules les 43 et 44 changent de file. La 47 reste à vérifier car la nature de la réponse est inconnue.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/apres.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/tickets.csv)
+
+## Comment lire la décision
+
+### File standard · ligne 7
+
+Lina a écrit il y a une heure. Seul un robot a répondu.
+
+`réponse = automatique, attente = 1 h`
+
+`sinon conserver`
+
+Le délai de deux heures n’est pas encore atteint.
+
+### Prioritaire · ligne 6
+
+Lina attend depuis deux heures pile. Elle a reçu un accusé automatique.
+
+`réponse = automatique, attente = 2 h`
+
+`si attente >= 2 h alors proposer "Prioritaire"`
+
+Deux heures pile suffisent. Un accusé automatique ne remplace pas une réponse humaine.
+
+### Prioritaire · ligne 6
+
+Quatre heures ont passé depuis le message de Lina. Seul le robot lui a répondu.
+
+`réponse = automatique, attente = 4 h`
+
+`si attente >= 2 h alors proposer "Prioritaire"`
+
+Lina attend depuis quatre heures sans réponse humaine. Le seuil est dépassé.
+
+## Limite et exercice
+
+Il faut connaître l’origine de la réponse et calculer l’attente avant l’évaluation. Un outil de support unique qui fait déjà ce tri peut suffire.
+
+Relever le nombre de demandes à traiter en plus et faire relire les changements par un conseiller.
+
+```sh
+./bin/siac tester exemples/support/apres.sialors
+./bin/siac simuler exemples/support/apres.sialors exemples/support/tickets.csv
+```

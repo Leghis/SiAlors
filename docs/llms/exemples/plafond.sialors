@@ -1,0 +1,14 @@
+fonction moindre[T: ordonné](a : T, b : T) : T
+  si a < b alors
+    retourner a
+  fin
+  retourner b
+fin
+
+fonction total[N: nombre](a : N, b : N) : N = a + b
+
+programme plafond
+  afficher moindre(35, 24)
+  afficher moindre("Lyon", "Tours")
+  afficher total(1.25, 2.00)
+fin

@@ -1,0 +1,56 @@
+# Limiter les actions proposées par un assistant
+
+IA et contenu · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Un assistant de gestion de projet peut rechercher une tâche ou préparer sa modification. L’équipe doit décider quand une personne intervient.
+
+Une consigne écrite dans une conversation peut être oubliée lorsque l’assistant change.
+
+L’application classe l’action demandée. Une modification ou une suppression exige un accord. Une lecture suit un autre circuit et une action inconnue demande une vérification.
+
+Une demande de modification exige un accord même si le modèle se dit certain. Une action inconnue appelle un contrôle.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/assistant/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/assistant/lot.csv)
+
+## Comment lire la décision
+
+### Préparer la consultation · ligne 5
+
+Un utilisateur demande à consulter une tâche.
+
+`opération = lecture`
+
+`sinon proposer "Préparer la consultation"`
+
+Seule une consultation est proposée.
+
+### Demander un accord · ligne 4
+
+L’assistant propose de changer la date de la tâche.
+
+`opération = modification`
+
+`si opération dans (modification, suppression) alors proposer "Demander un accord"`
+
+Une personne doit examiner la modification.
+
+### À vérifier · ligne 3
+
+L’application ne reconnaît pas l’opération demandée par l’assistant.
+
+`opération = inconnue`
+
+`si opération = inconnue alors vérifier`
+
+Aucun circuit n’est prévu.
+
+## Limite et exercice
+
+L’application doit imposer les autorisations et vérifier les paramètres réels. La règle seule ne bloque aucun appel à un outil.
+
+Vérifier que toutes les écritures du jeu de test passent par la demande d’accord.
+
+```sh
+./bin/siac tester exemples/assistant/regle.sialors
+./bin/siac simuler exemples/assistant/regle.sialors exemples/assistant/lot.csv
+```

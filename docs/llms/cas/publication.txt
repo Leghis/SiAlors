@@ -1,0 +1,56 @@
+# Retirer une approbation après une modification
+
+IA et contenu · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Une équipe marketing fait relire un article préparé avec une IA. Après validation, son auteur change un paragraphe.
+
+Un simple indicateur « approuvé » peut rester coché quand le texte n’est plus celui que le responsable a relu.
+
+Le système compare les versions. La règle réclame une nouvelle lecture si la version a changé ou si l’accord manque.
+
+Un article approuvé puis modifié doit repartir en relecture. Le statut « approuvé » seul ne suffit pas.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/publication/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/publication/lot.csv)
+
+## Comment lire la décision
+
+### Relire la version · ligne 4
+
+L’article a été approuvé hier. Une phrase vient de changer.
+
+`approuvé = vrai, modifié = vrai`
+
+`si non approuvé ou modifié alors proposer "Relire la version"`
+
+L’accord concernait une ancienne version.
+
+### Préparer la publication · ligne 5
+
+La version approuvée hier est restée identique.
+
+`approuvé = vrai, modifié = faux`
+
+`sinon proposer "Préparer la publication"`
+
+L’accord correspond au texte actuel.
+
+### Relire la version · ligne 4
+
+L’auteur a fini sa première version. Personne ne l’a encore approuvée.
+
+`approuvé = faux, modifié = faux`
+
+`si non approuvé ou modifié alors proposer "Relire la version"`
+
+Aucun accord reçu.
+
+## Limite et exercice
+
+Le système éditorial doit établir l’identité de la version et appliquer le contrôle avant publication. Le programme ne publie rien.
+
+Rejouer les modifications faites après approbation et s’assurer que chaque version différente est signalée.
+
+```sh
+./bin/siac tester exemples/publication/regle.sialors
+./bin/siac simuler exemples/publication/regle.sialors exemples/publication/lot.csv
+```

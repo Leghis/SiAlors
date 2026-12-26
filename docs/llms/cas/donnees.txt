@@ -1,0 +1,56 @@
+# Repérer les doublons sans confondre deux clients
+
+Données et logiciels · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Une entreprise importe le fichier clients d’une filiale. Deux personnes portent le même nom. Faut-il réunir leurs fiches ?
+
+Supprimer toutes les lignes au nom identique risque de confondre des homonymes. Une adresse partagée peut aussi appartenir à une famille.
+
+Les critères de rapprochement sont explicites. Un nom et une adresse concordants déclenchent un examen. Un nom seul conserve les deux fiches.
+
+Si les adresses sont identiques mais les noms différents, la proposition est de vérifier. Aucune fusion automatique n’a lieu.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/donnees/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/donnees/lot.csv)
+
+## Comment lire la décision
+
+### Fiches séparées · ligne 6
+
+Deux clients ont le même nom, mais des adresses e-mail différentes.
+
+`même_nom = vrai, même_email = faux`
+
+`sinon conserver`
+
+Le nom seul ne suffit pas à identifier une personne.
+
+### Doublon possible · ligne 4
+
+Le nom et l’adresse e-mail concordent dans les deux fiches.
+
+`même_nom = vrai, même_email = vrai`
+
+`si même_nom et même_email alors proposer "Doublon possible"`
+
+Les deux indices concordent. L’équipe peut examiner les fiches avant de les fusionner.
+
+### À vérifier · ligne 5
+
+Deux proches utilisent la même boîte de réception avec des noms différents.
+
+`même_nom = faux, même_email = vrai`
+
+`si même_email alors vérifier`
+
+Deux noms différents partagent une adresse. Il peut s’agir d’une boîte commune.
+
+## Limite et exercice
+
+Le nettoyage et la comparaison des adresses relèvent du système source. SiAlors reçoit deux indicateurs déjà calculés.
+
+Faire relire les rapprochements suggérés et compter les fusions incorrectes qui auraient eu lieu.
+
+```sh
+./bin/siac tester exemples/donnees/regle.sialors
+./bin/siac simuler exemples/donnees/regle.sialors exemples/donnees/lot.csv
+```

@@ -1,0 +1,56 @@
+# Que faire quand la division échoue ?
+
+Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Une usine mesure le nombre de pièces par heure. Certains lots ont une durée nulle ou un résultat qui n’est pas un nombre entier.
+
+Remplacer une durée inconnue par une heure donne une cadence artificielle. Arrondir un quotient peut aussi faire franchir un seuil.
+
+Une mesure négative arrête le lot avec le code MESURE. Une division par zéro ou inexacte donne ici la valeur de repli −1, immédiatement orientée vers une vérification.
+
+Quarante-quatre pièces en quatre heures donnent onze pièces par heure. Sous le seuil de douze, la règle propose un renfort. Avec zéro heure, elle demande une vérification.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rendement/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rendement/lot.csv)
+
+## Comment lire la décision
+
+### Conserver · ligne 11
+
+Le lot compte 48 pièces produites en quatre heures.
+
+`lot.pieces = 48, lot.heures = 4`
+
+`sinon conserver`
+
+Douze pièces par heure atteignent le seuil.
+
+### Renfort · ligne 10
+
+Le lot compte 44 pièces produites en quatre heures.
+
+`lot.pieces = 44, lot.heures = 4`
+
+`si cadence < 12 alors proposer "Renfort"`
+
+Onze pièces par heure sont sous le seuil.
+
+### À vérifier · ligne 9
+
+Le lot compte 44 pièces, mais la durée saisie est nulle.
+
+`lot.pieces = 44, lot.heures = 0`
+
+`si cadence < 0 alors vérifier`
+
+La division par zéro déclenche le repli.
+
+## Limite et exercice
+
+Cette règle ne pilote aucune machine. Les seuils sont fictifs et les mesures sont fournies par l’atelier.
+
+Comparer les propositions de renfort et dénombrer les mesures que l’équipe doit corriger.
+
+```sh
+./bin/siac tester exemples/rendement/regle.sialors
+./bin/siac simuler exemples/rendement/regle.sialors exemples/rendement/lot.csv
+```

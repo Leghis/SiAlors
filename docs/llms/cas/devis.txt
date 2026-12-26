@@ -1,0 +1,56 @@
+# Savoir qui doit relire une remise
+
+Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Une agence prépare des devis. Les commerciaux aimeraient demander une relecture à partir de 15 % de remise, avec une attention particulière aux offres sur mesure.
+
+Avec une procédure transmise à l’oral, deux équipes peuvent comprendre différemment « à partir de 15 % ».
+
+Un exemple fixe le résultat à 15 exactement. Le traitement des offres sur mesure est visible avant la règle générale.
+
+À 14,99 %, une offre standard reste dans le circuit ordinaire. Une offre sur mesure avec la même remise part en relecture. À 15 %, les deux sont relues.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devis/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devis/lot.csv)
+
+## Comment lire la décision
+
+### Conserver · ligne 6
+
+Une offre standard comporte 14,99 % de remise.
+
+`remise = 14.99, sur_mesure = faux`
+
+`sinon conserver`
+
+14,99 % est juste sous le seuil de 15 %.
+
+### Relecture commerciale · ligne 5
+
+L’offre est sur mesure, avec une remise de 14,99 %.
+
+`remise = 14.99, sur_mesure = vrai`
+
+`si sur_mesure ou remise >= 15 alors proposer "Relecture commerciale"`
+
+Le caractère sur mesure suffit.
+
+### Relecture commerciale · ligne 5
+
+Une offre standard atteint précisément 15 % de remise.
+
+`remise = 15.00, sur_mesure = faux`
+
+`si sur_mesure ou remise >= 15 alors proposer "Relecture commerciale"`
+
+Le seuil inclut 15 %.
+
+## Limite et exercice
+
+Exemple interne fictif. Les droits de signature et les calculs du prix restent dans l’outil de vente.
+
+Examiner les devis qui changeraient de circuit si le seuil passait à 20 %.
+
+```sh
+./bin/siac tester exemples/devis/regle.sialors
+./bin/siac simuler exemples/devis/regle.sialors exemples/devis/lot.csv
+```

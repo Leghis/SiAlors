@@ -1,0 +1,56 @@
+# Dans quel délai rappeler après un incident ?
+
+IA et contenu · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Un service informatique prévoit 48 heures pour un incident matériel et 24 pour un logiciel. Une panne totale réduit ce délai de moitié.
+
+Confondre le sujet et l’impact conduit à traiter toutes les questions comme urgentes. Il peut aussi manquer la description de la panne.
+
+Le premier agent calcule le délai de base. Le deuxième reçoit ce délai et le divise par deux si nécessaire. Le workflow arrête le dossier si l’un des agents hésite.
+
+Une panne totale de logiciel donne une base de 24 heures puis un délai de 12 heures. Avec 12 heures d’attente, la marge est nulle et la règle propose un rappel.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/lot.csv)
+
+## Comment lire la décision
+
+### Rappeler · ligne 30
+
+Un logiciel est en panne totale depuis 12 heures.
+
+`incident = "logiciel application panne totale", heures = 12`
+
+`si marge <= 0 alors proposer "Rappeler"`
+
+La panne réduit 24 à 12 heures. La limite est atteinte.
+
+### Conserver · ligne 31
+
+Une question ordinaire sur un écran attend depuis 12 heures.
+
+`incident = "ordinateur écran simple question", heures = 12`
+
+`sinon conserver`
+
+Une question simple sur le matériel conserve le délai de 48 heures.
+
+### À vérifier · ligne 28
+
+Le dossier mentionne l’ordinateur et l’écran sans préciser la panne.
+
+`incident = "ordinateur écran", heures = 48`
+
+`étape limite = confier(priorite, incident, base)`
+
+Le matériel est reconnu. Le deuxième agent manque d’informations sur l’impact.
+
+## Limite et exercice
+
+Les exemples d’apprentissage sont volontairement courts. La décision ne passe aucun appel. Le service doit valider ses catégories sur des tickets réels anonymisés.
+
+Rejouer les incidents avec et sans six heures de marge et examiner les arrêts de chaque agent.
+
+```sh
+./bin/siac tester exemples/relais/regle.sialors
+./bin/siac simuler exemples/relais/regle.sialors exemples/relais/lot.csv
+```

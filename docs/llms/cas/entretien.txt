@@ -1,0 +1,56 @@
+# À quelle visite contrôler la machine ?
+
+Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Une équipe souhaite proposer un contrôle dès le soixantième jour après la révision. La visite peut avoir lieu avant ou après cette limite.
+
+Deux mois n’ont pas toujours soixante jours. Une approximation peut déclencher une intervention trop tôt.
+
+La règle ajoute un nombre de jours à la révision puis compare cette date à celle de la visite. Les deux dates figurent dans le dossier, ce qui permet de refaire le calcul plus tard.
+
+Après le 1er janvier 2028, le 29 février correspond au jour 59. Le 1er mars est exactement le jour 60. Une visite ce jour-là déclenche la proposition.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/entretien/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/entretien/lot.csv)
+
+## Comment lire la décision
+
+### Conserver · ligne 7
+
+Révisée le 1er janvier 2028, la machine est revue le 29 février.
+
+`revision = "2028-01-01", visite = "2028-02-29"`
+
+`sinon conserver`
+
+Il reste un jour avant la limite.
+
+### Prévoir un contrôle · ligne 6
+
+La visite a lieu le 1er mars 2028, soixante jours après la révision.
+
+`revision = "2028-01-01", visite = "2028-03-01"`
+
+`si visite >= $limite alors proposer "Prévoir un contrôle"`
+
+Le jour de la limite est inclus.
+
+### Prévoir un contrôle · ligne 6
+
+La visite du 1er avril arrive après la date prévue.
+
+`revision = "2028-01-01", visite = "2028-04-01"`
+
+`si visite >= $limite alors proposer "Prévoir un contrôle"`
+
+La visite tombe après la limite.
+
+## Limite et exercice
+
+L’entreprise reste responsable du calendrier, des contraintes de maintenance et de l’intervention réelle.
+
+Comparer la charge de l’équipe sur les visites prévues à soixante et à quatre-vingt-dix jours.
+
+```sh
+./bin/siac tester exemples/entretien/regle.sialors
+./bin/siac simuler exemples/entretien/regle.sialors exemples/entretien/lot.csv
+```

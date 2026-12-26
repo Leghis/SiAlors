@@ -1,0 +1,56 @@
+# Traiter une demande de salle trop petite
+
+Service client · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Lors d’un salon, une personne réserve une salle de douze places. La liste des invités change plusieurs fois avant la rencontre.
+
+Une réservation confirmée une semaine plus tôt peut ne plus convenir. Le seuil exact se perd facilement dans les échanges de messages.
+
+Une règle compare l’effectif au nombre de places de cette salle et demande une nouvelle recherche si l’effectif augmente.
+
+À douze personnes, la réservation tient. Pour treize, il faut proposer une autre salle. Si le nombre est incohérent, le dossier reste à vérifier.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reservation/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reservation/lot.csv)
+
+## Comment lire la décision
+
+### Conserver · ligne 6
+
+Douze personnes sont attendues dans une salle de douze places.
+
+`invités = 12, capacité = 12`
+
+`sinon conserver`
+
+Douze personnes peuvent participer.
+
+### Chercher une autre salle · ligne 5
+
+Un collègue s’ajoute au groupe. Il faut maintenant treize places.
+
+`invités = 13, capacité = 12`
+
+`si invités > $capacité alors proposer "Chercher une autre salle"`
+
+La capacité est dépassée.
+
+### À vérifier · ligne 4
+
+La demande indique zéro participant. La salle dispose de douze places.
+
+`invités = 0, capacité = 12`
+
+`si invités <= 0 ou capacité <= 0 alors vérifier`
+
+Confirmer le nombre de personnes.
+
+## Limite et exercice
+
+La capacité est lue sur chaque demande. Le système de réservation doit encore vérifier la disponibilité des autres salles.
+
+Rejouer les demandes modifiées et compter les changements de salle à préparer.
+
+```sh
+./bin/siac tester exemples/reservation/regle.sialors
+./bin/siac simuler exemples/reservation/regle.sialors exemples/reservation/lot.csv
+```

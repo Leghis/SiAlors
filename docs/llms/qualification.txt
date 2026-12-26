@@ -1,0 +1,15 @@
+# SiAlors · Qualification historique 1.0.1-rc.8
+
+La RC8 du 22 décembre 2026 reste une version candidate de la série 1.0.
+Les aperçus 2.0 sont des éditions de développement et ont leurs propres mesures.
+Pour reproduire un résultat, relever la version du moteur avec « siac version »
+ou « sialors --version » et comparer les mêmes entrées.
+
+Dans la campagne RC8, le lecteur SiAlors est devant le lecteur écrit en Go
+sur les neuf médianes de compilation et sept P95. Les petites règles allouent
+encore davantage. Sur les dossiers métier à quatre processeurs logiques,
+SiAlors est devant le programme Go spécialisé sur 15 médianes sur 16.
+Ces essais locaux ne garantissent ni un débit en production ni un audit indépendant.
+
+- [Sommaire et versions](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.json)
+- [Protocole des comparaisons](https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/README.md)

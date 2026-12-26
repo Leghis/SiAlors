@@ -1,0 +1,56 @@
+# Quels contrats arrivent à échéance ce trimestre ?
+
+Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Une équipe achats veut prévenir le responsable des contrats qui expirent au plus tard le 31 mars 2027. Les contrats déjà renouvelés sont écartés.
+
+Une date affichée comme 03/04 peut être interprétée de deux façons. Un tri de texte accepte aussi des dates impossibles.
+
+Le type date impose l’ordre année, mois, jour et vérifie le calendrier. La règle fixe le jour de clôture, ce qui permet de rejouer le trimestre à l’identique.
+
+Un contrat non renouvelé qui expire le 31 mars déclenche une proposition. Le même contrat au 1er avril reste dans le circuit ordinaire.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeance/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeance/lot.csv)
+
+## Comment lire la décision
+
+### Conserver · ligne 4
+
+Le contrat expire le 18 février 2027. Le renouvellement a déjà été signé.
+
+`expiration = "2027-02-18", renouvele = vrai`
+
+`si renouvele alors conserver`
+
+Le renouvellement est déjà enregistré.
+
+### Prévenir le responsable · ligne 5
+
+Le contrat expire le 31 mars 2027 et reste à renouveler.
+
+`expiration = "2027-03-31", renouvele = faux`
+
+`si expiration <= "2027-03-31" alors proposer "Prévenir le responsable"`
+
+La borne inclut le 31 mars.
+
+### Conserver · ligne 6
+
+Le contrat non renouvelé expire le 1er avril 2027.
+
+`expiration = "2027-04-01", renouvele = faux`
+
+`sinon conserver`
+
+Le contrat expire après la clôture.
+
+## Limite et exercice
+
+Les échéances et le statut du contrat sont fournis par l’équipe. Aucun rappel ne part automatiquement.
+
+Comparer combien de dossiers supplémentaires devraient être traités en passant du 31 janvier au 31 mars.
+
+```sh
+./bin/siac tester exemples/echeance/regle.sialors
+./bin/siac simuler exemples/echeance/regle.sialors exemples/echeance/lot.csv
+```

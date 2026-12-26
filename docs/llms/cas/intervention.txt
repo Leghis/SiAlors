@@ -1,0 +1,56 @@
+# Regrouper les demandes d’intervention
+
+Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Dans un atelier, plusieurs équipes signalent le même défaut sur une imprimante industrielle. Le coordinateur cherche les demandes à rapprocher.
+
+Créer un ordre de travail à chaque signalement mobilise parfois deux techniciens pour la même panne.
+
+Le numéro de machine et l’existence d’un dossier ouvert orientent la suite. Un identifiant absent entraîne une vérification avant tout regroupement.
+
+Deux signalements d’une même machine sont proposés au rapprochement uniquement si une intervention est déjà ouverte.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/intervention/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/intervention/lot.csv)
+
+## Comment lire la décision
+
+### Rapprocher les demandes · ligne 5
+
+La machine est identifiée et un technicien a déjà un dossier ouvert.
+
+`identifiée = vrai, dossier_ouvert = vrai`
+
+`si dossier_ouvert alors proposer "Rapprocher les demandes"`
+
+Une intervention existe déjà.
+
+### Préparer un dossier · ligne 6
+
+La machine est identifiée. Aucune intervention n’est en cours.
+
+`identifiée = vrai, dossier_ouvert = faux`
+
+`sinon proposer "Préparer un dossier"`
+
+La machine est connue et le dossier est nouveau.
+
+### À vérifier · ligne 4
+
+Une intervention existe, mais le signalement ne donne pas le numéro de la machine.
+
+`identifiée = faux, dossier_ouvert = vrai`
+
+`si non identifiée alors vérifier`
+
+Le rapprochement serait incertain.
+
+## Limite et exercice
+
+L’identification de la panne et la décision d’intervenir restent humaines. La règle ne commande aucune machine.
+
+Compter les demandes regroupées à tort et les doublons que le coordinateur n’a plus à traiter séparément.
+
+```sh
+./bin/siac tester exemples/intervention/regle.sialors
+./bin/siac simuler exemples/intervention/regle.sialors exemples/intervention/lot.csv
+```

@@ -1,0 +1,56 @@
+# Combien de cartons peut-on expédier ?
+
+Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Un entrepôt remplit des cartons identiques. À partir de quatre cartons pleins, une palette est prévue. Pour les plus petites commandes, il faut savoir si le dernier carton est incomplet.
+
+Une division entière sans vérification oublie le dernier carton. Arrondir le résultat à l’entier supérieur peut aussi faire préparer une palette trop tôt.
+
+Le workflow sépare le reste, les cartons complets et la taille du lot. Chaque résultat a un nom. La règle vérifie d’abord le seuil de la palette.
+
+Avec 32 pièces et une capacité de 10, le reste vaut 2. On divise les 30 pièces restantes par 10. Trois cartons sont pleins. Il manque huit pièces pour le quatrième.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/colisage/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/colisage/lot.csv)
+
+## Comment lire la décision
+
+### Conserver · ligne 10
+
+30 pièces, avec 10 places par carton.
+
+`pieces = 30, capacite = 10`
+
+`sinon conserver`
+
+Trois cartons sont pleins. Il ne reste aucune pièce.
+
+### Palette · ligne 8
+
+40 pièces, avec 10 places par carton.
+
+`pieces = 40, capacite = 10`
+
+`si grand_lot alors proposer "Palette"`
+
+Quatre cartons suffisent pour atteindre la limite.
+
+### Compléter un carton · ligne 9
+
+32 pièces à répartir dans des cartons de 10.
+
+`pieces = 32, capacite = 10`
+
+`si reste > 0 alors proposer "Compléter un carton"`
+
+Trois cartons sont pleins et deux pièces occupent le suivant.
+
+## Limite et exercice
+
+Le poids, la fragilité et les articles de tailles différentes demandent d’autres informations. Les deux nombres sont obligatoirement positifs.
+
+Comparer la préparation de palettes à partir de quatre et de six cartons sur une même journée.
+
+```sh
+./bin/siac tester exemples/colisage/regle.sialors
+./bin/siac simuler exemples/colisage/regle.sialors exemples/colisage/lot.csv
+```

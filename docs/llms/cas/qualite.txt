@@ -1,0 +1,56 @@
+# Faut-il inspecter le lot ou corriger le comptage ?
+
+Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Un atelier étudie un contrôle dès que 2 % des pièces présentent un défaut. Avant de calculer ce seuil, il doit écarter les comptages impossibles.
+
+À la frontière, arrondir un pourcentage peut modifier le résultat. Un décompte incohérent peut aussi être pris pour un incident de production.
+
+Deux produits entiers permettent une comparaison exacte. Le test de refus exige le code COMPTAGE quand le nombre de pièces défectueuses dépasse le total.
+
+Sur 200 pièces, trois défauts restent sous le seuil. Quatre donnent exactement 2 % et déclenchent une proposition d’inspection. Une saisie à 201 interrompt le lot.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/qualite/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/qualite/lot.csv)
+
+## Comment lire la décision
+
+### Conserver · ligne 6
+
+L’équipe relève trois pièces défectueuses sur les 200 contrôlées.
+
+`controlees = 200, defauts = 3`
+
+`sinon conserver`
+
+Trois pièces sur deux cents donnent 1,5 %.
+
+### Inspection · ligne 5
+
+Sur les 200 pièces contrôlées, quatre présentent un défaut.
+
+`controlees = 200, defauts = 4`
+
+`si defauts * 100 >= controlees * 2 alors proposer "Inspection"`
+
+Quatre sur deux cents atteignent exactement le seuil.
+
+### Erreur COMPTAGE · ligne 4
+
+La saisie indique 201 pièces défectueuses pour 200 contrôlées.
+
+`controlees = 200, defauts = 201`
+
+`exiger controlees entre 1 et 1000000 et defauts >= 0 et defauts <= $controlees sinon erreur COMPTAGE "Comptage incohérent."`
+
+La précondition arrête le calcul. Le test attend ce refus précis.
+
+## Limite et exercice
+
+Chaque pièce est comptée une fois. L’atelier choisit le seuil et garde la responsabilité de toute inspection.
+
+Comparer le nombre d’inspections pour 2 et 3 %, puis rejouer le cas impossible en modifiant le CSV.
+
+```sh
+./bin/siac tester exemples/qualite/regle.sialors
+./bin/siac simuler exemples/qualite/regle.sialors exemples/qualite/lot.csv
+```

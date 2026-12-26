@@ -1,0 +1,56 @@
+# Vérifier les sources d’un résumé généré
+
+IA et contenu · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Une équipe produit chaque lundi une synthèse de demandes clients. Elle veut que chaque résumé puisse être rapproché des demandes d’origine.
+
+Un résumé bien rédigé peut être difficile à contrôler si ses sources sont absentes ou introuvables.
+
+Un vérificateur externe compte les références et indique si elles sont accessibles. La règle décrit dans quels cas il faut rechercher un document ou demander une relecture.
+
+Trois références ne suffisent pas si l’une manque. La synthèse revient alors à une personne pour vérification.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/synthese/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/synthese/lot.csv)
+
+## Comment lire la décision
+
+### Rechercher les sources · ligne 5
+
+L’IA remet une synthèse sans citer de document.
+
+`sources = 0, accessibles = faux`
+
+`si sources = 0 alors proposer "Rechercher les sources"`
+
+Il faut retrouver les documents.
+
+### À vérifier · ligne 6
+
+Le résumé cite trois documents. L’équipe ne peut pas ouvrir l’un d’eux.
+
+`sources = 3, accessibles = faux`
+
+`si non accessibles alors vérifier`
+
+Au moins une source est indisponible.
+
+### Relire le résumé · ligne 7
+
+Les trois sources mentionnées sont accessibles à la personne chargée de la relecture.
+
+`sources = 3, accessibles = vrai`
+
+`sinon proposer "Relire le résumé"`
+
+La vérification du contenu peut commencer.
+
+## Limite et exercice
+
+Des références disponibles ne prouvent pas que les phrases du résumé sont exactes. Cette vérification demande une lecture.
+
+Sur un lot annoté, dénombrer les synthèses incomplètes qui arrivent à la dernière relecture.
+
+```sh
+./bin/siac tester exemples/synthese/regle.sialors
+./bin/siac simuler exemples/synthese/regle.sialors exemples/synthese/lot.csv
+```

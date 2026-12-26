@@ -1,0 +1,147 @@
+# Référence SiAlors 2.0
+
+Aperçu de développement · 2.0.0-dev.5 · [Grammaire des premiers programmes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.5.ebnf)
+
+## Commencer
+
+```sialors
+programme accueil
+  afficher "Bonjour"
+fin
+```
+
+Enregistrez en UTF-8 sous `bonjour.sialors`. Exécutez `siac permissions bonjour.sialors` pour vérifier les droits, puis `siac executer bonjour.sialors`. La sortie est `Bonjour`. [Guide de démarrage](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt) · [Plateformes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/installation.md).
+
+Un programme exécute une suite de consignes. Une fonction fournit une valeur. Une règle choisit une décision pour chaque dossier. Une action de service reçoit une requête. Le moteur ne mélange pas les déclarations de règles et de programmes dans une même unité. Un test de programme utilise `vérifier`. Un exemple de règle exprime la décision attendue avec `avec` et `alors`. L’index initial d’une liste en programme vaut 0. Une position de règle commence à 1.
+
+## Des unités et des réponses précises · Dev.3
+
+Un colis pèse 400 grammes. Son expédition coûte 290 centimes. Ces deux quantités sont entières, mais les confondre produirait une facture fausse. `type Grammes = entier` crée un type distinct. Écrivez `Grammes(400)` pour le construire et `poids.valeur` pour récupérer sa valeur. Le nom distingue les unités. La fonction métier doit encore contrôler le signe et les bornes.
+
+```sialors
+type Grammes = entier
+type Centimes = entier
+variante Offre = Tarif(Centimes) ou Refus(texte) ou AVerifier
+
+fonction offrir(poids : Grammes) : Offre
+  si poids.valeur <= 0 alors
+    retourner AVerifier()
+  fin
+  si poids.valeur > 2000 alors
+    retourner Refus("Plus de 2 kg")
+  fin
+  si poids.valeur <= 500 alors
+    retourner Tarif(Centimes(290))
+  fin
+  retourner Tarif(Centimes(490))
+fin
+
+fonction expliquer(offre : Offre) : texte
+  selon offre
+    cas Tarif(prix) alors
+      retourner texte(prix.valeur) + " centimes"
+    cas Refus(motif) alors
+      retourner motif
+    cas AVerifier() alors
+      retourner "Pesée à vérifier"
+  fin
+fin
+
+programme affranchissement
+  pour chaque grammes dans [400, 1250, 2100, 0]
+    afficher expliquer(offrir(Grammes(grammes)))
+  fin
+fin
+
+test "500 g sont encore au premier tarif"
+  vérifier expliquer(offrir(Grammes(500))) = "290 centimes"
+  vérifier expliquer(offrir(Grammes(501))) = "490 centimes"
+fin
+test "La limite inclut deux kilos"
+  vérifier expliquer(offrir(Grammes(2000))) = "490 centimes"
+  vérifier expliquer(offrir(Grammes(2001))) = "Plus de 2 kg"
+fin
+test "Une masse négative demande une vérification"
+  vérifier expliquer(offrir(Grammes(-1))) = "Pesée à vérifier"
+fin
+```
+
+Suivez la première ligne de données. `Grammes(400)` passe les deux contrôles, `offrir` produit `Tarif(Centimes(290))` et le premier `cas` extrait `prix`. Le programme affiche `290 centimes`, `490 centimes`, `Plus de 2 kg` puis `Pesée à vérifier`. Remplacez `Grammes(500)` par `Centimes(500)` dans un test. La compilation doit refuser le mauvais type. Retirez `cas AVerifier()` et son retour. Le compilateur signale le chemin oublié.
+
+Un type nominal enveloppe un scalaire parmi `entier`, `décimal`, `booléen`, `texte`, `octets` et `flottant`. Une `variante` énumère de 2 à 64 possibilités. Chaque constructeur porte zéro ou une valeur. Pour en transporter plusieurs, réunissez-les dans une structure. Déclarez `AVerifier` sans parenthèses puis écrivez `AVerifier()` pour le construire ou le reconnaître. Dans `cas Tarif(prix) alors`, `prix` reste local à la branche. Un cas ne peut apparaître qu’une fois. Couvrez tous les cas ou ajoutez `sinon`. Préférez la couverture explicite si une nouvelle réponse doit déclencher une relecture. La paire `json.encoderType` et `json.decoderType` conserve le nom de chaque unité et du cas retenu. Le lecteur refuse une deuxième branche, même en projection.
+
+### Limiter les opérations d’une fonction générique
+
+```sialors
+fonction moindre[T: ordonné](a : T, b : T) : T
+  si a < b alors
+    retourner a
+  fin
+  retourner b
+fin
+
+fonction total[N: nombre](a : N, b : N) : N = a + b
+
+programme plafond
+  afficher moindre(35, 24)
+  afficher moindre("Lyon", "Tours")
+  afficher total(1.25, 2.00)
+fin
+```
+
+Le programme affiche `24`, `Lyon` et `3.250000`. Les deux valeurs d’un appel ont le même type. Avec `ordonné`, comparez deux entiers, deux décimaux ou deux textes. Avec `nombre`, comparez, additionnez ou soustrayez des entiers ou des décimaux. La multiplication générique et le mélange entier et décimal sont refusés. `clé` accepte les entiers ou les textes. Les calculs restent contrôlés en cas de dépassement.
+
+## Les types en quatre étapes · Dev.2
+
+Un type précise ce que représente une valeur. `400` est un entier, `"400"` est un texte. Une addition de masses utilise des entiers. Les numéros de colis restent des textes et conservent donc leurs premiers zéros. On peut laisser le compilateur déduire le type ou l’annoncer avec `soit masse : entier = 400`.
+
+### Associer des valeurs différentes
+
+```sialors
+structure Etiquette[A, B]
+  champ code : A
+  champ contenu : B
+fin
+
+fonction lire[T](e : Etiquette(texte, T)) : T = e.contenu
+
+programme colis
+  soit e = Etiquette(contenu: 400, code: "A17")
+  afficher lire(e)
+fin
+```
+
+Chaque lettre entre crochets ouvre une place pour un type. Le compilateur établit ici `A = texte` et `B = entier`. La position des arguments nommés ne change pas ce résultat. `Etiquette(texte, entier)` est le type de `e`. L’appel `lire(e)` rend un entier. Si le premier champ était un nombre, cet appel serait refusé.
+
+### Transformer ou résumer une liste
+
+Dans `projets/programmes/expedition/principal.sialors`, créez les colis A17 et C12 à destination de Lyon, de 400 et 600 grammes. B08 est pour Tours. Lancez `./bin/siac executer projets/programmes/expedition`. Vous obtenez le numéro et la ville du premier, le troisième numéro et la masse totale pour Lyon, 1 000 grammes.
+
+| Fonction du module `series` | Arguments | Résultat |
+|---|---|---|
+| `appliquer` | `liste(T)` et `fonction(T, U)` | `liste(U)` dans l’ordre original |
+| `filtrer` | `liste(T)` et `fonction(T, booléen)` | `liste(T)` des éléments retenus |
+| `reduire` | `liste(T)`, départ `U` et `fonction(U, T, U)` | Un `U`. La liste vide rend le départ |
+| `indexer` | `liste(T)` et `fonction(T, K)` | `dictionnaire(K, T)`. Un doublon arrête l’exécution |
+| `regrouper` | `liste(T)` et `fonction(T, K)` | `dictionnaire(K, liste(T))`. Un groupe par clé, dans l’ordre d’arrivée |
+
+### Choisir les clés et éviter une copie inutile
+
+```sialors
+programme quai
+  variable groupes = dictionnaire(texte, liste(entier))
+  ajouter 400 à groupes["Lyon"]
+  soit premier = groupes
+  ajouter 600 à groupes["Lyon"]
+  afficher somme(premier["Lyon"])
+  afficher somme(groupes["Lyon"])
+fin
+```
+
+Le premier ajout crée le groupe. La sortie est 400 puis 1 000. La copie précédente reste intacte. La valeur est calculée avant la clé. La destination doit être modifiable. `K: clé` limite un paramètre aux types `entier` et `texte`. Une fonction qui accepte n’importe quel type ne peut pas promettre que ce type est une clé.
+
+### Contrat du compilateur
+
+Une à huit lettres majuscules distinctes de A à Z, à déduire entièrement des paramètres ou des champs. Une lettre liée conserve le même type pendant tout l’appel. Une fonction générique passée en argument acquiert sa signature à cet appel. Chaque occurrence a ses propres lettres. Les types fixés par l’appelant restent distincts. Une relation circulaire, une contrainte non prouvée ou une lettre libre produit un diagnostic. Les structures paramétrées peuvent contenir les structures déjà définies. Pour décrire un arbre, `structure Noeud[T]` peut contenir `champ enfants : liste(Noeud(T))`. La liste peut être vide. Une référence à soi-même conserve les mêmes paramètres et doit passer par une liste, une option ou un dictionnaire. Les schémas JSON cycliques sont refusés. Les échanges avec l’hôte restent limités à 32 niveaux. Aucune conversion implicite entre deux structures de noms différents. Pas de fonction générique en guise d’action HTTP. Les contrôles de droits s’appliquent après résolution des types.
+
+Limites de cet aperçu par projet, 256 instances de structures paramétrées et 4 096 champs matérialisés. Un type occupe au plus 1 024 octets avec 48 niveaux en comptant la feuille. La résolution est bornée à 1 048 576 unités de travail, comptées à partir des longueurs de types visitées. Pour une erreur de type, comparez le type déclaré et celui du résultat. Pour un doublon dans `indexer`, corrigez la donnée ou choisissez `regrouper` si les répétitions sont normales.

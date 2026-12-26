@@ -1,0 +1,56 @@
+# Diriger un retour vers le bon vendeur
+
+Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Sam a acheté une veste sur une place de marché. Le formulaire de retour arrive dans la boîte commune de la boutique.
+
+Une boîte partagée oblige à ouvrir chaque demande. Le champ « vendeur » ne suffit pas si le numéro de commande manque.
+
+La première condition cherche la référence avant de regarder le canal de vente. Son ordre reste visible pour les équipes de la boutique et de la place de marché.
+
+Même si le canal est connu, une demande incomplète appelle d’abord une référence. Le vendeur ne reçoit pas un dossier inutilisable.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/boutique/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/boutique/lot.csv)
+
+## Comment lire la décision
+
+### Demander la référence · ligne 4
+
+Sam a acheté en boutique. Il manque le numéro de commande.
+
+`complète = faux, canal = boutique`
+
+`si non complète alors proposer "Demander la référence"`
+
+Il manque le numéro de commande. La demande reste ouverte.
+
+### Service retours · ligne 6
+
+La référence est présente et l’achat vient de la boutique.
+
+`complète = vrai, canal = boutique`
+
+`sinon proposer "Service retours"`
+
+La vente a eu lieu dans la boutique. Le dossier est complet.
+
+### Équipe partenaires · ligne 5
+
+La référence est présente, mais la vente a eu lieu chez un partenaire.
+
+`complète = vrai, canal = partenaire`
+
+`si canal = partenaire alors proposer "Équipe partenaires"`
+
+Le vendeur est un partenaire. Son équipe peut maintenant examiner le dossier.
+
+## Limite et exercice
+
+La règle oriente la demande. L’éligibilité du retour, la validation du remboursement et la gestion du stock restent extérieures.
+
+Mesurer combien de demandes complètes arrivent dans le bon service dès la première orientation.
+
+```sh
+./bin/siac tester exemples/boutique/regle.sialors
+./bin/siac simuler exemples/boutique/regle.sialors exemples/boutique/lot.csv
+```

@@ -1,0 +1,56 @@
+# Orienter les messages par langue
+
+Service client · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Une entreprise reçoit ses demandes en français et en anglais. Un client peut choisir la langue du contrat ou une autre langue pour sa réponse.
+
+Trier tous les messages d’après le pays du compte ignore le choix du client. Une langue détectée automatiquement peut aussi être incertaine.
+
+La préférence explicite est prioritaire. En son absence, la langue du compte permet une première orientation. Un résultat inconnu demande une vérification.
+
+Un client qui a un compte en anglais et demande une réponse en français rejoint la file francophone.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/langue/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/langue/lot.csv)
+
+## Comment lire la décision
+
+### File francophone · ligne 4
+
+Le compte est en anglais. Le client demande explicitement une réponse en français.
+
+`préférence = français, compte = anglais`
+
+`si préférence = français alors proposer "File francophone"`
+
+La préférence prime sur le compte.
+
+### File anglophone · ligne 7
+
+Le client ne précise aucune préférence. Son compte est en anglais.
+
+`préférence = absente, compte = anglais`
+
+`si compte = anglais alors proposer "File anglophone"`
+
+La préférence est absente.
+
+### À vérifier · ligne 8
+
+Le client ne précise aucune langue et celle du compte est inconnue.
+
+`préférence = absente, compte = inconnu`
+
+`sinon vérifier`
+
+Demander la langue souhaitée.
+
+## Limite et exercice
+
+L’application doit collecter la préférence et transmettre les deux champs. Le moteur ne traduit pas les messages.
+
+Vérifier les demandes réassignées après le premier tri et le nombre de préférences ignorées.
+
+```sh
+./bin/siac tester exemples/langue/regle.sialors
+./bin/siac simuler exemples/langue/regle.sialors exemples/langue/lot.csv
+```

@@ -1,0 +1,56 @@
+# Que vaut l’accord si le fichier a changé ?
+
+Données et logiciels · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Un service prépare un extrait de données. Un export masqué de cent lignes ou plus doit être relu avec l’accord de la personne responsable.
+
+Un accord attaché au seul nom du fichier risque de suivre un contenu différent. Une colonne masquée ne prouve pas que tout l’export est publiable.
+
+La règle contrôle le masquage et la taille. L’application de démonstration associe ensuite une seule utilisation à la révision examinée.
+
+Pour 120 lignes masquées, sans capacité de partage, le moteur demande une vérification. Après accord sur la version A, ajouter une ligne oblige à réexaminer le fichier.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/export/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/export/lot.csv)
+
+## Comment lire la décision
+
+### À vérifier · ligne 5
+
+Des données restent visibles sur cet extrait de 20 lignes.
+
+`masque = faux, lignes = 20`
+
+`si non masque alors vérifier`
+
+La règle exige un contrôle dès que des données restent visibles.
+
+### À vérifier · ligne 6
+
+L’extrait comporte 120 lignes masquées. Le droit de partage manque.
+
+`masque = vrai, lignes = 120`
+
+`si lignes >= 100 alors proposer "Relecture du fichier" requiert partage`
+
+La proposition requiert le droit de partage.
+
+### Conserver · ligne 7
+
+Les 99 lignes ont été masquées. L’extrait reste sous le seuil de relecture.
+
+`masque = vrai, lignes = 99`
+
+`sinon conserver`
+
+Ce petit extrait est sous le seuil.
+
+## Limite et exercice
+
+Le masquage est un fait à vérifier par l’hôte. La démonstration ne contient aucune donnée réelle et ne transfère aucun fichier.
+
+Recenser les demandes de relecture à 100 puis 200 lignes et vérifier séparément le refus de tout accord périmé.
+
+```sh
+./bin/siac tester exemples/export/regle.sialors
+./bin/siac simuler exemples/export/regle.sialors exemples/export/lot.csv
+```

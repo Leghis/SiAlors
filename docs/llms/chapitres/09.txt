@@ -1,0 +1,85 @@
+
+### Tables, index et sauvegarde
+
+`table commandes de Reservation privée` lie chaque ligne à son compte. La clé métier est de type `texte`. Les champs acceptés sont `texte`, `entier` et `booléen`. L’ordre des champs compte pour `initial`. Ces lignes sont insérées à la création d’une table partagée. `index reference` crée un index, y compris pour les recherches d’un compte. Le moteur lie les valeurs aux paramètres des requêtes. Aucune commande SQL n’est demandée à l’auteur.
+
+| Forme dans une action | Effet |
+|---|---|
+| `stock.lire("A")` | Lit la ligne ou signale son absence |
+| `stock.lister(20, 0)` | Lit au plus vingt lignes par ordre de clé, à partir de la première |
+| `commandes.chercher("reference", "A", 20, 0)` | Filtre exact sur une colonne de texte, avec pagination |
+| `stock.creer(article)`, `stock.modifier(article)`, `stock.supprimer("A")` | Modifient en POST et signalent par un booléen si une ligne a changé |
+
+La taille d’une page va de 1 à 200 objets, le décalage de 0 à 1 000 000. Ajouter une colonne en fin de structure crée une colonne initialisée à zéro, à faux ou au texte vide. Le changement de clé, de propriétaire, d’ordre ou de type d’une colonne existante est refusé. Avant de changer le type d’un message, terminez et archivez les envois existants. Aucune conversion automatique des messages ou des anciens reçus n’est proposée.
+
+Arrêtez la boutique avec Ctrl + C. Avec le même terminal et une destination neuve, contrôlez le journal, sauvegardez, puis relancez la copie. La sauvegarde SQLite est un instantané cohérent de la base, sans le programme ni les secrets.
+
+```sh
+./bin/sialors messages magasin expeditions --base boutique.db
+./bin/sialors creer secours boutique
+./bin/sialors sauvegarder magasin secours/boutique.db --base boutique.db
+./bin/sialors lancer secours --ecouter http://127.0.0.1:9080 --base boutique.db
+```
+
+Vérifiez que le compte retrouve son historique. Après l’arrêt de la copie, exécutez `unset cle SIALORS_COMPTES`. Si vous avez modifié le projet, restaurez aussi le même code. Isolez les sorties réseau avant de relancer une sauvegarde pour éviter de répéter des envois. Les journaux et les reçus contiennent des données métier. Ils sont conservés sur disque sans expiration automatique ni chiffrement applicatif. Prévoyez les droits sur le dossier, la surveillance de sa taille et un plan d’archivage.
+
+`base sqlite "boutique.db"` utilise SQLite embarqué, WAL et synchronisation complète. Un seul processus SiAlors à la fois ouvre la base. `base postgres "BOUTIQUE_PG"` lit l’URL dans la variable du même nom, avec l’accord `--base BOUTIQUE_PG`. Utilisez une base PostgreSQL dédiée, un rôle restreint et `sslmode=verify-full` avec hôte vérifiable. Le mode `disable` est limité à un répertoire de socket Unix privé du compte local, sans hôte réseau. Une session unique prend un verrou consultatif. Après une rupture, arrêtez et relancez pour le reprendre. PostgreSQL, certificats, sauvegardes et restauration de ce serveur sont administrés séparément.
+
+### Réseau et files de travail
+
+Une écoute se déclare dans `service`, une destination de client dans `programme`. Le lancement doit autoriser exactement ces adresses. Utilisez les fichiers des modèles `echo`, `client` et `messagerie` pour suivre ce parcours. Créez le serveur d’écho dans un dossier neuf et démarrez-le.
+
+```sh
+./bin/sialors creer reponse echo
+./bin/sialors lancer reponse --ecouter tcp://127.0.0.1:9082 --ecouter udp://127.0.0.1:9083 --ecouter http://127.0.0.1:9084
+```
+
+Dans un autre terminal depuis le même dossier, enregistrez ce programme sous `sonde.sialors`. TCP envoie le texte. UDP échange ses octets. La dernière ligne les reconvertit en texte.
+
+```text
+utiliser réseau
+utiliser textes
+programme sonde
+  requiert connexion "tcp://127.0.0.1:9082"
+  requiert connexion "udp://127.0.0.1:9083"
+  afficher réseau.envoyer("tcp://127.0.0.1:9082", "Lampe")
+  soit charge = textes.encoder("Étage 3")
+  soit retour = réseau.octets("udp://127.0.0.1:9083", charge)
+  afficher textes.decoder(retour)
+fin
+```
+
+Exécutez `./bin/sialors executer sonde.sialors --connecter tcp://127.0.0.1:9082 --connecter udp://127.0.0.1:9083`. Le terminal affiche « Reçu : Lampe » et « Étage 3 ». Retirez une autorisation pour observer le refus. Arrêtez le service avec Ctrl + C.
+
+- TCP et TLS utilisent une longueur de quatre octets en ordre réseau, puis au plus 65 536 octets. UDP utilise un datagramme, avec un maximum de 60 000 octets à l’émission du client. Une ligne `écouter websocket "/direct" appeler repondre` partage l’écoute HTTP ou HTTPS. Le mode client accepte aussi `ws` et `wss`. TLS et HTTPS attendent les chemins PEM via `SIALORS_CERTIFICAT` et `SIALORS_CLE_TLS`.
+- `réseau.obtenir(url)`, `réseau.poster(url, json, cle)` et `réseau.resoudre("dns://exemple.org")` sont réservés au programme principal, avec une adresse littérale autorisée. Les requêtes HTTP ne suivent pas les redirections. L’option `--jeton-client URL` réserve `SIALORS_JETON_CLIENT` à cette destination. Un secret doit passer par une connexion chiffrée ou la boucle locale.
+- Les écoutes se limitent à `127.0.0.1`. Les gestionnaires directs de texte ou d’octets sont accessibles aux autres processus de la machine. N’y exposez aucune donnée sensible. Un gestionnaire de file attend une clé. Le code des fonctions ordinaires ne peut ouvrir une connexion.
+- `taches.appliquer([1, 2, 3], carre, 2)` avec `utiliser taches` applique une fonction pure aux valeurs et attend une liste dans l’ordre initial. Une erreur interrompt le groupe. Le parallélisme va de 1 à 32 sur au plus 10 000 éléments simples. Les budgets sont partagés, les groupes imbriqués sont sérialisés. `toutes les 60 s appeler bilan` dans un service appelle périodiquement une fonction pure qui reçoit le temps Unix en secondes et renvoie le texte à afficher. La minuterie n’est pas un calendrier persistant.
+
+### Interrompre la messagerie et reprendre
+
+```sh
+./bin/sialors creer depot messagerie
+./bin/sialors creer expediteur client
+export SIALORS_CLE_RESEAU=$(./bin/sialors cle)
+./bin/sialors lancer depot --ecouter tcp://127.0.0.1:9081 --base messages.db &
+serveur=$!
+```
+
+Attendez le message « prêt ». Dans ce même terminal, lancez le client puis arrêtez le serveur pour examiner un message.
+
+```sh
+./bin/sialors executer expediteur --connecter tcp://127.0.0.1:9081 --cle-reseau tcp://127.0.0.1:9081
+kill -INT "$serveur"
+wait "$serveur"
+./bin/sialors messages depot messages lot-0 --base messages.db
+unset SIALORS_CLE_RESEAU
+```
+
+`réseau.publier(url, cle, message)` dépose un message. `réseau.lot(url, prefixe, messages, n)` ouvre jusqu’à 128 connexions TCP ou TLS pour 10 000 éléments maximum. Les identifiants commencent à `prefixe-0`. Un dépôt confirmé signifie que le message a été enregistré. Le traitement peut encore être en attente. Réutilisez les mêmes clés et les mêmes contenus après une coupure. Modifier un message déjà déposé avec la même clé provoque un conflit.
+
+`file expeditions de Reservation` conserve les commandes avant leur préparation. `limite 10000 messages` borne les travaux en cours ou en attente, jusqu’à 100 000. `traiter 4 en parallèle` lance au plus quatre traitements de ce lot, jusqu’à huit. `ordre par reference` fait patienter les messages suivants d’une référence tant qu’un travail précédent reste en attente, actif ou incertain. `réessayer 3 fois` autorise trois tentatives supplémentaires. `sinon envoyer vers incidents` nomme les échecs conservés dans le journal.
+
+Une file locale peut demander `livrer "https://exemple.org/colis"` avec autorisation explicite de cette URL. Le serveur transmet le message en JSON avec une clé stable. N’ajoutez `dédupliquer` que si le destinataire s’engage à reconnaître cette clé pendant toute la période de reprise. Sinon, après un doute, vérifiez le résultat auprès de lui. À l’arrêt, utilisez `messages PROJET FILE CLE --base BASE` puis `confirmer PROJET FILE CLE --base BASE` si la livraison est acquise ou `reprendre PROJET FILE CLE --base BASE` si elle doit être tentée de nouveau. Les modèles fournis exécutent un traitement local, sans transporteur réel.
+
+Pour distribuer le modèle, utilisez `./bin/sialors construire magasin magasin/boutique` puis lancez `./boutique --ecouter http://127.0.0.1:9080 --base boutique.db` depuis le dossier du destinataire, après configuration de ses propres comptes. Le moteur et l’interface sont embarqués. Gardez les répertoires de données distincts des fichiers distribués.

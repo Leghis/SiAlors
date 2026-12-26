@@ -1,0 +1,56 @@
+# Un client attend depuis 30 heures. Faut-il ouvrir un dossier ?
+
+IA et contenu · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Une boutique accorde 48 heures aux demandes de livraison et 24 aux questions de facture. L’équipe veut appliquer le bon délai sans laisser le modèle ouvrir de dossier.
+
+Une durée unique ignore la différence de service. Laisser le texte du client choisir une action pose un autre problème. Il peut être incomplet ou contradictoire.
+
+Le sujet active une fonction locale déclarée. Elle soustrait le délai à l’attente. La règle vérifie le signe de l’écart puis demande une permission pour la proposition.
+
+Après 30 heures, une facture dépasse la limite de 6 heures. Le même délai laisse 18 heures à la livraison. « colis facture » ne suffit pas à trancher. L’arrêt précède alors tout calcul.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/lot.csv)
+
+## Comment lire la décision
+
+### Conserver · ligne 21
+
+Un colis est en retard. Le client attend depuis 30 heures.
+
+`message = "colis en retard", heures = 30`
+
+`sinon conserver`
+
+Le délai du colis est de 48 heures. Il reste 18 heures.
+
+### À vérifier · ligne 20
+
+La question porte sur le montant du paiement. Elle date de 30 heures.
+
+`message = "montant du paiement", heures = 30`
+
+`si hors_delai alors proposer "Ouvrir un dossier" requiert escalade`
+
+Le délai de 24 heures est atteint. Sans le droit escalade, la ligne 20 suspend la proposition.
+
+### À vérifier · ligne 18
+
+Une demande de 90 heures contient « colis facture ».
+
+`message = "colis facture", heures = 90`
+
+`étape ecart = confier(accueil, message, heures)`
+
+Les deux sujets sont à égalité. Aucun outil n’est appelé à la ligne 18.
+
+## Limite et exercice
+
+L’agent reconnaît des mots. Une négation peut le tromper. Le droit de proposer l’ouverture provient de l’application, qui reste responsable de la suite.
+
+Comparer une alerte au seuil exact et une alerte 24 heures plus tard. Vérifier séparément les dossiers non classés et les permissions refusées.
+
+```sh
+./bin/siac tester exemples/recours/regle.sialors
+./bin/siac simuler exemples/recours/regle.sialors exemples/recours/lot.csv
+```

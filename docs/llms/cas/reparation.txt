@@ -1,0 +1,56 @@
+# Un centime de trop sur un devis
+
+Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Un réparateur ajoute 2,50 € de frais par intervention payante. Une ligne à zéro est couverte par la garantie. Faut-il demander l’accord du client ?
+
+Une formule copiée sur toutes les lignes peut ajouter des frais à une prestation offerte. Deux services peuvent aussi appliquer des arrondis différents.
+
+La fonction facturable écarte les lignes gratuites. La fonction avec_frais ajoute 2,50 € à chaque autre ligne. Un module réunit ce calcul pour que le devis et le suivi emploient la même formule.
+
+Avec 20 €, 0 € et 30 €, seuls deux frais s’appliquent. Le total vaut 22,50 € + 32,50 €, soit 55 €. À 54,99 € de plafond, un centime suffit à demander l’accord.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reparation/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reparation/lot.csv)
+
+## Comment lire la décision
+
+### Conserver · ligne 12
+
+Deux interventions de 20 € et 30 € sont facturées. La troisième est sous garantie. Le plafond est de 55 €.
+
+`montants = [20.00, 0.00, 30.00], plafond = 55.00`
+
+`sinon conserver`
+
+Le total de 55 € atteint le plafond sans le dépasser.
+
+### Demander un accord · ligne 11
+
+Deux interventions coûtent 20 € et 30 €. La troisième est gratuite. Le plafond est de 54,99 €.
+
+`montants = [20.00, 0.00, 30.00], plafond = 54.99`
+
+`si atelier.total(montants) > $plafond alors proposer "Demander un accord"`
+
+Le total de 55 € dépasse de 0,01 € le plafond du client.
+
+### À vérifier · ligne 10
+
+Le devis ne comporte encore aucune ligne. Son plafond est de 55 €.
+
+`montants = [], plafond = 55.00`
+
+`si taille(montants) = 0 ou minimum(montants) < 0 ou plafond < 0 alors vérifier`
+
+Une liste vide doit être complétée avant le calcul.
+
+## Limite et exercice
+
+Le cas est fictif. Le système de réparation doit encore vérifier la garantie, présenter le devis et enregistrer la réponse du client. Le programme ne facture rien.
+
+Compter les écarts entre les deux équipes avant et après le partage du même module.
+
+```sh
+./bin/siac tester exemples/reparation/regle.sialors
+./bin/siac simuler exemples/reparation/regle.sialors exemples/reparation/lot.csv
+```

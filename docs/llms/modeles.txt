@@ -1,0 +1,15 @@
+# SiAlors · Classification locale et relecture
+
+Le modèle de la boutique distingue le suivi d’un colis et la facturation.
+En cas de sujets contradictoires ou d’exclusion, la décision doit rester à relire.
+L’exécution ne télécharge pas de poids et n’envoie pas le texte à un service externe.
+
+## Exemple historique de la boutique
+Le jeu de contrôle contient 78 messages fictifs séparés des 24 phrases d’apprentissage.
+Au seuil de 60, le réglage sans précautions donne 41 orientations correctes, 4 erreurs
+et 33 relectures. Avec les précautions, on obtient 40 orientations correctes,
+0 erreur et 38 relectures. Au seuil de 80 avec précautions, on obtient 17 orientations
+correctes, 0 erreur et 61 relectures. Ces chiffres concernent ce jeu uniquement.
+
+- [Règle de la boutique](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/tri/boutique.sialors)
+- [Référence du langage](https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt)

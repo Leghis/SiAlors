@@ -1,23 +1,88 @@
-# SiAlors 2.0.0-dev.5 · Documentation du dépôt
+# SiAlors 2.0.0-dev.5 · Documentation pour les modèles de langage
 
-> Langage de programmation en français, outils en ligne de commande, services et intelligence locale. Version de développement. Vérifier la version installée avec « siac version » ou « sialors --version ». Utiliser uniquement des données fictives et ne fournir aucun jeton.
+> Langage en français pour les programmes, les règles métier, les services et l’IA locale. Documentation de développement 2.0.0-dev.5. Moteur des ateliers de cette distribution ou de ce site · 2.0.0-dev.5. Commencer par vérifier la version réellement installée avec « siac version » ou « sialors --version ».
 
-## Texte directement lisible sur GitHub
-- [Guide autonome et 13 exemples exécutables](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/guide-llm.md)
-- [Référence détaillée](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/langage.md)
-- [Grammaire des premiers programmes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.5.ebnf)
+## Lire sans ouvrir le site
+
+Les liens ci-dessous donnent accès aux textes du dépôt, sans authentification ni JavaScript. Les dossiers sont fictifs. Chaque fiche décrit les entrées, la ligne exécutée et sa conséquence.
+
+- [Démarrage depuis les sources](https://raw.githubusercontent.com/Leghis/SiAlors/main/README.md)
 - [Clients Go, Python et JavaScript](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/README.md)
-- [Règle de retour](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/regle.sialors)
-- [Seuil proposé](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/inclusive.sialors)
-- [Dossiers de retour fictifs](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/retours.csv)
-- [Contrat des retours et des avis](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/retours-openapi.json)
-- [Contrat des achats et des accords](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/achats-openapi.json)
-- [Contrat des envois](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/envois-openapi.json)
-- [Protocole des mesures](https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/README.md)
+- [Comparatifs reproductibles](https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/README.md)
 
-## Site public
-- [Liste des ressources](https://sialors.ayinamaerik.workers.dev/llms.txt)
-- [Guide autonome](https://sialors.ayinamaerik.workers.dev/llms-full.txt)
-- [Référence](https://sialors.ayinamaerik.workers.dev/langage.txt)
-- [Chapitres de 12 Kio au plus](https://sialors.ayinamaerik.workers.dev/llms/chapitres.txt)
-- [Index JSON et empreintes](https://sialors.ayinamaerik.workers.dev/llms.json)
+## Accès direct sans HTML
+- [Référence par chapitres de 12 Kio au plus](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres.txt)
+- [Guide autonome, commandes, limites et 13 sources complètes](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt)
+- [Sommaire JSON, versions, lignes et empreintes SHA-256](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.json)
+- [Grammaire des premiers programmes · 2.0.0-dev.5](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.5.ebnf)
+- [Référence détaillée · 2.0.0-dev.5](https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt)
+
+## Exemples du guide à lire séparément
+- [bonjour.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/exemples/bonjour.sialors)
+- [affranchissement.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/affranchissement/principal.sialors)
+- [plafond.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/exemples/plafond.sialors)
+- [expedition.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/expedition/principal.sialors)
+- [quais.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/v2/quais.sialors)
+- [tri.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/tri/regle.sialors)
+- [relais.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/regle.sialors)
+- [suivi.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/suivi/principal.sialors)
+- [messagerie.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/messagerie/principal.sialors)
+- [transmettre.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/exemples/transmettre.sialors)
+- [envois.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/envois/principal.sialors)
+- [garantie.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/regle.sialors)
+- [inclusive.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/inclusive.sialors)
+
+## Compatibilité
+- RC8 et développement · programmes de base, règles, agents, workflows et files locales.
+- 2.0 dev.1 · champs nommés et intégration d’une règle dans une application.
+- 2.0 dev.2 · plusieurs paramètres de type, index, groupes, réductions et transformations.
+- 2.0 dev.3 · unités nominales, variantes avec cas vérifiés, contraintes nombre et ordonné.
+- 2.0 dev.4 · projets avec modules, fonctions génériques en argument, JSON typé et contrats de service imbriqués.
+- 2.0 dev.5 · conserver un reçu, vérifier le calcul et comparer deux règles avec la commande avis.
+- Dans un doute sur la cible, utiliser le socle commun. Une demande de permission ne vaut jamais un accord. Ne pas copier de jetons ou de données privées dans le code.
+
+## Comparer deux règles sur les mêmes faits
+- [Dossiers de retours en CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/retours.csv)
+- [Règle de support à quatre heures](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/avant.sialors)
+- [Règle de support à deux heures](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/apres.sialors)
+- [Tickets de support en CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/tickets.csv)
+- [Contrôle des achats](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/achats/approbation.sialors)
+- [Seuil proposé pour les achats](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/controle.sialors)
+- [Contrat OpenAPI des retours et des reçus](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/retours-openapi.json)
+- [Contrat OpenAPI des achats et des accords](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/achats-openapi.json)
+- [Contrat OpenAPI des envois](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/envois-openapi.json)
+- [Exercice des avis depuis les sources](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/README.md)
+
+## Cas pratiques du site · 2.0.0-dev.5
+- [Prioriser les demandes sans réponse](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/apres.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/tickets.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/support.txt)
+- [Relire les e-mails rédigés par une IA](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/ia.txt)
+- [Repérer les doublons sans confondre deux clients](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/donnees/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/donnees/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/donnees.txt)
+- [Diriger un retour vers le bon vendeur](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/boutique/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/boutique/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/boutique.txt)
+- [Exiger un second avis avant une livraison](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devops/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devops/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/devops.txt)
+- [Comprendre ce qui se passe à la limite](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/apprendre/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/apprendre/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/apprendre.txt)
+- [Prévenir le client avant un retard de livraison](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/livraison/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/livraison/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/livraison.txt)
+- [Éviter une double commande de stock](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/stock/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/stock/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/stock.txt)
+- [Savoir qui doit relire une remise](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devis/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devis/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/devis.txt)
+- [Regrouper les demandes d’intervention](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/intervention/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/intervention/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/intervention.txt)
+- [Vérifier les sources d’un résumé généré](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/synthese/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/synthese/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/synthese.txt)
+- [Retirer une approbation après une modification](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/publication/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/publication/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/publication.txt)
+- [Limiter les actions proposées par un assistant](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/assistant/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/assistant/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/assistant.txt)
+- [Écarter les lignes incomplètes d’un catalogue](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/import/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/import/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/import.txt)
+- [Réduire les alertes répétées](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/incidents/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/incidents/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/incidents.txt)
+- [Orienter les messages par langue](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/langue/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/langue/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/langue.txt)
+- [Proposer le bon module de formation](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/formation/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/formation/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/formation.txt)
+- [Traiter une demande de salle trop petite](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reservation/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reservation/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/reservation.txt)
+- [Un centime de trop sur un devis](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reparation/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reparation/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/reparation.txt)
+- [Combien restera-t-il après la commande ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reserve/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reserve/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/reserve.txt)
+- [Un brouillon peut-il quitter l’équipe ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/diffusion/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/diffusion/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/diffusion.txt)
+- [Que faire quand la division échoue ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rendement/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rendement/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/rendement.txt)
+- [Quels contrats arrivent à échéance ce trimestre ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeance/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeance/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/echeance.txt)
+- [Que vaut l’accord si le fichier a changé ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/export/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/export/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/export.txt)
+- [Faut-il inspecter le lot ou corriger le comptage ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/qualite/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/qualite/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/qualite.txt)
+- [Qui doit lire ce message ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/tri/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/tri/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/tri.txt)
+- [Quand proposer une prolongation ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/location/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/location/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/location.txt)
+- [À quelle visite contrôler la machine ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/entretien/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/entretien/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/entretien.txt)
+- [Qui peut proposer une revue des achats ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/achats/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/achats/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/achats.txt)
+- [Un client attend depuis 30 heures. Faut-il ouvrir un dossier ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/recours.txt)
+- [Combien de cartons peut-on expédier ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/colisage/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/colisage/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/colisage.txt)
+- [Dans quel délai rappeler après un incident ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/relais.txt)

@@ -1,0 +1,79 @@
+
+### Services et données
+
+- Une route GET lit. Les routes POST, PUT, PATCH et DELETE exigent `en transaction` et un rôle authentifié. L’application définit elle-même le traitement et la réponse. L’en-tête `Idempotency-Key` est obligatoire pour ces quatre méthodes. Pour une même cible et une même clé, répéter la demande retrouve le reçu, modifier le contenu provoque un conflit.
+- `route GET "/retours/{code}"` lie le dernier segment au champ texte `code` de la structure d’entrée. Il ne peut pas être redonné dans la requête. Identifiant de 1 à 96 lettres ASCII, chiffres, tirets ou traits bas. Pour une écriture dont le seul champ est ce segment, envoyez un corps vide. Sinon les autres champs forment un objet JSON.
+- Une écriture peut recevoir des structures, listes, variantes, unités et options imbriquées dans le corps JSON. Le chemin fournit seul sa clé. Un corps ne dépasse pas 65 536 octets. Un texte reçu ne dépasse pas 4 096 octets et ne contient pas NUL. Le serveur vérifie le corps avant d’ouvrir la transaction. Les champs supplémentaires, répétés, hors limites ou de type incorrect sont refusés. Les paramètres de GET restent scalaires, éventuellement facultatifs.
+- Une action dont l’entrée contient un champ composé ou facultatif utilise les unités nommées. Les actions à entrée scalaire déjà admises gardent leur représentation historique, y compris `{"valeur":500}` pour une unité en sortie. Une variante contient toujours un seul cas et ses unités portent leur nom. Le document OpenAPI 3.1 de `GET /_contrat` distingue le corps du chemin, les choix exclusifs et les champs obligatoires des champs facultatifs.
+- Dans `projets/services/envois`, la route `POST /envois/A17` reçoit par exemple `{"colis":[{"masse":{"Grammes":400}}]}`. Avec le rôle gestion et une clé d’idempotence, elle renvoie `{"code":"A17","masse":{"Grammes":400},"offre":{"Tarif":{"Centimes":290}}}`. Un poids nul demande une vérification. Un colis trop lourd ou un plafond dépassé produit un refus. Aucune expédition réelle.
+- Les entrées d’API acceptent un décimal exact. Les tables acceptent aussi `option(texte)`, `option(entier)`, `option(booléen)` et `option(décimal)`. Un champ absent en base devient une option vide. La clé demeure un texte non vide. Le formulaire automatique reste limité aux entrées texte, entier ou booléen d’une route POST fixe.
+- `dossiers.apres("", 20)` commence par les 20 premières clés. Remplacer le texte vide par la dernière clé reçue pour continuer dans l’ordre de la base. `dossiers.compter()` compte les lignes accessibles. `dossiers.chercher("montant", 12.50, 20, 0)` applique une égalité. `dossiers.entre("montant", 5.00, 25.00, 20, 0)` inclut les bornes. La taille d’une page va de 1 à 200. Les filtres gardent la séparation des titulaires. Deux pages successives ne figent pas un instantané si les données changent.
+- `ia.tendance(serie, horizon)` prévoit le total de la prochaine période à partir de 9 à 23 périodes complètes récentes. Une période couvre de 1 à 90 observations. Inspecter `incertain` et `temoins` avant d’agir. `ia.arbitrer(avis, cadre)` examine la liste des classes, le seuil, l’ambiguïté et l’accord métier. Un avis ne donne jamais une permission. Voir `projets/intelligence/suivi`.
+
+## Outils de la RC8 et extensions de la dev.4
+
+- `quotient(a, b)` donne la partie entière vers zéro, `a % b` donne le reste. `/` reste exact. Division par zéro et dépassement du quotient signé interrompent le calcul.
+- `minimum(liste)` et `maximum(liste)` sur une liste non vide d’entiers ou de décimaux exacts. `textes.decimal(s)` donne une option comme `textes.entier(s)`. `textes.remplacer(s, ancien, nouveau)` remplace toutes les occurrences disjointes. Le motif doit être non vide et la sortie ne peut dépasser 8 Mio.
+- `vérifier condition sinon "explication"` permet un diagnostic choisi dans un programme. L’explication est littérale. Une action conserve son refus métier.
+- En dev.4, `json.encoderType(v)` représente une unité par une seule clé portant son nom qualifié et une variante par son seul cas actif. Un cas sans donnée contient `null`. `json.decoderType(texte, "liste(port.Offre)")` lit ce format et renvoie un résultat à contrôler avec `valide`, `raison` et `valeur`. Le nom du type doit être un littéral connu à la compilation. Une expression variable, une branche ou une unité inconnue, un champ privé non exposable et les types récursifs sont refusés. Même `json.projeter` ne peut retirer un second cas. Les fonctions historiques `json.encoder` et `json.decoder` conservent la clé `valeur` pour les anciennes unités hors variante. Ce format ne prouve pas l’unité d’origine.
+- `json.decoder(texte, "Article")` retourne un `résultat(Article,texte)`. Le nom littéral désigne une structure ou une variante locale déclarée. Lecture stricte par défaut. `json.projeter` accepte les champs supplémentaires et les vérifie aussi pour les doublons et limites. Un champ `option(T)` manquant ou nul donne une option vide. Les autres champs sont obligatoires. Les objets, listes, booléens, textes, entiers et décimaux peuvent être imbriqués. Pas d’exposant pour les valeurs numériques lues, ni d’arrondi implicite. Profondeur 32, 32 768 valeurs et 1 Mio par document. Une option d’option est ambiguë et refusée. `json.encoder(valeur)` produit le texte JSON. Une option vide devient null.
+- `réseau.interroger(adresse, [parametre])` retourne un `résultat(texte,texte)`. Le programme principal déclare et reçoit le modèle littéral exact. Une à huit valeurs de requête de 256 octets au plus remplacent les marqueurs `{valeur}` dans leur ordre. Encodage par le client, aucun jeton ajouté, aucune redirection. HTTPS ou HTTP local sur 127.0.0.1 avec port. La réponse est limitée à 64 Kio. [Exemple complet](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/meteo/principal.sialors).
+- Une action GET et une action POST peuvent partager le même chemin. Les colonnes de table restent scalaires ou facultatives. Les réponses acceptent aussi les structures imbriquées, listes, décimaux et options. Les fichiers du service et les accès externes restent séparés.
+
+## Programmes autonomes de la 0.8
+
+**Point de départ.** Pour calculer, répéter une opération et produire un résultat, ouvrez [un exemple de programme](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/offres/README.md). Pour décider entre plusieurs réponses à partir d’un dossier, utilisez une règle. Les deux modes utilisent des fichiers `.sialors`. Le reste de cette référence, à partir de « Une règle », décrit le mode décision.
+
+```text
+programme colis
+  variable total = 0
+  pour chaque livraison dans [2, 5, 7]
+    total devient total + livraison
+  fin
+  afficher total
+fin
+```
+
+Le premier arrivage fait passer le compteur de 0 à 2. Les deux suivants le font monter à 7 puis à 14. Le premier `fin` ferme la boucle. Le second termine le programme. Pour essayer, enregistrez ce fichier sous `colis.sialors`, puis lancez `sialors executer colis.sialors`. Le terminal affiche `14`.
+
+### D’une fonction à un test
+
+```text
+fonction prix_unitaire(prix : entier, reduction : entier) : entier
+  vérifier reduction >= 0 et reduction <= prix
+  retourner prix - reduction
+fin
+programme magasin
+  soit montant = prix_unitaire(500, 50)
+  afficher monnaie(montant, "EUR")
+fin
+test "Réduction de cinquante centimes"
+  vérifier prix_unitaire(500, 50) = 450
+fin
+```
+
+`soit` fixe le résultat de l’expression à droite du signe égal. Une fonction reçoit des paramètres typés et retourne le type promis sur tous les chemins. `vérifier` arrête le calcul si la proposition est fausse. Le programme affiche `4,50 EUR`. `sialors tester magasin.sialors` lance seulement les tests. Les tests restent sans accès système. Le constructeur les rejoue avant de produire l’exécutable.
+
+### Règles de lecture et de portée
+
+1. Commencez par les `utiliser`, les structures et les fonctions. Déclarez exactement un `programme` et vos blocs `test "nom"`. Les commentaires commencent par `#`, en dehors des guillemets. Respectez les accents et la casse. Les espaces en début de ligne facilitent la lecture.
+2. Une déclaration est visible dans son bloc après son initialisation. Un même nom ne peut pas masquer une variable de son bloc parent. Les paramètres, les noms de boucle et les déclarations `soit` sont fixes. Seule une `variable` accepte `devient`. Une affectation conserve le type. Les changements ultérieurs d’une collection ne modifient pas les copies faites auparavant.
+3. Écrivez `si condition alors`, un bloc, éventuellement `sinon` et un deuxième bloc, puis `fin`. Pour plusieurs valeurs, utilisez `selon expression`, des branches `cas 1 alors`, un `sinon` et `fin`. Un seul chemin est retenu. Les deux branches sont vérifiées à la compilation. Les opérateurs `et` et `ou` s’arrêtent dès que la réponse est connue.
+4. `pour chaque i dans intervalle(0, 3)` parcourt 0, 1 et 2. La borne finale est exclue. `tant que condition` teste la condition avant chaque tour. Terminez chaque boucle par `fin`. Une boucle sur une liste parcourt la version de la liste au début du tour d’ensemble.
+5. Pour une fonction courte, utilisez `fonction double(n : entier) : entier = n * 2`. Les fonctions multilignes terminent par `fin`. La récursion est bornée. Le moteur refuse les accès au système depuis les fonctions, y compris celles d’une bibliothèque.
+6. Une fonction peut recevoir une autre fonction. `fonction(entier, booléen)` désigne une fonction qui reçoit un entier et répond par un booléen. `[T]` introduit un paramètre de type déduit à l’appel. Une fonction générique peut par exemple recevoir `liste(T)` et renvoyer `option(T)`. La dev.2 peut en déduire jusqu’à huit.
+
+### Valeurs et collections
+
+| Besoin | Écriture et comportement |
+|---|---|
+| Compter | `entier` signé sur 64 bits. Division exacte, `%` pour le reste. Un dépassement est une erreur. |
+| Calculer un prix | `décimal` à six décimales au plus. `monnaie(450, "EUR")` attend des centimes entiers. |
+| Approcher un calcul | `flottant(25)` convertit un entier. `maths.racine` et `maths.arrondir` servent aux calculs approchés. Les valeurs non finies sont refusées. |
+| Texte ou octets | `taille("été")` vaut 3 caractères Unicode. `taille(textes.encoder("été"))` vaut 5 octets en UTF-8. |
+| Liste | `variable panier = liste(entier)` puis `ajouter 12 à panier`. Le premier indice vaut zéro. `panier[0] devient 15` exige un indice existant. `trier` rend une copie et `somme` additionne les nombres exacts. |
+| Index | `variable prix = dictionnaire(texte, entier)` puis `prix["A"] devient 300`. Une clé est un texte ou un entier. `chercher(prix, "B")` rend une option. `prix["B"]` échoue si la clé manque. |
+| Ensemble | `variable vus = ensemble(texte)`, `ajouter "A" à vus`, `contient(vus, "A")`. `clés(vus)` suit l’ordre de première insertion. |
+| Absence | `option(entier)` est vide, `présent(0)` contient zéro. `valide` indique la présence. `valeur` lit le contenu et `ou_sinon(option, repli)` fournit un repli. Les arguments des fonctions sont évalués avant l’appel. |
+| Résultat | `succès(3, "")` et `échec(0, "rupture")` ont le type `résultat(entier, texte)`. Utilisez `valide`, puis `valeur` ou `raison`. Ce sont deux variantes explicites. |
+| Données structurées | `structure Ligne` suivie de déclarations `champ prix : entier` puis `fin`. Les valeurs sont fournies dans l’ordre des champs, par exemple `Ligne(300)`. Les champs se lisent avec un point. |

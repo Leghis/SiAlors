@@ -1,0 +1,56 @@
+# Un brouillon peut-il quitter l’équipe ?
+
+IA et contenu · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Un assistant prépare un message pour un destinataire externe avec une pièce jointe. Qui peut proposer le passage en relecture externe ?
+
+Le texte généré peut annoncer qu’un envoi est autorisé. Une phrase dans le brouillon n’établit aucun droit.
+
+La règle lit l’inventaire et la destination. La branche protégée attend la capacité diffusion_externe fournie par l’application. Sans elle, le dossier reste à vérifier.
+
+Une pièce jointe et un destinataire externe déclenchent le contrôle. Dans l’atelier, accordez temporairement la capacité. La décision du premier dossier devient « Relecture externe ».
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/diffusion/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/diffusion/lot.csv)
+
+## Comment lire la décision
+
+### Conserver · ligne 9
+
+Un message interne contient une pièce jointe.
+
+`message.externe = faux, message.fichiers = 1`
+
+`sinon conserver`
+
+Le brouillon est interne.
+
+### À vérifier · ligne 8
+
+Le destinataire est externe et le brouillon contient un fichier. Aucune capacité n’a été accordée.
+
+`message.externe = vrai, message.fichiers = 1`
+
+`si message.externe et message.fichiers > 0 alors proposer "Relecture externe" requiert diffusion_externe`
+
+La capacité n’est pas accordée.
+
+### Conserver · ligne 9
+
+Le brouillon destiné à un client ne contient aucun fichier.
+
+`message.externe = vrai, message.fichiers = 0`
+
+`sinon conserver`
+
+Il n’y a aucune pièce jointe.
+
+## Limite et exercice
+
+Le moteur ne transmet aucun message. L’application doit encore vérifier l’identité, les autorisations et le contenu exact au moment d’agir.
+
+Rejouer les mêmes brouillons avec et sans capacité. Vérifier la trace des dossiers qui changent de circuit.
+
+```sh
+./bin/siac tester exemples/diffusion/regle.sialors
+./bin/siac simuler exemples/diffusion/regle.sialors exemples/diffusion/lot.csv
+```

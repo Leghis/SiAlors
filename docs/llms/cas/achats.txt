@@ -1,0 +1,56 @@
+# Qui peut proposer une revue des achats ?
+
+Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+
+Un atelier achète plusieurs unités d’un même article. Dès 2 500 € au total, il veut une revue par le service achats.
+
+Deux logiciels peuvent appliquer des seuils différents ou oublier de multiplier par la quantité. Un prix nul fausse le calcul.
+
+Un module contient la multiplication. La règle contrôle les deux valeurs puis demande une permission à l’application avant de proposer la revue.
+
+Cinq articles à 500 € valent 2 500 €. La limite est atteinte. Sans la permission engagement, la règle demande à quelqu’un de vérifier le dossier.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/achats/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/achats/lot.csv)
+
+## Comment lire la décision
+
+### Conserver · ligne 11
+
+La commande porte sur quatre articles à 500 €.
+
+`quantite = 4, prix = 500`
+
+`sinon conserver`
+
+Le total de 2 000 € est sous la limite.
+
+### À vérifier · ligne 10
+
+Cinq articles à 500 € sont demandés sans permission particulière.
+
+`quantite = 5, prix = 500`
+
+`si montant >= 2500 alors proposer "Revue des achats" requiert engagement`
+
+Le seuil est atteint mais la permission engagement manque.
+
+### Erreur MONTANT · ligne 8
+
+Le prix de trois articles a été saisi à zéro.
+
+`quantite = 3, prix = 0`
+
+`exiger quantite > 0 et prix > 0 sinon erreur MONTANT "Quantité et prix positifs attendus."`
+
+Un prix nul est refusé avant le calcul.
+
+## Limite et exercice
+
+Tous les prix de cet exemple sont en euros entiers. La confirmation de commande, les taxes et le paiement relèvent de l’application.
+
+Tester une commande juste sous la limite et une autre au montant exact. Rejouer cette dernière avec puis sans permission.
+
+```sh
+./bin/siac tester exemples/achats/regle.sialors
+./bin/siac simuler exemples/achats/regle.sialors exemples/achats/lot.csv
+```
