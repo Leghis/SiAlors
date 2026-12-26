@@ -1,0 +1,138 @@
+[
+  {
+    "theme": "clair",
+    "w": 320,
+    "desc": [
+      285,
+      285,
+      320,
+      320
+    ],
+    "mode": "clavier et mouvements réduits",
+    "cas": [
+      1,
+      20,
+      52
+    ],
+    "fin": "retour au premier message"
+  },
+  {
+    "theme": "sombre",
+    "w": 320,
+    "desc": [
+      285,
+      285,
+      320,
+      320
+    ],
+    "mode": "clavier et mouvements réduits",
+    "cas": [
+      1,
+      20,
+      52
+    ],
+    "fin": "retour au premier message"
+  },
+  {
+    "theme": "clair",
+    "w": 390,
+    "desc": [
+      348,
+      348,
+      390,
+      390
+    ],
+    "mode": "clavier et mouvements réduits",
+    "cas": [
+      1,
+      20,
+      52
+    ],
+    "fin": "retour au premier message"
+  },
+  {
+    "theme": "sombre",
+    "w": 390,
+    "desc": [
+      348,
+      348,
+      390,
+      390
+    ],
+    "mode": "clavier et mouvements réduits",
+    "cas": [
+      1,
+      20,
+      52
+    ],
+    "fin": "retour au premier message"
+  },
+  {
+    "theme": "clair",
+    "w": 768,
+    "desc": [
+      699,
+      699,
+      768,
+      768
+    ],
+    "mode": "clavier et mouvements réduits",
+    "cas": [
+      1,
+      20,
+      52
+    ],
+    "fin": "retour au premier message"
+  },
+  {
+    "theme": "sombre",
+    "w": 768,
+    "desc": [
+      699,
+      699,
+      768,
+      768
+    ],
+    "mode": "clavier et mouvements réduits",
+    "cas": [
+      1,
+      20,
+      52
+    ],
+    "fin": "retour au premier message"
+  },
+  {
+    "theme": "clair",
+    "w": 1440,
+    "desc": [
+      1247,
+      1247,
+      1440,
+      1440
+    ],
+    "mode": "clavier et mouvements réduits",
+    "cas": [
+      1,
+      20,
+      52
+    ],
+    "fin": "retour au premier message"
+  },
+  {
+    "theme": "sombre",
+    "w": 1440,
+    "desc": [
+      1247,
+      1247,
+      1440,
+      1440
+    ],
+    "mode": "clavier et mouvements réduits",
+    "cas": [
+      1,
+      20,
+      52
+    ],
+    "fin": "retour au premier message"
+  }
+]

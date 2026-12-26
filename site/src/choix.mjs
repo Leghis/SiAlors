@@ -57,10 +57,12 @@ document.querySelectorAll("select").forEach((champ, k) => {
     recherche = "",
     temps = 0;
   function sync() {
-    const texte = champ.selectedOptions[0]?.label || "Choisir";
+    const option = champ.selectedOptions[0];
+    const texte = option?.label || "Choisir";
+    const resume = option?.dataset.resume;
     b.disabled = champ.disabled || !champ.options.length;
-    valeur.textContent = texte;
-    b.setAttribute("aria-label", titre + " · " + texte);
+    valeur.textContent = resume || texte;
+    b.setAttribute("aria-label", [titre, resume, texte].filter(Boolean).join(" · "));
   }
   function lister() {
     liste.replaceChildren(

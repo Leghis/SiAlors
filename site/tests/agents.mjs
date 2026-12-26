@@ -1,3 +1,4 @@
+import "./relecture.mjs";
 import { ouvrir } from "./ouvrir.mjs";
 import { chromium } from "playwright-core";
 import { local } from "../serveur.mjs";
@@ -122,6 +123,31 @@ try {
     await photo("prudence", "#prudence");
     const nb = await p.locator("#exemple78 option").count();
     assert.equal(nb, 78);
+    const raccourcis = p.locator("[data-cas78]");
+    assert.equal(await raccourcis.count(), 3);
+    for (const [i, cas, ligne, motif] of [
+      [0, "0", 35, /retard/],
+      [1, "19", 37, /ligne 26/],
+      [2, "51", 37, /ligne 28/],
+    ]) {
+      const bouton = raccourcis.nth(i);
+      await bouton.focus();
+      await bouton.press(i === 2 ? "Space" : "Enter");
+      assert.equal(await bouton.getAttribute("aria-pressed"), "true");
+      assert.equal(await p.inputValue("#exemple78"), cas);
+      assert.equal(
+        await p.innerText("#exemple78-choix"),
+        `Message ${Number(cas) + 1} sur 78`,
+      );
+      const suite = await p.innerText("#comparaison78 .suite78:visible");
+      assert.match(suite, new RegExp("Ligne " + ligne + "\\b"));
+      assert.match(suite, motif);
+    }
+    await p.selectOption("#exemple78", "3");
+    assert.equal(
+      await p.locator('[data-cas78][aria-pressed="true"]').count(),
+      0,
+    );
     await p.selectOption("#exemple78", "0");
     await p.click("#avant78");
     assert.equal(await p.inputValue("#exemple78"), "77");

@@ -1,0 +1,59 @@
+{
+  "worker": "sialors",
+  "version": 46,
+  "moteur": "2.0.0-dev.7",
+  "deploiement": {
+    "id": "1a31399f-a915-493b-bf44-49e9d2cfb39e",
+    "created": "2026-12-26T22:01:40.060152Z",
+    "versions": [
+      {
+        "version_id": "8ac0e476-548c-46bc-abe0-7b72717c43a7",
+        "percentage": 100
+      }
+    ]
+  },
+  "precedent": {
+    "id": "ebbed863-ee81-493a-8856-a3e5561b937c",
+    "created": "2026-12-26T21:18:31.020278Z",
+    "versions": [
+      {
+        "version_id": "b8b49a1d-4987-46a9-875d-15868412b6b5",
+        "percentage": 100
+      }
+    ]
+  },
+  "ressources": 428,
+  "octets": 27747064,
+  "manifeste_sha256": "b007c6da8e72b97c22682f8b519346284cf5e00ae809b0db68231aa4f56c36c0",
+  "modifications": {
+    "/agents.css": {
+      "hash": "d15b63d32ab6afe84df1db52e3efb86c",
+      "size": 11322,
+      "mime": "text/css; charset=utf-8"
+    },
+    "/choix.mjs": {
+      "hash": "815d927183bc8061f118e6df17a8650b",
+      "size": 6953,
+      "mime": "text/javascript; charset=utf-8"
+    },
+    "/prudence.mjs": {
+      "hash": "e5490a37d00451b11368afb1e593aec4",
+      "size": 1137,
+      "mime": "text/javascript; charset=utf-8"
+    },
+    "/ressources/aide-ia.json": {
+      "hash": "533efc49ba7a70c55e11e09a4f06a1f4",
+      "size": 99762,
+      "mime": "application/json; charset=utf-8"
+    }
+  },
+  "empreintes": {
+    "SiAlors-site-2.0.0-dev.7.zip": "ab39b0dd32931675d6555524ec7e3cc54beb194b63f793d15e16f68fb0cca9ea",
+    "parcours.json": "9a07a28c2350c61ef886d4bdf86fbaf87923e025363fcd188faafe8e667fb45f",
+    "tri-1440-clair.png": "4da1d7f7e678a5b5132c424422acc31deadffe4e06e2274c19c0848774499898",
+    "tri-390-sombre.png": "0ebad4c46a6f90ccd4bc29ab197f56142ea6e36666c6afe2692fedcefc001e12",
+    "sialors.wasm": "c6bf9bb22a82e83b126b07e434301e966a1f307686f4618acfbe3c61c5c32edd",
+    "_headers": "27b787b2e62b13423bdd2b72f7e93c8988494d75936e80d8197b78b69b34aa1f",
+    "_redirects": "da3e5512184915a5396fd56c646acf1b8c039f96c5c0756dce52c207c678b41b"
+  }
+}

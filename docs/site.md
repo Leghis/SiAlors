@@ -2,6 +2,8 @@
 
 Le site public se trouve sur [le Worker SiAlors](https://sialors.ayinamaerik.workers.dev). Le projet Cloudflare porte le nom `sialors` sur le sous-domaine existant `ayinamaerik.workers.dev`. Il ne comprend ni compte utilisateur, ni base de données, ni code serveur de traitement des dossiers.
 
+La [publication du parcours de relecture](publication-ia-boutique.md) ajoute trois situations à la comparaison des 78 messages de la boutique. Elle précise la ligne retenue pour chacun et conserve les résultats du moteur 2.0.0-dev.7.
+
 ## Démarrage local
 
 Depuis la racine du dépôt, `make site` construit les deux lecteurs, le moteur WebAssembly et le site statique. Avec Go, Node.js et npm installés, exécuter ensuite les commandes suivantes.

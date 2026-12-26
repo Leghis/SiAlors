@@ -396,8 +396,15 @@
   padding: 0.98rem 0;
   margin: 0;
 }
-.revue78 [data-phrase78] p:last-child {
-  border: none;
+.revue78 .suite78 {
+  margin-top: 1.2rem;
+  line-height: 1.55;
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+.revue78 .suite78 strong {
+  display: inline-block;
+  margin-bottom: 0.35rem;
 }
 .revue78 .erreur78 {
   color: var(--rust);
