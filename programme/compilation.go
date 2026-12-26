@@ -449,6 +449,39 @@ func compiler(source string, modules map[string]string, reference bool) (p *Prog
 		return nil, fmt.Errorf("limite du projet dépassée")
 	}
 	slices.Sort(noms)
+	// Séparer les modules du langage de décision des modules applicatifs.
+	// L’empreinte du dossier porte sur le même plan dans les deux pilotes.
+	reserves := map[string]bool{}
+	for _, nom := range noms {
+		src := modules[nom]
+		if !EstDecision(src) {
+			continue
+		}
+		c, e := Lier(Image{Corps: compilateur.Amorce2()})
+		if e != nil {
+			return nil, e
+		}
+		deps := map[string]string{}
+		img, e := c.TraduireDecision(src, func(k string) (string, error) {
+			v, ok := modules[k]
+			if !ok || Natif(k) {
+				return "", fmt.Errorf("module de règle indisponible %s", k)
+			}
+			deps[k] = v
+			reserves[k] = true
+			return v, nil
+		})
+		if e != nil {
+			return nil, erreurUnite(nom+".sialors", src, e)
+		}
+		r, e := moteur.CompilerProjet(src, deps)
+		if e != nil {
+			return nil, erreurUnite(nom+".sialors", src, e)
+		}
+		if e = p.importerRegle(nom, r, img); e != nil {
+			return nil, e
+		}
+	}
 	var principal []ligne
 	for _, n := range append(noms, "") {
 		s := modules[n]
@@ -457,24 +490,7 @@ func compiler(source string, modules map[string]string, reference bool) (p *Prog
 			s = source
 			file = "programme.sialors"
 		}
-		if n != "" && EstDecision(s) {
-			// Le lecteur historique reste indépendant pour la décision. Son
-			// identifiant public est celui des mêmes instructions SIA2.
-			r, e := moteur.Compiler(s)
-			if e != nil {
-				return nil, erreurUnite(file, s, e)
-			}
-			c, e := Lier(Image{Corps: compilateur.Amorce2()})
-			if e != nil {
-				return nil, e
-			}
-			img, e := c.TraduireDecision(s, nil)
-			if e != nil {
-				return nil, e
-			}
-			if e = p.importerRegle(n, r, img.Corps); e != nil {
-				return nil, e
-			}
+		if n != "" && (reserves[n] || EstDecision(s)) {
 			continue
 		}
 		ls, e := analyser(s)
@@ -485,6 +501,9 @@ func compiler(source string, modules map[string]string, reference bool) (p *Prog
 		if n == "" {
 			principal = ls
 			for _, k := range noms {
+				if reserves[k] {
+					continue
+				}
 				imp[k] = true
 			}
 			for _, k := range natifs {

@@ -1,0 +1,14 @@
+règle approbation
+  entrée montant : entier
+  si montant >= 300000 alors proposer "Deux accords"
+  sinon proposer "Un accord"
+fin
+
+exemple "Une commande à 2 600 euros"
+  avec montant = 260000
+  alors proposer "Un accord"
+fin
+exemple "Deux personnes à 3 000 euros"
+  avec montant = 300000
+  alors proposer "Deux accords"
+fin

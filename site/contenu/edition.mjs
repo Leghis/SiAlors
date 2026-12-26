@@ -6,6 +6,19 @@ export const edition = version.split(".").slice(0, 2).join(".");
 export const versionMesures = "1.0.1-rc.8";
 export const historique = [
   {
+    id:"2.0.0-dev.5",
+    titre:"Expliquer un changement de règle",
+    date:"26 décembre 2026",
+    url:"/avis",action:"Comparer les reçus à 100 €",
+    details:[
+      ["Reçus","Une action protégée peut conserver la décision, sa ligne, les types, la règle et ses modules avec les faits nécessaires au recalcul. Le service vérifie le titulaire, le droit de lecture et la durée de conservation."],
+      ["Simulation","Relisez la décision, vérifiez le calcul historique, puis essayez une nouvelle règle. Le rapport distingue action, motif, branche et ligne. Une preuve manquante bloque le calcul."],
+      ["Achats","Les accords d’une commande sont liés à la règle appliquée. Une simulation n’en crée aucun. Si la règle change, les anciens accords ne suffisent plus."],
+      ["Atelier","Modifiez le seuil d’un retour, la priorité du support ou le contrôle des commandes. L’éditeur montre la ligne exécutée. Le rapport JSON conserve aussi les dossiers inchangés."],
+      ["Intégration","La commande avis et les exemples Go, Python et JavaScript exploitent les résultats détaillés. Les mesures distinguent le temps de calcul et la production du rapport."]
+    ],
+  },
+  {
     id:"2.0.0-dev.4",
     titre:"Un projet dans tous les outils",
     date:"26 décembre 2026",

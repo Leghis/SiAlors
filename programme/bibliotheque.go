@@ -52,8 +52,8 @@ var acces = map[string]string{
 func (a *analyse) appel(n string) int {
 	a.exige("(")
 	if a.mod == "" {
-		if r, ok := a.p.regles[n]; ok {
-			return a.appelRegle(r, a.liste(")"))
+		if r, consigner, ok := a.p.regleAppelee(n); ok {
+			return a.appelRegle(r, a.liste(")"), consigner)
 		}
 	}
 	i := instruction{op: "outil", k: valeur{s: n}}

@@ -14,16 +14,25 @@ const ready = (async () => {
     throw Error("Initialisation impossible");
   return true;
 })().catch(() => false);
-let sourceAchats, exportSource, fluxSource, boutiqueSource;
+let sourceAchats, approbation, exportSource, fluxSource, boutiqueSource;
 self.onmessage = async ({ data }) => {
   try {
     if (!(await ready)) throw Error("Moteur indisponible");
+    if (data.avis) {
+      const texte = JSON.stringify(data.avis);
+      if (texte.length > 98304) throw Error();
+      self.postMessage({id: data.id, resultat: JSON.parse(self.sialorsAvis(texte))});
+      return;
+    }
     if (data.local) {
       if (!["achats", "compiler", "formater"].includes(data.local))
         throw Error();
       if (data.local === "achats" && !sourceAchats) {
         const r = await fetch("/exemples09/achats.sialors");
         if (!r.ok) throw Error();
+        const regle = await fetch("/exemples09/approbation.sialors");
+        if (!regle.ok) throw Error();
+        approbation = await regle.text();
         sourceAchats = await r.text();
       }
       const source = data.local === "achats" ? sourceAchats : data.texte;
@@ -37,6 +46,7 @@ self.onmessage = async ({ data }) => {
             data.stock,
             data.reserve,
             data.jours,
+            approbation,
           ),
         ),
       });

@@ -33,6 +33,8 @@ const aide = `SiAlors · programmes et décisions en français
   sialors --trace --journal dossier evaluer regle.sialors champ=valeur
   sialors --autoriser nom simuler regle.sialors dossiers.csv
   sialors historique dossier
+  sialors avis aide
+  sialors --json avis comparer origine.sialors candidate.sialors dossiers.csv
   sialors automatiser regle.sialors entrees.jsonl dossier
   sialors automatiser regle.sialors donnees.csv dossier
   sialors servir regle.sialors 8787 dossier
@@ -42,13 +44,14 @@ const aide = `SiAlors · programmes et décisions en français
   sialors version
 
 Ajoutez --json en première position pour les résultats structurés.
-Avec --jsonl, chaque changement validé occupe une ligne JSON, même après le 200e.
+Avec --jsonl comparer, chaque changement validé occupe une ligne JSON, même après le 200e.
+Avec --jsonl avis comparer, chaque dossier figure dans le rapport, y compris les résultats identiques.
 Fournissez chaque module local avec --module après le format et avant la commande.
 Un CSV contient une colonne id unique et les entrées de la règle.
 Les droits sont refusés par défaut. --journal écrit une trace locale par évaluation. Les règles n’exécutent aucune action externe.
 Le pilote de workflow exige SIALORS_CLE_FLUX. L’hôte de démonstration simule les droits avec SIALORS_RELECTEUR et SIALORS_CAPACITE.
 Le service local exige SIALORS_JETON et un répertoire existant. SIALORS_WEBHOOK active le relais des événements HTTP.
-Codes de sortie : 0 succès, 1 test en échec, 2 erreur d’utilisation ou de données.`
+Codes de sortie : 0 succès, 1 test en échec ou preuve non confirmée, 2 erreur d’utilisation ou de données.`
 
 func lire(nom string, limit int64) (string, error) {
 	// Écarter notamment les tubes nommés avant toute ouverture bloquante.
@@ -141,6 +144,9 @@ func run(args []string, out, errout io.Writer) int {
 			fmt.Fprintln(errout, "SiAlors ·", e)
 		}
 		return 2
+	}
+	if len(args) > 0 && args[0] == "avis" {
+		return commanderAvis(nil, moteur.CompilerProjet, args[1:], out, errout, structured, complet)
 	}
 	var modules map[string]string
 	restant := int64(moteur.MaxSource)

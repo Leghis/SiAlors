@@ -232,7 +232,7 @@ func series(c *programme.Programme, nom string, variable bool) etape {
 	return e
 }
 func retouches(c *programme.Programme) etape {
-	base := fichier("projets/services/achats/principal.sialors")
+	base := fichier("banc/autonomie/achats-dev4.sialors")
 	doc := c.Document()
 	defer doc.Oublier()
 	_ = ok(doc.Valider(base))

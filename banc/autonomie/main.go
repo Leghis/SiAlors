@@ -170,7 +170,7 @@ func main() {
 		{"anomalies", "banc/intelligence/anomalies.sialors", 10000},
 		{"stable", "banc/intelligence/stable.sialors", 10000},
 		{"boutique", "projets/services/boutique/principal.sialors", 0},
-		{"achats", "projets/services/achats/principal.sialors", 0},
+		{"achats", "banc/autonomie/achats-dev4.sialors", 0},
 		{"compilateur", "compilateur/independant.sialors", 0},
 		{"colis", "banc/autonomie/colis.sialors", 10000},
 		{"previsions", "banc/autonomie/previsions.sialors", 10000},

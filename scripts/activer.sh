@@ -38,6 +38,7 @@ case "$version" in
  "SiAlors 2.0.0-dev.2") test "$("$stage/siac" version)" = "SiAlors 2.0.0-dev.2 · SIA2" ;;
  "SiAlors 2.0.0-dev.3") test "$("$stage/siac" version)" = "SiAlors 2.0.0-dev.3 · SIA2" ;;
  "SiAlors 2.0.0-dev.4") test "$("$stage/siac" version)" = "SiAlors 2.0.0-dev.4 · SIA2" ;;
+ "SiAlors 2.0.0-dev.5") test "$("$stage/siac" version)" = "SiAlors 2.0.0-dev.5 · SIA2" ;;
  "SiAlors 1.0.0") case "$("$stage/siac" version)" in "SiAlors 1.0.0 · cœur SIA1"|"SiAlors 1.0.0 · SIA2") ;; *) exit 1 ;; esac ;;
  "SiAlors 0.9.0") test ! -f "$stage/siac" ;;
  *) echo "Version non prise en charge." >&2;exit 2;;

@@ -16,6 +16,11 @@ for f in exemples/*/lot.csv;do
  cmp "$f" "site/dist/exemples/$id.csv"
  ./bin/sialors simuler "$dir/regle.sialors" "$f"
 done
+for f in retours.csv controle.sialors inclusive.sialors; do
+ cmp "exemples/avis/$f" "site/dist/exemples/$f"
+done
+cmp exemples/avis/regle.sialors projets/services/retours/garantie.sialors
+cmp projets/services/achats/approbation.sialors site/dist/exemples09/approbation.sialors
 # Les deux fichiers principaux consomment le même module fourni par l'hôte.
 atelier=projets/reparation
 for f in atelier.sialors devis.sialors suivi.sialors lot.csv;do

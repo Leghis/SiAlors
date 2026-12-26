@@ -38,11 +38,15 @@ try {
       "/formation?projet=atelier",
       "/formation?projet=types&etape=6",
       "/formation?projet=retours",
+      "/formation?projet=avis",
+      "/formation?projet=avis&metier=support",
+      "/formation?projet=avis&metier=achats",
       "/comparer?mesure=colis-absentes#mesures",
       "/formation?aide=guide",
       "/formation?aide=changelog",
       "/formation?aide=changelog#feuille",
       "/comparer?mesures=performances#mesures-v2",
+      "/comparer?mesures=performances#avis-v2",
       "/comparer?mesures=performances#duel",
       "/recherche",
     ]) {
@@ -50,6 +54,19 @@ try {
       if (route === "/recherche") {
         await p.click("header [data-index]");
         await p.waitForSelector("#reponses-index a");
+      }
+      if (route.includes("?projet=avis")) {
+        await p.waitForSelector("#av-export:enabled");
+        if (route.includes("metier=support")) {
+          await p.selectOption("#av-variante", "libre");
+          await p.waitForSelector("#av-export:enabled");
+          await p.locator("#av-simuler").press("Enter");
+          await p.waitForSelector(".r2-lignes .r2-active");
+        } else if (route.includes("metier=achats")) {
+          await p.locator("#av-masquer").press("Space");
+          await p.waitForSelector("#av-export:enabled");
+          await p.locator(".av-preuve summary").press("Enter");
+        }
       }
       await p.evaluate(analyse);
       const reponse = await p.evaluate(async () =>

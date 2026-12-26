@@ -59,6 +59,12 @@ const executer = [
 ];
 const refus = [
   {
+    ...projet("retours"),
+    programme: projet("retours").programme.replace("garantie.decider(faits)", "garantie.consigner(faits, x.code)"),
+    motif: "action d’écriture protégée",
+    colonne: "  retourner dresser(x, garantie.".length + 1,
+  },
+  {
     ...projet("envois"),
     programme: projet("envois").programme.replace(
       'route POST "/envois/{code}" en transaction',
@@ -157,6 +163,7 @@ function comparer(c, negatif) {
       const r = JSON.parse(natif.stdout);
       assert.ok(r.erreur.includes(c.motif), r.erreur);
       assert.ok(r.fichier && r.ligne > 0 && r.colonne > 0, r.erreur);
+      if (c.colonne) assert.equal(r.colonne,c.colonne);
       if (c.erreur) assert.deepEqual(r, c.erreur);
       else c.erreur = r;
     } else {
@@ -170,7 +177,11 @@ function comparer(c, negatif) {
     }
   }
 }
-const serveur = await local(0);
+const serveur = process.env.PUBLIC_URL ? null : await local(0);
+const adresse = serveur
+  ? "http://127.0.0.1:" + serveur.address().port
+  : new URL(process.env.PUBLIC_URL).origin;
+if (!serveur) assert.ok(adresse.startsWith("https://"));
 const navigateur = await lancerNavigateur();
 try {
   executer.forEach((c) => comparer(c, false));
@@ -178,10 +189,9 @@ try {
   const page = await navigateur.newPage({ reducedMotion: "reduce" });
   const surprises = [];
   page.on("request", (r) => {
-    if (r.method() !== "GET" || !r.url().startsWith(adresse))
+    if (r.method() !== "GET" || new URL(r.url()).origin !== adresse)
       surprises.push(r.url());
   });
-  const adresse = "http://127.0.0.1:" + serveur.address().port;
   await ouvrir(page, adresse + "/formation?projet=types&etape=6");
   await page.waitForSelector("#export-json:visible");
   assert.equal(await page.textContent("#affichage-types"), prix);
@@ -264,5 +274,5 @@ try {
 } finally {
   rmSync(tmp, { recursive: true, force: true });
   await navigateur.close();
-  serveur.close();
+  serveur?.close();
 }

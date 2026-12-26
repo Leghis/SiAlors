@@ -16,7 +16,7 @@ ${ouverture("Pourquoi SiAlors", "Une règle que toute l’équipe peut relire.",
 exemple "Deux heures pile"
   avec réponse = automatique, attente = 2 h
   alors proposer "Prioritaire"
-fin</code></pre><p>Le client attend toujours une réponse humaine.</p></div></section>
+fin</code></pre><p>Le client attend toujours une réponse humaine. <a href="/avis?metier=support">Comparer les six tickets</a>.</p></div></section>
 
 <section class="split"><div><p class="eyebrow">Données incohérentes</p><h2>Le refus aussi peut être testé.</h2><p>Sur 200 pièces contrôlées, 201 sont déclarées défectueuses. La règle doit signaler une saisie impossible. Le test vérifie le code exact pour éviter de confondre ce refus avec un calcul qui échoue.</p>${action("/cas/qualite", "Vérifier le comptage", "textlink")}</div><div class="snippet"><div>Exemple de refus attendu</div><pre><code>exemple "Comptage impossible"
   avec controlees = 200, defauts = 201

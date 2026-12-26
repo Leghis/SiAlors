@@ -2,7 +2,9 @@
 set -eu
 cd "$(dirname "$0")"
 ./bin/sialors version
-echo "2.0.0-dev.4 · Numéro de colis, ville et masse en grammes"
+echo "2.0.0-dev.5 · Un retour à 100 €, au trentième jour"
+./bin/siac avis comparer exemples/avis/regle.sialors exemples/avis/inclusive.sialors exemples/avis/retours.csv
+echo "Numéro de colis, ville et masse en grammes"
 ./bin/siac executer projets/programmes/expedition
 ./bin/siac tester projets/programmes/expedition
 echo "Un tarif, un refus ou une pesée à vérifier"

@@ -41,16 +41,20 @@ table dossiers de Recu privée
   index montant
 fin
 
+fonction dresser(x : Demande, d : garantie.Decision) : Recu
+  retourner Recu(code: x.code, montant: x.montant, jours: x.jours, motif: d.proposition, ligne: d.ligne, action: d.action, empreinte: d.empreinte, note: option(texte))
+fin
+
 fonction examiner(x : Demande) : Recu
   soit faits = Faits(montant: x.montant, jours: x.jours)
-  soit d = garantie.decider(faits)
-  retourner Recu(code: x.code, montant: x.montant, jours: x.jours, motif: d.proposition, ligne: d.ligne, action: d.action, empreinte: d.empreinte, note: option(texte))
+  retourner dresser(x, garantie.decider(faits))
 fin
 
 action enregistrer(x : Demande) : Recu requiert gestion
   route POST "/retours" en transaction
   vérifier textes.correspond(x.code, "^[a-zA-Z0-9_-]{1,40}$") et x.montant > 0.00 et x.jours >= 0 sinon "Référence, montant ou délai incorrect."
-  soit recu = examiner(x)
+  soit faits = Faits(montant: x.montant, jours: x.jours)
+  soit recu = dresser(x, garantie.consigner(faits, x.code))
   vérifier dossiers.creer(recu)
   retourner recu
 fin

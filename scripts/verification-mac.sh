@@ -16,8 +16,8 @@ for f in bin/sialors bin/siac; do
   /usr/bin/codesign --verify --strict "$f"
   /usr/bin/env -i PATH=/sans-outils "./$f" version
 done
-test "$(./bin/sialors version)" = "SiAlors 2.0.0-dev.4"
-test "$(./bin/siac version)" = "SiAlors 2.0.0-dev.4 · SIA2"
+test "$(./bin/sialors version)" = "SiAlors 2.0.0-dev.5"
+test "$(./bin/siac version)" = "SiAlors 2.0.0-dev.5 · SIA2"
 cd "$d"
 /usr/bin/env -i PATH=/sans-outils "$root/bin/siac" reconstruire "$root/compilateur/independant.sialors" C1
 /usr/bin/env -i PATH=/sans-outils ./C1 reconstruire "$root/compilateur/independant.sialors" C2
@@ -36,7 +36,10 @@ test "$(/usr/bin/env -i PATH=/sans-outils ./app --lire commandes.csv)" = "24,00 
 /usr/bin/env -i PATH=/sans-outils ./C2 compiler "$root/projets/programmes/offres" tarif
 test "$(/usr/bin/env -i PATH=/sans-outils ./tarif)" = '[{"Tarif":{"port.Centimes":290}},{"AVerifier":null}]'
 /usr/bin/codesign --verify --strict ./tarif
-for projet in achats boutique envois; do
+/usr/bin/env -i PATH=/sans-outils ./C2 --jsonl avis comparer "$root/exemples/avis/regle.sialors" "$root/exemples/avis/inclusive.sialors" "$root/exemples/avis/retours.csv" > avis.jsonl
+test "$(/usr/bin/grep -c '"nature":"identique"' avis.jsonl)" -eq 4
+test "$(/usr/bin/grep -c '"nature":"action"' avis.jsonl)" -eq 1
+for projet in achats boutique envois retours; do
  /usr/bin/env -i PATH=/sans-outils ./C2 compiler "$root/projets/services/$projet" "$projet"
  /usr/bin/codesign --verify --strict "$projet"
 done

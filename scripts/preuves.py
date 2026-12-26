@@ -288,6 +288,10 @@ for cle,suffixe in [("RC7","-1.0.1-rc.7"),("RC8","")]:
         if nom=="compilateur":
             assert cas["source"]=="compilateur/independant.sialors"
             source=racine/"docs/mesures/independant-rc8.sialors"
+        elif nom=="achats":
+            # Le service avec politique détachée est postérieur à ce relevé.
+            assert cas["source"]=="projets/services/achats/principal.sialors"
+            source=racine/"banc/autonomie/achats-dev4.sialors"
         assert hashlib.sha256(source.read_bytes()).hexdigest()==cas["sha256"]
         assert set(cas["mesures"])=={"RC7","RC8"}
         serie=cas["mesures"][cle]

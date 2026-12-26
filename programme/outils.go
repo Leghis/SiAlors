@@ -194,7 +194,7 @@ func (m *machine) outil(f *fonction, i *instruction, r []valeur) valeur {
 		b = r[i.args[1]]
 	}
 	if n == "@décision" {
-		return m.decider(int(i.k.n), a)
+		return m.decider(int(i.k.n), a, b.s)
 	}
 	if strings.HasPrefix(n, "ia.") {
 		return m.conseil(i, r)

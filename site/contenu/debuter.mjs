@@ -3,14 +3,14 @@ import { action, arrow, e } from "./outils.mjs";
 import { version } from "./edition.mjs";
 const premier = bases[0];
 export const installer = `<section class="wrap cahier installer">
-<div class="tete-cahier"><div><p class="eyebrow">SiAlors · ${version}</p><h1>Premier démarrage<span>.</span></h1></div><div><p>Le plus simple est d’écrire trois lignes dans le navigateur. L’archive de test est encore distribuée en privé.</p>${action("/debuter", "Essayer sans installer")}</div></div>
+<div class="tete-cahier"><div><p class="eyebrow">SiAlors · ${version}</p><h1>Premier démarrage<span>.</span></h1></div><div><p>Le plus simple est d’écrire trois lignes dans le navigateur. Le <a href="https://github.com/Leghis/SiAlors">code source est disponible sur GitHub</a>. L’archive de test pour Mac reste privée.</p>${action("/debuter", "Essayer sans installer")}</div></div>
 <div class="plan-cahier"><div class="sujet"><p class="eyebrow">01 · Choisir sa version</p><h2>Où puis-je l’utiliser ?</h2><p>Une version de développement peut encore changer. Conservez vos projets dans un dossier distinct et travaillez sur des copies de vos données.</p></div>
 <dl class="plateformes">
 <dt>Navigateur récent</dt><dd>Disponible en ligne. Calculs et tests locaux avec WebAssembly. Pas de fichiers du poste, de ports ni de base réelle.</dd>
 <dt>Mac avec puce Apple</dt><dd>Archive de test privée. Les deux compilateurs et les services locaux sont disponibles. Signature locale, sans notarisation Apple.</dd>
 <dt>Linux x64 et ARM64</dt><dd>Reconstruction du compilateur et essais ciblés en machine virtuelle. Aucune distribution Linux publique à installer.</dd>
 <dt>Windows et Mac Intel</dt><dd>Distribution native à qualifier. Utilisez le parcours dans le navigateur.</dd></dl></div>
-<div class="plan-cahier"><div class="sujet"><p class="eyebrow">02 · Mac avec puce Apple</p><h2>Vérifier l’archive.</h2><p>Vous avez reçu l’archive, son bilan, le comparatif et la liste d’empreintes par un canal de confiance ? Placez ces quatre fichiers dans le même dossier. Ouvrez le Terminal dans ce dossier.</p></div>
+<div class="plan-cahier"><div class="sujet"><p class="eyebrow">02 · Mac avec puce Apple</p><h2>Vérifier l’archive.</h2><p>Si vous avez reçu l’archive Mac par un canal de confiance, réunissez dans le même dossier toutes les pièces de la distribution et la liste d’empreintes. Ouvrez le Terminal dans ce dossier.</p></div>
 <div><pre data-titre="Terminal"><code>shasum -a 256 -c SiAlors-${version}-SHA256.txt</code></pre><p>Chaque fichier doit indiquer OK. En cas d’écart, arrêtez-vous. Les empreintes contrôlent les fichiers. Vérifiez aussi la provenance de la liste.</p>
 <p>Décompressez l’archive dans un dossier neuf. Ouvrez un terminal dans le dossier SiAlors qui contient <code>bin</code>. Si macOS bloque l’ouverture, conservez ses protections et utilisez la version en ligne.</p>
 <pre><code>./bin/sialors version

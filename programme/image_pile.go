@@ -110,8 +110,8 @@ func (l *liaison) invoquer(n string, ops []operande) int {
 	}
 	name := l.nomLie(n)
 	if l.mod == "" {
-		if r, ok := l.p.regles[name]; ok {
-			return l.appelRegle(r, vs)
+		if r, consigner, ok := l.p.regleAppelee(name); ok {
+			return l.appelRegle(r, vs, consigner)
 		}
 	}
 	if id, ok := l.p.index[name]; ok {

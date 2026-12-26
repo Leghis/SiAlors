@@ -1,4 +1,9 @@
 utiliser ia
+utiliser approbation
+
+structure TotalAchat
+  champ montant : entier
+fin
 
 structure Situation
   champ reference : texte
@@ -67,7 +72,8 @@ fonction acheter(s : Situation, reserve : entier, estimation : ia.Prevision) : i
   retourner ia.choisir(besoin, s.plafond, 7, offres, 32)
 fin
 fonction signature(s : Situation, p : ia.Plan, v : ia.Prevision, reserve : entier, code : texte, auteur : texte, revision : texte) : texte
-  retourner ia.empreinte(["achat-1", revision, code, auteur, s.reference, texte(s.revision), v.version, texte(v.valeur), texte(v.bas), texte(v.haut), texte(s.stock), texte(reserve), s.fournisseur, texte(s.prix), texte(s.jours), texte(s.plafond), texte(p.quantite), texte(p.montant)])
+  soit regle = approbation.decider(TotalAchat(p.montant))
+  retourner ia.empreinte(["achat-2", regle.empreinte, revision, code, auteur, s.reference, texte(s.revision), v.version, texte(v.valeur), texte(v.bas), texte(v.haut), texte(s.stock), texte(reserve), s.fournisseur, texte(s.prix), texte(s.jours), texte(s.plafond), texte(p.quantite), texte(p.montant)])
 fin
 fonction valider(s : Situation, d : Dossier, cle : texte, revision : texte) : booléen
   soit v = ventes()
@@ -77,11 +83,9 @@ fin
 fonction comparer(s : Situation, reserve : entier) : Comparaison
   soit v = ventes()
   soit p = acheter(s, reserve, v)
-  variable etat = "Un accord"
-  si p.montant >= 250000 alors
-    etat devient "Deux accords"
-  fin
-  si p.incertain ou v.incertain ou non s.ouvert ou p.quantite = 0 alors
+  soit circuit = approbation.decider(TotalAchat(p.montant))
+  variable etat = circuit.proposition
+  si circuit.action != "proposer" ou p.incertain ou v.incertain ou non s.ouvert ou p.quantite = 0 alors
     etat devient "Suspendu"
   fin
   retourner Comparaison(reserve,v.valeur,p.quantite,p.montant,etat)
@@ -129,6 +133,8 @@ action soumettre(x : Demande) : Dossier requiert acheteur
   soit v = ventes()
   soit p = acheter(s, x.reserve, v)
   vérifier non v.incertain et non p.incertain et p.quantite > 0 sinon "Prévision incertaine, besoin nul ou offre impossible."
+  soit circuit = approbation.consigner(TotalAchat(p.montant), x.code)
+  vérifier circuit.action = "proposer" et (circuit.proposition = "Un accord" ou circuit.proposition = "Deux accords")
   soit empreinte = signature(s, p, v, x.reserve, x.code, compte(), version_droits())
   soit d = Dossier(x.code,empreinte,compte(),x.reserve,p.fournisseur,p.quantite,p.montant,"","",faux)
   vérifier dossiers.creer(d) sinon "Ce dossier existe déjà."
@@ -145,7 +151,8 @@ fin
 action revoir(x : Accord) : Dossier requiert controle
   route POST "/controles" en transaction
   soit d = dossiers.lire(x.code)
-  vérifier d.montant >= 250000 et d.controle = "" et d.auteur != compte() et d.responsable != compte() et habilite(d.responsable,"responsable") et habilite(d.auteur,"acheteur") et valider(faits.lire("A"), d, x.empreinte, version_droits()) sinon "Accord initial ou version à vérifier."
+  soit circuit = approbation.decider(TotalAchat(d.montant))
+  vérifier circuit.proposition = "Deux accords" et d.controle = "" et d.auteur != compte() et d.responsable != compte() et habilite(d.responsable,"responsable") et habilite(d.auteur,"acheteur") et valider(faits.lire("A"), d, x.empreinte, version_droits()) sinon "Accord initial ou version à vérifier."
   soit suivant = Dossier(d.code,d.empreinte,d.auteur,d.reserve,d.fournisseur,d.quantite,d.montant,d.responsable,compte(),faux)
   vérifier dossiers.modifier(suivant)
   retourner suivant
@@ -155,7 +162,8 @@ action engager(x : Accord) : Dossier requiert acheteur
   soit d = dossiers.lire(x.code)
   soit s = faits.lire("A")
   vérifier d.auteur = compte() et habilite(d.responsable, "responsable") et valider(s, d, x.empreinte, version_droits()) sinon "Dossier périmé, exécuté ou accord absent."
-  vérifier d.montant < 250000 ou habilite(d.controle, "controle") sinon "Deuxième validation manquante."
+  soit circuit = approbation.decider(TotalAchat(d.montant))
+  vérifier circuit.action = "proposer" et (circuit.proposition = "Un accord" ou (circuit.proposition = "Deux accords" et d.auteur != d.responsable et d.auteur != d.controle et d.responsable != d.controle et habilite(d.controle, "controle"))) sinon "Deuxième validation manquante."
   soit suivant = Dossier(d.code,d.empreinte,d.auteur,d.reserve,d.fournisseur,d.quantite,d.montant,d.responsable,d.controle,vrai)
   vérifier dossiers.modifier(suivant)
   vérifier faits.modifier(Situation(s.reference,s.stock,s.fournisseur,s.prix,s.jours,s.plafond,faux,s.revision + 1))

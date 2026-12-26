@@ -136,3 +136,11 @@ Sur téléphone, le résultat et l’aide passent au-dessus de l’éditeur. À 
 ## Dev.3 · Du colis au tarif
 
 La cinquième étape reprend le même éditeur. Un prix passé à une fonction de pesée provoque une erreur que la personne peut corriger puis vérifier. Le bouton final prend toute la dernière ligne sur petit écran. La lecture du résultat conserve quatre lignes distinctes et se place au-dessus du code sur téléphone. Les tableaux de performance séparent les grands identifiants, les numéros dispersés et la charge déséquilibrée. Les liens de données restent visibles sans ajouter de rubrique dans l’en-tête.
+
+## Historique des avis · dev.5
+
+L’exercice met face à face deux objets qui ne changent pas au même moment. À gauche, le reçu de la boutique garde sa décision et la ligne d’origine. À droite, une règle proposée peut être remplacée et simulée. Sur un petit écran, le reçu vient en premier. La référence de dossier apparaît à nouveau avec le résultat pour permettre la comparaison sans remonter. Le bord inférieur du reçu rappelle un ticket de caisse. Les chiffres restent du texte lisible et copiable.
+
+L’accent abricot signale la ligne modifiée. Un fond teinté et un filet marquent la branche effectivement parcourue après simulation. Le texte de l’avis et les numéros donnent la même information sans les couleurs. Le choix « Écrire ma règle » ouvre l’éditeur SiAlors avec la règle proposée. La simulation ne touche jamais au reçu. À la première frappe le résultat précédent disparaît et son export se désactive. Les diagnostics de la règle et les preuves manquantes ont chacun un message adapté. Les commandes retours, support et achats utilisent `aria-pressed`. Le tableau montre aussi les réponses inchangées. À 320 px, chaque dossier reprend le nom de ses colonnes. Si une preuve manque, l’atelier garde l’avis d’origine et remplace le résultat par une explication. Une nouvelle règle retire la comparaison précédente avant le prochain essai.
+
+Les exercices facultatifs ne modifient pas la progression des 42 leçons. Le temps du défi s’arrête à la première explication correcte, après une simulation réelle. Il est conservé uniquement dans la page. L’annulation et les réponses incomplètes sont testées. Ne pas utiliser les temps des scénarios Playwright pour décrire la compréhension des personnes.

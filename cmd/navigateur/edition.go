@@ -59,10 +59,15 @@ func atelierLocal(a []js.Value) (any, error) {
 		}
 		return map[string]string{"sortie": sortie, "instructions": ir}, nil
 	case "achats":
-		if len(a) != 5 {
+		if len(a) != 6 || a[5].Type() != js.TypeString || len(a[5].String()) > 65536 {
 			return nil, fmt.Errorf("simulation incomplète")
 		}
-		p, _, e := traduireWeb(source)
+		p, _, e := traduireProjetWeb(source, func(n string) (string, error) {
+			if n != "approbation" {
+				return "", fmt.Errorf("module inconnu")
+			}
+			return a[5].String(), nil
+		})
 		if e != nil {
 			return nil, e
 		}

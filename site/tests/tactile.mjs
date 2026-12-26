@@ -103,13 +103,34 @@ try {
         await p.tap("#lancer08");
         await p.waitForSelector("#lancer08:enabled");
         assert.equal(await p.innerText("#reponse08"), "10");
+        await ouvrir(p, origine + "/formation?projet=avis");
+        await p.waitForSelector("#av-export:enabled");
+        await p.tap("#av-simuler");
+        await p.waitForSelector("#av-export:enabled");
+        assert.equal(await p.innerText("#av-bilan"), "1 écart sur 5 dossiers");
+        await p.tap("#av-variante-choix");
+        await p.getByRole("option", { name: "Écrire ma règle" }).tap();
+        await p.waitForSelector("#av-export:enabled");
+        const saisie = await p.inputValue("#code-r2");
+        await p.fill("#code-r2", saisie.replace("100.00", "101.00"));
+        await tourner(paysage);
+        assert.ok(await p.isDisabled("#av-export"));
+        assert.match(await p.inputValue("#code-r2"), /101\.00/);
+        await p.tap("#av-simuler");
+        await p.waitForSelector("#av-export:enabled");
+        await tourner(portrait);
+        assert.equal(await p.innerText("#av-bilan"), "2 écarts sur 5 dossiers");
+        assert.equal(await p.innerText("#av-avant"), "Revue simplifiée");
+        await p.tap("#av-relire");
+        await p.waitForSelector("#av-export:enabled");
+        assert.equal(await p.innerText("#av-bilan"), "5 reçus d’origine");
         await ouvrir(p, origine + "/formation");
         assert.equal(await p.innerText("#score-total"), "1 / 42");
         console.log(
           profil,
           portrait.width + "×" + portrait.height,
           paysage.width + "×" + paysage.height,
-          "· toucher, rotation, recherche, saisie, calcul et progression OK",
+          "· toucher, rotation, recherche, saisie, calcul, reçus et progression OK",
         );
         await p.close();
       }

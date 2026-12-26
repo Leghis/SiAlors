@@ -1,9 +1,19 @@
 import { preparerRecherche, rechercher } from "../src/recherche.mjs";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-const fiches = preparerRecherche(
-  JSON.parse(readFileSync("dist/recherche.json", "utf8")),
-);
+const index = readFileSync("dist/recherche.json", "utf8");
+if (process.env.PUBLIC_URL) {
+  const adresse = new URL("/recherche.json", process.env.PUBLIC_URL);
+  assert.equal(adresse.protocol, "https:");
+  const reponse = await fetch(adresse, {
+    credentials: "omit",
+    redirect: "error",
+    signal: AbortSignal.timeout(20000),
+  });
+  assert.equal(reponse.status, 200);
+  assert.ok((await reponse.text()) === index, "Index public différent");
+}
+const fiches = preparerRecherche(JSON.parse(index));
 const demandes = {
   "Apprendre à coder": "/formation#etape-1",
   "Comment démarrer ?": "/formation#etape-1",
@@ -22,6 +32,9 @@ const demandes = {
   Go: "/comparer?langage=go",
   "if else": "/#comprendre",
   "si, alors et sinon": "/#comprendre",
+  "historique des décisions": "/formation?projet=avis",
+  "comparaison de seuil": "/formation?projet=avis",
+  "reçu de décision": "/formation?projet=avis",
   "API locale": "/formation?aide=technique",
   securite: "/formation?aide=securite",
   comparatif: "/comparer",

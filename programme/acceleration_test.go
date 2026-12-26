@@ -36,7 +36,7 @@ func TestDocumentLocal(t *testing.T) {
 	if n != 0 || e != nil {
 		t.Fatal(n, e)
 	}
-	for _, nom := range []string{"../projets/services/achats/principal.sialors", "../projets/controles/relais.sialors", "../compilateur/independant.sialors"} {
+	for _, nom := range []string{"../banc/autonomie/achats-dev4.sialors", "../projets/controles/relais.sialors", "../compilateur/independant.sialors"} {
 		b, e := os.ReadFile(nom)
 		if e != nil {
 			t.Fatal(e)

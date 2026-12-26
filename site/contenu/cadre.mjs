@@ -43,7 +43,7 @@ ${["clair", "sombre"].map((t) => `<button type="button" class="rond" data-palett
 }
 const pied = `<footer class="pied"><div class="large">
 <div class="bas-marque">${marque}<a href="/formation?aide=changelog">Version d’essai ${version}</a></div>
-<div class="complements"><a href="/formation?exemple=liste">Exemples</a><button data-index="aide">Référence</button><a href="/formation?aide=installer">Installation</a><a href="/llms.txt">Pour les IA</a><a class="rond" aria-label="Retour en haut" href="#haut">${arrow("up")}</a></div>
+<div class="complements"><a href="/formation?exemple=liste">Exemples</a><button data-index="aide">Référence</button><a href="/formation?aide=installer">Installation</a><a href="/llms.txt">Pour les IA</a><a href="https://github.com/Leghis/SiAlors" rel="noopener">GitHub</a><a class="rond" aria-label="Retour en haut" href="#haut">${arrow("up")}</a></div>
 </div></footer>`;
 
 const recherche = `<dialog id="index-site" aria-labelledby="titre-index">

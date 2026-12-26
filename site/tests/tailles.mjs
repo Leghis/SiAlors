@@ -38,10 +38,24 @@ try {
         "/formation?projet=types&etape=6",
         "/comparer?mesure=colis-absentes#mesures",
         "/formation?projet=retours",
+        "/formation?projet=avis",
+        "/formation?projet=avis&metier=support",
+        "/comparer?mesure=avis-retours-rapport#mesures",
+        "/comparer?mesures=performances#avis-v2",
         "/formation?projet=agents",
         "/formation?projet=priorite",
       ]) {
     await ouvrir(p, url + route);
+    if (route.includes("?projet=avis")) {
+      await p.waitForSelector("#av-export:enabled");
+      if (route.includes("metier=support")) {
+        await p.selectOption("#av-variante", "libre");
+        await p.waitForSelector("#av-export:enabled");
+        await p.locator("#av-simuler").press("Enter");
+        await p.waitForSelector(".r2-lignes .r2-active");
+        await p.locator(".av-preuve summary").press("Enter");
+      }
+    }
     await p.evaluate(() => (document.documentElement.style.fontSize = "100%"));
     for (const niveau of [100, 125, 200])
       for (const w of niveau === 100

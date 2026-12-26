@@ -2,6 +2,7 @@ package programme
 
 import (
 	"fmt"
+	"sialors/compilateur"
 	"slices"
 	"strings"
 )
@@ -63,6 +64,40 @@ func Charger(s string, lire func(string) (string, error)) (Projet, error) {
 			return p, fmt.Errorf("limite de modules dépassée")
 		}
 		p.Modules[n] = v
+	}
+	for n := range vus {
+		s := p.Modules[n]
+		if !EstDecision(s) || !strings.Contains(s, "utiliser") {
+			continue
+		}
+		c, e := Lier(Image{Corps: compilateur.Amorce2()})
+		if e != nil {
+			return p, e
+		}
+		_, e = c.TraduireDecision(s, func(dep string) (string, error) {
+			if vus[dep] || Natif(dep) {
+				return "", fmt.Errorf("module de règle en conflit %s", dep)
+			}
+			if v, ok := p.Modules[dep]; ok {
+				return v, nil
+			}
+			if lire == nil || len(p.Modules) >= 32 {
+				return "", fmt.Errorf("module de règle indisponible %s", dep)
+			}
+			v, err := lire(dep)
+			if err != nil {
+				return "", err
+			}
+			total += len(v)
+			if total > MaxSource {
+				return "", fmt.Errorf("limite du projet dépassée")
+			}
+			p.Modules[dep] = v
+			return v, nil
+		})
+		if e != nil {
+			return p, erreurImport(s, n, e)
+		}
 	}
 	return p, nil
 }

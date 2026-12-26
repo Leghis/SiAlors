@@ -48,6 +48,11 @@ func main() {
 		panic("divergence")
 	}
 	fmt.Printf("C0 = C1 = C2 %x\n", sha256.Sum256(image))
+	paires := []byte(lancer("/C2", "--jsonl", "avis", "comparer", "regle.sialors", "inclusive.sialors", "retours.csv"))
+	if bytes.Count(paires, []byte(`"nature":"action"`)) != 1 || bytes.Count(paires, []byte(`"nature":"identique"`)) != 4 || bytes.Count(paires, []byte("\n")) != 5 {
+		panic("avis incomplets")
+	}
+	fmt.Println("Cinq dossiers, dix avis, une action différente et quatre identiques vérifiés")
 	lancer("/C2", "compiler", "prevision.sialors", "app")
 	lancer("/C2", "compiler", "devis", "devisapp")
 	lancer("/C2", "tester", "offres")

@@ -18,7 +18,9 @@ const fichier = (n) =>
   readFileSync("../docs/mesures/" + n + ".json", "utf8").trim();
 const mesures = ["flux-v2", "destinations-v2"].reduce(
   (n, f) => n + JSON.parse(fichier(f)).cas.length,
-  0,
+  2 *
+    JSON.parse(fichier("avis-v2")).cas.filter((c) => c.dossiers === 10000)
+      .length,
 );
 try {
   assert.equal(historique[0].id, version);
@@ -70,6 +72,12 @@ try {
       const r = await ouvrir(p, base + route);
       assert.equal(r.status(), route.includes("introuvable") ? 404 : 200);
       assert.equal(await lien.count(), 1);
+      assert.equal(
+        await p
+          .locator('footer a[href="https://github.com/Leghis/SiAlors"]')
+          .count(),
+        1,
+      );
       assert.ok(await lien.isVisible());
       assert.equal(
         await lien.innerText(),
@@ -115,6 +123,21 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth + 1,
       ),
     );
+    const avis = historique.find((h) => h.id === "2.0.0-dev.5");
+    if (avis.id !== version) {
+      await p.selectOption("#edition", avis.id);
+      await lire(avis.id);
+    }
+    await notice.getByRole("link", { name: avis.action, exact: true }).click();
+    await p.waitForURL(base + "/formation?projet=avis");
+    await p.waitForSelector("#av-simuler:enabled");
+    await p.locator("#av-simuler").press("Enter");
+    await p.waitForFunction(
+      () =>
+        document.querySelector("#av-bilan")?.textContent ===
+        "1 écart sur 5 dossiers",
+    );
+    await suivre();
     // L’exercice de la dev.4 doit rester accessible quand une édition plus récente arrive.
     const tarif = historique.find((h) => h.id === "2.0.0-dev.4");
     if (tarif.id !== version) {
@@ -128,6 +151,63 @@ try {
     await ouvrir(p, base + "/comparer?mesure=colis-absentes#mesures");
     assert.equal(await p.locator("#scenario-mesure option").count(), mesures);
     assert.equal(await p.inputValue("#scenario-mesure"), "colis-absentes");
+    await ouvrir(p, base + "/comparer?mesures=performances#mesures-v2");
+    const nombre = (n, d) =>
+      n.toLocaleString("fr-FR", {
+        minimumFractionDigits: d,
+        maximumFractionDigits: d,
+      });
+    const mediane = (a) => {
+      const v = [...a].sort((x, y) => x - y);
+      return (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
+    };
+    const relire = async (nom, attendu) => {
+      const details = p
+        .locator("#mesures-v2 details")
+        .filter({
+          has: p.locator('a[href="/' + nom + '-confirmation-v2.json"]'),
+        });
+      await details.locator("summary").press("Enter");
+      assert.ok(await details.locator("table").isVisible());
+      assert.deepEqual(
+        await details.locator("tbody td").allTextContents(),
+        attendu,
+      );
+      assert.ok(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth + 1,
+        ),
+      );
+      await details.locator("summary").press("Enter");
+    };
+    const series = ["", "dev.5-confirmation/"];
+    const longs = series.map(
+      (prefixe) => JSON.parse(fichier(prefixe + "latences-v2")).cas,
+    );
+    await relire(
+      "latences",
+      longs[0].flatMap((_, i) =>
+        longs.flatMap((lots) =>
+          ["Dev4", "Dev5"].map((k) => nombre(lots[i].stats[k].p99 / 1000, 1)),
+        ),
+      ),
+    );
+    await relire(
+      "continu",
+      series.flatMap((prefixe) =>
+        ["continu", "rafales"].flatMap((id) => {
+          const mesures = JSON.parse(fichier(prefixe + id + "-v2")).cas;
+          return ["debit", "p99Ns"].flatMap((cle) =>
+            ["Dev4", "Dev5"].map((k) => {
+              const v = mediane(mesures[k].map((essai) => essai[cle]));
+              return cle === "debit"
+                ? nombre(v, 0)
+                : nombre(v / 1e6, 3) + " ms";
+            }),
+          );
+        }),
+      ),
+    );
     await ouvrir(p, base + "/changelog");
     await lire(version);
     assert.deepEqual(erreurs, []);

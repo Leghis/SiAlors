@@ -2,7 +2,7 @@
 
 ## 2.0 · Périmètre validé
 
-Le [bilan de la dev.4](bilan-2.0-dev.4.md) indique les essais et les limites. Les [six chantiers de la 2.0](architecture-2.0.md) sont validés. La première étape de développement associe les types et le langage généraliste, les applications métier, les données, l’infrastructure, l’intelligence native et l’autonomie des outils. La première preuve commune porte sur un dossier de remboursement fictif. La dernière référence de qualification reste la [RC8](qualification.md).
+Le [bilan de la dev.5](bilan-2.0-dev.5.md) indique les essais et les limites. Les [six chantiers de la 2.0](architecture-2.0.md) sont validés. La première étape de développement associe les types et le langage généraliste, les applications métier, les données, l’infrastructure, l’intelligence native et l’autonomie des outils. La première preuve commune porte sur un dossier de remboursement fictif. La dernière référence de qualification reste la [RC8](qualification.md).
 
 La [dev.1](bilan-2.0-dev.1.md) a relié une application et une règle. La [dev.2](types-2.0-dev.2.md) étend le premier chantier aux structures et fonctions à plusieurs types, aux clés contrôlées et à la transformation de listes. La [dev.3](architecture-2.0-dev.3.md) distingue les unités, impose la couverture des variantes et ajoute deux contraintes de calcul. Elle optimise aussi les regroupements vérifiés. Les [essais de la dev.3](bilan-2.0-dev.3.md) restent consultables.
 
@@ -10,7 +10,12 @@ La [dev.1](bilan-2.0-dev.1.md) a relié une application et une règle. La [dev.2
 
 La [dev.4](architecture-2.0-dev.4.md) relie les fichiers ouverts, localise les erreurs, déduit des signatures de fonctions génériques et préserve les variantes et les unités en JSON. Elle mesure les petites règles, les regroupements par clé textuelle, les groupes vides et le coût de l’échange JSON. Le site d’essai propose six exercices sur les types et 22 comparaisons chronométrées. Les 42 exercices du parcours principal conservent leurs identifiants.
 
-La [dev.4 publiée](publication-site-2.0-dev.4.md) réunit le moteur WebAssembly, les ateliers, les comparatifs et l’accès direct aux documents des assistants. Le [journal](https://sialors.ayinamaerik.workers.dev/formation?aide=changelog) reprend les fonctions et les mesures de cette édition. La tâche 2, qui concerne l’historique des décisions, attend un nouveau feu vert. La régularité du stockage et la qualification des autres chantiers restent ouvertes.
+La [dev.4 publiée](publication-site-2.0-dev.4.md) réunit le moteur WebAssembly, les ateliers, les comparatifs et l’accès direct aux documents des assistants. Le [journal](https://sialors.ayinamaerik.workers.dev/formation?aide=changelog) reprend les fonctions et les mesures de cette édition.
+### Tâche 2 · Expliquer ce que change une nouvelle règle
+
+La [dev.5](architecture-2.0-dev.5.md) associe la preuve à une écriture protégée. Le reçu indique la règle, le moteur, le schéma et le chemin suivi. On peut relire ce reçu, recalculer la décision historique et essayer une nouvelle règle sur les mêmes faits. Les contrôles portent sur l’expiration, les pièces manquantes, les droits, la révocation et l’absence d’effet lors de la simulation.
+
+L’[atelier des avis](https://sialors.ayinamaerik.workers.dev/formation?projet=avis) met en regard les retours, les tickets et les achats. Le comparateur distingue le calcul des avis et l’écriture du rapport. Le [bilan](bilan-2.0-dev.5.md) et le [contrôle du site](publication-site-2.0-dev.5.md) précisent le périmètre vérifié. Aucun temps d’explication par une personne n’a été recueilli. La troisième tâche sur les avis de l’IA reste à engager. La régularité du stockage et la qualification des autres chantiers restent ouvertes.
 
 ## Historique des jalons
 

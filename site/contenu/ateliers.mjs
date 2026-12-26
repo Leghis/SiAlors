@@ -111,13 +111,11 @@ ${champ("jours", "Livraison de Chêne", [
 ])}
 </div></div><div class="resultat10" id="achat10" role="status"><p class="eyebrow">Proposition locale</p><h3 id="verdict10">Calcul en cours…</h3><ol><li id="besoin10"></li><li>Pin propose 170 € par lampe. Ses neuf jours dépassent la limite de sept jours.</li><li id="offre10"></li></ol><b id="prix10"></b></div></section>
 <p class="note09">Le navigateur exécute les fonctions <code>ventes</code>, <code>acheter</code> et <code>comparer</code> du service fourni. Aucune commande n’est envoyée. Les prix sont enregistrés en centimes.</p>
-<section class="split"><div><p class="eyebrow">02 · Lire le programme</p><h2>Pourquoi deux accords ?</h2><p>Un accord suffit sous 2 500 €. À partir de ce montant, le responsable et le contrôleur doivent tous deux confirmer. Si le stock suffit, si la prévision est trop incertaine ou si aucune offre ne convient, le dossier s’arrête.</p>${action("/exemples09/achats.sialors", "Lire le service complet", "textlink")}</div>
-<pre data-titre="achats.sialors · Extrait"><code>variable etat = "Un accord"
-si p.montant &gt;= 250000 alors
-  etat devient "Deux accords"
-fin
-si p.incertain ou v.incertain ou non s.ouvert ou p.quantite = 0 alors
-  etat devient "Suspendu"
+<section class="split"><div><p class="eyebrow">02 · Lire le programme</p><h2>Pourquoi deux accords ?</h2><p>Un accord suffit sous 2 500 €. À partir de ce montant, le responsable et le contrôleur doivent tous deux confirmer. Si le stock suffit, si la prévision est trop incertaine ou si aucune offre ne convient, le dossier s’arrête.</p><p>Le service lie la règle d’approbation aux accords. Un nouveau seuil exige une nouvelle demande. <a href="/avis?metier=achats">Essayer un seuil de 3 000 €</a>.</p><div class="actions">${action("/exemples09/achats.sialors", "Lire le service", "textlink")}${action("/exemples09/approbation.sialors", "Lire la règle", "textlink")}</div></div>
+<pre data-titre="approbation.sialors · Extrait"><code>règle approbation
+  entrée montant : entier
+  si montant &gt;= 250000 alors proposer "Deux accords"
+  sinon proposer "Un accord"
 fin</code></pre></section>
 <section class="bande-texte"><p class="eyebrow">03 · Dans le service local</p><h2>Ce qui engage la boutique.</h2>
 ${preuves([

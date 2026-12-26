@@ -1,0 +1,3 @@
+module bareme
+  fonction controler(montant : décimal) : booléen = montant >= 100.00
+fin

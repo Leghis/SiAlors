@@ -32,6 +32,10 @@ const essentiels = [
   "/llms/langage.txt",
   "/llms/grammaire.txt",
   "/llms/chapitres.txt",
+  "/exemples/retours.csv",
+  "/llms/exemples/garantie.sialors",
+  "/llms/exemples/inclusive.sialors",
+  "/exemples/retours-openapi.json",
 ];
 const chemins = new Set(essentiels);
 const pages = new Set(["/", "/formation", "/comparer"]);
@@ -137,7 +141,7 @@ try {
     assert.equal(info.octets, lire(p).length);
     assert.equal(info.sha256, h(lire(p)));
     chemins.add(p);
-    if (p.endsWith(".txt")) assert.ok(declares.has(p), p);
+    assert.ok(declares.has(p), p);
   }
   for (const src of docs.exemples) {
     const p = chemin(src.url);

@@ -1,9 +1,12 @@
 """Contrôle optionnel et indépendant avec openapi-spec-validator et jsonschema."""
-from copy import deepcopy
+
 import json
-from jsonschema import Draft202012Validator
-from openapi_spec_validator import validate
+from copy import deepcopy
+
+from avis import LECTEURS, construire_client, experience
 from envois import CONTRAT, INVALIDES, REQUETES
+from jsonschema import Draft202012Validator, FormatChecker
+from openapi_spec_validator import validate
 
 contrat = json.loads(CONTRAT.read_text())
 validate(contrat)
@@ -27,8 +30,50 @@ for demande, masse, offre in REQUETES:
 for brut in INVALIDES[:6] + INVALIDES[7:9]:
     assert not entree.is_valid(json.loads(brut)), brut
 for faux in [
-    {}, {"Tarif": {"Grammes": 290}}, {"AVerifier": 1}, {"Autre": None},
-    {"Tarif": {"Centimes": 290}, "AVerifier": None}, {"Refus": None},
+    {},
+    {"Tarif": {"Grammes": 290}},
+    {"AVerifier": 1},
+    {"Autre": None},
+    {"Tarif": {"Centimes": 290}, "AVerifier": None},
+    {"Refus": None},
 ]:
     assert not sortie.is_valid({"code": "A17", "masse": {"Grammes": 450}, "offre": faux})
 print("OpenAPI 3.1, 5 couples entrée/sortie et 14 objets incompatibles vérifiés.")
+
+# Vérifier les réponses observées des services eux-mêmes, sans en publier
+# les identifiants ni les horodatages.
+
+
+def verifier_avis(contrat, lecture, recalcul, simulation, page, texte):
+    validate(contrat)
+
+    def composant(nom):
+        definition = {
+            "$ref": "#/components/schemas/SiAlors-Avis-" + nom,
+            "components": contrat["components"],
+        }
+        Draft202012Validator.check_schema(definition)
+        return Draft202012Validator(definition, format_checker=FormatChecker())
+
+    rapport = composant("Rapport")
+    for resultat in (lecture, recalcul, simulation):
+        rapport.validate(resultat)
+        assert not rapport.is_valid({**resultat, "faits": {"nom": "exemple"}})
+    composant("Page").validate(page)
+    candidat = composant("Proposition")
+    candidat.validate({"regle": texte})
+    candidat.validate({"regle": texte, "modules": {"bareme": "module bareme\nfin"}})
+    for cas in [
+        {},
+        {"regle": ""},
+        {"regle": texte, "accord": True},
+        {"regle": texte, "modules": []},
+        {"regle": texte, "modules": {"exemple": False}},
+    ]:
+        assert not candidat.is_valid(cas)
+
+
+construire_client()
+for modele in ["retours", "achats"]:
+    experience(modele, LECTEURS[1], verifier_schema=verifier_avis)
+    print("OpenAPI 3.1 ·", modele, "· relecture, recalcul, simulation et pagination conformes.")

@@ -34,6 +34,18 @@ const vues = {
     "Tarif JSON",
     "Un tarif de 290 centimes et une pesée à vérifier. La réponse conserve les unités.",
   ],
+  avis: [
+    "Reçu à 100 €",
+    "La ligne 6 resterait sur le reçu. La nouvelle règle conduirait à la vérification en ligne 5.",
+  ],
+  ecarts: [
+    "Dossiers inchangés",
+    "Une seule action changerait sur les cinq retours de la boutique.",
+  ],
+  support: [
+    "File de support",
+    "Les tickets 43 et 44 deviendraient prioritaires si le délai tombait à deux heures.",
+  ],
   journal: ["Journal des versions", version + " · " + historique[0].titre],
   module: [
     "Erreur de type",
@@ -60,7 +72,7 @@ try {
         (t) => localStorage.setItem("sialors.theme", t),
         theme,
       );
-      const capture = async (vue) => {
+      const capture = async (vue, options = {}) => {
         const nom = [vue, taille, theme].join("-");
         await p.evaluate(
           () =>
@@ -75,6 +87,7 @@ try {
         )
           throw Error(nom);
         const png = await p.screenshot({
+          ...options,
           path: dossier + "/" + nom + ".png",
           animations: "disabled",
           caret: "hide",
@@ -122,9 +135,51 @@ try {
       await p.locator("#ligne-types").press("Enter");
       await centrer(".r2-ed");
       await capture("module");
+      for (const metier of ["retours", "support"]) {
+        await ouvrir(p, url + "/formation?projet=avis&metier=" + metier);
+        await p.waitForSelector("#av-export:enabled");
+        await p.locator("#av-simuler").press("Enter");
+        await p.waitForSelector("#av-lignes .av-ecart");
+        // Conserver les deux décisions et toutes les lignes du lot, même si le
+        // téléphone empile les panneaux sur plusieurs hauteurs d’écran.
+        const cadres = await p.evaluate(async () => {
+          scrollTo({ top: 0, behavior: "instant" });
+          await document.fonts.ready;
+          await new Promise((ok) =>
+            requestAnimationFrame(() => requestAnimationFrame(ok)),
+          );
+          const option = document
+            .querySelector(".av-option")
+            .getBoundingClientRect();
+          const rapport = document
+            .getElementById("av-rapport")
+            .getBoundingClientRect();
+          const haut = Math.floor(rapport.top) - 12;
+          return {
+            avis: {
+              x: 0,
+              y: 0,
+              width: innerWidth,
+              height: Math.ceil(option.bottom) + 12,
+            },
+            revue: {
+              x: 0,
+              y: haut,
+              width: innerWidth,
+              height: Math.ceil(rapport.bottom) + 22 - haut,
+            },
+          };
+        });
+        if (metier === "retours")
+          await capture("avis", { fullPage: true, clip: cadres.avis });
+        await capture(metier === "retours" ? "ecarts" : "support", {
+          fullPage: true,
+          clip: cadres.revue,
+        });
+      }
       await ouvrir(p, url + "/formation?aide=changelog");
       await p.locator('[data-edition="' + version + '"]:visible').waitFor();
-      await capture("journal");
+      await capture("journal", { fullPage: true });
       await p.close();
     }
 } finally {
@@ -209,7 +264,4 @@ afficher()
 </script></html>`;
 const sortie = "bin/Apercu-SiAlors" + suffixe + ".html";
 writeFileSync("../" + sortie, html);
-console.log(
-  Object.keys(images).length,
-  "captures réunies dans " + sortie,
-);
+console.log(Object.keys(images).length, "captures réunies dans " + sortie);

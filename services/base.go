@@ -73,14 +73,15 @@ func urlPG(dsn string) bool {
 }
 
 type Base struct {
-	ecrivain *ecrivainLocal
-	revision string
-	roles    map[string]string
-	db       *sql.DB
-	p        *programme.Programme
-	pg       bool
-	verrou   *os.File
-	file     string
+	joursAvis int
+	ecrivain  *ecrivainLocal
+	revision  string
+	roles     map[string]string
+	db        *sql.DB
+	p         *programme.Programme
+	pg        bool
+	verrou    *os.File
+	file      string
 }
 
 func (b *Base) Fermer() {
@@ -147,7 +148,7 @@ func Ouvrir(ctx context.Context, p *programme.Programme, dir, dsn string) (b *Ba
 	if s == nil || s.Base == "" {
 		return nil, fmt.Errorf("aucune base déclarée")
 	}
-	b = &Base{p: p, pg: s.Pilote == "postgres"}
+	b = &Base{p: p, pg: s.Pilote == "postgres", joursAvis: joursAvisDefaut}
 	garde := b
 	defer func() {
 		if err != nil {
@@ -234,6 +235,11 @@ func Ouvrir(ctx context.Context, p *programme.Programme, dir, dsn string) (b *Ba
 		"CREATE TABLE IF NOT EXISTS sa_messages (seq " + seq + ",file TEXT NOT NULL,cle TEXT NOT NULL,corps TEXT NOT NULL,groupe TEXT NOT NULL,etat TEXT NOT NULL,essais INTEGER NOT NULL DEFAULT 0,prochain BIGINT NOT NULL DEFAULT 0,resultat TEXT NOT NULL DEFAULT '',UNIQUE(file,cle))",
 	} {
 		if _, e = t.exec(req); e != nil {
+			return nil, e
+		}
+	}
+	if p.ConsigneAvis() {
+		if e = t.preparerAvis(); e != nil {
 			return nil, e
 		}
 	}
@@ -575,6 +581,15 @@ func (b *Base) Agir(ctx context.Context, ac *programme.Action, compte, role, cle
 			}
 		}()
 		switch n {
+		case "consigner":
+			if !ac.Ecriture() || ac.Role == "public" || compte == "" || len(v) != 1 {
+				return nil, ErrRefus
+			}
+			preuve, ok := v[0].(programme.Consignation)
+			if !ok {
+				return nil, ErrRefus
+			}
+			return true, t.consigner(compte, preuve, time.Now().UTC())
 		case "identifiant":
 			return uid[:32], nil
 		case "version_droits":

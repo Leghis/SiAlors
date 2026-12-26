@@ -1,8 +1,8 @@
 {
-  "version": "2.0.0-dev.4",
+  "version": "2.0.0-dev.5",
   "amorceSIA2": "db297f08ce95c79ac351f955193e27277b51522a943a8c26c5e96909d9f5f04c",
   "sourceCompilateur": "2c6c50aecf2ff6b4ba5cd86c43f8d15d0c880490527dfb83b91f784db9811a16",
-  "wasm": "020b6d1cf6179ee53d95c7914ef43bafc1895a133a36c61f279a97d23a56df96",
+  "wasm": "328d138290f06cd8b06d53075b238f66f2d5b59d65e10ea4a5bd47ddd26d9648",
   "inventaireOutilsDuSite": [
     {
       "nom": "@emnapi/runtime",
@@ -511,41 +511,49 @@
     }
   ],
   "validations": {
-    "atelierHorsLigne": "2a0e529170563dcdd07618222d416394f0f47b7038923c71791d3e329daac022",
-    "atelierRetours": "aa998f7028365963cf5c339c55d8d3c3149a26df5550aedc77781cd9785d2bad",
+    "atelierHorsLigne": "d7fdca5eea3fc4bf3a75e3a7dddfbec9a49f1c77d4c6b0b5f8e0ce3aef64fe58",
+    "atelierRetours": "3fe776b7636ca52441df214ec91b0269a30c36ce50e468e2ac977bfabf11047a",
+    "atelierAvis": "2d6dbabf069dfeba9b996b3f64ba1e8922da09759a11309df65a920cbc7d7e6b",
     "mesures": {
       "allocations-v2.json": "36e790fa44df2c2a81455b48b176a2e3e29a10201636a332dcb936a176416d90",
-      "comparatif-v2.json": "d37e0464dcf2cf818f47cdc2f4bbbbf94b6ec79c079bb556efa9e245708c2a14",
-      "confirmation-v2.json": "f0d2facbae4f32edcf82c05f31e29ab6035fd6037e7ea9dc17c5c476ba8914d3",
-      "continu-v2.json": "39b74bb2aefbe8ee76d34f4f44e6b1b5a542c29c33be210e4bcd828010cc0a26",
-      "destinations-v2.json": "0a52d0fea040c5aaa137e389c67f3a231766aabebfaad573e6cdcca5d9821a64",
-      "deux-v2.json": "aaa70ea7ce6ed2235d2d5be28bb51c927d1702ef9e5235345f0ecb5212c2aa94",
-      "duel-v2.json": "92801177f24e97f765be0e28716899fcfd16a1b88b81379e0b891cd2f05c1358",
-      "editeurs-v2.json": "ecc0417fdfd8ba8dd6eb530e586549343ed9c03d726c694f605b37fe5364b0df",
-      "flux-v2.json": "6fcfca97ce2092b32b7cf249e643b23472f02f0dbe9bca8f24e82e9102c383ef",
-      "latences-v2.json": "c727811cab70b6825d06b4529c830d336779756e6ac392281f5a761e23f9cb83",
-      "mediane160-v2.json": "a6fedbe3d993c4ccb1f25527d18a031e88080cb35ccea40dc1933569ec39ce10",
-      "memoire-projets-v2.json": "db55fcfe39b70bd5c5f70b970007cba6b42d57c1a6a5d72948f8907a7634f152",
-      "previsions-v2.json": "0dc80312be37c156b4ef7206e957f38c37189887fba39e9b5d404c6a24675569",
-      "quais-v2.json": "9d9ae2f7f838c15f6dc7779cf81a5ec49e2ebd0c71097755294fc0da8f2170ea",
-      "rafales-v2.json": "7eeb740527b06b84481a5e0a73157dee478d4344e19c53122ddbb66fe398a184",
-      "repetitions-v2.json": "1a80bef31f64b851f8091c6d1493d97c5dedf77389af57ee9ba94937331c0beb",
-      "seconde-v2.json": "2298a56708c7c5f16c660409908f90c58f1cad0254beaf66542b61c67771864a",
-      "variations-v2.json": "8639ebbc8f8112977799d929c48bd71da72ed40d9216270809fec1b973db9ec4"
+      "avis-v2.json": "fca4868a9e27b8174bf36b3410abf1f1b0eb530ed1804175153b523f7eb805e2",
+      "comparatif-v2.json": "c2a9a126d076187f6695a9d072563f7bea10b01a845e7cfb5af8c6c3644ec006",
+      "confirmation-v2.json": "b93d90a469270e1ef61a4c47a87a3a668ef2681727342f3c3aa83457120c67fb",
+      "continu-v2.json": "a8c4be3f73906783893900025c9850f3fa0a7dfc81000dbf65ca5c964e9683fc",
+      "destinations-v2.json": "caa6cb314bbe25f9444f00278424470f7971cc527714b984bb6e00322f7e4542",
+      "deux-v2.json": "c1eee7a4bb0faad07237cb1a0823b025af45f26a17b55ebe3ca3e81bd367ef8f",
+      "duel-v2.json": "0911f8cc4988a67aead0d115faab6aecea37ce57c1006831a14ef603fe4e1b18",
+      "editeurs-v2.json": "336c091358e0f0bc97a2f9bae0f48baaf6b5f7698fff6483c71c15266fca230d",
+      "flux-v2.json": "2bee46e1c54e5ea3a6ceda603c4226a22bc8650ae102d0a7de008f71c587caf4",
+      "latences-v2.json": "a286d74fc011f74f01b22c2e3a792f16dd00353ea5bada06c34086fc56a1f2ac",
+      "mediane160-v2.json": "5eaafcd353e8c6b350a6ed5faf5e43ef9da618a0420a41e24039f17a5aa90668",
+      "memoire-projets-v2.json": "99928c7a2067c9aec402bd271625cb0430359f9a1857f9e18f4c0c0ab9fb869a",
+      "previsions-v2.json": "0be683bb22fa7aafc6b02358fabf79137783fffc014594275844587485366ef9",
+      "quais-v2.json": "442e1c79c1d06a0be7adaaf1cd94918420fcc3fe322bbf363eb2a3a9fe7c46ce",
+      "rafales-v2.json": "5318d8a89d45057c77ec11c273550dbbad5171c79b6b953e6d55ca2bbc60c696",
+      "repetitions-v2.json": "796c76d987c3d83a802c5f1ac9b006cbdc7bc363110455cbf7c1863b7e446fa7",
+      "seconde-v2.json": "79a78c0e5d5fd7b167c16a7853e6d68fba8fb27f452bd1a4e42d615a933fd2c0",
+      "variations-v2.json": "da52b6655ca84946e9fcea9a2471b30b8bebce4c5e35a4eb1e00bcc2bda0d26f"
     },
     "confirmationProjets": {
-      "destinations-v2.json": "2ffdf5282db91ef4a2dd6317a6fd6850b0d1e52eb534bbab1641bff9d846c906",
-      "editeurs-v2.json": "1ae687c5e8460c3f2af40a296ce012597f52919edc50ef484f931b8f734e04bc"
+      "destinations-v2.json": "5a6aa3bd58eb35924449683bd60ac2b5dbe2e72d71a52edeed086860ca6bac43",
+      "editeurs-v2.json": "f4f8c474268ae174bb78c0cd21cb839e6c87a3baa6a5360860dfa31746b91055",
+      "avis-v2.json": "aa1cf62aa0002c0e5e5c45708748791a4bc630f0301ebeb1215b9a765a3c8e40",
+      "continu-v2.json": "dec05e7e6cc5a7062449adc736975e6044520452b4c77e1c8794c9ae5cf5f5e0",
+      "rafales-v2.json": "e74d6269381fc30ca064f8fd5b26459082c11abc5d2ca1338a915910b0c0e980",
+      "latences-v2.json": "463c619ec76bfe2f44b82935594731234752f71e1876d081202f5bf9f2b2b6a6"
     },
     "contrats": {
-      "envois-openapi.json": "f772c051edf26ff4cefa6f6b6d433b997d50dd09ab7ba2bb4c33b1c662a9fd8e",
-      "offres.json": "85ac98dac636297ba0f1c343cc887ae46485530a095589eb52e9dc8b114e9fe6"
+      "envois-openapi.json": "c06790d7825fc603d1e3b53d244caa97601e0b2b322c5f4dfe716d55fc2fa371",
+      "offres.json": "85ac98dac636297ba0f1c343cc887ae46485530a095589eb52e9dc8b114e9fe6",
+      "retours-openapi.json": "4b4afa2cfe6b89d88d804f92be50806ebefad7abea02a1b452928a0e73c01171",
+      "achats-openapi.json": "bcd60b18c06c7c81bf3453060daa0e4c0ec2fac901457cd3a3f71c152c41ffe2"
     },
-    "fichiersSite": 319,
+    "fichiersSite": 335,
     "site": {
-      "404.html": "f516b5a054230d1c35ffdc101f8bce431ce7813310d35f65ad864756f9ccffe7",
-      "_headers": "4ea45882ffc359e95f1312dad527e9b0c2b361dfe022942408f0c851d99c575b",
-      "_redirects": "85482d39031a4466f0be12f03cdc8bcfd62c4bb6816ced3f7cec7e55b55e240b",
+      "404.html": "e0814c262614fbdfd750dfb33e6c2258a411427c2b4fb9a5aded7a2939b80b2e",
+      "_headers": "6418484b4817386c5446a764084c69dab99c6ac32d1cb77b5cd198b8029e8047",
+      "_redirects": "f91f2852ccc1b7cfa01dd6987b85565aa69fdcf651609cc4872ca192beaf31ac",
       "accord.mjs": "33b149bed3ae589c839540cc8a73e4b2b60b366d7d56a1633b60a8bb545f2479",
       "accueil.mjs": "616d57969dd321db21b825f34543f892313af58bd846338c440bffe264c53ddf",
       "agents.css": "e18f0c787a30161e1d47255c5b656694446250a7117c7d5a21f4ffa271c73207",
@@ -559,6 +567,9 @@
       "automate-1140.webp": "682d918ec2ee1769fd275a9c5dcc551abfeb5d94b2467ace141be4a00dd0fed4",
       "automate-560.webp": "44c81f1718f8d420df39ef199df6dc26c610e01fead716777f9350958b04ab92",
       "autonomie.json": "0ca677551dff6374ee8ac03709b907545df6605268e4851a510f53f6507fe2a1",
+      "avis-confirmation-v2.json": "aa1cf62aa0002c0e5e5c45708748791a4bc630f0301ebeb1215b9a765a3c8e40",
+      "avis-v2.json": "fca4868a9e27b8174bf36b3410abf1f1b0eb530ed1804175153b523f7eb805e2",
+      "avis.mjs": "f4b46078f69b3aae949e45316b6539e4f41980ffdc17d77eb1beeae5722701b3",
       "base-rc1.json": "f265ae2d098c49e0ece539254830e6c837f21ce5a0bb3c03344685cb8bfabf1a",
       "base-rc2.json": "ec6aaf8cc66117af309f48cf06d3272eed9722a697fe3fd7237934fed1aaeb28",
       "base-rc3.json": "04d8f4fe94e674731a7c673e561b86b5174edb6bc9e3ac7310aa7b023928a213",
@@ -569,19 +580,20 @@
       "bases.mjs": "be920852c81f8347953147b24ce14a075879d03235ed6617dc3b9dbb499b371a",
       "boutique-modele.sialors": "7b8970b6bc97c20af36443515638cd49569fe37102cfd8bcfb6c568399a05e6d",
       "boutique.json": "e204829d2ec51cb097b4e65f091321e7ee79c0ee3a6ebcefa4ff64679684f22d",
-      "calcul.mjs": "5c8458b50844e9dc75902c2d9e81c07c3d7dae103d31a4b57d725d975dd5f5db",
+      "calcul.mjs": "e56a1b200f3ad1d52c4ba9652399dfc185e8186fca3039f8e249c62c8ed571be",
       "cas.mjs": "ff0f9defd547dab04627251422ee76b38ceaa1475f84b652914efbcf984bfe95",
       "choix-1140.webp": "a9098ce980bb39e66b690eae849f2d762b5a5679b56387b0e4844313b73ea121",
       "choix-560.webp": "8dea2200bb9cb16f1e7f9aa4f6fea4679f5f387cd2da1fad87af7fe8c6f6ed48",
       "choix.mjs": "91bdf1d2f4c006845b0279219039d9d508f580c65ac922482814c1cfc3009c45",
       "coloration.mjs": "b5818be2adbc7d790a49768976babf64ff0c15f7440b07d36f9ff76c87f49b7b",
-      "comparatif-v2.json": "d37e0464dcf2cf818f47cdc2f4bbbbf94b6ec79c079bb556efa9e245708c2a14",
+      "comparatif-v2.json": "c2a9a126d076187f6695a9d072563f7bea10b01a845e7cfb5af8c6c3644ec006",
       "comparatif.json": "3464a740afbd010388b279b19d459a34e840b5ef6c198bb40d6cb0f60a2feed4",
       "comparatif.txt": "54d416959a8fb089e3735183dce7ebfe6eafc60aca8e9d9a570cbf10799774fc",
-      "comparer.html": "ed2cca1cb32e6e4e70ba991b3aabe7262bbecc79fc9905013e77a3fd27a3b12f",
-      "comparer.mjs": "afc6dd46e3c849198d1a1678a37c374cea632e93c7b7922ff7d6968a3fcf34a7",
+      "comparer.html": "1a1cce3cdb3ebcdc3db6846133cd141ecba45c299e0f2ebae532c2467a9c96ab",
+      "comparer.mjs": "c2d2f564a064bd93a17482da30ab620be83fdb2b514f6715d9314612d53475d9",
       "compilateur.sialors": "2c6c50aecf2ff6b4ba5cd86c43f8d15d0c880490527dfb83b91f784db9811a16",
-      "continu-v2.json": "39b74bb2aefbe8ee76d34f4f44e6b1b5a542c29c33be210e4bcd828010cc0a26",
+      "continu-confirmation-v2.json": "dec05e7e6cc5a7062449adc736975e6044520452b4c77e1c8794c9ae5cf5f5e0",
+      "continu-v2.json": "a8c4be3f73906783893900025c9850f3fa0a7dfc81000dbf65ca5c964e9683fc",
       "continu.json": "e247eeee24bb4ccd38693664ea16157a02fa69545b5bfb0755eeaf6765ec9cde",
       "controle-1140.webp": "e6650430636a5a6c90f0a9ace5135a19ebceaa1c966e06f17eec2242ffb120b2",
       "controle-560.webp": "a5090c447d6e33ae357122b134efd0a6af63b5d0b58b23d152b2c84d4da0a03d",
@@ -593,21 +605,22 @@
       "cycles.json": "37c890636de4699c2197a9e6a42aeb8f5e2708e77426c8918f81944fbd14d27d",
       "decouverte.css": "8aac22d0b4e7ea9cef8d2eb476451160a99bfcc02e2aba2435f7b6e8fc33e353",
       "defis.mjs": "499d2d34196362d9f4aff4d8d3c095ce4102d1e4e21a52c199945457c4e02c4a",
-      "destinations-confirmation-v2.json": "2ffdf5282db91ef4a2dd6317a6fd6850b0d1e52eb534bbab1641bff9d846c906",
-      "destinations-v2.json": "0a52d0fea040c5aaa137e389c67f3a231766aabebfaad573e6cdcca5d9821a64",
-      "deux-v2.json": "aaa70ea7ce6ed2235d2d5be28bb51c927d1702ef9e5235345f0ecb5212c2aa94",
+      "destinations-confirmation-v2.json": "5a6aa3bd58eb35924449683bd60ac2b5dbe2e72d71a52edeed086860ca6bac43",
+      "destinations-v2.json": "caa6cb314bbe25f9444f00278424470f7971cc527714b984bb6e00322f7e4542",
+      "deux-v2.json": "c1eee7a4bb0faad07237cb1a0823b025af45f26a17b55ebe3ca3e81bd367ef8f",
       "deux.json": "a7d2de4c8bed07c72bcc6b0772d66d66cba2eafd0c45b5f1acf81364fb2ef8a9",
-      "duel-v2.json": "92801177f24e97f765be0e28716899fcfd16a1b88b81379e0b891cd2f05c1358",
+      "duel-v2.json": "0911f8cc4988a67aead0d115faab6aecea37ce57c1006831a14ef603fe4e1b18",
       "duel.json": "d41c7b6ad1fe4c1d0c979aa50cf8078825f591197af003a4884217d40972a416",
       "ecritures.json": "df1d9154824c21d4f2061667f5deb2d4b4aa7b8c713452bb6f35b45436c4b245",
       "editeur.mjs": "393f68983d164cc3ad18f127ec0f2003d9ab626192d1b1fa4fcd4e14ccf5d8a5",
-      "editeurs-confirmation-v2.json": "1ae687c5e8460c3f2af40a296ce012597f52919edc50ef484f931b8f734e04bc",
-      "editeurs-v2.json": "ecc0417fdfd8ba8dd6eb530e586549343ed9c03d726c694f605b37fe5364b0df",
+      "editeurs-confirmation-v2.json": "f4f8c474268ae174bb78c0cd21cb839e6c87a3baa6a5360860dfa31746b91055",
+      "editeurs-v2.json": "336c091358e0f0bc97a2f9bae0f48baaf6b5f7698fff6483c71c15266fca230d",
       "edition-code.mjs": "590883d461aed2df9e2ccb181eb95a14003945f6d55006c093faded9ee908e83",
       "edition.css": "80fc5e5e31937bed1b46232f7ad7e34b81263797686041ee7c03106a6f805804",
       "editions.json": "69b45ed722e49c90ada5db767fe98eaea29e8cd4dd9a704871e26d653a5e24f6",
       "endurance.json": "862c4c901508207c2d36631cfd04cd7530635dd646ec3f97e9a94b0300d51a3e",
       "evaluation-ia.json": "e9225c8fc47d770ac253de0329a9be81f7005b2454a72f631945546522345509",
+      "exemples/achats-openapi.json": "bcd60b18c06c7c81bf3453060daa0e4c0ec2fac901457cd3a3f71c152c41ffe2",
       "exemples/achats.csv": "1b917b9c684efa31e8da931dbd48ad648b8fa695458a010d3c6421d74b02e6fb",
       "exemples/achats.sialors": "ce9652bf96e2c03c577cf12155aab0adaad1fd426973d081ee17f40bb2f92c9d",
       "exemples/affranchissement.sialors": "ab1dd21804090b813d9b6ed8b1199e83bdb8ee661837b37874cfc818e21edfbd",
@@ -620,6 +633,7 @@
       "exemples/boutique.sialors": "a32296d8091796e1edc26b662bb692f4e8697989dc66920228e1258a411a1245",
       "exemples/colisage.csv": "7bc2560eb0b16c530d1816101760d3b7bb18288a679999497cdc081bc4e7d369",
       "exemples/colisage.sialors": "3b9cab3485e55c1b04fa11a89fb80ccdc4a7e4b14027d0159b5252969e14c9ea",
+      "exemples/controle.sialors": "0b0755f9c7d4d771eaf78d62374c41130a8f9cdf3a62dbd3dad6eaa748b331c6",
       "exemples/delai-1.sialors": "dedb4df726655a359c5a75bfa291625778edd2cee13489ef6e19f16ad68fc519",
       "exemples/delai-2.sialors": "307f395f5470ba5a072fc7681da5f197aba352c898326f46f12783ad13f6ac37",
       "exemples/delai-3.sialors": "bad0ce04ad5bfecbc90f43f7cd284a0055164578d76c2a93e69dc71402afc668",
@@ -636,7 +650,7 @@
       "exemples/echeance.sialors": "b1c516a90b24d625940fe744c26460fcc0e38561cfe34ee3edf839440fe55281",
       "exemples/entretien.csv": "c8d421b6e8c0088d811d96b1afe3c080a73fc23571061e9486b49de72472488b",
       "exemples/entretien.sialors": "816ab8caa38d51586fc84d961c09ce424afa42a227bc5335872ba303e9cf97cf",
-      "exemples/envois-openapi.json": "f772c051edf26ff4cefa6f6b6d433b997d50dd09ab7ba2bb4c33b1c662a9fd8e",
+      "exemples/envois-openapi.json": "c06790d7825fc603d1e3b53d244caa97601e0b2b322c5f4dfe716d55fc2fa371",
       "exemples/envois.sialors": "dd73af6625b625da41d3a54ab1afc55eb54748c355a65ff6e7ff78e337b5a40b",
       "exemples/essai.sialors": "1acc3520d6f6b2b9c1297c3a0be33f628e33f1f8b1b31b8a2983902b50bd1d46",
       "exemples/expedition.sialors": "6b6e03cb4057326e0ed8c7ba798e63e8f751c6bc52de070d1e1ae172eeba24ee",
@@ -651,6 +665,7 @@
       "exemples/import.sialors": "07c5ba2f9829185545049015cec7e37b69b7ece5b6df109a2e7e6ce11a7b5b6a",
       "exemples/incidents.csv": "e9e4bc9e70bb20974d410c5038333e148cc37c93d255b4c821cd1274e98b0a44",
       "exemples/incidents.sialors": "8f6c5246da5882ec2fa426e7e67f9b381d3e8c41390f695b7d2be1fea7c2c2a0",
+      "exemples/inclusive.sialors": "b83be414c2b91b6eac8db3bc8b877ea18ed9392ed1dda922ccccff9075bd4b7b",
       "exemples/intervention.csv": "5bc3162c974705fc6666332601bb63654b06a227cb2cdc25ee97c0e800a7a14d",
       "exemples/intervention.sialors": "8bef941cdc4560d9d6832c2edec64d9385417668e2da89c81e3d27302f6bf26a",
       "exemples/langue.csv": "1e487cf24a24412e9af3fca59e66c1e1097465f9f6ee51c5a4ad0e6115f693a3",
@@ -681,7 +696,9 @@
       "exemples/reservation.sialors": "b557ef2cdc84491365a4c6a31c890ae7e93f6ff003d928ce85bedaeeb5f715cf",
       "exemples/reserve.csv": "18870d511d1653103659324d940c3e536eb26e5780fd9eac6b4e5017ba1dcdaf",
       "exemples/reserve.sialors": "c98cef0f6e151907a0c224155d6f01432c69f6b9fe1c5943770998ab6e10c853",
-      "exemples/retours.sialors": "571fd21a95ba7f2ab328ffa429a0072382695eb90c59b1bc0afacf2ecb6bf39b",
+      "exemples/retours-openapi.json": "4b4afa2cfe6b89d88d804f92be50806ebefad7abea02a1b452928a0e73c01171",
+      "exemples/retours.csv": "bc3d11320a2c4554ad2d3585ec2205240006f4b928215e05ab3cb450c790da72",
+      "exemples/retours.sialors": "4dc04b080733db612363273ecd27c7d5f6d22b7757b7f1b10aead12fcd950350",
       "exemples/stock.csv": "8d213b0d0f7aea7457f791d1ee43dc0fb99153d7629f6f2127e6d6565cdca2d7",
       "exemples/stock.sialors": "c6ca498eeb2aff4f13599d359d2c213ebe48cbf319aeecd229f5e964886ce105",
       "exemples/suivi.sialors": "dba8453b90c4e02c78d6f7ed08826d32ae5b5129068a5f94c120d422e0ba258c",
@@ -694,47 +711,51 @@
       "exemples/tri.csv": "2eb31c324e7e2f026efb544693d6ca20d300e6eedb60946e5e3a05103b97a777",
       "exemples/tri.sialors": "6912babbacfdf5a2b13e47afd5b00f21c33b1afa45c49f8bd7b9d903032798a1",
       "exemples.mjs": "a1803faca3b59f89dd937b16041c15579b3d54d7a191024151f22bc09d8eaae2",
-      "exemples09/achats.sialors": "1a28824be4f53b791d617a10a81f0ecababa3757970d1a681d190b427497c4dd",
+      "exemples09/achats.sialors": "dbdcfa6dc5d2a1c5b2429df7f32d2179f37dc79f976326bedf60e67e38fcc006",
+      "exemples09/approbation.sialors": "e8fa07e896a3efe84776f732f841f348a632e33bcd1069ac333b32415a6b5ac3",
       "exemples09/boutique.sialors": "6c6deeb3aa81ba59070662fd5d5dfbb7b0c90208f3aa5920028d3189d880bff7",
       "exemples09/client.sialors": "dc3c3a5aaae94cfd7b07a03e6365dd405705b2b283431ed3f829869eac0315be",
       "exemples09/echo.sialors": "2beec244f05970a34ae2fd994d0996c507cf146d6fe0e10f2e75294e80d3ed41",
       "exemples09/messagerie.sialors": "1efee2f492173da1fcb5cf6d434769dc8119f9aa9d2f1bbd515fc70d2fdd2592",
       "exemples09/parallele.sialors": "3280c45f2073839fb472e7371374275f33e94c8e6063795bbf4f54570eed2b61",
       "fiches.mjs": "bd05ef8681343d5b2f18cd03d153b146d9ac41c4d609a92a86b319348133def0",
-      "flux-v2.json": "6fcfca97ce2092b32b7cf249e643b23472f02f0dbe9bca8f24e82e9102c383ef",
+      "flux-v2.json": "2bee46e1c54e5ea3a6ceda603c4226a22bc8650ae102d0a7de008f71c587caf4",
       "flux.json": "2be21b6a7421db89ab1833454e6a24c2db885e379642132bb2181daa2e09ed7f",
-      "formation.html": "9007b23576335cf13e1d63f21262aad37ff9945aa60d4e545127bf735a01615d",
+      "formation.html": "04540e856519131c4ecf23b9344c1e0695ea4d3399b4db76c345c9ffefba9c29",
       "formation.mjs": "c69ad858d99c109acfdcb4d814cf5d651f699556b8bf33bbc6f52219f7a8bc1d",
-      "grammaire.txt": "f3fd7ad23e2104b95e3d8a22f7463df0e09ca326f1ab23147bd774a709c20a3b",
-      "index.html": "cbd6ecb468380e623d28b0da7e6f823ea6527d8af5b58880d94eadaef86ea336",
+      "grammaire.txt": "ead6ee9422b4c53ceeb304a1fe31cbe9228b3b3891cd7526e7546e1dd6c1282c",
+      "index.html": "50bf67e8f722c7d89f1f5fdd8bf7dd3f10aa5fbcf652f4d4adf569fd5140b2ff",
       "intelligence.json": "b2cb442be855aec59e6a70c1717897833242734594e07ed3a70274c4c89b6820",
       "intentions-test.json": "27943e4c41bfaa1f1295d44279d510de3e69b6f2b3fcbd52cbf53800e416b3c2",
       "interface.mjs": "8996744d263926c257fe462d235c94d2bcd0b0a6c01e12d1397d02de30987d62",
       "lampe-1140.webp": "120a1808ed9a020289203188d2646703eb10f6499a590995e49151946ccc345f",
-      "langage.txt": "d718867d29a000181a5e0268f5485184f69c4568e78b690735bb49bd2a1c785b",
+      "langage.txt": "1ddda35c244d22012e2914876f07ff7c584cd8aec5ddb4642701db359bf365e9",
       "langages.mjs": "488d25f4fc345ab9c094ab687489f766bc0e79c4891e8708e2759de936750088",
-      "latences-v2.json": "c727811cab70b6825d06b4529c830d336779756e6ac392281f5a761e23f9cb83",
+      "latences-confirmation-v2.json": "463c619ec76bfe2f44b82935594731234752f71e1876d081202f5bf9f2b2b6a6",
+      "latences-v2.json": "a286d74fc011f74f01b22c2e3a792f16dd00353ea5bada06c34086fc56a1f2ac",
       "latences.json": "48a7fbec97e0772cac9bb797c87bda6cbc0ab3c6e3f400c45ae0989709efbe98",
       "lecons.mjs": "65a72b7ef991aa61f53a553ae664c663a19f8d364b0466df3383c0dbbfff7b0e",
       "lecture.css": "36b6585aec2006f2f19eb96154ebc733205b6c581b303421ab3f36c995131515",
       "lecture.mjs": "8973b3f65586ded55888d894ba970fd68cb820e51d6ad2612e2cb16dc49d0159",
       "livraison.json": "fe63b0fcb1c759472abba99aa7b15de1d59357989900a48e01dee7e12ca1273f",
-      "llms/chapitres/01.txt": "92f310cb6c6231c1eed972d55089627137d8283c6e2225928f1cec2b0995bf0b",
-      "llms/chapitres/02.txt": "db550b803f7fe711517a055ed1cf3fb11c3de5076ac67b212e7f1091667f86f8",
-      "llms/chapitres/03.txt": "38dc25823253893a723086142e50c6d2a7a402fc3f7df6d14074355ce2f012ba",
-      "llms/chapitres/04.txt": "0ed015d17bc9d623d935b1cc609c3276fce5ed42ce4a567c9b37018ac018bfcd",
-      "llms/chapitres/05.txt": "267e51bb03a88a7133593b5703feee85f31d3755ee7cc6f1190ec6263d7b54f5",
-      "llms/chapitres/06.txt": "5d2e6be001b418c5e70266e15121df50951d8b230a7f7d5ab330cd1545527b35",
-      "llms/chapitres/07.txt": "1de494cdc89846be289025ade85f40da7899bcbbf1e4a692d713c906261beb91",
-      "llms/chapitres/08.txt": "43582ad90aa708488d0011e1af2c52de9338e0d493fff34f9b756c68269a1fb7",
+      "llms/chapitres/01.txt": "7fb66e1fadd908b34defc0fc6f75c501d4bca0ac47ed5adbf749a2e7613daa73",
+      "llms/chapitres/02.txt": "f9ed86bd54e012d4879f36749f670ea6239589624884dd98d1805ce77cc34afd",
+      "llms/chapitres/03.txt": "17c1909641d859c3df05f91b7a9e78b22712f3bb7211e30f518137644305c5e4",
+      "llms/chapitres/04.txt": "6abc3e75868af8d375d836b7d6a9d62cb7ba14af5422d2a1d88cb482671b7f67",
+      "llms/chapitres/05.txt": "b21b5aa50d0e2eb09577df14442b7c86ac1f49f1aa5d9ed54fdb9daf49de3154",
+      "llms/chapitres/06.txt": "e3023431a6e0cf3aff11d6c7a9525c68cb2ab644293893455dda624830189b7b",
+      "llms/chapitres/07.txt": "b0473cbc900e6d655b595473b835bbbbbf5a60ee1c1a903f9d755d9e1868922a",
+      "llms/chapitres/08.txt": "b5de06f4fbc2ced00bd0da04e089ea075b595a6d443eb7fac4d3421341d1e0b6",
       "llms/chapitres/09.txt": "6a1f190d360551846a08ae31f56a4ac93e6fffa60eb4983e8229e33d8f983d2a",
       "llms/chapitres/10.txt": "ab192d532f47e1c9eabe039e635efb517140a03518d951e2e06da2562a5069ab",
       "llms/chapitres/11.txt": "edb64b3468a2d7cbb82d38910dc882c57d39b7235b284c60f25ab2f84cc4ef48",
-      "llms/chapitres.txt": "bd2624b1859357d558ab326c4affb45245d606bffad5f2b927c2593db3726e94",
+      "llms/chapitres.txt": "09d7ba225867869ccb29388b7590bca3e41b713ff54ced57924498452ee1f9e0",
       "llms/exemples/affranchissement.sialors": "ab1dd21804090b813d9b6ed8b1199e83bdb8ee661837b37874cfc818e21edfbd",
       "llms/exemples/bonjour.sialors": "6439d4c9c32baf991274b3fadf99ab8ad2cbe1bcf118910b05f30265c2468489",
       "llms/exemples/envois.sialors": "dd73af6625b625da41d3a54ab1afc55eb54748c355a65ff6e7ff78e337b5a40b",
       "llms/exemples/expedition.sialors": "6b6e03cb4057326e0ed8c7ba798e63e8f751c6bc52de070d1e1ae172eeba24ee",
+      "llms/exemples/garantie.sialors": "59449f811e95755dc3e5d195c247e251947b1d9302608df2edb47091310e6f77",
+      "llms/exemples/inclusive.sialors": "b83be414c2b91b6eac8db3bc8b877ea18ed9392ed1dda922ccccff9075bd4b7b",
       "llms/exemples/messagerie.sialors": "1efee2f492173da1fcb5cf6d434769dc8119f9aa9d2f1bbd515fc70d2fdd2592",
       "llms/exemples/plafond.sialors": "79a800d5d6756b0067cbd8ce3ec9dd940ce3bc360ad196074046f32edd8ff774",
       "llms/exemples/quais.sialors": "a4d326cdde2b9a82bd869315b8fbe664b651aeca9d41642090fc496c0ae39fda",
@@ -749,27 +770,27 @@
       "llms/flux/report.sialors": "645bce3014ef5440caa66b0be1687917d1275ad86c98bc2b89b78b424101227d",
       "llms/flux/retards.sialors": "77e0068681806cb80f07c3546df03d8af9d09123453028a6bbd4486f05e3c6d5",
       "llms/flux/stock.sialors": "777555d8bf63454bf2e977e756508a935100dc336e74306ff452041ba71018ef",
-      "llms/grammaire.txt": "f3fd7ad23e2104b95e3d8a22f7463df0e09ca326f1ab23147bd774a709c20a3b",
-      "llms/langage.txt": "a8bacc5783438b5dca845c65af1286f0bfc4ef0bad2ba1cc788b2383cdd14732",
+      "llms/grammaire.txt": "ead6ee9422b4c53ceeb304a1fe31cbe9228b3b3891cd7526e7546e1dd6c1282c",
+      "llms/langage.txt": "5e1092b045f49c25224850322c3ab9002cae313217c7f66e1d9edcfb694d23d2",
       "llms/modeles.txt": "1985624d04df77b806c22ac62fdc7153412fdb1128b9039e1abcebfe79e931e2",
       "llms/qualification.txt": "58114886208bb9bc6386dea3a81c477e5339da17ce9451d2f8fc348e10dc5c77",
-      "llms-full.txt": "b6f078a693fbe056c7f9a899aac3f3e020d7426b4445ea287d1c6c3703a46114",
-      "llms.json": "2427bbeb473e14333d6c0d3912b735ba17cc29f170737b714108143e31413c13",
-      "llms.txt": "b5847c1d9ccc05adae1a89f290ebbb742702915cbf3f0d45a2cc9e5e92478bcd",
+      "llms-full.txt": "67710275ccb7356048d649539a3d8c7265e9a528bc9fab5d6d6d860927886731",
+      "llms.json": "a36492d7f18227f8bf5f896a55be4e8c043e280c6ebe842241811cee08819cab",
+      "llms.txt": "56b2a095c238d51e59df7115a62923c6de28a6d66eb5ee7e0d49c15a12dd3221",
       "logo-inverse.svg": "a0c4cb448fa946e19a583969975c9019e9ceb19c6dd58274fe4151313e2e6b86",
       "logo.svg": "02ffa897128b02b15f32f5cf60f320e821fb81411ce44d03432cef46cde4fb40",
       "lots.mjs": "81f33f610c2038cb3963691f9cee9b14ba11ca9f41393c302d28cfeb66230445",
       "massive.json": "0d33ad36b0115b856a6945f5da5d287ded898313fb3b647d80b806b31f67bce7",
-      "mediane160-v2.json": "a6fedbe3d993c4ccb1f25527d18a031e88080cb35ccea40dc1933569ec39ce10",
+      "mediane160-v2.json": "5eaafcd353e8c6b350a6ed5faf5e43ef9da618a0420a41e24039f17a5aa90668",
       "mediane160.json": "de291662040e2456c4cfc6cb901f158bfae0f48ccfe5c8499b8931c0c6104c7e",
       "memoire-duel.txt": "824d7422ce15ce7480ad90647388ba49081a3a45d10264730dd7af30f4783ec9",
       "messages.jsonl": "2981956221715f35d783a6b372cab941bcba4392bfdbff825abaf996e5a2bdf7",
       "mesurer.mjs": "053beada2552f157724204c80d1f7c77b673dc672542634fc85ccd20639f681e",
       "mesures-agents.txt": "cfa7c5f3320a095f1e3e09d5f770e452ac3b0c9b1ebd674a1a1c37fe3b949c55",
       "mesures-metier.txt": "929ba66e0044fe3185c672367afa47a58cf00fe00a94e6852658af6c14a5626c",
-      "mesures.txt": "c177b007906a24412fcf418dc2fe01aa91c1c19d61fa7f141553c6ec444bf336",
+      "mesures.txt": "eb74f0c3790cfcaef38b2b11bb78d11b2973a475133b1762cd8c189518f50a5f",
       "moteur/LICENCE-Go.txt": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
-      "moteur/langage.bin": "990588edb07e89ae8e330789786e695c7d54d5abf92cd61e5a49b35839cc3186",
+      "moteur/langage.bin": "18d25ee2a174a313dc7527e2488ea8f99c3c2be8f4d4c66adb5586282836e352",
       "moteur/wasm_exec.js": "0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14",
       "moteur-1140.webp": "7baed657a571a4df4fea4af1c97965cd08aa4106c9b09c1cadb458622ad002db",
       "moteur-560.webp": "5d386e895f72e1baf085ea8a1537db1d15b5aa7020d7b71a9898aa63c5dcc247",
@@ -793,7 +814,7 @@
       "pratique.css": "43ca14c13c31917df61c69349a893ffac0ee9213f4bc7602181253ede0925004",
       "pratique.mjs": "3a289dc1329695ae2fec648ebc4e537c1718dd0e463b4b849a0f14067acc71bf",
       "premiers.mjs": "f0a07f816f517871d5dd230ca32b7474b527413a10eecf9f7dcb627663acde68",
-      "previsions-v2.json": "0dc80312be37c156b4ef7206e957f38c37189887fba39e9b5d404c6a24675569",
+      "previsions-v2.json": "0be683bb22fa7aafc6b02358fabf79137783fffc014594275844587485366ef9",
       "prevoir-1140.webp": "92dc45ed3087099ab848a07a0e877899745234cf37baf37a3f172dd11dea43bf",
       "prevoir-560.webp": "28ea442716dbb3afb222de0e03b65f30ff866eee66e1f28a4feecc6963daffc5",
       "programmes.json": "28d6c055a634a0b4b8500aa1c894e53d3420fbee18fbe1090d77da4dcae08a90",
@@ -805,53 +826,56 @@
       "projet/suivi.sialors": "8ec3de68c43b9e48496ea27dc4197e9f775695df35ff46d8ed6aefa73b782be4",
       "projet/tarif.sialors": "f8a3f485abb4de1d15bd2f1c600557d3a5ebe164f521b02d1fbbd3d8442cd47b",
       "prudence.mjs": "b3ff45e3ffa65eec5616beb9215b3c505ba29183fb2fd0d7f7dccd5935412a9a",
-      "quais-v2.json": "9d9ae2f7f838c15f6dc7779cf81a5ec49e2ebd0c71097755294fc0da8f2170ea",
-      "rafales-v2.json": "7eeb740527b06b84481a5e0a73157dee478d4344e19c53122ddbb66fe398a184",
+      "quais-v2.json": "442e1c79c1d06a0be7adaaf1cd94918420fcc3fe322bbf363eb2a3a9fe7c46ce",
+      "rafales-confirmation-v2.json": "e74d6269381fc30ca064f8fd5b26459082c11abc5d2ca1338a915910b0c0e980",
+      "rafales-v2.json": "5318d8a89d45057c77ec11c273550dbbad5171c79b6b953e6d55ca2bbc60c696",
       "rafales.json": "2ecb0f6adf90ce34ce0dec327f80a86ff9cdb6a193baaadbed29b1b814478989",
-      "recherche.json": "ca3b5aa1b5489564853407e4b91c93866cd102a5196eec67f908c7032c9e72fc",
+      "recherche.json": "39a001afd9f417faa3abac77958a6adb951298d843f5fb31fdd3a3d2b2cfe6ad",
       "recherche.mjs": "7e6dc6d565869146b5eb9e1f2b4ef3adbd51d01af6edc3fe0c2cc9fcc64c7512",
       "reclamation-1140.webp": "ea2e3b9fc2e6abffcf32a226d73ff2bb863a4c37fc9fa0207d8dfc596f4f0e10",
       "reclamation-560.webp": "91f9948f6ffa888854abb74c68b0fe0a3b7e65c5f4ce5e1e62c19d79da9e9716",
       "rejeux.json": "4faa7767323c073d824a985e47a7154b850ec475b8105bc613f3286f590e36df",
       "repetitions.json": "8ed0597eeaf198cc1fac269168927bc7e3b7f59bce85a5164710cb9071790166",
       "repos.json": "96e9dc316bff4587486eefc828e0256b864f3b8a0b760ea7237e229b5a0ef2fe",
-      "ressources/aide-automatisation.json": "4ec021a89dcbc50f92167f8e3428d89b0ec6cf47c511bb3ac9683e1cf9d1ed4b",
-      "ressources/aide-changelog.json": "5219cf9305c2798eb3a868ad32d408810406a436d53530dd2293c5f0896bc4c8",
-      "ressources/aide-guide.json": "334fdb8bf9360f280fc4d206a06eadb19f55f0751a27f61ffde039be6b9266fb",
+      "ressources/aide-automatisation.json": "9082510b19e41f87fea88a4dc5002404257ef858532d86fd7f51eec99f472c4a",
+      "ressources/aide-changelog.json": "7a34c1c7516a204d16d6acb89daae4b38130b1353057c4e27399d1c01f950c32",
+      "ressources/aide-guide.json": "b066a6a48290ddcaf16e2f1cc47871583645c91e1dc82bad5b3347286d9423ef",
       "ressources/aide-ia.json": "5b171f25be16df123526deb30218fecf581bcd63f9332d56f4e610a575e0ab7b",
-      "ressources/aide-installer.json": "7a3233ebf8f9bcbd351415d2bf0e7093957b782cd0a94ec722612583a56fa860",
-      "ressources/aide-pourquoi.json": "661ce71285b03deaa6f01c21da8f832e2de89e9eabf96a7b17a2b8c47cbb065d",
+      "ressources/aide-installer.json": "ade630feff36dcd03fb95aaffcd52463e6f22b1de3e47bbb9f58a42fa59fb063",
+      "ressources/aide-pourquoi.json": "9d79eb454b10c4a266fd6fa0d4d617dd3352a25f9e634ef8ac4a39308e09926a",
       "ressources/aide-securite.json": "e7d2f87ad724f5c1973b63c19502a80d210af1c98df573fdd87022df92eb42df",
-      "ressources/aide-technique.json": "23974468e4ca8f8bfc48da03372a35721a871bededb0f44671fb5543ffe925c7",
+      "ressources/aide-technique.json": "1d7b145d2bc846652e30dffea4e3596b52f819a7bfd04bf55b94c504733f845c",
       "ressources/exemple-liste.json": "fd972e52ea875d55d37a70838e66d0dc68eef3a3cd782c5a15e47a7a46286fbf",
-      "ressources/mesures-performances.json": "e79c0d4e86d555789f388c62330beee434488b33140e8c0276092b9259da0003",
+      "ressources/mesures-performances.json": "21e3b38eb3b6f6627f75fe75db19eafa2534c03fc86d8c500b41929d4842c3c7",
       "ressources/projet-agents.json": "efebc40f3095efaaaa6494d0bd8ff543daa0cbfcb97ee77409297161e4ad58af",
       "ressources/projet-atelier.json": "d32b294a89035c0abe06a503198ef8bcc6ccb2aae936dacac1ecda6ad71fbbc1",
+      "ressources/projet-avis.json": "7fbe42e14cd4d9d72c5bdc2ccaa006cdaf4a639d5692ec141d07920aa9f64aec",
       "ressources/projet-compilateur.json": "14257872a575a297e3534c654ced4056efedfd7c995f91d37d5cf3c4edbe9fc6",
-      "ressources/projet-decision.json": "29730664bc1b4e08b6ecaf8aec02efa76a330d30629af7d6acb1ca46e8be945e",
+      "ressources/projet-decision.json": "1651142312385e4a0b9fe05a1c5c214804266a836f3a87950986f86dc973ab37",
       "ressources/projet-priorite.json": "adcc0818af64ee425975b0eb902f837d9a1d54f57fc51a05a323b961a2ae4b12",
       "ressources/projet-programmes.json": "3ba3248d55bd82dbd2e81c1f5769acff369db3432d0509c4bcdf83e66da53792",
       "ressources/projet-projet-achats.json": "39718ff4b83d9dbcb472c5a8c6eb3d07d4f7bea8ae60012c775ae3428eb60180",
-      "ressources/projet-retours.json": "ea2d200c5b8fc0922565ea2fd41dba009534fee3659bce9bb27c66c30215db5e",
-      "ressources/projet-services.json": "e7151f07aacc42438b69f1cd7dc2eb98799b91aca0095fffcbfc6cc847261773",
+      "ressources/projet-retours.json": "57e74638515f685f440a572760199617146f5fe8fbf155e79d592a168285fa10",
+      "ressources/projet-services.json": "8db30266892b67de3d6e36cb98360c6fa922d5572700e309535d0b213bf4ce5c",
       "ressources/projet-types.json": "851f54277691d555f8e8d396611facb8a5694a87cff05aa0fb3c7df2f1a4a2db",
       "ressources/reservation-groupes.csv": "3748b722889b02cbbf1f587b865526f321f719847b20325f204297dd2d447164",
       "retours.mjs": "1156847e779ffdd1bf51d2b4c36ac1d5a9144c488616092b7da7b9649db78802",
       "robots.txt": "85251aba69f3741403b4d91dabee79e4edcf8fd0f6b53d584cea47417bef430c",
       "ruban.mp4": "873667610d92e9b686814df57a463d7ffc75a2465b34f968137973f37392a880",
       "ruban.webp": "35974d4d99a9e392ced669333492eebdb0941e67fd366f5b7d25952f7d42935a",
-      "seconde-v2.json": "2298a56708c7c5f16c660409908f90c58f1cad0254beaf66542b61c67771864a",
+      "seconde-v2.json": "79a78c0e5d5fd7b167c16a7853e6d68fba8fb27f452bd1a4e42d615a933fd2c0",
       "services-avant.json": "612b80749448475c74c49cdb2e6a040f68b508218f9b4bf19a29615207cefdfd",
       "services.json": "bb4a99f5842a2056ff523b68e9c04831bfdd5bcaecbb3d4e5e4b6cad04c1c169",
       "services.mjs": "bab0738977ef1a62f5d3bf84da0ac010e898468ff9b48138a620f3a19534eb38",
       "seuils.mjs": "4ab27d6c2d9dd29dd4607ce9efd221e71186655a266078f0c3a397ff4cb286d9",
       "signe.svg": "ede1911d21dae74a0d04109a648e50ec12b3bf809333052de5de01a57b676c12",
       "site.css": "c4a19dc352bd01a3f162ac40dfe4d5cac2f6f75ecb02d96129a4211e24191d73",
-      "sitemap.xml": "f5add0ccf95e83446707e82fb4fd9eb49cfcd41e6d5048b4501d54f2bddf4556",
+      "sitemap.xml": "8fa11d5069523653d4a8cb4834c3f98a56417ee1bb06783c0fa7bdf5032c6d8a",
+      "sources-avis.mjs": "a51114937ddb81a437f5accf468c50001f0b4b8f1c6725ff5059bcc0e3238bff",
       "sources-retours.mjs": "7d7f9b7a1f438cf4741950c99e9252404b952bd17768d70c5091fe4f7ae1bead",
       "sources-types.mjs": "7b2ffd0711e773993a3423bdc0dba55e4726fcfe7bea0d7d169c1f7eec00350e",
       "sources.json": "1fd69cadf1073acfe14362715281680332235d7bf28dcbe11217038a7033b565",
-      "style.css": "86c7c2310a7b04c6035c6751d8177c8df352b03adb1c316c8b0f86feca5690d4",
+      "style.css": "c77225958df85555eb45fb25d20fe2a851e7803257d03162bb1dc52a6dd717fd",
       "terrain-dev.json": "39d8df422a511f6bd34dc218dbae58a57aef67dabed25558865bb2546b1e8f3b",
       "terrain-test.json": "f1e8be510f5d50045cd6a4f9d54d49e75f0144346e597250c0da0cb96c8a5095",
       "theme.js": "e4d165685d43bb8aae3e630319d437f26ceddf543d15201b85497556c16c9dc2",
@@ -860,7 +884,7 @@
       "tri-1140.webp": "ae4f9032c50dd416c2858f878ece25e9f7c77f08aa26192dada585fca0411894",
       "tri-560.webp": "80dae80807616c2918ff1398ebd3fb3fe9e23fbecf7780dd875eee68223f9c71",
       "types.mjs": "3e789785902c459713ac4fbd49f71495f1f5b67dd84b34ab0be509c179a954e4",
-      "variations-v2.json": "8639ebbc8f8112977799d929c48bd71da72ed40d9216270809fec1b973db9ec4",
+      "variations-v2.json": "da52b6655ca84946e9fcea9a2471b30b8bebce4c5e35a4eb1e00bcc2bda0d26f",
       "verre5.webp": "8c220a4734a55c03e9466e8c69f7b9ff3d3ec60ae1e779ae2e018b85cb2b2f6e",
       "verre6.webp": "4e675ccf581d28aea975e5cb28dc7355d52f34692660aea1ff3c3f7a55a969c0",
       "verre7.webp": "336bf0f6127bee6ce85701c45e75c10a14bcdba6fde8b6c28b47dd11051639ec"
@@ -869,149 +893,546 @@
       [
         "arm64",
         "6.12.115-0-virt",
-        "e89fa9b87e7a10522433b35b431e0945bbef475decb6e88d19e9f3567f54230a"
+        "5bd6016f9eab7e2ecd969df1dc9f817fca9fe9955cce008e7a520cebf34dc81a"
       ],
       [
         "amd64",
         "6.12.115-0-virt",
-        "806ab62ef55ce70393c8cf41838febac5189081ce9fa5f0a8d537439e1fcaccf"
+        "170c51190e1aebf331e17e82033f5f90a5f2abd7549ea70e860a99748e48b465"
       ]
     ],
-    "C0_C1_C2": "b171c5aa9edc60a9e68b1a8dd179b37626c994d6bf1a71c27ecd7a1943d18c47",
+    "C0_C1_C2": "abae49a3dd09809245de63f54f4e9c5f6c69ba60b48934f90101e939ea39fe59",
     "fuzz": {
-      "FuzzAgents": 185186,
-      "FuzzArithmetique": 195219,
-      "FuzzCSV": 18926,
-      "FuzzCalendrier": 79436,
-      "FuzzClassement": 1007863,
-      "FuzzClesTexte": 57037,
-      "FuzzColonnes": 198777,
-      "FuzzComposition": 151886,
-      "FuzzDecalage": 287309,
-      "FuzzDecimal": 226428,
-      "FuzzDecodage": 202764,
-      "FuzzEtiquettesJSON": 16838,
-      "FuzzGuillemets": 6608,
-      "FuzzImage": 212420,
-      "FuzzJSONType": 12904,
-      "FuzzLecture": 30594,
-      "FuzzLiaison": 8638,
-      "FuzzListesNumeriques": 5904,
-      "FuzzModele": 5861,
-      "FuzzPetitsDomaines": 12555,
-      "FuzzPlanCourt": 55688,
-      "FuzzPreparation": 5378,
-      "FuzzProgramme": 63164,
-      "FuzzProjet": 290732,
-      "FuzzPrudence": 373511,
-      "FuzzRepartition": 62277,
-      "FuzzTraductionNative": 51088,
-      "FuzzTraduire": 6534,
-      "FuzzTrame": 114335,
-      "FuzzTypesGroupes": 173681,
-      "FuzzZonesAffines": 21307
+      "FuzzAgents": 201344,
+      "FuzzArithmetique": 194331,
+      "FuzzAvisRetours": 514855,
+      "FuzzCSV": 14811,
+      "FuzzCalendrier": 210966,
+      "FuzzClassement": 573784,
+      "FuzzClesTexte": 13545,
+      "FuzzColonnes": 179253,
+      "FuzzComposition": 27447,
+      "FuzzDecalage": 249522,
+      "FuzzDecimal": 165701,
+      "FuzzDecodage": 157958,
+      "FuzzEtiquettesJSON": 22773,
+      "FuzzGuillemets": 29324,
+      "FuzzImage": 39682,
+      "FuzzJSONType": 44545,
+      "FuzzLecture": 19952,
+      "FuzzLiaison": 23150,
+      "FuzzListesNumeriques": 10790,
+      "FuzzModele": 7758,
+      "FuzzPetitsDomaines": 11653,
+      "FuzzPlanCourt": 23926,
+      "FuzzPolitiqueAvis": 52893,
+      "FuzzPreparation": 15901,
+      "FuzzProgramme": 64896,
+      "FuzzProjet": 142604,
+      "FuzzPrudence": 157407,
+      "FuzzRepartition": 46865,
+      "FuzzTraductionNative": 29690,
+      "FuzzTraduire": 8572,
+      "FuzzTrame": 36304,
+      "FuzzTypesGroupes": 36680,
+      "FuzzZonesAffines": 14104
     },
-    "pariteProgrammes": 56,
-    "pariteDecisions": 51,
+    "pariteProgrammes": 58,
+    "pariteDecisions": 55,
     "pages": [
-      "1440-clair 60 parcours []",
-      "320-sombre 60 parcours []",
-      "768-clair 60 parcours []",
-      "768-sombre 60 parcours []",
-      "1440-sombre 60 parcours []",
-      "320-clair 60 parcours []"
+      "1440-clair 61 parcours []",
+      "320-sombre 61 parcours []",
+      "768-clair 61 parcours []",
+      "768-sombre 61 parcours []",
+      "1440-sombre 61 parcours []",
+      "320-clair 61 parcours []"
     ],
     "llms": {
-      "atelierDuPaquet": "2.0.0-dev.4",
-      "atelierPublic": "2.0.0-dev.4",
+      "atelierDuPaquet": "2.0.0-dev.5",
+      "atelierPublic": "2.0.0-dev.5",
       "documentsGETetHEAD": {
-        "public": 106,
-        "paquet": 106
+        "public": 115,
+        "paquet": 115
       },
+      "chapitres": 11,
+      "exemples": 13,
       "ressources": {
-        "langage.txt": {
+        "exemples/achats-openapi.json": {
           "paquet": {
-            "octets": 100155,
-            "sha256": "d718867d29a000181a5e0268f5485184f69c4568e78b690735bb49bd2a1c785b"
+            "octets": 31251,
+            "sha256": "bcd60b18c06c7c81bf3453060daa0e4c0ec2fac901457cd3a3f71c152c41ffe2"
           },
           "public": {
-            "octets": 100155,
-            "sha256": "d718867d29a000181a5e0268f5485184f69c4568e78b690735bb49bd2a1c785b"
+            "octets": 31251,
+            "sha256": "bcd60b18c06c7c81bf3453060daa0e4c0ec2fac901457cd3a3f71c152c41ffe2"
+          }
+        },
+        "exemples/controle.sialors": {
+          "paquet": {
+            "octets": 328,
+            "sha256": "0b0755f9c7d4d771eaf78d62374c41130a8f9cdf3a62dbd3dad6eaa748b331c6"
+          },
+          "public": {
+            "octets": 328,
+            "sha256": "0b0755f9c7d4d771eaf78d62374c41130a8f9cdf3a62dbd3dad6eaa748b331c6"
+          }
+        },
+        "exemples/envois-openapi.json": {
+          "paquet": {
+            "octets": 5722,
+            "sha256": "c06790d7825fc603d1e3b53d244caa97601e0b2b322c5f4dfe716d55fc2fa371"
+          },
+          "public": {
+            "octets": 5722,
+            "sha256": "c06790d7825fc603d1e3b53d244caa97601e0b2b322c5f4dfe716d55fc2fa371"
+          }
+        },
+        "exemples/retours-openapi.json": {
+          "paquet": {
+            "octets": 24392,
+            "sha256": "4b4afa2cfe6b89d88d804f92be50806ebefad7abea02a1b452928a0e73c01171"
+          },
+          "public": {
+            "octets": 24392,
+            "sha256": "4b4afa2cfe6b89d88d804f92be50806ebefad7abea02a1b452928a0e73c01171"
+          }
+        },
+        "exemples/retours.csv": {
+          "paquet": {
+            "octets": 89,
+            "sha256": "bc3d11320a2c4554ad2d3585ec2205240006f4b928215e05ab3cb450c790da72"
+          },
+          "public": {
+            "octets": 89,
+            "sha256": "bc3d11320a2c4554ad2d3585ec2205240006f4b928215e05ab3cb450c790da72"
+          }
+        },
+        "exemples09/approbation.sialors": {
+          "paquet": {
+            "octets": 337,
+            "sha256": "e8fa07e896a3efe84776f732f841f348a632e33bcd1069ac333b32415a6b5ac3"
+          },
+          "public": {
+            "octets": 337,
+            "sha256": "e8fa07e896a3efe84776f732f841f348a632e33bcd1069ac333b32415a6b5ac3"
           }
         },
         "grammaire.txt": {
           "paquet": {
-            "octets": 4070,
-            "sha256": "f3fd7ad23e2104b95e3d8a22f7463df0e09ca326f1ab23147bd774a709c20a3b"
+            "octets": 4472,
+            "sha256": "ead6ee9422b4c53ceeb304a1fe31cbe9228b3b3891cd7526e7546e1dd6c1282c"
           },
           "public": {
-            "octets": 4070,
-            "sha256": "f3fd7ad23e2104b95e3d8a22f7463df0e09ca326f1ab23147bd774a709c20a3b"
+            "octets": 4472,
+            "sha256": "ead6ee9422b4c53ceeb304a1fe31cbe9228b3b3891cd7526e7546e1dd6c1282c"
           }
         },
-        "llms.txt": {
+        "langage.txt": {
           "paquet": {
-            "octets": 11571,
-            "sha256": "b5847c1d9ccc05adae1a89f290ebbb742702915cbf3f0d45a2cc9e5e92478bcd"
+            "octets": 107286,
+            "sha256": "1ddda35c244d22012e2914876f07ff7c584cd8aec5ddb4642701db359bf365e9"
           },
           "public": {
-            "octets": 11571,
-            "sha256": "b5847c1d9ccc05adae1a89f290ebbb742702915cbf3f0d45a2cc9e5e92478bcd"
+            "octets": 107286,
+            "sha256": "1ddda35c244d22012e2914876f07ff7c584cd8aec5ddb4642701db359bf365e9"
           }
         },
         "llms-full.txt": {
           "paquet": {
-            "octets": 20680,
-            "sha256": "b6f078a693fbe056c7f9a899aac3f3e020d7426b4445ea287d1c6c3703a46114"
+            "octets": 23274,
+            "sha256": "67710275ccb7356048d649539a3d8c7265e9a528bc9fab5d6d6d860927886731"
           },
           "public": {
-            "octets": 20680,
-            "sha256": "b6f078a693fbe056c7f9a899aac3f3e020d7426b4445ea287d1c6c3703a46114"
+            "octets": 23274,
+            "sha256": "67710275ccb7356048d649539a3d8c7265e9a528bc9fab5d6d6d860927886731"
           }
         },
         "llms.json": {
           "paquet": {
-            "octets": 15317,
-            "sha256": "2427bbeb473e14333d6c0d3912b735ba17cc29f170737b714108143e31413c13"
+            "octets": 17895,
+            "sha256": "a36492d7f18227f8bf5f896a55be4e8c043e280c6ebe842241811cee08819cab"
           },
           "public": {
-            "octets": 15317,
-            "sha256": "2427bbeb473e14333d6c0d3912b735ba17cc29f170737b714108143e31413c13"
+            "octets": 17895,
+            "sha256": "a36492d7f18227f8bf5f896a55be4e8c043e280c6ebe842241811cee08819cab"
           }
         },
-        "llms/langage.txt": {
+        "llms.txt": {
           "paquet": {
-            "octets": 100160,
-            "sha256": "a8bacc5783438b5dca845c65af1286f0bfc4ef0bad2ba1cc788b2383cdd14732"
+            "octets": 12925,
+            "sha256": "56b2a095c238d51e59df7115a62923c6de28a6d66eb5ee7e0d49c15a12dd3221"
           },
           "public": {
-            "octets": 100160,
-            "sha256": "a8bacc5783438b5dca845c65af1286f0bfc4ef0bad2ba1cc788b2383cdd14732"
-          }
-        },
-        "llms/grammaire.txt": {
-          "paquet": {
-            "octets": 4070,
-            "sha256": "f3fd7ad23e2104b95e3d8a22f7463df0e09ca326f1ab23147bd774a709c20a3b"
-          },
-          "public": {
-            "octets": 4070,
-            "sha256": "f3fd7ad23e2104b95e3d8a22f7463df0e09ca326f1ab23147bd774a709c20a3b"
+            "octets": 12925,
+            "sha256": "56b2a095c238d51e59df7115a62923c6de28a6d66eb5ee7e0d49c15a12dd3221"
           }
         },
         "llms/chapitres.txt": {
           "paquet": {
-            "octets": 1978,
-            "sha256": "bd2624b1859357d558ab326c4affb45245d606bffad5f2b927c2593db3726e94"
+            "octets": 1947,
+            "sha256": "09d7ba225867869ccb29388b7590bca3e41b713ff54ced57924498452ee1f9e0"
           },
           "public": {
-            "octets": 1978,
-            "sha256": "bd2624b1859357d558ab326c4affb45245d606bffad5f2b927c2593db3726e94"
+            "octets": 1947,
+            "sha256": "09d7ba225867869ccb29388b7590bca3e41b713ff54ced57924498452ee1f9e0"
+          }
+        },
+        "llms/chapitres/01.txt": {
+          "paquet": {
+            "octets": 8879,
+            "sha256": "7fb66e1fadd908b34defc0fc6f75c501d4bca0ac47ed5adbf749a2e7613daa73"
+          },
+          "public": {
+            "octets": 8879,
+            "sha256": "7fb66e1fadd908b34defc0fc6f75c501d4bca0ac47ed5adbf749a2e7613daa73"
+          }
+        },
+        "llms/chapitres/02.txt": {
+          "paquet": {
+            "octets": 11453,
+            "sha256": "f9ed86bd54e012d4879f36749f670ea6239589624884dd98d1805ce77cc34afd"
+          },
+          "public": {
+            "octets": 11453,
+            "sha256": "f9ed86bd54e012d4879f36749f670ea6239589624884dd98d1805ce77cc34afd"
+          }
+        },
+        "llms/chapitres/03.txt": {
+          "paquet": {
+            "octets": 11709,
+            "sha256": "17c1909641d859c3df05f91b7a9e78b22712f3bb7211e30f518137644305c5e4"
+          },
+          "public": {
+            "octets": 11709,
+            "sha256": "17c1909641d859c3df05f91b7a9e78b22712f3bb7211e30f518137644305c5e4"
+          }
+        },
+        "llms/chapitres/04.txt": {
+          "paquet": {
+            "octets": 7917,
+            "sha256": "6abc3e75868af8d375d836b7d6a9d62cb7ba14af5422d2a1d88cb482671b7f67"
+          },
+          "public": {
+            "octets": 7917,
+            "sha256": "6abc3e75868af8d375d836b7d6a9d62cb7ba14af5422d2a1d88cb482671b7f67"
+          }
+        },
+        "llms/chapitres/05.txt": {
+          "paquet": {
+            "octets": 11732,
+            "sha256": "b21b5aa50d0e2eb09577df14442b7c86ac1f49f1aa5d9ed54fdb9daf49de3154"
+          },
+          "public": {
+            "octets": 11732,
+            "sha256": "b21b5aa50d0e2eb09577df14442b7c86ac1f49f1aa5d9ed54fdb9daf49de3154"
+          }
+        },
+        "llms/chapitres/06.txt": {
+          "paquet": {
+            "octets": 10699,
+            "sha256": "e3023431a6e0cf3aff11d6c7a9525c68cb2ab644293893455dda624830189b7b"
+          },
+          "public": {
+            "octets": 10699,
+            "sha256": "e3023431a6e0cf3aff11d6c7a9525c68cb2ab644293893455dda624830189b7b"
+          }
+        },
+        "llms/chapitres/07.txt": {
+          "paquet": {
+            "octets": 8461,
+            "sha256": "b0473cbc900e6d655b595473b835bbbbbf5a60ee1c1a903f9d755d9e1868922a"
+          },
+          "public": {
+            "octets": 8461,
+            "sha256": "b0473cbc900e6d655b595473b835bbbbbf5a60ee1c1a903f9d755d9e1868922a"
+          }
+        },
+        "llms/chapitres/08.txt": {
+          "paquet": {
+            "octets": 12152,
+            "sha256": "b5de06f4fbc2ced00bd0da04e089ea075b595a6d443eb7fac4d3421341d1e0b6"
+          },
+          "public": {
+            "octets": 12152,
+            "sha256": "b5de06f4fbc2ced00bd0da04e089ea075b595a6d443eb7fac4d3421341d1e0b6"
+          }
+        },
+        "llms/chapitres/09.txt": {
+          "paquet": {
+            "octets": 8711,
+            "sha256": "6a1f190d360551846a08ae31f56a4ac93e6fffa60eb4983e8229e33d8f983d2a"
+          },
+          "public": {
+            "octets": 8711,
+            "sha256": "6a1f190d360551846a08ae31f56a4ac93e6fffa60eb4983e8229e33d8f983d2a"
+          }
+        },
+        "llms/chapitres/10.txt": {
+          "paquet": {
+            "octets": 10044,
+            "sha256": "ab192d532f47e1c9eabe039e635efb517140a03518d951e2e06da2562a5069ab"
+          },
+          "public": {
+            "octets": 10044,
+            "sha256": "ab192d532f47e1c9eabe039e635efb517140a03518d951e2e06da2562a5069ab"
+          }
+        },
+        "llms/chapitres/11.txt": {
+          "paquet": {
+            "octets": 5534,
+            "sha256": "edb64b3468a2d7cbb82d38910dc882c57d39b7235b284c60f25ab2f84cc4ef48"
+          },
+          "public": {
+            "octets": 5534,
+            "sha256": "edb64b3468a2d7cbb82d38910dc882c57d39b7235b284c60f25ab2f84cc4ef48"
+          }
+        },
+        "llms/exemples/affranchissement.sialors": {
+          "paquet": {
+            "octets": 1238,
+            "sha256": "ab1dd21804090b813d9b6ed8b1199e83bdb8ee661837b37874cfc818e21edfbd"
+          },
+          "public": {
+            "octets": 1238,
+            "sha256": "ab1dd21804090b813d9b6ed8b1199e83bdb8ee661837b37874cfc818e21edfbd"
+          }
+        },
+        "llms/exemples/bonjour.sialors": {
+          "paquet": {
+            "octets": 43,
+            "sha256": "6439d4c9c32baf991274b3fadf99ab8ad2cbe1bcf118910b05f30265c2468489"
+          },
+          "public": {
+            "octets": 43,
+            "sha256": "6439d4c9c32baf991274b3fadf99ab8ad2cbe1bcf118910b05f30265c2468489"
+          }
+        },
+        "llms/exemples/envois.sialors": {
+          "paquet": {
+            "octets": 1507,
+            "sha256": "dd73af6625b625da41d3a54ab1afc55eb54748c355a65ff6e7ff78e337b5a40b"
+          },
+          "public": {
+            "octets": 1507,
+            "sha256": "dd73af6625b625da41d3a54ab1afc55eb54748c355a65ff6e7ff78e337b5a40b"
+          }
+        },
+        "llms/exemples/expedition.sialors": {
+          "paquet": {
+            "octets": 1202,
+            "sha256": "6b6e03cb4057326e0ed8c7ba798e63e8f751c6bc52de070d1e1ae172eeba24ee"
+          },
+          "public": {
+            "octets": 1202,
+            "sha256": "6b6e03cb4057326e0ed8c7ba798e63e8f751c6bc52de070d1e1ae172eeba24ee"
+          }
+        },
+        "llms/exemples/garantie.sialors": {
+          "paquet": {
+            "octets": 528,
+            "sha256": "59449f811e95755dc3e5d195c247e251947b1d9302608df2edb47091310e6f77"
+          },
+          "public": {
+            "octets": 528,
+            "sha256": "59449f811e95755dc3e5d195c247e251947b1d9302608df2edb47091310e6f77"
+          }
+        },
+        "llms/exemples/inclusive.sialors": {
+          "paquet": {
+            "octets": 515,
+            "sha256": "b83be414c2b91b6eac8db3bc8b877ea18ed9392ed1dda922ccccff9075bd4b7b"
+          },
+          "public": {
+            "octets": 515,
+            "sha256": "b83be414c2b91b6eac8db3bc8b877ea18ed9392ed1dda922ccccff9075bd4b7b"
+          }
+        },
+        "llms/exemples/messagerie.sialors": {
+          "paquet": {
+            "octets": 369,
+            "sha256": "1efee2f492173da1fcb5cf6d434769dc8119f9aa9d2f1bbd515fc70d2fdd2592"
+          },
+          "public": {
+            "octets": 369,
+            "sha256": "1efee2f492173da1fcb5cf6d434769dc8119f9aa9d2f1bbd515fc70d2fdd2592"
+          }
+        },
+        "llms/exemples/plafond.sialors": {
+          "paquet": {
+            "octets": 273,
+            "sha256": "79a800d5d6756b0067cbd8ce3ec9dd940ce3bc360ad196074046f32edd8ff774"
+          },
+          "public": {
+            "octets": 273,
+            "sha256": "79a800d5d6756b0067cbd8ce3ec9dd940ce3bc360ad196074046f32edd8ff774"
+          }
+        },
+        "llms/exemples/quais.sialors": {
+          "paquet": {
+            "octets": 893,
+            "sha256": "a4d326cdde2b9a82bd869315b8fbe664b651aeca9d41642090fc496c0ae39fda"
+          },
+          "public": {
+            "octets": 893,
+            "sha256": "a4d326cdde2b9a82bd869315b8fbe664b651aeca9d41642090fc496c0ae39fda"
+          }
+        },
+        "llms/exemples/relais.sialors": {
+          "paquet": {
+            "octets": 1217,
+            "sha256": "99f86a4b9688a5222462461421c973fc2214d74a0d995138d17d73022e3f8ffb"
+          },
+          "public": {
+            "octets": 1217,
+            "sha256": "99f86a4b9688a5222462461421c973fc2214d74a0d995138d17d73022e3f8ffb"
+          }
+        },
+        "llms/exemples/suivi.sialors": {
+          "paquet": {
+            "octets": 1480,
+            "sha256": "dba8453b90c4e02c78d6f7ed08826d32ae5b5129068a5f94c120d422e0ba258c"
+          },
+          "public": {
+            "octets": 1480,
+            "sha256": "dba8453b90c4e02c78d6f7ed08826d32ae5b5129068a5f94c120d422e0ba258c"
+          }
+        },
+        "llms/exemples/transmettre.sialors": {
+          "paquet": {
+            "octets": 415,
+            "sha256": "23e9c9e89b48166cf01d7edcc2098dceab81c6838239b871f8837194f0c070d6"
+          },
+          "public": {
+            "octets": 415,
+            "sha256": "23e9c9e89b48166cf01d7edcc2098dceab81c6838239b871f8837194f0c070d6"
+          }
+        },
+        "llms/exemples/tri.sialors": {
+          "paquet": {
+            "octets": 813,
+            "sha256": "6912babbacfdf5a2b13e47afd5b00f21c33b1afa45c49f8bd7b9d903032798a1"
+          },
+          "public": {
+            "octets": 813,
+            "sha256": "6912babbacfdf5a2b13e47afd5b00f21c33b1afa45c49f8bd7b9d903032798a1"
+          }
+        },
+        "llms/flux/attente.sialors": {
+          "paquet": {
+            "octets": 371,
+            "sha256": "69c4c45e60dceaafd9850f63ef4462fa7f8bbcb2b0cb6ea7d898c7123e745f8b"
+          },
+          "public": {
+            "octets": 371,
+            "sha256": "69c4c45e60dceaafd9850f63ef4462fa7f8bbcb2b0cb6ea7d898c7123e745f8b"
+          }
+        },
+        "llms/flux/energie.sialors": {
+          "paquet": {
+            "octets": 368,
+            "sha256": "1facb08b0653642cb82ef68991936a2cf4463efb460b42d05ca2f952fba9a482"
+          },
+          "public": {
+            "octets": 368,
+            "sha256": "1facb08b0653642cb82ef68991936a2cf4463efb460b42d05ca2f952fba9a482"
+          }
+        },
+        "llms/flux/equipes.sialors": {
+          "paquet": {
+            "octets": 377,
+            "sha256": "03e51e176fa5fe1c54cfeb4938369875e7402a72f8623985ebde81fa17e35318"
+          },
+          "public": {
+            "octets": 377,
+            "sha256": "03e51e176fa5fe1c54cfeb4938369875e7402a72f8623985ebde81fa17e35318"
+          }
+        },
+        "llms/flux/expeditions.sialors": {
+          "paquet": {
+            "octets": 402,
+            "sha256": "2f5979df12175d33189047224e2857f6fca1c53029fd7038addd3f5ad6aed8a7"
+          },
+          "public": {
+            "octets": 402,
+            "sha256": "2f5979df12175d33189047224e2857f6fca1c53029fd7038addd3f5ad6aed8a7"
+          }
+        },
+        "llms/flux/report.sialors": {
+          "paquet": {
+            "octets": 288,
+            "sha256": "645bce3014ef5440caa66b0be1687917d1275ad86c98bc2b89b78b424101227d"
+          },
+          "public": {
+            "octets": 288,
+            "sha256": "645bce3014ef5440caa66b0be1687917d1275ad86c98bc2b89b78b424101227d"
+          }
+        },
+        "llms/flux/retards.sialors": {
+          "paquet": {
+            "octets": 351,
+            "sha256": "77e0068681806cb80f07c3546df03d8af9d09123453028a6bbd4486f05e3c6d5"
+          },
+          "public": {
+            "octets": 351,
+            "sha256": "77e0068681806cb80f07c3546df03d8af9d09123453028a6bbd4486f05e3c6d5"
+          }
+        },
+        "llms/flux/stock.sialors": {
+          "paquet": {
+            "octets": 340,
+            "sha256": "777555d8bf63454bf2e977e756508a935100dc336e74306ff452041ba71018ef"
+          },
+          "public": {
+            "octets": 340,
+            "sha256": "777555d8bf63454bf2e977e756508a935100dc336e74306ff452041ba71018ef"
+          }
+        },
+        "llms/grammaire.txt": {
+          "paquet": {
+            "octets": 4472,
+            "sha256": "ead6ee9422b4c53ceeb304a1fe31cbe9228b3b3891cd7526e7546e1dd6c1282c"
+          },
+          "public": {
+            "octets": 4472,
+            "sha256": "ead6ee9422b4c53ceeb304a1fe31cbe9228b3b3891cd7526e7546e1dd6c1282c"
+          }
+        },
+        "llms/langage.txt": {
+          "paquet": {
+            "octets": 107291,
+            "sha256": "5e1092b045f49c25224850322c3ab9002cae313217c7f66e1d9edcfb694d23d2"
+          },
+          "public": {
+            "octets": 107291,
+            "sha256": "5e1092b045f49c25224850322c3ab9002cae313217c7f66e1d9edcfb694d23d2"
+          }
+        },
+        "llms/modeles.txt": {
+          "paquet": {
+            "octets": 947,
+            "sha256": "1985624d04df77b806c22ac62fdc7153412fdb1128b9039e1abcebfe79e931e2"
+          },
+          "public": {
+            "octets": 947,
+            "sha256": "1985624d04df77b806c22ac62fdc7153412fdb1128b9039e1abcebfe79e931e2"
+          }
+        },
+        "llms/qualification.txt": {
+          "paquet": {
+            "octets": 895,
+            "sha256": "58114886208bb9bc6386dea3a81c477e5339da17ce9451d2f8fc348e10dc5c77"
+          },
+          "public": {
+            "octets": 895,
+            "sha256": "58114886208bb9bc6386dea3a81c477e5339da17ce9451d2f8fc348e10dc5c77"
           }
         }
       },
-      "chapitres": 11,
-      "exemples": 11
+      "pages": 38,
+      "redirections": 11,
+      "profilsSimules": 84,
+      "textesSansJavaScript": 5,
+      "lecturesInterorigines": 47
     },
     "npmAudit": {
       "info": 0,
@@ -1030,8 +1451,8 @@
       "sialors": "No vulnerabilities found.",
       "wasm": "No vulnerabilities found."
     },
-    "bases": "SQLite et PostgreSQL 16.16. Trois passages de Dernier et ApplicationV2 par lecteur sous -race, plus le contrat JSON sur SQLite.",
-    "migration": "Installation interrompue, reprise unique, restauration SQLite et retour sur des copies temporaires. Un dépassement de délai de l’activation RC7 a été rejoué avec succès.",
+    "bases": "SQLite et PostgreSQL 16.16 en environnement jetable. Trois passages par lecteur avec détection de courses sur Dernier, HistoriqueV2 et ApplicationV2.",
+    "migration": "Installation interrompue, reprise unique, restauration SQLite et retour sur des copies temporaires.",
     "compatibilite": {
       "editions": [
         "0.9.0",
@@ -1046,10 +1467,11 @@
         "1.0.1-rc.8",
         "2.0.0-dev.1",
         "2.0.0-dev.2",
-        "2.0.0-dev.3"
+        "2.0.0-dev.3",
+        "2.0.0-dev.4"
       ],
-      "resultatsJSON": 101,
-      "lignesSimulation": 123
+      "resultatsJSON": 108,
+      "lignesSimulation": 128
     },
     "editeurs": {
       "projets": 21,
@@ -1070,12 +1492,43 @@
     "projetsWeb": {
       "projetsVerifies": 21,
       "sorties": 10,
-      "diagnostics": 8,
+      "diagnostics": 9,
       "isolement": 7
     },
-    "retours": "Règle verrouillée, service autonome, refus après révocation, reprise unique et précision au millionième vérifiés.",
-    "envois": "Trois modes. Chacun reçoit cinq demandes et leurs reprises, onze corps invalides, un accès refusé et un conflit. Le contrat OpenAPI est identique.",
-    "validationSchema": "OpenAPI 3.1 et JSON Schema, cinq couples et quatorze objets incompatibles.",
+    "retours": "Règle verrouillée, preuve conservée, refus après révocation, reprise unique et précision au millionième vérifiés.",
+    "envois": "Trois modes. Chacun reçoit cinq demandes et leurs reprises, onze corps invalides, un refus et un conflit.",
+    "avis": {
+      "dossiers": 10000,
+      "avisParMetier": 20000,
+      "dureeHumaine": null,
+      "activites": {
+        "retours": {
+          "action": 3093,
+          "branche": 0,
+          "identique": 6907,
+          "ligne": 0,
+          "motif": 0
+        },
+        "support": {
+          "action": 1819,
+          "branche": 0,
+          "identique": 8181,
+          "ligne": 0,
+          "motif": 0
+        }
+      },
+      "service": "Retours fictifs sur SQLite. Arrêt, retrait des sources, réouverture, 100 pages de 100 reçus et comparaison de toutes les tables et files.",
+      "clients": [
+        "Go",
+        "Python",
+        "JavaScript"
+      ],
+      "copies": 2,
+      "activitesAtelier": 3,
+      "dossiersAtelier": 15,
+      "variantesAtelier": 6
+    },
+    "validationSchema": "OpenAPI 3.1 et JSON Schema. Cinq couples et quatorze objets incompatibles. Relecture, recalcul, simulation et pages de retours et achats.",
     "affranchissement": "290 centimes\n490 centimes\nPlus de 2 kg\nPesée à vérifier",
     "projetExpedition": "A17 pour Lyon\nC12\n1000",
     "navigateurs": {
@@ -1084,39 +1537,36 @@
         "Firefox",
         "WebKit"
       ],
-      "vuesAxe": 68,
-      "tailles": 990,
+      "vuesAxe": 84,
+      "tailles": 1210,
       "profilsTactilesEmules": 6,
-      "recherche": "234 destinations sur trois écrans",
+      "recherche": "238 destinations sur trois écrans",
       "comparateur": "90 réponses des 15 langages."
     },
     "archivesSite": {
-      "dev.3-LLM": {
-        "octets": 14048977,
-        "sha256": "ff98d434a162d561f4974933935bed15395f37e6cce472a8b616529824787fa0"
-      },
-      "dev.4": {
-        "octets": 14237537,
-        "sha256": "0267cfacaa85c92b4dc383cca4477d54b3253426bef2824348c7e348d774464d"
+      "dev.5": {
+        "octets": 18132210,
+        "sha256": "38a3af13c5937c93838e901f5e91eed8134a22e256ae2d75e5a6310b918a9749"
       }
     },
     "publication": {
-      "version": "2.0.0-dev.4",
+      "version": "2.0.0-dev.5",
       "url": "https://sialors.ayinamaerik.workers.dev/",
-      "date": "2026-12-26T04:42:09.955941Z",
-      "deploiement": 39,
+      "date": "2026-12-26T07:25:11.134766Z",
+      "deploiement": 40,
       "pourcentage": 100,
-      "fichiers": 319,
-      "octets": 17933771,
-      "entetes": 84,
-      "reglesAdresse": 117,
-      "ressourcesModifiees": 51,
-      "ajouts": 10,
-      "revalidationCache": 55,
-      "journal": "Formation, Comparer, accueil, 404, sélection, rechargement, retour et tarif JSON. Chrome, Firefox et WebKit en 320 et 1440 px.",
+      "fichiers": 335,
+      "octets": 22592641,
+      "entetes": 91,
+      "reglesAdresse": 119,
+      "ressourcesModifiees": 56,
+      "ajouts": 16,
+      "revalidationCache": 63,
+      "reponses304": 63,
+      "journal": "Formation, Comparer, accueil, 404, sélection, rechargement, retour, avis et tarif JSON. Chrome, Firefox et WebKit en 320 et 1440 px.",
       "pieceJointe": {
-        "octets": 125176,
-        "sha256": "e897807adfdb78afd3953a4d9999e0b306ee1ab23c1b9851cda0bd17c7cfa31f"
+        "octets": 135303,
+        "sha256": "4af732e470aff20cc82dcd73b54601852bb8f7cf9e6a50272fc27b579956b37b"
       }
     }
   },
@@ -1126,8 +1576,8 @@
   "executables": [
     {
       "nom": "sialors",
-      "octets": 17317442,
-      "sha256": "ff1df320a6a19c4b8dc0b9149800769d0033b7aaf98b16676a27fe34bfc45a76",
+      "octets": 17515746,
+      "sha256": "302b99facb677b0a91aaac5a6f7b1d870e89e311a5adf9f79ce08c97fab10d9e",
       "versionGo": "go1.27.5",
       "modules": [
         {
@@ -1149,8 +1599,8 @@
     },
     {
       "nom": "siac",
-      "octets": 16873024,
-      "sha256": "b171c5aa9edc60a9e68b1a8dd179b37626c994d6bf1a71c27ecd7a1943d18c47",
+      "octets": 17103008,
+      "sha256": "abae49a3dd09809245de63f54f4e9c5f6c69ba60b48934f90101e939ea39fe59",
       "versionGo": "go1.27.5",
       "modules": [
         {
@@ -1179,8 +1629,8 @@
     },
     {
       "nom": "machine2",
-      "octets": 16953458,
-      "sha256": "019c3c713e399965b95092db449ae22186cbff43a2d2b4871dc56d8864c6cfec",
+      "octets": 17184786,
+      "sha256": "ec33b67c7827df7cc4b8de7527d6099f8afdfbed2e76a6682352029e97f97053",
       "versionGo": "go1.27.5",
       "modules": [
         {

@@ -1,0 +1,13 @@
+utiliser bareme
+règle garantie
+  entrée montant : décimal
+  entrée jours : entier
+  si jours > 30 alors proposer "Hors délai"
+  si bareme.controler(montant) alors vérifier
+  sinon proposer "Revue simplifiée"
+fin
+
+exemple "La borne est incluse"
+  avec montant = 100.00, jours = 30
+  alors vérifier
+fin

@@ -14,9 +14,12 @@ index = json.loads((site / "llms.json").read_text())
 guide = (site / "llms-full.txt").read_text()
 lignes = guide.splitlines()
 assert index["version"] in lignes[0]
+if index["moteurAteliers"] == index["version"]:
+    assert (racine/"docs/guide-llm.md").read_text()==guide, "Copie GitHub différente, exécuter npm run guide"
+    assert index["version"] in (racine/"llms.txt").read_text().splitlines()[0]
 assert index["moteurAteliers"] in (site / "langage.txt").read_text()[:180]
-assert len(index["sections"]) == 14 and len(index["exemples"]) == 11
-assert len(set(e["fichier"] for e in index["exemples"])) == 11
+assert len(index["sections"]) == 16 and len(index["exemples"]) == 13
+assert len(set(e["fichier"] for e in index["exemples"])) == 13
 for s in index["sections"]:
     assert lignes[s["ligne"] - 1] == "## " + s["titre"]
 for chemin, res in index["ressources"].items():
@@ -76,6 +79,11 @@ def verifier(paquet, version, commun):
                         assert mauvais != src
                         (Path(d) / "refus.sialors").write_text(mauvais)
                         run(exe, "verifier", "refus.sialors", refus=True)
+            if not commun:
+                r = json.loads(run(exe, "--json", "avis", "comparer", "garantie.sialors",
+                                   "inclusive.sialors", site/"exemples/retours.csv"))
+                assert r["total"] == 5 and r["categories"]["action"] == 1
+                assert r["details"][0]["avant"]["ligne"] == 6 and r["details"][0]["apres"]["ligne"] == 5
             print(version, outil, "OK")
 
 verifier(racine, index["version"], False)

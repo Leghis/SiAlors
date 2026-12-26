@@ -192,6 +192,11 @@ const ateliers = [
     "Vérifiez comment une instruction est traduite, puis testez un accès refusé.",
     "10.compilateur",
   ],
+  [
+    "avis",
+    "Expliquer un changement de règle",
+    "Relisez le reçu à 100 €, simulez un autre seuil et vérifiez les dossiers inchangés.",
+  ],
 ];
 const niveaux = [
   ["Pour débuter", 0, 3],

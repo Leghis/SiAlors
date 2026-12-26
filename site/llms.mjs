@@ -17,6 +17,8 @@ function programme(nom) {
 }
 const exemples = {
   bonjour: programme("accueil"),
+  garantie: lire("exemples/avis/regle.sialors"),
+  inclusive: lire("exemples/avis/inclusive.sialors"),
   expedition: lire("projets/programmes/expedition/principal.sialors"),
   affranchissement: lire("projets/programmes/affranchissement/principal.sialors"),
   plafond: programme("plafond"),
@@ -46,7 +48,7 @@ export function documenter(dist, moteur, catalogue) {
   };
   mkdirSync(join(dist, "llms"), { recursive: true });
   const sections = [];
-  const guide = (lire("docs/guide-llm.md").trimEnd() + "\n\n")
+  const guide = (lire("site/contenu/guide-llm.md").trimEnd() + "\n")
     .replaceAll("{{version}}", version)
     .replaceAll("{{moteur}}", moteur)
     .replace(/\{\{exemple:(\w+)\}\}/g, (_, id) => {
@@ -65,6 +67,15 @@ export function documenter(dist, moteur, catalogue) {
     return { fichier: nom + ".sialors", ligne: guide.slice(0, m.index).split("\n").length + 1,
       sha256: sha(m[1] + "\n"), communRC8: ["bonjour", "tri", "relais", "messagerie"].includes(nom) };
   });
+  // Le CSV accompagne les deux règles du guide même si le moteur des
+  // ateliers de la copie de destination est plus ancien.
+  ecrire("/exemples/retours.csv", lire("exemples/avis/retours.csv"));
+  if (moteur === version) {
+    for (const fichier of ["exemples/controle.sialors","exemples09/approbation.sialors",
+      "exemples/retours-openapi.json","exemples/achats-openapi.json","exemples/envois-openapi.json"]){
+      ecrire("/"+fichier,readFileSync(join(dist,fichier),"utf8"));
+    }
+  }
   ecrire("/llms-full.txt", guide);
   ecrire("/llms/grammaire.txt", grammaire);
   const chapitres = references({dist,base,source,lire,ecrire,moteur,version});
@@ -79,7 +90,7 @@ export function documenter(dist, moteur, catalogue) {
 
 ## Accès direct sans HTML
 - [Référence par chapitres de 12 Kio au plus](${base}/llms/chapitres.txt)
-- [Guide autonome, commandes, limites et onze sources complètes](${base}/llms-full.txt)
+- [Guide autonome, commandes, limites et ${index.length} sources complètes](${base}/llms-full.txt)
 - [Sommaire JSON, versions, lignes et empreintes SHA-256](${base}/llms.json)
 - [Grammaire des premiers programmes · ${version}](${base}/llms/grammaire.txt)
 - [Référence détaillée · ${version}](${base}/llms/langage.txt)
@@ -95,7 +106,20 @@ ${index.map((entree) => `- [${entree.fichier}](${entree.url})`).join("\n")}
 - 2.0 dev.2 · plusieurs paramètres de type, index, groupes, réductions et transformations.
 - 2.0 dev.3 · unités nominales, variantes avec cas vérifiés, contraintes nombre et ordonné.
 - 2.0 dev.4 · projets avec modules, fonctions génériques en argument, JSON typé et contrats de service imbriqués.
+- 2.0 dev.5 · conserver un reçu, vérifier le calcul et comparer deux règles avec la commande avis.
 - Dans un doute sur la cible, utiliser le socle commun. Une demande de permission ne vaut jamais un accord. Ne pas copier de jetons ou de données privées dans le code.
+
+## Comparer deux règles sur les mêmes faits
+- [Dossiers de retours en CSV](${base}/exemples/retours.csv)
+- [Règle de support à quatre heures](${base}/exemples/support-avant.sialors)
+- [Règle de support à deux heures](${base}/exemples/support.sialors)
+- [Tickets de support en CSV](${base}/exemples/support.csv)
+${moteur===version?`- [Contrôle des achats](${base}/exemples09/approbation.sialors)
+- [Seuil proposé pour les achats](${base}/exemples/controle.sialors)
+- [Contrat OpenAPI des retours et des reçus](${base}/exemples/retours-openapi.json)
+- [Contrat OpenAPI des achats et des accords](${base}/exemples/achats-openapi.json)
+- [Contrat OpenAPI des envois](${base}/exemples/envois-openapi.json)
+- [Atelier interactif](${base}/formation?projet=avis)`:"- La version des ateliers de cette copie précède la commande avis. Utiliser les règles du guide dans la dev.5."}
 
 ## Cas pratiques du site · ${moteur}
 ${catalogue.split("## Exemples exécutables\n").at(-1).trim()}

@@ -221,6 +221,9 @@ func contrat(p *programme.Programme) string {
 		}
 		paths[a.Chemin][strings.ToLower(a.Methode)] = op
 	}
+	if p.ConsigneAvis() {
+		contratAvis(paths, definitions)
+	}
 	return serial(map[string]any{"openapi": "3.1.0", "info": map[string]string{"title": p.Nom(), "version": moteur.Version}, "paths": paths, "components": map[string]any{"schemas": definitions, "securitySchemes": map[string]any{"jeton": map[string]string{"type": "http", "scheme": "bearer"}}}})
 }
 func champsRequete(a *programme.Action, param string) []programme.Champ {
@@ -423,6 +426,9 @@ func (s *serveur) handler(ec programme.Ecoute) http.Handler {
 		w.Header().Set("Content-Type", "application/json")
 		io.WriteString(w, spec)
 	})
+	if s.p.ConsigneAvis() && s.b != nil {
+		s.routesAvis(mux)
+	}
 	mux.HandleFunc("/_session", s.sessions.session)
 	mux.HandleFunc("GET /_statut", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")

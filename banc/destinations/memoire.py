@@ -14,7 +14,7 @@ ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[1]
 DEST = RACINE / "docs/mesures/memoire-projets-v2.json"
 scenarios = runpy.run_path(str(ICI/"mesurer.py"))
-AVANT, APRES = "2.0.0-dev.3", "2.0.0-dev.4"
+AVANT, APRES = "2.0.0-dev.4", "2.0.0-dev.5"
 ORDRE = [AVANT, APRES, APRES, AVANT] * 3
 
 
@@ -55,7 +55,7 @@ def profil(ref=None):
             chiffres = resultat["stats"][version] = {}
             noms = {"Compilation/"+k for k in ("tri","relais","colisage")}
             noms.update("Destinations/"+ident+"/"+mode for ident in scenarios["PROFILS"]
-                        for mode in ("Reference","SiAlors","Go") if version == APRES or ident!="tarifs")
+                        for mode in ("Reference","SiAlors","Go"))
             assert set(m) == noms, (version, set(m) ^ noms)
             for cas, serie in m.items():
                 assert len(serie)==6 and all(len(x)==3 and min(x)>0 for x in serie)

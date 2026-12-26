@@ -136,6 +136,16 @@ try {
       ),
       "Version du pied de page de " + doc,
     );
+  for (const nom of ["envois","retours","achats"]) {
+    const contrat=JSON.parse(lirePublic("exemples/"+nom+"-openapi.json"));
+    assert.equal(contrat.info.version,version);
+    if(nom!=="envois")assert.equal(contrat.paths["/_avis/{regle}/{reference}/simuler"].post["x-lecture-seule"],true);
+  }
+  for(const nom of ["avis","avis-confirmation"]){
+    const releve=JSON.parse(lirePublic(nom+"-v2.json"));
+    assert.equal(releve.moteur,version);
+    assert.equal(releve.cas.length,6);
+  }
   const journal = JSON.parse(lirePublic("ressources/aide-changelog.json"));
   assert.equal(historique[0].id, version);
   assert.equal(journal.html.match(/data-edition="([^"]+)"/)?.[1], version);

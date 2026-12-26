@@ -1,6 +1,6 @@
 # Référence SiAlors 2.0
 
-Aperçu de développement · 2.0.0-dev.4 · [Grammaire des premiers programmes](grammaire-2.0.0-dev.4.ebnf)
+Aperçu de développement · 2.0.0-dev.5 · [Grammaire des premiers programmes](grammaire-2.0.0-dev.5.ebnf)
 
 ## Commencer
 
@@ -146,6 +146,55 @@ Une à huit lettres majuscules distinctes de A à Z, à déduire entièrement de
 
 Limites de cet aperçu par projet, 256 instances de structures paramétrées et 4 096 champs matérialisés. Un type occupe au plus 1 024 octets avec 48 niveaux en comptant la feuille. La résolution est bornée à 1 048 576 unités de travail, comptées à partir des longueurs de types visitées. Pour une erreur de type, comparez le type déclaré et celui du résultat. Pour un doublon dans `indexer`, corrigez la donnée ou choisissez `regrouper` si les répétitions sont normales.
 
+## Reçus et changements de règle · Dev.5
+
+Une boutique accepte les retours jusqu’au trentième jour. Elle veut vérifier les achats dès 100 €, au lieu de vérifier seulement ceux qui dépassent 100 €. L’[atelier des reçus](https://sialors.ayinamaerik.workers.dev/formation?projet=avis) présente les dossiers un par un. Voici la comparaison reproductible dans le terminal.
+
+```sh
+./bin/siac avis comparer exemples/avis/regle.sialors exemples/avis/inclusive.sialors exemples/avis/retours.csv
+./bin/sialors --json avis comparer exemples/support/avant.sialors exemples/support/apres.sialors exemples/support/tickets.csv
+```
+
+- À J30, R1 vaut exactement 100 €. La revue simplifiée de la ligne 6 devient une vérification en ligne 5. R2 à 100,01 € exige déjà cette vérification. R3 à J31 sort à la ligne 4 dans les deux politiques. Les montants de R4 et R5 encadrent le seuil à un millionième près.
+- Pour le support, les tickets 43 et 44 deviendraient prioritaires. Une réponse humaine a déjà arrêté l’attente du 46. Il reste en place.
+- Les deux lecteurs acceptent `--json` et `--jsonl` avant `avis comparer`. JSON donne le moteur, les deux schémas, les empreintes des politiques, les effectifs et tous les `details`. JSONL livre une paire par ligne. Un dossier inchangé apparaît aussi, à sa place dans le CSV. La commande historique `comparer` conserve son format.
+- Chaque paire contient `id`, `avant`, `apres`, `ecarts` et `nature`. L’action, le motif proposé, le numéro de branche et la ligne sont comparés indépendamment. Pour compter une seule fois par dossier, `nature` retient le premier écart dans cet ordre ou `identique`. Branches et lignes commencent à 1. Le `sinon` suit la dernière branche. Un décalage de ligne à lui seul ne change pas le traitement.
+- Cette comparaison lit deux règles de décision et une entrée CSV commune. Elle exige des schémas scalaires compatibles et ignore toute autorisation, même accordée à une autre exécution. Le terminal résout les modules de chaque règle dans son propre répertoire. Il n’exécute aucune action de service.
+
+### Conserver explicitement une décision
+
+Dans une action d’écriture protégée en transaction, `garantie.consigner(faits, x.code)` rend la même structure `garantie.Decision` que `garantie.decider(faits)` et demande à l’hôte de garder la preuve. La seconde forme reste pure. Une référence texte de 1 à 96 caractères ASCII parmi les lettres, chiffres, tiret et souligné identifie un reçu par service, titulaire et règle. L’application peut restreindre encore ce format. Un conflit de référence annule la transaction. Une reprise avec la même clé d’idempotence et la même demande restitue le résultat initial.
+
+La base conserve les instructions SIA2 de la règle et de ses modules, le schéma des entrées, les seuls faits utilisés par la règle, la référence, le moteur, l’horodatage, l’expiration, l’action, le motif, la branche et la ligne. Les faits et les instructions restent dans la base. L’empreinte détecte une incohérence accidentelle. Une personne qui contrôle le stockage pourrait réécrire aussi les empreintes. Protéger la base et les sauvegardes, séparer les comptes et ne conserver que le nécessaire. Le reçu ne contient aucun droit et ne remplace pas une preuve signée par un tiers.
+
+Le paramètre `SIALORS_AVIS_JOURS` vaut 90 par défaut et accepte un entier de 1 à 3650. Un nouveau délai s’applique aux nouveaux reçus. L’accès cesse à l’échéance. La base élimine les reçus expirés et les politiques inutilisées lors de la prochaine ouverture du service concerné ou de la prochaine consignation. Les tables métier, les réponses d’idempotence et les sauvegardes ont leur propre cycle de vie. Les anciens dossiers sans preuve ne sont pas reconstitués.
+
+### Relire, recalculer et simuler
+
+Le service connaît les comptes de `SIALORS_COMPTES`. Avec le rôle `lecture_avis:magasin`, un compte peut relire les reçus du titulaire fictif `magasin`. Le rôle `analyse_avis:magasin` ajoute le recalcul et l’essai d’une autre règle. Sans suffixe, la portée se limite aux propres reçus du compte. Un rôle métier seul ne donne aucun accès à ces routes. Réserver l’analyse aux personnes habilitées à connaître les faits, car des règles successives peuvent permettre de les déduire. Après une modification de la configuration, redémarrer le service avec les nouveaux rôles. Le serveur vérifie l’autorisation à chaque appel.
+
+Avec un service local déjà configuré, un dossier R1 existant et un jeton de lecture ou d’analyse injecté dans `SIALORS_JETON_AVIS`, utiliser les commandes suivantes. Le terminal refuse le renvoi vers une autre adresse et limite le service à une origine HTTP de boucle locale avec port.
+
+```sh
+./bin/siac avis relire http://127.0.0.1:9086 garantie R1
+./bin/siac avis recalculer http://127.0.0.1:9086 garantie R1
+./bin/siac --json avis simuler http://127.0.0.1:9086 garantie R1 exemples/avis/inclusive.sialors
+./bin/siac --json avis lot http://127.0.0.1:9086 garantie exemples/avis/inclusive.sialors
+```
+
+| Opération HTTP sur le service de retours | Effet de lecture |
+| --- | --- |
+| `GET /_avis/garantie/R1` | Relit la décision enregistrée, sans lancer de règle. |
+| `GET /_avis/garantie/R1/recalculer` | Vérifie les pièces et exécute les instructions archivées. |
+| `POST /_avis/garantie/R1/simuler` | Vérifie le recalcul, puis applique la candidate aux mêmes faits, sans accord ni écriture. |
+| `POST /_avis/garantie/simuler?limite=50` | Analyse les reçus encore valides du titulaire, dans l’ordre des références. |
+
+Les deux POST acceptent un objet JSON avec le texte complet dans `regle` et, au besoin, un objet `modules` qui associe chaque nom au texte du module. Ne pas transmettre un chemin de fichier. Le corps sérialisé est limité à 64 Kio. Le lot renvoie `avis` et éventuellement `suite`. Passer cette référence comme dernier argument de `avis lot` ou comme valeur de `apres` à la page suivante. La limite vaut 50 par défaut, 100 au plus. La lecture de plusieurs pages ne fige pas les écritures concurrentes.
+
+Les états `lu`, `conforme` et `simulé` correspondent aux trois opérations réussies. Un autre moteur, des faits manquants ou des instructions absentes empêchent de conclure. Examiner `incomplet` et `manques`. Un résultat historique différent donne `divergent` et bloque aussi la simulation. Le terminal rend 0 en cas de succès, 1 si un rapport est incomplet ou divergent et 2 pour une erreur. Un refus, un reçu absent, altéré ou expiré ne vaut jamais confirmation. Les commandes ne corrigent aucune pièce et ne remettent aucun message en file.
+
+Pour les achats, les accords distincts sont liés à la politique appliquée. Passer de 2 500 € à 3 000 € laisse la commande de 2 600 € et ses accords intacts pendant l’essai. La mise en service d’une autre règle ne permet pas de réutiliser ces accords pour engager l’achat. Repartir d’une nouvelle demande.
+
 ## Relier un programme et une règle · Aperçu 2.0
 
 Le dossier `projets/services/retours` contient le service complet, sa règle `garantie.sialors` et un petit programme `essai.sialors`. Essayez `./bin/siac executer projets/services/retours/essai.sialors`. Les fichiers se trouvent dans la même distribution. Le code suivant suffit avec la règle fournie.
@@ -167,7 +216,7 @@ fin
 
 On lit « proposer », « Revue simplifiée » puis 6. Remplacez 100.00 par 100.01. La règle demande une vérification à la ligne 5. Aucun montant ne quitte l’application. Le choix entre construction positionnelle et nommée est libre. Tous les champs sont obligatoires, dans une seule notation. Leurs valeurs sont évaluées dans l’ordre écrit. Les noms et les types de la structure doivent correspondre exactement aux entrées de la règle.
 
-Le nom de la règle correspond au fichier. Un import ne charge que cette règle autonome, sans workflow ni autre fichier. Les entrées simples utilisent leurs types SiAlors. Un choix, une date civile ou une durée dans la règle reçoit un texte à valider. Une proposition protégée reste bloquée. `d.empreinte` identifie les instructions de la règle, sans les données du dossier. Elle n’est jamais une preuve d’autorisation. `tester` rejoue les exemples de la règle avec les tests de l’application.
+Le nom de la règle correspond au fichier. Une règle importée peut utiliser les modules de calcul du projet. Une règle de service ne peut pas devenir un workflow. Les entrées simples utilisent leurs types SiAlors. Un choix, une date civile ou une durée dans la règle reçoit un texte à valider. Une proposition protégée reste bloquée. `d.empreinte` identifie les instructions de la règle, sans les données du dossier. Elle n’est jamais une preuve d’autorisation. `tester` rejoue les exemples de la règle avec les tests de l’application.
 
 ### Ouvrir un projet dans un éditeur
 

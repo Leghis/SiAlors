@@ -1,6 +1,4 @@
 """Bilan de la dev.4, avec les mêmes nombres dans l’archive et la documentation."""
-import base64
-from html import escape
 import json
 from pathlib import Path
 from statistics import median
@@ -8,109 +6,14 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "docs/mesures"
-PUBLIC = ROOT / "site/public"
+sys.path.insert(0,str(ROOT/"banc"))
+from rapport_edition import Rapport, num, variation
 VERSION = "2.0.0-dev.4"
 
 
 def lire(nom):
-    return json.loads((DATA / (nom + "-v2.json")).read_text(encoding="utf-8"))
-
-
-def num(v, n=1):
-    return f"{v:,.{n}f}".replace(",", " ").replace(".", ",")
-
-
-def variation(a, b):
-    r = (a/b - 1)*100
-    return ("+" if r >= 0.05 else "") + num(r) + " %"
-
-
-def police(famille, nom, poids):
-    source = (PUBLIC / ("polices/" + nom + ".woff2")).read_bytes()
-    data = base64.b64encode(source).decode("ascii")
-    return f"@font-face{{font-family:{famille};font-weight:{poids};src:url(data:font/woff2;base64,{data}) format('woff2')}}"
-
-
-def balise(x):
-    return escape(str(x)).replace("\n", "<br>")
-
-
-class Rapport:
-    def __init__(self):
-        self.md = [f"# SiAlors {VERSION} · Bilan de la tâche 1 du 26 décembre 2026"]
-        self.sections = []
-        self.corps = []
-
-    def page(self, rubrique, titre, resume):
-        self.corps = []
-        self.sections.append((rubrique, titre, self.corps))
-        self.md.append("## " + titre)
-        self.texte(resume, "intro")
-
-    def texte(self, s, classe=""):
-        self.md.append(s)
-        self.corps.append(f'<p class="{classe}">{balise(s)}</p>')
-
-    def inter(self, s):
-        self.md.append("### " + s)
-        self.corps.append(f"<h3>{balise(s)}</h3>")
-
-    def code(self, s, langage="sialors"):
-        self.md.append(f"```{langage}\n{s}\n```")
-        self.corps.append(f"<pre><code>{escape(s)}</code></pre>")
-
-    def tableau(self, colonnes, lignes, dense=False):
-        data = [colonnes] + list(lignes)
-        assert all(len(r) == len(colonnes) for r in data)
-        t = ["| " + " | ".join(str(x).replace("|", "&#124;") for x in r) + " |" for r in data]
-        t.insert(1, "|" + "---|"*len(colonnes))
-        self.md.append("\n".join(t))
-        entete = "".join(f'<th scope="col">{balise(k)}</th>' for k in colonnes)
-        corps = "".join('<tr><th scope="row">'+balise(r[0])+'</th>' +
-                        "".join(f"<td>{balise(c)}</td>" for c in r[1:])+"</tr>" for r in data[1:])
-        css = "dense" if dense else ""
-        self.corps.append(f'<div class="zone" tabindex="0" role="region" aria-label="Tableau, {balise(self.sections[-1][0])}"><table class="{css}"><thead><tr>{entete}</tr></thead><tbody>{corps}</tbody></table></div>')
-
-    def reperes(self, items):
-        self.md.append("\n".join(f"- **{a}** {b}" for a, b in items))
-        self.corps.append('<dl>' + "".join(f"<div><dt>{balise(a)}</dt><dd>{balise(b)}</dd></div>" for a,b in items) + '</dl>')
-
-    def graphique(self, items):
-        maximum = max(v for _, a, b in items for v in [a,b])
-        corps = ['<figure aria-label="Médianes sur 10 000 colis en millisecondes"><figcaption><span>Voie générale</span><span>Dev.4 optimisée</span></figcaption>']
-        for nom, a, b in items:
-            corps.append('<div class="barre"><b>' + balise(nom) + '</b><div>')
-            for formule, v in (("generale", a), ("rapide", b)):
-                corps.append(f'<div class="{formule}"><i style="width:{v/maximum*100:.2f}%"></i><span>{num(v/1e6,2)}</span></div>')
-            corps.append('</div></div>')
-        self.corps.append("".join(corps) + '</figure>')
-
-    def livrer(self, sortie, markdown):
-        logo = (PUBLIC / "logo.svg").read_text()
-        logo2 = (PUBLIC / "logo-inverse.svg").read_text()
-        style = (police("DM", "dm-sans", "100 1000") + police("Plex", "plex-mono", "400") +
-                 police("News", "newsreader", "200 800") + Path(__file__).with_suffix(".css").read_text())
-        pages = []
-        total = len(self.sections)
-        for j,(rubrique,titre,corps) in enumerate(self.sections,1):
-            ent = "h1" if j==1 else "h2"
-            if j==1:
-                corps.append('<nav aria-label="Sommaire">'+ "".join(
-                    f'<a href="#p{i}"><small>{i:02}</small>{balise(r)}</a>' for i,(r,_,_) in enumerate(self.sections[1:],2)
-                )+"</nav>")
-            pages.append(f"""<section id="p{j}"><header><a aria-label="Revenir au sommaire" href="#p1">{logo}{logo2}</a>
-              <span>{VERSION} &nbsp; / &nbsp; 26.12.2026</span></header><article>
-              <div class="rubrique">{balise(rubrique)}</div><{ent}>{balise(titre)}</{ent}>
-              {''.join(corps)}</article><footer><a href="#p1">SiAlors &nbsp; / &nbsp; Tâche 1 sur 6</a>
-              <span>Version d’essai {VERSION}</span><b>{j:02} &nbsp; / &nbsp; {total:02}</b></footer></section>""")
-        html = f"""<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
-<title>SiAlors · {VERSION} · Bilan de la tâche 1</title>
-<style>{style}</style></head><body><main>{''.join(pages)}</main></body></html>"""
-        sortie.write_text(html,encoding="utf-8")
-        self.md.append("[Choix de conception](architecture-2.0-dev.4.md) · [Référence](langage.md) · [Exemple Offres](../projets/programmes/offres/README.md) · [Service Envois](../projets/services/envois/README.md) · [Protocole du banc](../banc/README.md) · [Inventaire de distribution](mesures/distribution-v2.json) · [Publication du site](publication-site-2.0-dev.4.md)")
-        markdown.write_text("\n\n".join(self.md)+"\n",encoding="utf-8")
+    racine = DATA if nom.startswith("dev.4-confirmation/") else DATA / "dev.4"
+    return json.loads((racine / (nom + "-v2.json")).read_text(encoding="utf-8"))
 
 
 def produire(r):
@@ -349,6 +252,6 @@ def produire(r):
 if __name__ == "__main__":
     if len(sys.argv) != 3 or not sys.argv[1].endswith(".html") or not sys.argv[2].endswith(".md"):
         raise SystemExit("Indiquer le comparatif .html puis le bilan .md")
-    r = Rapport()
+    r = Rapport(VERSION, 1, "[Choix de conception](architecture-2.0-dev.4.md) · [Référence](langage.md) · [Exemple Offres](../projets/programmes/offres/README.md) · [Service Envois](../projets/services/envois/README.md) · [Protocole du banc](../banc/README.md) · [Inventaire de distribution](mesures/distribution-v2.json) · [Publication du site](publication-site-2.0-dev.4.md)")
     produire(r)
     r.livrer(Path(sys.argv[1]), Path(sys.argv[2]))

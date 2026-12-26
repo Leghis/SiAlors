@@ -122,7 +122,7 @@ const questions = [
   ],
   [
     "Peut-on déjà l’utiliser en entreprise ?",
-    `SiAlors est en développement. Vous pouvez tester une règle sans modifier de vrais dossiers. L’audit indépendant et les essais en entreprise restent à faire. Dans les exercices, utilisez uniquement des données fictives. <a href="/formation?aide=securite">Consulter les limites et les permissions</a>.`,
+    `SiAlors est en développement. Vous pouvez <a href="/formation?projet=avis">comparer deux règles sur des retours fictifs</a> et retrouver la ligne qui change la décision. L’audit indépendant et les essais en entreprise restent à faire. Dans les exercices, utilisez uniquement des données fictives. <a href="/formation?aide=securite">Consulter les limites et les permissions</a>.`,
   ],
 ];
 const verbe = (avis) => (avis.action === "conserver" ? "Garder" : "Changer");

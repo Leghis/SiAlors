@@ -252,6 +252,7 @@ func (c Client) Appel(ctx context.Context, n string, args []any) (any, error) {
 }
 
 type Config struct {
+	JoursAvis                             int
 	Dossier, DSN, Cle, Certificat, CleTLS string
 	Comptes                               []Compte
 	Sortie                                io.Writer
@@ -442,6 +443,9 @@ func Lancer(parent context.Context, p *programme.Programme, cfg Config) error {
 		cfg.Sortie = io.Discard
 	}
 	app := p.Service
+	if cfg.JoursAvis < 0 || cfg.JoursAvis > 3650 {
+		return fmt.Errorf("durée de conservation invalide")
+	}
 	s := &serveur{p: p, cfg: cfg, file: make(chan depot, 256), places: make(chan struct{}, app.Limite), sessions: nouvellesSessions(cfg.Comptes)}
 	if app.Base != "" {
 		b, e := Ouvrir(ctx, p, cfg.Dossier, cfg.DSN)
@@ -449,6 +453,9 @@ func Lancer(parent context.Context, p *programme.Programme, cfg Config) error {
 			return e
 		}
 		defer b.Fermer()
+		if cfg.JoursAvis > 0 {
+			b.joursAvis = cfg.JoursAvis
+		}
 		b.roles = map[string]string{}
 		b.revision = hash(serial(cfg.Comptes))
 		for _, c := range cfg.Comptes {

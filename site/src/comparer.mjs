@@ -168,23 +168,26 @@ function graphique() {
       format(valeurs[i] / 1000000, 3) + " ms";
     ligne.querySelector("i").style.width = (100 * valeurs[i]) / max + "%";
   });
+  if(cas.phase) {
+    q("#evolution-mesure").textContent = format(cas.nb,0)+" actions changeraient. Les "+format(cas.identiques,0)+" autres dossiers restent identiques. Le rapport de "+format(cas.octets,0)+" octets est le même dans les quatre langages.";
+    return;
+  }
   if(cas.lots) {
-    const evolution = cas.evolution === null ?
-      "Le format des tarifs exige la dev.4. La dev.3 ne lit pas ces documents." :
+    const evolution =
       "Sur les mêmes fichiers, le temps médian de SiAlors a " +
-      (cas.evolution>0 ? "augmenté" : "baissé") + " de " + format(Math.abs(cas.evolution),2) + " % depuis la dev.3.";
+      (cas.evolution>0 ? "augmenté" : "baissé") + " de " + format(Math.abs(cas.evolution),2) + " % depuis la dev.4.";
     q("#evolution-mesure").textContent = evolution +
-      " Sans les optimisations de parcours, la médiane de la dev.4 est de " + format(cas.general/1e6,3) + " ms.";
+      " Sans les optimisations de parcours, la médiane de la dev.5 est de " + format(cas.general/1e6,3) + " ms.";
     return;
   }
   q("#evolution-mesure").textContent =
     "Un autre essai sur 1 200 fichiers compare deux versions de SiAlors. Pour « " +
     cas.titre +
-    " », le temps médian de la dev.4 est " +
+    " », le temps médian de la dev.5 est " +
     (cas.evolution >= 0 ? "plus long" : "plus court") +
     " de " +
     format(Math.abs(cas.evolution), 2) +
-    " % par rapport à la dev.3. Sur les " +
+    " % par rapport à la dev.4. Sur les " +
     historiques.length +
     " exercices, " +
     ralentissements +

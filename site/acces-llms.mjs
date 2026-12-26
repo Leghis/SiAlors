@@ -197,7 +197,7 @@ export function annoncer(dist, base, ressources) {
       .filter((u) => !u.startsWith(base + "/llms/")),
   );
   for (const url of [...Object.keys(ressources), "/llms.json"])
-    if (/\.(?:txt|json)$/.test(url)) pages.add(base + url);
+    if (/\.(?:txt|json|sialors|csv)$/.test(url)) pages.add(base + url);
   sauver(
     "sitemap.xml",
     plan.slice(0, plan.indexOf("<url>")) +
@@ -216,6 +216,7 @@ export function annoncer(dist, base, ressources) {
     "/llms/*",
     "/exemples/*",
     "/exemples09/messagerie.sialors",
+    "/exemples09/approbation.sialors",
     "/boutique-modele.sialors",
   ];
   for (const route of cibles) {
@@ -234,14 +235,15 @@ export function annoncer(dist, base, ressources) {
     "/llms/modeles.txt",
     "/llms/qualification.txt",
     "/exemples09/messagerie.sialors",
+    "/exemples09/approbation.sialors",
     "/boutique-modele.sialors",
   ]);
   for (const lien of lire("llms.txt").matchAll(/\]\((https:\/\/[^)]+)\)/g)) {
     const p = new URL(lien[1]).pathname;
-    if (/^\/exemples\/[\w-]+\.(?:sialors|csv)$/.test(p)) textes.add(p);
+    if (/^\/exemples\/[\w-]+\.(?:sialors|csv|json)$/.test(p)) textes.add(p);
   }
   for (const route of textes) {
-    const type = route.endsWith(".csv") ? "text/csv" : "text/plain";
+    const type = route.endsWith(".csv") ? "text/csv" : route.endsWith(".json") ? "application/json" : "text/plain";
     const valeur = "  Content-Type: " + type + "; charset=utf-8";
     const i = entetes.indexOf(route);
     if (i < 0) entetes.push(route, valeur);

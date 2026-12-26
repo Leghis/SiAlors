@@ -14,6 +14,13 @@ const erreurs = [];
 const releves = JSON.parse(
   readFileSync("../docs/mesures/flux-v2.json", "utf8"),
 );
+const avis = JSON.parse(readFileSync("../docs/mesures/avis-v2.json","utf8")).cas
+  .filter(c=>c.dossiers===10000)
+  .flatMap(c=>["calcul","rapport"].map(phase=>({
+    id:"avis-"+c.id.split("-")[0]+"-"+phase,
+    lots:120,
+    stats:Object.fromEntries(Object.entries(c.stats).map(([k,v])=>[k,v[phase]]))
+  })));
 const colis = JSON.parse(readFileSync("../docs/mesures/destinations-v2.json","utf8"));
 const reservation = readFileSync(
   "../exemples/reservation/regle.sialors",
@@ -276,8 +283,8 @@ try {
       }
     }
     await p.waitForSelector("#mesures");
-    for (const c of [...releves.cas,...colis.cas]) {
-      await p.selectOption("#scenario-mesure", c.lots ? "colis-"+c.id : c.id);
+    for (const c of [...releves.cas,...colis.cas,...avis]) {
+      await p.selectOption("#scenario-mesure", c.lots===60 ? "colis-"+c.id : c.id);
       for (const [i, k] of ["p50", "p95"].entries()) {
         await click('[data-stat="' + i + '"]');
         const attendu = ["SiAlors", c.lots ? "Go" : "GoCompact", "JavaScript", "Python"].map(
@@ -329,7 +336,7 @@ try {
     console.log(
       nav,
       w,
-      "px · navigation, salle, recherche, formation, export, 14 langages et 22 mesures",
+      "px · navigation, salle, recherche, formation, export, 14 langages et 26 mesures",
     );
   }
   assert.deepEqual(erreurs, []);

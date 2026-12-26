@@ -19,3 +19,17 @@ services/web/LICENCE-Go.txt
 *.db
 *.db-*
 *.db.verrou
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+*.pprof
+*.pem
+*.key
+*.p12
+*.pfx
+.venv/
+__pycache__/
+.ruff_cache/
+*.py[cod]

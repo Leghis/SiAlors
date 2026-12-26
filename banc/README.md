@@ -292,3 +292,58 @@ mkdir -p bin/relecture
 python3 -B banc/destinations/bilan.py bin/relecture/Comparatif.html bin/relecture/bilan.md
 node banc/destinations/imprimer.mjs bin/relecture/Comparatif.html bin/relecture/Bilan.pdf
 ```
+
+## 2.0.0-dev.5 · De la règle au rapport complet
+
+Les [anciens résultats](../docs/mesures/dev.4/) restent accompagnés de [leur deuxième campagne](../docs/mesures/dev.4-confirmation/). Le programme d’achats de cette édition utilise une règle séparée. Pour conserver les mêmes entrées dans la série de compilation historique, `autonomie/achats-dev4.sialors` reprend exactement le fichier utilisé jusqu’à la dev.4. Son empreinte est également celle de l’essai RC8. Le nouveau service est testé dans la campagne fonctionnelle.
+
+### Deux activités, quatre implémentations
+
+[Le protocole](avis/mesurer.py) produit des CSV déterministes. Chaque série garde les deux règles, le nombre de dossiers, les vérifications requises avant et après et les empreintes des entrées et de la sortie complète. Les résultats s’appuient sur des données fictives.
+
+| Activité | Tailles | Changement de condition | Décisions attendues sur le grand lot |
+| --- | --- | --- | --- |
+| Retours | 1, 5, 10 000 | Vérifier dès 100 € à délai constant | 3 093 actions différentes, 6 907 dossiers identiques |
+| Support | 1, 6, 10 000 | Donner la priorité dès 120 minutes au lieu de 240 | 1 819 actions différentes, 8 181 dossiers identiques |
+
+- [Règles des retours](../exemples/avis) et [règles du support](../exemples/support). Le [lanceur Go](avis/main.go) appelle les instructions SiAlors liées sans accord dans la voie SiAlors. Dans la voie Go, il emploie une implémentation spécialisée. [Python](avis/temoin.py) et [JavaScript](avis/temoin.mjs) ont leurs propres conditions. Aucun témoin ne délègue ses décisions à SiAlors. Les clients d’intégration sont dans un autre dossier.
+- Les mêmes octets sont donnés à tous les processus. La lecture et la préparation des entrées précèdent le chronomètre. Une unité de monnaie contient un million de pas dans les retours. Les durées de support sont intégralement en minutes. Ces témoins sont écrits pour le CSV synthétique documenté ici.
+- La fonction `attendu` détermine les résultats indépendamment, avec des décimaux exacts et des intervalles de minutes. Elle contrôle l’identité, l’ordre, les deux actions et motifs, les deux numéros de branche et de ligne, les quatre indicateurs et la catégorie. Elle force aussi un changement au dernier dossier. Chaque rapport complet est contrôlé octet par octet hors chronomètre. Le parent échoue à la première différence. Les deux terminaux sont aussi confrontés à cette attente en JSON et JSONL.
+- Le calcul inclut les paires et leurs catégories. Le second chronomètre mesure l’écriture en mémoire du même document JSON UTF-8, sans les métadonnées propres à la commande. Ni écriture sur le disque, ni transport, ni comparaison des résultats dans les deux durées. Ne pas additionner deux centiles pour annoncer le délai de bout en bout. Le temps de compilation des règles et les délais SQLite sont dans des campagnes distinctes.
+- Pour chaque voie et chaque taille, huit processus sont lancés dans des ordres équilibrés par rotations et inversions. Chaque processus fournit un premier passage, deux passages de chauffe et quinze mesures, soit 120 temps de calcul et autant d’écritures. La médiane est la moyenne des valeurs centrales. Les rangs 114 et 119 donnent P95 et P99. Les huit premiers passages restent séparés. La mémoire est le pic de mémoire résidente du processus en octets, incluant les bibliothèques et les entrées. Les observations brutes restent en nanosecondes et en octets.
+- Les deux campagnes ont les mêmes entrées et les mêmes sorties. La charge du Mac peut changer. Interpréter prudemment les délais très courts et les extrémités des distributions. Le délai humain est facultatif et séparé. Aucun relevé humain n’a été utilisé pour cette édition.
+
+### Reproduire depuis le dépôt
+
+Dans le dépôt Git, `make avis` produit les deux campagnes spécifiques. Pour reproduire aussi les autres campagnes sur un poste disponible, partir de deux dossiers de travail neufs, extérieurs au dépôt, et exécuter les commandes ci-dessous depuis la racine. Le premier état de la branche publique, `53c8fd9`, contient la dev.4 de référence. Les lanceurs remplacent les mesures de la copie de travail et préparent les exécutables dans les deux copies.
+
+```sh
+essai=$(mktemp -d)
+mkdir "$essai/dev4" "$essai/dev5"
+git archive 53c8fd9 | tar -xf - -C "$essai/dev4"
+git archive HEAD | tar -xf - -C "$essai/dev5"
+(cd "$essai/dev4" && make executable)
+cd "$essai/dev5"
+./scripts/mesurer-v2.sh ../dev4
+make avis
+python3 -B banc/destinations/confirmer.py ../dev4
+python3 -B banc/services/rafales.py ../dev4/bin/siac --confirmation
+python3 -B banc/services/rafales.py ../dev4/bin/siac --continu --confirmation
+python3 -B banc/flux/latences.py ../dev4/bin/mesurer-flux --confirmation
+python3 -B scripts/preuves-v2.py
+python3 -B banc/destinations/confirmer.py
+```
+
+Les 18 situations historiques et les 16 duels sont maintenus. La dev.4 accepte les tarifs typés, le quatrième profil des colis utilise donc aussi 60 lots. Chaque campagne couvre 240 lots par voie. Les trois textes d’éditeur sont testés dans les deux lecteurs et les deux versions, avec 40 sessions par combinaison. Les horaires de la première et de la seconde série ne sont jamais fusionnés.
+
+La [première série longue](../docs/mesures/latences-v2.json) a montré une forte hausse de P99 sur les retards. La [seconde série](../docs/mesures/dev.5-confirmation/latences-v2.json) reprend les 18 situations, y compris celles favorables à la dev.5. Elle réutilise les mêmes exécutables et la même graine, avec les six permutations des trois voies répétées dix fois. Sur 25 fichiers par passage, les cinq premiers servent à la chauffe. Chaque résultat est vérifié après la mesure. Le P99 est le rang 1 188 sur 1 200 fichiers par situation et par voie. Les deux campagnes restent distinctes. Les observations extrêmes varient notamment avec la charge du poste.
+
+Le débit SQLite de la première série était plus faible qu’en dev.4 dans les deux modes. La seconde série de [messages continus](../docs/mesures/dev.5-confirmation/continu-v2.json) et de [rafales](../docs/mesures/dev.5-confirmation/rafales-v2.json) reprend donc les mêmes exécutables, les mêmes six permutations dans le même ordre et 100 connexions. Elle est lancée séparément des tests de navigateur et de compilation. Chaque campagne contrôle 1 080 000 reçus. Le débit indiqué est la médiane par passage. Pour chaque délai, la médiane porte sur le centile par passage. Ces dépôts historiques de messages ne font pas appel à la nouvelle consignation des avis.
+
+Les relevés complets sont dans [avis-v2.json](../docs/mesures/avis-v2.json) et [sa confirmation](../docs/mesures/dev.5-confirmation/avis-v2.json). Pour contrôler les résultats publiés sans les remplacer, exécuter `python3 -B scripts/preuves-v2.py` puis `python3 -B banc/destinations/confirmer.py`. Pour reconstruire le [bilan](../docs/bilan-2.0-dev.5.md) depuis le dépôt publié avec les dépendances du site installées, utiliser les commandes suivantes.
+
+```sh
+mkdir -p bin/relecture
+python3 -B banc/avis/bilan.py bin/relecture/Comparatif.html bin/relecture/bilan.md
+node banc/destinations/imprimer.mjs bin/relecture/Comparatif.html bin/relecture/Bilan.pdf
+```

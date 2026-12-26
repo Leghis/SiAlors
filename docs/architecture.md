@@ -1,5 +1,7 @@
 # SiAlors · décisions de conception
 
+Cette note décrit les premières règles du projet et leur atelier. Pour les programmes, les services et les éditions récentes, consulter l’[architecture actuelle](../ARCHITECTURE.md). La [dev.5](architecture-2.0-dev.5.md) reprend le cas de support ci-dessous et permet de comparer les effets du nouveau seuil sur toutes les lignes.
+
 Consulter [la conception de la 0.7](architecture-0.7.md) et [la reprise contrôlée](workflows.md). Consulter [la conception de la 0.6](architecture-0.6.md) pour le classement local, les nouveaux calculs et le service. Le [guide des connecteurs](integration.md) explique les limites du dépôt et de la reprise. Lire [les choix de la 0.5](architecture-0.5.md) sur les dates, les tests de refus, les accords et la préparation des lots. Consulter [les choix de la version 0.4](architecture-0.4.md) pour les structures, les droits, les erreurs, les traces et les mesures. Le [protocole de mise à jour](editions.md) précise les contrôles à maintenir.
 
 ## Le problème

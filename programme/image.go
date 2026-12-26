@@ -29,6 +29,8 @@ type Image struct {
 	unites   map[string]uniteImage
 	Corps    string            `json:"corps"`
 	Modules  map[string]string `json:"modules,omitempty"`
+	// Modules de règles privés, isolés de l’espace de noms de l’application.
+	Dependances map[string]map[string]string `json:"dependances,omitempty"`
 }
 type pasImage = moteur.InstructionDecision
 
@@ -255,10 +257,21 @@ func lier(img Image, a *espaceLiaison) (p *Programme, err error) {
 			}
 		}
 	}()
-	if len(img.Modules) > 32 {
+	if len(img.Modules) > 32 || len(img.Dependances) > len(img.Modules) {
 		return nil, fmt.Errorf("trop de modules")
 	}
 	total := len(img.Corps)
+	for nom, deps := range img.Dependances {
+		if len(deps) == 0 || len(deps) > moteur.MaxModules || !(Image{Corps: img.Modules[nom]}).EstDecision() {
+			return nil, fmt.Errorf("dépendances de règle invalides")
+		}
+		for _, dep := range deps {
+			total += len(dep)
+			if total > MaxImage {
+				return nil, fmt.Errorf("image SIA2 trop volumineuse")
+			}
+		}
+	}
 	var noms []string
 	for n, s := range img.Modules {
 		total += len(s)
@@ -286,14 +299,15 @@ func lier(img Image, a *espaceLiaison) (p *Programme, err error) {
 			l.fichier = "programme.sialors"
 		}
 		if nom != "" && (Image{Corps: s}).EstDecision() {
-			r, e := LierDecision(Image{Corps: s})
+			regle := Image{Corps: s, Modules: img.Dependances[nom]}
+			r, e := LierDecision(regle)
 			if e != nil {
 				if u, ok := img.unites[nom]; ok && u.ir == s {
 					return nil, erreurUnite(l.fichier, u.source, e)
 				}
 				return nil, fmt.Errorf("règle %s · %w", nom, e)
 			}
-			if e = p.importerRegle(nom, r, s); e != nil {
+			if e = p.importerRegle(nom, r, regle); e != nil {
 				return nil, e
 			}
 			continue

@@ -91,6 +91,9 @@ func (c *Programme) TraduireDecision(source string, lire func(string) (string, e
 	return img, e
 }
 func LierDecision(img Image) (*moteur.Programme, error) {
+	if len(img.Dependances) != 0 {
+		return nil, fmt.Errorf("une règle ne peut contenir aucune application")
+	}
 	if len(img.Modules) == 0 {
 		if img.emission.Correspond(img.Corps) {
 			if p, err, ok := moteur.LierEmission(img.emission); ok {

@@ -36,6 +36,10 @@ writeFileSync(
     ":" + port,
   ),
 );
+writeFileSync(
+  join(ici, "approbation.sialors"),
+  readFileSync("../projets/services/achats/approbation.sialors"),
+);
 const app = join(ici, "ma-boutique");
 execFileSync(bin, ["construire", ici, app]);
 const proc = spawn(app, ["--ecouter", url, "--base", "achats.db"], {

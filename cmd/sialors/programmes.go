@@ -147,6 +147,22 @@ func piloter(args []string, out, errout io.Writer, structure bool) int {
 				if e = nouveau(path, b); e != nil {
 					return fail(e)
 				}
+				fichiers, e := modeles.Sources.ReadDir(args[2])
+				if e != nil {
+					return fail(e)
+				}
+				for _, f := range fichiers {
+					if f.Name() == "principal.sialors" || f.IsDir() || !strings.HasSuffix(f.Name(), ".sialors") {
+						continue
+					}
+					data, err := modeles.Sources.ReadFile(args[2] + "/" + f.Name())
+					if err != nil {
+						return fail(err)
+					}
+					if err = nouveau(filepath.Join(args[1], f.Name()), data); err != nil {
+						return fail(err)
+					}
+				}
 				q, e := projetLocal(path)
 				if e != nil {
 					return fail(e)

@@ -111,6 +111,7 @@ try {
   for (const [test, nom] of [
     ["retours", "Remboursement"],
     ["types", "Colis"],
+    ["avis", "Avis"],
   ])
     execFileSync(
       process.execPath,

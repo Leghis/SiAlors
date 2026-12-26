@@ -11,6 +11,7 @@ import {
   bonjour,
   libre,
 } from "./contenu/programmes.mjs";
+import { pageAvis, situationsAvis } from "./contenu/avis.mjs";
 import { atelierTypes, coursTypes } from "./contenu/types.mjs";
 import { retour, essai, garantie, serviceRetours } from "./contenu/retours.mjs";
 import {
@@ -209,7 +210,8 @@ save(
 );
 save("exemples/expedition.sialors", coursTypes[3].source);
 save("exemples/envois.sialors", read("../projets/services/envois/principal.sialors"));
-save("exemples/envois-openapi.json", read("../docs/mesures/envois-openapi.json"));
+for (const nom of ["envois","retours","achats"])
+  save("exemples/"+nom+"-openapi.json", read("../docs/mesures/"+nom+"-openapi.json"));
 save("exemples/offres.json", read("../docs/mesures/offres.json"));
 save(
   "exemples/affranchissement.sialors",
@@ -218,9 +220,18 @@ save(
 for (const id of ["tarifs", "plafond"])
   save("exemples/" + id + ".sialors", read("../banc/flux/" + id + ".sialors"));
 page(
+  "avis",
+  "Expliquer un changement de règle · SiAlors",
+  pageAvis + '<script type="module" src="/avis.mjs"></script>',
+  "Relisez un reçu, recalculez la décision puis simulez une autre règle sur des dossiers fictifs.",
+);
+save("sources-avis.mjs", "export const situationsAvis=" + JSON.stringify(situationsAvis) + ";");
+for(const fichier of ["inclusive.sialors","controle.sialors"])
+  save("exemples/"+fichier,read("../exemples/avis/"+fichier));
+page(
   "retours",
   "Une règle dans un programme · SiAlors",
-  retour + '<script type="module" src="/retours.mjs"></script>',
+  retour + '<p class="wrap r2-note"><a class="textlink" href="/avis">Suite · Relire le reçu et simuler une autre règle</a></p><script type="module" src="/retours.mjs"></script>',
   "Apprenez à relier une règle de retour et un programme en modifiant deux fichiers exécutables.",
 );
 save(
@@ -233,6 +244,7 @@ save(
 );
 save("exemples/retours.sialors", serviceRetours);
 save("exemples/garantie.sialors", garantie);
+save("exemples09/approbation.sialors", read("../projets/services/achats/approbation.sialors"));
 save("exemples/essai.sialors", essai);
 save(
   "exemples/suivi.sialors",
@@ -242,6 +254,7 @@ save("exemples/quais-direct.sialors", read("../banc/v2/quais-direct.sialors"));
 save("exemples/quais.sialors", read("../banc/v2/quais.sialors"));
 for (const n of [
   "quais",
+  "avis",
   "variations",
   "destinations",
   "editeurs",
@@ -257,8 +270,8 @@ for (const n of [
   "previsions",
 ])
   save(n + "-v2.json", read("../docs/mesures/" + n + "-v2.json"));
-for (const n of ["destinations", "editeurs"])
-  save(n + "-confirmation-v2.json", read("../docs/mesures/dev.4-confirmation/" + n + "-v2.json"));
+for (const n of ["destinations", "editeurs", "avis", "continu", "rafales", "latences"])
+  save(n + "-confirmation-v2.json", read("../docs/mesures/dev.5-confirmation/" + n + "-v2.json"));
 page(
   "comparer",
   "Comparer les langages · SiAlors",
@@ -629,6 +642,7 @@ for (const f of [
   "edition-code.mjs",
   "types.mjs",
   "retours.mjs",
+  "avis.mjs",
   "editeur.mjs",
   "agents.mjs",
   "prudence.mjs",

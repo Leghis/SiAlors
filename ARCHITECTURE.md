@@ -1,6 +1,12 @@
-# Architecture de SiAlors · 2.0.0-dev.4
+# Architecture de SiAlors · 2.0.0-dev.5
 
-[Périmètre des six chantiers](docs/architecture-2.0.md) · [Essai sur une application locale](projets/services/retours/README.md) · [Bilan](docs/bilan-2.0-dev.4.md)
+[Périmètre des six chantiers](docs/architecture-2.0.md) · [Essai sur une application locale](projets/services/retours/README.md) · [Bilan](docs/bilan-2.0-dev.5.md)
+
+## De la décision au reçu
+
+La [dev.5](docs/architecture-2.0-dev.5.md) sépare les rôles du calcul, de la conservation et de la lecture. `moteur` compare les décisions d’un lot préparé sans capacité. `programme` transmet les faits nécessaires et l’image de la règle uniquement sur l’appel explicite à `consigner` d’une action protégée. Le service enregistre dans la même transaction le dossier et son reçu.
+
+`historique` relie en mémoire les instructions SIA2 archivées. Il ne reçoit ni connexion SQL, ni fonction d’effet, ni accord. La simulation exige la concordance du recalcul avec l’original. Le titulaire et l’échéance sont vérifiés avant toute analyse. Les clients [Go, Python et JavaScript](exemples/avis/README.md) consomment le rapport sans accès direct au stockage. Les témoins du [banc](banc/avis) implémentent les règles séparément.
 
 ## Du projet au contrat
 
@@ -84,4 +90,4 @@ Les noms courts d’une même cellule désignent des fichiers du premier répert
 
 ## Se repérer dans les preuves
 
-Voir [la grammaire du premier parcours](docs/grammaire-2.0.0-dev.4.ebnf), [la référence](docs/langage.md), [les arbitrages](docs/decisions-rapports-rc8.md), [la conception de la RC8](docs/architecture-1.0.1-rc.8.md) et [la qualification](docs/qualification.md). Le passage à une syntaxe ou un format incompatible demande une proposition qui décrit le problème, la migration, les refus, le coût et les tests de parité.
+Voir [la grammaire du premier parcours](docs/grammaire-2.0.0-dev.5.ebnf), [la référence](docs/langage.md), [les arbitrages](docs/decisions-rapports-rc8.md), [la conception de la RC8](docs/architecture-1.0.1-rc.8.md) et [la qualification](docs/qualification.md). Le passage à une syntaxe ou un format incompatible demande une proposition qui décrit le problème, la migration, les refus, le coût et les tests de parité.

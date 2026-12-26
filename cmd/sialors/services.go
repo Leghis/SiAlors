@@ -10,6 +10,7 @@ import (
 	"sialors/programme"
 	"sialors/services"
 	"slices"
+	"strconv"
 	"strings"
 	"syscall"
 )
@@ -91,6 +92,13 @@ func piloterService(p *programme.Programme, op, dir string, args []string, out i
 			cfg.Certificat = os.Getenv("SIALORS_CERTIFICAT")
 			cfg.CleTLS = os.Getenv("SIALORS_CLE_TLS")
 		}
+	}
+	if j := os.Getenv("SIALORS_AVIS_JOURS"); p.ConsigneAvis() && j != "" {
+		n, e := strconv.Atoi(j)
+		if e != nil || n < 1 || n > 3650 {
+			return fmt.Errorf("SIALORS_AVIS_JOURS doit être compris entre 1 et 3650")
+		}
+		cfg.JoursAvis = n
 	}
 	if len(app.Actions) > 0 {
 		if s := os.Getenv("SIALORS_COMPTES"); s != "" {

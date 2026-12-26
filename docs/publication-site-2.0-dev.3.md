@@ -48,7 +48,7 @@ Ces vérifications portent sur des navigateurs automatisés et des formats d’�
 | [Moteur public compressé](https://sialors.ayinamaerik.workers.dev/moteur/langage.bin) | 2 420 343 | `80d01f8b27956be8d3c92be5c2dbaa201d87ffe850a5e57ae2ed8c3098c61761` |
 | WebAssembly décompressé | 8 912 444 | `a3f39a494d10c06a1622d278dab5895953ffadad08b0aac03c68ac2b8d01947e` |
 
-Pour reproduire les contrôles, suivre la [procédure du site](site.md#publication-après-autorisation). La commande `npm run test:publication` exige une adresse HTTPS explicite. Elle procède en lecture seule et compare les octets avant de faire analyser les exemples téléchargés par les outils natifs.
+Pour reproduire les contrôles, suivre la [procédure du site](site.md#publication-à-la-fin-de-chaque-tâche). La commande `npm run test:publication` exige une adresse HTTPS explicite. Elle procède en lecture seule et compare les octets avant de faire analyser les exemples téléchargés par les outils natifs.
 
 ## Accès des modèles de langage · Correctif du 26 décembre
 

@@ -2,6 +2,14 @@
 
 Le [dossier de réclamation](../exemples/recours/regle.sialors) de la boutique contient deux méthodes de calcul. La personne qui écrit le programme choisit les outils possibles. Un modèle local classe le message. L’agent sélectionne la fonction associée au sujet. Le résultat devient une donnée de l’étape suivante. Un workflow peut aussi ne faire appel à aucun agent, comme dans [la préparation des cartons](../exemples/colisage/regle.sialors).
 
+## Comparer une règle ou reprendre un engagement
+
+Pour vérifier ce qu’une règle changerait, partez des [reçus](langage.md#relire-recalculer-et-simuler). Le service autorise la consultation pour un titulaire donné. Une relecture restitue la décision, le recalcul vérifie la règle enregistrée et la simulation essaie une proposition. Les essais portent sur les faits conservés, avec leur date d’expiration. Aucune de ces opérations ne reprend un workflow.
+
+Dans les [achats](../projets/services/achats/README.md), une commande de 2 600 € passerait de deux accords à un seul si le seuil montait à 3 000 €. Le résultat explique le changement de circuit. Il ne vaut pas autorisation de commande. Quand la règle change, le service vérifie à nouveau la politique, les rôles et la révision. On peut contrôler l’exemple avec `python3 -B scripts/achats.py` et `python3 -B scripts/avis.py` après construction des exécutables.
+
+Le parcours ci-dessous décrit le mécanisme d’approbation des workflows. Le fichier privé de reprise garde son rôle propre. La commande `avis comparer` accepte des règles scalaires sur CSV et ne lit aucun fichier d’approbation.
+
 ## Première expérience
 
 Depuis la racine du projet, tester deux messages avec la même durée.

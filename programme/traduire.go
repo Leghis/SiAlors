@@ -99,9 +99,35 @@ func (p *Programme) TraduireProjet(source string, lire func(string) (string, err
 		}
 		q.Modules[n] = s
 		if EstDecision(s) {
-			r, err := p.TraduireDecision(s, nil)
+			r, err := p.TraduireDecision(s, func(dep string) (string, error) {
+				if slices.Contains(noms, dep) || Natif(dep) {
+					return "", fmt.Errorf("module de règle en conflit %s", dep)
+				}
+				if v, ok := q.Modules[dep]; ok {
+					return v, nil
+				}
+				if lire == nil || len(q.Modules) >= 32 {
+					return "", fmt.Errorf("module indisponible %s", dep)
+				}
+				v, er := lire(dep)
+				if er != nil {
+					return "", er
+				}
+				taille += len(v)
+				if taille > MaxSource {
+					return "", fmt.Errorf("limite du projet dépassée")
+				}
+				q.Modules[dep] = v
+				return v, nil
+			})
 			if err != nil {
 				return Image{}, vide, erreurUnite(n+".sialors", s, err)
+			}
+			if len(r.Modules) > 0 {
+				if img.Dependances == nil {
+					img.Dependances = map[string]map[string]string{}
+				}
+				img.Dependances[n] = r.Modules
 			}
 			img.Modules[n] = r.Corps
 			img.unites[n] = uniteImage{ir: r.Corps, source: s}

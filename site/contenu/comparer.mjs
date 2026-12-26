@@ -52,7 +52,7 @@ if (
     "Les deux séries doivent décrire la même version et les mêmes situations",
   );
 // Chaque temps du graphique provient des observations de la même série.
-// Le rapprochement avec la dev.3 est issu d’une autre campagne, séparée.
+// Le rapprochement avec la dev.4 est issu d’une autre campagne, séparée.
 const series = flux.cas.map((c) => {
   if (
     c.dossiers !== 10000 ||
@@ -74,7 +74,7 @@ const series = flux.cas.map((c) => {
     return [c.stats[id].p50, c.stats[id].p95];
   });
   const avant = long.cas.find((x) => x.id === c.id);
-  for (const chemin of ["Dev3", "Dev4"]) {
+  for (const chemin of ["Dev4", "Dev5"]) {
     const valeurs = [...avant.mesures[chemin]].sort((a, b) => a - b);
     if (
       avant.dossiers !== c.dossiers ||
@@ -84,7 +84,7 @@ const series = flux.cas.map((c) => {
     )
       throw Error("Série longue incohérente " + c.id + " " + chemin);
   }
-  const evolution = (avant.stats.Dev4.p50 / avant.stats.Dev3.p50 - 1) * 100;
+  const evolution = (avant.stats.Dev5.p50 / avant.stats.Dev4.p50 - 1) * 100;
   return {
     id: c.id,
     titre: nomsEssais[c.id][0],
@@ -100,13 +100,12 @@ const envois = {
   pointe: ["Une ville très demandée", "Plus de 99 % des colis vont à Lyon. Le programme vérifie les identifiants, les poids et les totaux, même pour les villes sans colis."],
   tarifs: ["Tarifs en JSON", "Après la pesée, chaque colis reçoit un prix, un refus ou une demande de vérification. Le programme écrit la liste en JSON, la relit et la réécrit."],
 };
-if (colis.version !== "SiAlors " + version + " · SIA2" || colis.reference!=="2.0.0-dev.3" || colis.dossiers!==10000 || colis.cas.length!==4)
+if (colis.version !== "SiAlors " + version + " · SIA2" || colis.reference!=="2.0.0-dev.4" || colis.dossiers!==10000 || colis.cas.length!==4)
   throw Error("Relevés de colis incomplets");
 for(const c of colis.cas) {
   const [titre,explication] = envois[c.id];
-  const tarifs = c.id === "tarifs";
-  if (c.lots !== (tarifs ? 50 : 60)) throw Error("Nombre de lots de colis");
-  for(const k of ["SiAlors","Go","JavaScript","Python","Reference",...(tarifs?[]:["Dev3"])]) {
+  if (c.lots !== 60) throw Error("Nombre de lots de colis");
+  for(const k of ["SiAlors","Go","JavaScript","Python","Reference","Dev4"]) {
     const brut = [...c.mesures[k]].sort((a,b)=>a-b);
     if (brut.length!==c.lots || brut.some(v=>!Number.isFinite(v)||v<=0) ||
       (brut[c.lots/2-1]+brut[c.lots/2])/2!==c.stats[k].p50 ||
@@ -115,9 +114,35 @@ for(const c of colis.cas) {
   series.push({
     id: "colis-" + c.id, titre, explication, lots: c.lots,
     chiffres: ["SiAlors","Go","JavaScript","Python"].map(k=>[c.stats[k].p50,c.stats[k].p95]),
-    evolution: tarifs ? null : (c.stats.SiAlors.p50/c.stats.Dev3.p50-1)*100,
+    evolution: (c.stats.SiAlors.p50/c.stats.Dev4.p50-1)*100,
     general: c.stats.Reference.p50,
   });
+}
+const avis = mesures("avis");
+if (avis.moteur !== version || avis.unite!=="ns" || avis.ordre.length!==8 || avis.passages!==15 || avis.cas.length!==6)
+  throw Error("Série des avis incomplète");
+for(const c of avis.cas.filter(c=>c.dossiers===10000)){
+  const metier = c.id.split("-")[0];
+  const titre = {retours:"Retours",support:"Support"}[metier];
+  const nb = c.categories.action;
+  if(!titre || nb + c.categories.identique!==c.dossiers || c.erreurs!==0 || c.avis!==20000)throw Error("Décisions manquantes");
+  for(const phase of ["calcul","rapport"]) {
+    const chiffres = ["SiAlors","Go","JavaScript","Python"].map(k=>{
+      const brut=c.mesures[k].flatMap(g=>g.slice(1+avis.chauffe).map(x=>x[phase==="calcul"?0:1])).sort((x,y)=>x-y);
+      const s=c.stats[k][phase];
+      if(brut.length!==120 || brut.some(n=>!Number.isFinite(n)||n<=0) || (brut[59]+brut[60])/2!==s.p50 || brut[113]!==s.p95)
+        throw Error("Mesures incohérentes pour "+k+" · "+phase);
+      return [s.p50,s.p95];
+    });
+    series.push({
+      id:"avis-"+metier+"-"+phase,titre:titre+" · "+(phase==="calcul"?"calcul des avis":"rapport JSON"),
+      explication:phase==="calcul"?
+        (metier==="retours"?"La vérification inclut désormais les 100 €.":"La priorité passe de quatre à deux heures.")+
+        " Les quatre programmes comparent 20 000 avis sur 10 000 dossiers déjà lus.":
+        "Le calcul est terminé. Chaque programme produit le même rapport JSON en mémoire, avec les 10 000 paires, même inchangées.",
+      lots:120, chiffres, phase, nb, identiques:c.categories.identique, octets:c.octets
+    });
+  }
 }
 const langues = Object.keys(noms).filter((x) => x !== "sialors");
 const panneau = (id) => {
@@ -147,7 +172,7 @@ export const comparaison = `<section class="large comparaison" id="langages">
 </section>
 <section class="large mesures-site" id="mesures" aria-labelledby="titre-mesures" data-series="${e(JSON.stringify(series))}">
 <p class="notation">Performances · ${version}</p><h2 id="titre-mesures">Combien de temps ?</h2>
-<p>Ces quatre programmes traitent le même fichier de <strong>10 000 valeurs</strong>. Plus la barre est courte, moins le programme a pris de temps.</p>
+<p>Les quatre programmes traitent les mêmes <strong>10 000 entrées</strong>. Plus la barre est courte, moins le programme a pris de temps.</p>
 <div class="essai-mesure"><div class="mesure-config">
 <label>Travail à réaliser<select id="scenario-mesure">${series.map((x) => option(x.id, x.titre, x.id === "plafond")).join("")}</select></label>
 <p id="expliquer-mesure"></p>
@@ -159,9 +184,10 @@ ${["SiAlors", "Go optimisé", "JavaScript", "Python"].map((n) => `<div class="me
 </div>
 <p class="portee" id="limite-chrono"></p>
 <details class="aide-longue"><summary>Comment lire ces mesures ?</summary>
-<p>Chaque programme lit les données, calcule les réponses et les écrit en mémoire. Les temps excluent le disque, la compilation et la vérification des réponses. Les sorties sont contrôlées séparément. Sur un Mac Apple M3, chaque exercice utilise 40 fichiers fictifs pour les séries de nombres, 60 pour les regroupements par ville et 50 pour les tarifs en JSON.</p>
+<p>Les temps excluent le disque, la compilation et la vérification des réponses. Pour les séries de nombres, les colis et les tarifs, le programme lit les données, calcule les réponses et les écrit en mémoire. Chaque exercice utilise 40 fichiers fictifs pour les nombres, 60 pour les colis et les tarifs sur un Mac Apple M3.</p>
+<p>Pour les retours et le support, 120 passages sur les mêmes entrées préparées isolent le calcul et l’écriture du JSON. Chaque rapport est vérifié en entier. Le chronomètre du programme ne mesure pas le temps nécessaire à une personne pour expliquer la décision. <a href="/formation?projet=avis">Essayer les reçus</a> · <a href="/comparer?mesures=performances#avis-v2">Petits dossiers et lots</a></p>
 <p>Pour les séries de nombres, Go combine lecture et calcul. Pour les colis, les quatre langages reçoivent le même CSV et produisent aussi les groupes vides ou chaque tarif. JavaScript et Python utilisent des solutions directes. Un autre programme ou une autre machine peut changer l’ordre. Les petits exemples de code ci-dessus servent à apprendre, ils ne sont pas chronométrés.</p>
 <p id="evolution-mesure"></p>
-<p><a href="/flux-v2.json" download>Séries de nombres</a> · <a href="/destinations-v2.json" download>Colis et tarifs</a> · <a href="/latences-v2.json" download>Série longue et versions antérieures</a></p>
+<p><a href="/flux-v2.json" download>Séries de nombres</a> · <a href="/destinations-v2.json" download>Colis et tarifs</a> · <a href="/avis-v2.json" download>Décisions et rapports</a> · <a href="/latences-v2.json" download>Série longue et versions antérieures</a></p>
 </details>
 <div class="liens-mesures"><button class="texte-action" data-index="mesures">Tous les relevés ${icone("liste")}</button><a class="texte-action" href="/comparer?mesures=performances#duel">Comparer à Go à ressources égales ${icone("suivant")}</a></div></section>`;

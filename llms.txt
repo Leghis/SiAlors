@@ -1,0 +1,23 @@
+# SiAlors 2.0.0-dev.5 · Documentation du dépôt
+
+> Langage de programmation en français, outils en ligne de commande, services et intelligence locale. Version de développement. Vérifier la version installée avec « siac version » ou « sialors --version ». Utiliser uniquement des données fictives et ne fournir aucun jeton.
+
+## Texte directement lisible sur GitHub
+- [Guide autonome et 13 exemples exécutables](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/guide-llm.md)
+- [Référence détaillée](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/langage.md)
+- [Grammaire des premiers programmes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.5.ebnf)
+- [Clients Go, Python et JavaScript](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/README.md)
+- [Règle de retour](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/regle.sialors)
+- [Seuil proposé](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/inclusive.sialors)
+- [Dossiers de retour fictifs](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/retours.csv)
+- [Contrat des retours et des avis](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/retours-openapi.json)
+- [Contrat des achats et des accords](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/achats-openapi.json)
+- [Contrat des envois](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/envois-openapi.json)
+- [Protocole des mesures](https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/README.md)
+
+## Site public
+- [Liste des ressources](https://sialors.ayinamaerik.workers.dev/llms.txt)
+- [Guide autonome](https://sialors.ayinamaerik.workers.dev/llms-full.txt)
+- [Référence](https://sialors.ayinamaerik.workers.dev/langage.txt)
+- [Chapitres de 12 Kio au plus](https://sialors.ayinamaerik.workers.dev/llms/chapitres.txt)
+- [Index JSON et empreintes](https://sialors.ayinamaerik.workers.dev/llms.json)

@@ -3,6 +3,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { essai, garantie, retour } from "./contenu/retours.mjs";
 import { coursTypes, atelierTypes } from "./contenu/types.mjs";
+import { pageAvis, situationsAvis } from "./contenu/avis.mjs";
+const avis = process.argv[3] === "--avis";
 const types = process.argv[3] === "--types";
 import { version } from "./contenu/edition.mjs";
 const texte = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
@@ -24,15 +26,16 @@ const pret=(async()=>{
  go.run(wasm.instance).catch(()=>self.close())
 })()
 self.onmessage=async({data})=>{
- try{await pret;self.postMessage({id:data.id,resultat:JSON.parse(data.modules!==undefined||data.verifier===true?self.sialorsProgramme(data.programme,data.modules??{},data.verifier===true):typeof data.regle==="string"?self.sialorsProgramme(data.programme,data.regle):self.sialorsProgramme(data.programme))})}
+ try{await pret;self.postMessage({id:data.id,resultat:JSON.parse(data.avis?self.sialorsAvis(JSON.stringify(data.avis)):data.modules!==undefined||data.verifier===true?self.sialorsProgramme(data.programme,data.modules??{},data.verifier===true):typeof data.regle==="string"?self.sialorsProgramme(data.programme,data.regle):self.sialorsProgramme(data.programme))})}
  catch{self.postMessage({id:data.id,resultat:{erreur:"Chargement local impossible."}})}
 }`;
-const pilote = texte(types ? "src/types.mjs" : "src/retours.mjs")
+const pilote = texte(avis ? "src/avis.mjs" : types ? "src/types.mjs" : "src/retours.mjs")
   .replace(/^import .*$/gm, "")
   .replace('new Worker("/calcul.mjs")', "new Worker(adresse)");
 if (!pilote.includes("new Worker(adresse)"))
   throw Error("Worker autonome absent");
-const code = `const coursTypes=${JSON.stringify(coursTypes)}
+const code = `const situationsAvis=${JSON.stringify(avis ? situationsAvis : {})}
+const coursTypes=${JSON.stringify(coursTypes)}
 const essai=${JSON.stringify(essai)},garantie=${JSON.stringify(garantie)}
 const adresse=URL.createObjectURL(new Blob([${JSON.stringify(worker)}],{type:"text/javascript"}))
 window.addEventListener("unload",()=>URL.revokeObjectURL(adresse))
@@ -49,7 +52,7 @@ const couleurs = css.slice(
 const html = `<!doctype html><html lang="fr" data-theme="clair"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
-<title>${types ? "Du colis au tarif" : "Un centime de plus"} · SiAlors ${version}</title>
+<title>${avis ? "Expliquer un changement de règle" : types ? "Du colis au tarif" : "Un centime de plus"} · SiAlors ${version}</title>
 <style>
 ${font("DM", "dm-sans")}${font("Plex", "plex-mono")}
 *{box-sizing:border-box}
@@ -65,9 +68,10 @@ h2{font-size:2.2rem;letter-spacing:-.05em}summary{cursor:pointer}button[hidden]{
 ${couleurs}
 ${texte("src/retours.css")}
 ${types ? texte("src/types.css") : ""}
+${avis ? texte("src/avis.css") : ""}
 </style></head>
 <body><header class="wrap"><strong>SiAlors<span style="color:#ff5b2b">.</span></strong><em>Aperçu hors ligne · ${version}</em><button type="button" id="theme">Thème sombre</button></header>
-<main>${types ? atelierTypes : retour}</main>
+<main>${avis ? pageAvis : types ? atelierTypes : retour}</main>
 <script>document.getElementById("theme").onclick=function(){const sombre=document.documentElement.dataset.theme==="clair";document.documentElement.dataset.theme=sombre?"sombre":"clair";this.textContent=sombre?"Thème clair":"Thème sombre"}</script>
 <script type="module">${code.replace(/<\/script/gi, "<\\/script")}</script></body></html>`;
 writeFileSync(process.argv[2] || "../bin/atelier.html", html);

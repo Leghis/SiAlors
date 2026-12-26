@@ -13,7 +13,7 @@ RACINE = Path(__file__).resolve().parents[2]
 MESURES = RACINE / "docs/mesures"
 SOURCES = {
     "colisage": "projets/controles/colisage.sialors",
-    "achats": "projets/services/achats/principal.sialors",
+    "achats": "banc/autonomie/achats-dev4.sialors",
     "compilateur": "compilateur/independant.sialors",
 }
 

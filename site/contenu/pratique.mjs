@@ -18,7 +18,7 @@ const exemples = [
 function tableau(titre, entete, lignes) {
   return `<table class="releve"><caption>${titre}</caption><thead><tr>${entete.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${lignes.map((r) => `<tr>${r.map((x, i) => (i ? `<td data-label="${entete[i]}">${x}</td>` : `<th scope="row">${x}</th>`)).join("")}</tr>`).join("")}</tbody></table>`;
 }
-export const progression = `<section class="bande-texte" id="feuille"><p class="eyebrow">Feuille de route</p><h2>Où en est le langage ?</h2><p>La version d’essai ${version} permet de travailler sur un même projet dans l’éditeur, le terminal et l’atelier. Dans le projet d’expédition, les fichiers partagent un tarif dont l’unité reste lisible en JSON.</p><p>La 0.6 a complété les intégrations prévues en 0.5. La 0.7 ajoute les agents et les workflows. La 0.8 introduit les programmes autonomes et leur environnement de développement. La 0.9 relie un écran, une base et des traitements en arrière-plan. La 1.0 introduit les prévisions, les achats supervisés et un compilateur écrit dans le langage.</p>
+export const progression = `<section class="bande-texte" id="feuille"><p class="eyebrow">Feuille de route</p><h2>Où en est le langage ?</h2><p>La version d’essai ${version} relie le reçu d’origine à la règle appliquée. Comparez une autre règle sur les mêmes dossiers et gardez les réponses inchangées. Les projets à plusieurs fichiers partagent aussi leurs types entre le terminal, l’éditeur et le navigateur.</p><p>La 0.6 a complété les intégrations prévues en 0.5. La 0.7 ajoute les agents et les workflows. La 0.8 introduit les programmes autonomes et leur environnement de développement. La 0.9 relie un écran, une base et des traitements en arrière-plan. La 1.0 introduit les prévisions, les achats supervisés et un compilateur écrit dans le langage.</p>
 ${tableau(
   "Objectifs par version",
   ["Version", "Objectif", "État"],
@@ -37,7 +37,7 @@ ${tableau(
     ["0.8", "Langage généraliste et outils de développement", "Premiers programmes autonomes"],
     ["0.9", "Réseau, files, API, écrans et données", "Disponible en local · audit indépendant à venir"],
     ["1.0", "Intelligence locale et compilateur SIA2", "Version candidate · audit indépendant en attente"],
-    ["2.0", "Projets à plusieurs fichiers, types et échanges JSON", `Version d’essai ${version}`],
+    ["2.0", "Projets, types, échanges JSON et historique des décisions", `Version d’essai ${version}`],
   ],
 )}</section>`;
 const plusCourt = (langue) =>

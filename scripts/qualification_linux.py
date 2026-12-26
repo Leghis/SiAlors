@@ -38,6 +38,7 @@ def essai(arch,kernel,d):
                        ("prevision.sialors","projets/intelligence/prevision/principal.sialors"),
                        ("commandes.csv","projets/programmes/devis/commandes.csv"),
                        ("achats.sialors","exemples/achats/regle.sialors"),
+                       *[(x,"exemples/avis/"+x) for x in ["regle.sialors","inclusive.sialors","retours.csv"]],
                        *[("offres/"+x,"projets/programmes/offres/"+x) for x in ["principal.sialors","port.sialors"]],
                        *[("devis/"+x,"projets/programmes/devis/"+x) for x in ["principal.sialors","tarif.sialors"]]]:
         entree(nom,stat.S_IFREG|0o600,(ROOT/source).read_bytes())
