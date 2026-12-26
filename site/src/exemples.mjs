@@ -41,8 +41,9 @@ function choisir(id) {
   choix.forEach((b, i) => (b.textContent = fiche.options[i].choix));
   q("#modifier-cas").href = "/formation?projet=atelier&cas=" + id;
   q("#suivre-cas").hidden = id !== "support";
-  q("#mesure-cas").hidden = !fiche.mesure;
-  q("#mesure-cas").href =
+  const supervision = ["vigilance", "concordance"].includes(id);
+  q("#mesure-cas").hidden = !fiche.mesure && !supervision;
+  q("#mesure-cas").href = supervision ? "/comparer?mesure=ia-" + id + "#mesures" :
     "/comparer?mesures=performances&cas=" + id + "#comparatif";
   texte("source-cas", fiche.programme);
   q("#regle-cas").href = "/exemples/" + id + ".sialors";

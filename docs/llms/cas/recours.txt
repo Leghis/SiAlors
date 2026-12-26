@@ -1,6 +1,6 @@
 # Un client attend depuis 30 heures. Faut-il ouvrir un dossier ?
 
-IA et contenu · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+IA et contenu · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Une boutique accorde 48 heures aux demandes de livraison et 24 aux questions de facture. L’équipe veut appliquer le bon délai sans laisser le modèle ouvrir de dossier.
 

@@ -88,3 +88,45 @@ func BenchmarkSurveillerRupture(b *testing.B) {
 		}
 	}
 }
+
+// Vérifier les invariants indépendants de la méthode gagnante, en particulier
+// la décision de relire sur les volumes impairs et le nombre de témoins.
+func FuzzSurveiller(f *testing.F) {
+	f.Add([]byte{99, 101, 100, 100, 99, 101, 100, 102, 99, 98, 102, 100, 99, 101, 100, 99, 101, 100, 100, 99, 100, 101, 200}, uint8(1), false)
+	f.Add(make([]byte, 90*23), uint8(90), true)
+	f.Add([]byte{255, 0}, uint8(0), true)
+	f.Fuzz(func(t *testing.T, data []byte, horizon uint8, grand bool) {
+		if len(data) > 4097 {
+			data = data[:4097]
+		}
+		h := int(horizon)
+		xs := make([]int64, len(data))
+		for i, n := range data {
+			xs[i] = int64(n)
+			if grand {
+				xs[i] = 1_000_000_000 - xs[i]
+			}
+		}
+		initial := slices.Clone(xs)
+		d, e := Surveiller(xs, h)
+		if !slices.Equal(xs, initial) {
+			t.Fatal("entrées modifiées")
+		}
+		ok := h >= 1 && h <= 90 && len(xs) <= 4096 && len(xs) >= 9*h
+		if (e == nil) != ok {
+			t.Fatal(len(xs), h, e)
+		}
+		if !ok {
+			return
+		}
+		var dernier int64
+		for _, n := range xs[len(xs)-h:] {
+			dernier += n
+		}
+		rayon := d.Haut - d.Valeur
+		alerte := d.Temoins < 3 || (d.Suite >= 1 && d.Suite <= 3) || ((d.Suite == 0 || d.Valeur < 12) && rayon > d.Valeur-rayon)
+		if d.Incertain != alerte || d.Incertain != (d.Motif != "") || d.Dernier != dernier || d.Temoins != int64(min(6, (len(xs)/h-9)/2)) || d.Bas != max(0, d.Valeur-rayon) || d.Haut < d.Valeur || d.Valeur < 0 || d.Suite < 0 || d.Suite > 8 || d.Erreur < 0 {
+			t.Fatal(len(xs), h, d)
+		}
+	})
+}

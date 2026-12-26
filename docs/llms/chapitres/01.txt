@@ -1,6 +1,6 @@
 # Référence SiAlors 2.0
 
-Aperçu de développement · 2.0.0-dev.5 · [Grammaire des premiers programmes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.5.ebnf)
+Aperçu de développement · 2.0.0-dev.6 · [Grammaire des premiers programmes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.6.ebnf)
 
 ## Commencer
 

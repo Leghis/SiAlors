@@ -46,6 +46,10 @@ const vues = {
     "File de support",
     "Les tickets 43 et 44 deviendraient prioritaires si le délai tombait à deux heures.",
   ],
+  vigilance: ["Prévision", "Le pic de 200 demandes laisse le planning en attente d’une vérification."],
+  visa: ["Visa", "L’accord des deux classements reste soumis au visa et aux droits en vigueur."],
+  retrait: ["Droit retiré", "La reprise s’arrête avant l’outil quand le relecteur perd son droit."],
+  erreurs: ["Limites de l’IA", "Les ruptures sans alerte et celles qui nécessitent une relecture sont mesurées séparément."],
   journal: ["Journal des versions", version + " · " + historique[0].titre],
   module: [
     "Erreur de type",
@@ -177,6 +181,20 @@ try {
           clip: cadres.revue,
         });
       }
+      await ouvrir(p,url+"/formation?projet=vigilance");
+      await p.waitForSelector("#vg-export:enabled");
+      await capture("vigilance",{fullPage:true});
+      await p.click('[data-vg-mode="1"]');
+      await p.waitForSelector('[data-vg-action="valider"]:enabled');
+      await p.click('[data-vg-action="valider"]');
+      await p.waitForSelector('[data-vg-action="retirer"]:enabled');
+      await capture("visa",{fullPage:true});
+      await p.click('[data-vg-action="retirer"]');
+      await p.getByText("Droit retiré",{exact:true}).waitFor();
+      await capture("retrait",{fullPage:true});
+      await ouvrir(p,url+"/comparer?mesures=performances#vigilance");
+      await p.waitForSelector("#vigilance:visible");
+      await capture("erreurs");
       await ouvrir(p, url + "/formation?aide=changelog");
       await p.locator('[data-edition="' + version + '"]:visible').waitFor();
       await capture("journal", { fullPage: true });

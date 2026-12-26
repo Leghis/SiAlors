@@ -293,7 +293,9 @@ python3 -B banc/destinations/bilan.py bin/relecture/Comparatif.html bin/relectur
 node banc/destinations/imprimer.mjs bin/relecture/Comparatif.html bin/relecture/Bilan.pdf
 ```
 
-## 2.0.0-dev.5 · De la règle au rapport complet
+## Historique 2.0.0-dev.5 · De la règle au rapport complet
+
+Pour rejouer cette édition, utiliser les scripts à la révision `b1a0d48`. Les mesures courantes sont celles de la dev.6.
 
 Les [anciens résultats](../docs/mesures/dev.4/) restent accompagnés de [leur deuxième campagne](../docs/mesures/dev.4-confirmation/). Le programme d’achats de cette édition utilise une règle séparée. Pour conserver les mêmes entrées dans la série de compilation historique, `autonomie/achats-dev4.sialors` reprend exactement le fichier utilisé jusqu’à la dev.4. Son empreinte est également celle de l’essai RC8. Le nouveau service est testé dans la campagne fonctionnelle.
 
@@ -321,7 +323,7 @@ Dans le dépôt Git, `make avis` produit les deux campagnes spécifiques. Pour r
 essai=$(mktemp -d)
 mkdir "$essai/dev4" "$essai/dev5"
 git archive 53c8fd9 | tar -xf - -C "$essai/dev4"
-git archive HEAD | tar -xf - -C "$essai/dev5"
+git archive b1a0d48 | tar -xf - -C "$essai/dev5"
 (cd "$essai/dev4" && make executable)
 cd "$essai/dev5"
 ./scripts/mesurer-v2.sh ../dev4
@@ -336,14 +338,77 @@ python3 -B banc/destinations/confirmer.py
 
 Les 18 situations historiques et les 16 duels sont maintenus. La dev.4 accepte les tarifs typés, le quatrième profil des colis utilise donc aussi 60 lots. Chaque campagne couvre 240 lots par voie. Les trois textes d’éditeur sont testés dans les deux lecteurs et les deux versions, avec 40 sessions par combinaison. Les horaires de la première et de la seconde série ne sont jamais fusionnés.
 
-La [première série longue](../docs/mesures/latences-v2.json) a montré une forte hausse de P99 sur les retards. La [seconde série](../docs/mesures/dev.5-confirmation/latences-v2.json) reprend les 18 situations, y compris celles favorables à la dev.5. Elle réutilise les mêmes exécutables et la même graine, avec les six permutations des trois voies répétées dix fois. Sur 25 fichiers par passage, les cinq premiers servent à la chauffe. Chaque résultat est vérifié après la mesure. Le P99 est le rang 1 188 sur 1 200 fichiers par situation et par voie. Les deux campagnes restent distinctes. Les observations extrêmes varient notamment avec la charge du poste.
+La [première série longue](../docs/mesures/dev.5/latences-v2.json) a montré une forte hausse de P99 sur les retards. La [seconde série](../docs/mesures/dev.5-confirmation/latences-v2.json) reprend les 18 situations, y compris celles favorables à la dev.5. Elle réutilise les mêmes exécutables et la même graine, avec les six permutations des trois voies répétées dix fois. Sur 25 fichiers par passage, les cinq premiers servent à la chauffe. Chaque résultat est vérifié après la mesure. Le P99 est le rang 1 188 sur 1 200 fichiers par situation et par voie. Les deux campagnes restent distinctes. Les observations extrêmes varient notamment avec la charge du poste.
 
 Le débit SQLite de la première série était plus faible qu’en dev.4 dans les deux modes. La seconde série de [messages continus](../docs/mesures/dev.5-confirmation/continu-v2.json) et de [rafales](../docs/mesures/dev.5-confirmation/rafales-v2.json) reprend donc les mêmes exécutables, les mêmes six permutations dans le même ordre et 100 connexions. Elle est lancée séparément des tests de navigateur et de compilation. Chaque campagne contrôle 1 080 000 reçus. Le débit indiqué est la médiane par passage. Pour chaque délai, la médiane porte sur le centile par passage. Ces dépôts historiques de messages ne font pas appel à la nouvelle consignation des avis.
 
-Les relevés complets sont dans [avis-v2.json](../docs/mesures/avis-v2.json) et [sa confirmation](../docs/mesures/dev.5-confirmation/avis-v2.json). Pour contrôler les résultats publiés sans les remplacer, exécuter `python3 -B scripts/preuves-v2.py` puis `python3 -B banc/destinations/confirmer.py`. Pour reconstruire le [bilan](../docs/bilan-2.0-dev.5.md) depuis le dépôt publié avec les dépendances du site installées, utiliser les commandes suivantes.
+Les relevés complets sont dans [avis-v2.json](../docs/mesures/dev.5/avis-v2.json) et [sa confirmation](../docs/mesures/dev.5-confirmation/avis-v2.json). Pour contrôler les résultats publiés sans les remplacer, exécuter `python3 -B scripts/preuves-v2.py` puis `python3 -B banc/destinations/confirmer.py`. Pour reconstruire le [bilan](../docs/bilan-2.0-dev.5.md) depuis le dépôt publié avec les dépendances du site installées, utiliser les commandes suivantes.
 
 ```sh
 mkdir -p bin/relecture
 python3 -B banc/avis/bilan.py bin/relecture/Comparatif.html bin/relecture/bilan.md
+node banc/destinations/imprimer.mjs bin/relecture/Comparatif.html bin/relecture/Bilan.pdf
+```
+
+## 2.0.0-dev.6 · Prévision, classement et supervision
+
+### Rejouer la qualification sans écraser les temps publiés
+
+Les [réglages](vigilance/gel.json) et le [générateur](vigilance/protocole.py) ont été figés avant le tirage. La graine 82191858 reste fixe pour les reproductions. La [qualification](vigilance/qualifier.py) présente au programme 23 relevés sans la cible suivante. Elle vérifie les sorties de `siac` et `sialors` sur 3 000 séries historiques, 6 000 séries de contrôle et 1 000 paires supplémentaires avec le même passé. Avec les deux anciennes distributions privées, l’option `--references chemin-dev3 chemin-dev5` recalcule et remplace le témoin. Sans cette option, le contrôle reprend leurs résultats ligne à ligne depuis les [relevés publiés](../docs/mesures/vigilance-v2.json). Les deux anciennes versions ont donné les mêmes prévisions et les mêmes alertes.
+
+```sh
+make executable
+go build -buildvcs=false -trimpath -o bin/vigilance ./banc/vigilance
+python3 -B scripts/supervision.py
+python3 -B scripts/preuves-v2.py
+python3 -B banc/destinations/confirmer.py
+```
+
+Sur chaque profil, le contrôleur donne l’erreur absolue moyenne sur toutes les cibles puis sur chaque groupe sans alerte, leur intersection, les dossiers signalés en plus et ceux qui ne le sont plus. L’indicateur fixé avant le tirage compare les deux moyennes sans alerte avec un plafond sur les relectures. Les moyennes sur les mêmes lignes sont aussi conservées. Avec une seule rupture commune aux deux groupes sans alerte, il serait trompeur d’attribuer la baisse à une précision accrue sur chacun de ces dossiers. Sur les 139 de l’ancienne version, la baisse est de 41,2 % et 138 réclament maintenant une relecture.
+
+Pour les deux lots de classement, le [contrôle](vigilance/tri.py) vérifie les empreintes des réglages, les sept catégories, les doubles après normalisation, les versions, chaque résultat, les erreurs et les délais. Le lot de confirmation a été écrit après avoir fixé le second réglage. Un incident de sécurité mal classé ou une destination proposée à tort pour un message à suspendre compte comme erreur grave. Les confusions entre facture et livraison sont comptées séparément. Les exclusions et les contradictions doivent rester bloquées, y compris à un seuil de classement nul. Le contrôle du [registre](../conduite/supervision_test.go) couvre notamment les appels concurrents et le retrait du droit à la reprise.
+
+### Quatre calculs dans les quatre langages
+
+| Calcul | Dossiers par passage | Ce que le chronomètre inclut |
+| --- | ---: | --- |
+| `volume` | 6 000 | Diagnostic complet de treize champs, fonction typée depuis SiAlors et primitive directe depuis Go |
+| `vigilance` | 6 000 | Règle de passage à une personne sur les mêmes indicateurs, sans recalculer la prévision |
+| `messages` | 200 | Un avis classique, avant tout outil, avec le coût de la trace de l’agent en SiAlors |
+| `concordance` | 10 000 | Cinq faits, contrôle du refus, de l’ambiguïté, de l’accord, de l’âge et du score, sans registre |
+
+Les [programmes en Go et SiAlors](vigilance/main.go) et les témoins en [Python](vigilance/temoin.py) et [JavaScript](vigilance/temoin.mjs) reçoivent les mêmes entrées fictives déjà préparées. Le [pilote](vigilance/mesurer.py) examine chaque sortie après l’arrêt du chronomètre et conserve les empreintes des entrées et des réponses, y compris les lignes inchangées. Les quatre cas sont des opérations séparées. On ne peut pas additionner leurs durées pour en déduire celle d’un dossier complet.
+
+Chaque campagne alterne huit ordres de passage, trois tours de chauffe puis quinze mesures par ordre. Les médianes, P95 et P99 portent sur 120 durées par opération et par langage. Le premier calcul et le pic du processus figurent dans les fichiers. Le coût des deux modèles et de la mise en attente dans un registre en mémoire est mesuré séparément pour chaque réclamation avec quatre essais de chauffe et quarante mesures par dossier. La décision d’orienter, le nombre de relectures et la durée de travail d’une personne sont trois notions distinctes. Seules les deux premières sont qualifiées ici.
+
+### Produire de nouvelles campagnes dans deux copies isolées
+
+Pour conserver les chiffres existants, travailler dans des dossiers jetables. La commande `make vigilance` reconstruit les programmes, contrôle la prévision, remplace les deux séries propres à la dev.6 et les compare. Les autres relevés reprennent le corpus historique et les deux campagnes pour les avis, colis, éditeurs, délais, rafales et flux continu. Les 20 fichiers historiques de la dev.5 sont dans [dev.5](../docs/mesures/dev.5), ses six confirmations restent dans [dev.5-confirmation](../docs/mesures/dev.5-confirmation).
+
+```sh
+essai=$(mktemp -d)
+mkdir "$essai/dev5" "$essai/dev6"
+git archive b1a0d48 | tar -xf - -C "$essai/dev5"
+git archive HEAD | tar -xf - -C "$essai/dev6"
+(cd "$essai/dev5" && make executable)
+cd "$essai/dev6"
+./scripts/mesurer-v2.sh ../dev5
+make avis
+python3 -B banc/destinations/confirmer.py ../dev5
+python3 -B banc/services/rafales.py ../dev5/bin/siac --confirmation
+python3 -B banc/services/rafales.py ../dev5/bin/siac --continu --confirmation
+python3 -B banc/flux/latences.py ../dev5/bin/mesurer-flux --confirmation
+make vigilance
+python3 -B scripts/preuves-v2.py
+python3 -B banc/destinations/confirmer.py
+```
+
+[Première série IA](../docs/mesures/vigilance-temps-v2.json) · [Confirmation](../docs/mesures/dev.6-confirmation/vigilance-temps-v2.json) · [Tri](../docs/mesures/classement-v2.json) · [Confirmation du tri](../docs/mesures/dev.6-confirmation/classement-v2.json) · [Bilan de la dev.6](../docs/bilan-2.0-dev.6.md).
+
+Pour reproduire le bilan dans la version publiée, conserver les mesures d’origine et installer les dépendances du site. Les contrôles de l’inventaire complet s’exécutent sur la distribution extraite.
+
+```sh
+mkdir -p bin/relecture
+python3 -B banc/vigilance/bilan.py bin/relecture/Comparatif.html bin/relecture/bilan.md
 node banc/destinations/imprimer.mjs bin/relecture/Comparatif.html bin/relecture/Bilan.pdf
 ```

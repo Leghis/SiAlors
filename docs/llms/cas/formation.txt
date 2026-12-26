@@ -1,6 +1,6 @@
 # Proposer le bon module de formation
 
-Formation · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Formation · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Une équipe prépare une initiation au logiciel de gestion. Les participants choisissent un parcours de découverte ou un exercice pratique selon ce qu’ils ont déjà réalisé.
 

@@ -34,6 +34,7 @@ verifier: all test
 	python3 scripts/services.py
 	python3 -B scripts/achats.py
 	python3 -B scripts/avis.py
+	python3 -B scripts/supervision.py
 	python3 -B scripts/amorce.py
 	python3 -B scripts/autonomie.py
 	python3 -B scripts/parite_editeurs.py
@@ -94,10 +95,12 @@ traduction-native:
 
 .PHONY: verifier-v2
 verifier-v2: executable
+	python3 -B scripts/supervision.py
 	python3 -B scripts/retours.py
 	python3 -B scripts/avis.py
 	python3 -B scripts/avis_lot.py
 	python3 -B scripts/envois.py
+	go build -buildvcs=false -trimpath -o bin/vigilance ./banc/vigilance
 	python3 -B scripts/preuves-v2.py
 	python3 -B banc/destinations/confirmer.py
 	python3 -B scripts/parite_editeurs.py
@@ -105,12 +108,24 @@ verifier-v2: executable
 	SIALORS_TEST_SIA2=1 go test -race -count=1 -run V2 ./services
 	cd site && node guide-depot.mjs && python3 -B ../scripts/verifier-llms.py && node tests/retours.mjs && node hors-ligne.mjs ../bin/atelier.html && node tests/retours.mjs ../bin/atelier.html && node tests/types.mjs && node hors-ligne.mjs ../bin/types.html --types && node tests/types.mjs ../bin/types.html
 	cd site && node tests/avis.mjs && node hors-ligne.mjs ../bin/avis.html --avis && node tests/avis.mjs ../bin/avis.html
+	cd site && node tests/vigilance.mjs && node hors-ligne.mjs ../bin/vigilance.html --vigilance && node tests/vigilance.mjs ../bin/vigilance.html
 
 .PHONY: avis
 avis: executable
 	go build -buildvcs=false -trimpath -o bin/avis ./banc/avis
-	mkdir -p docs/mesures/dev.5-confirmation
+	mkdir -p docs/mesures/dev.6-confirmation
 	python3 -Bu banc/avis/mesurer.py
-	python3 -Bu banc/avis/mesurer.py --sortie docs/mesures/dev.5-confirmation/avis-v2.json
+	python3 -Bu banc/avis/mesurer.py --sortie docs/mesures/dev.6-confirmation/avis-v2.json
 	python3 -B banc/avis/mesurer.py --verifier
-	python3 -B banc/avis/mesurer.py --verifier --sortie docs/mesures/dev.5-confirmation/avis-v2.json
+	python3 -B banc/avis/mesurer.py --verifier --sortie docs/mesures/dev.6-confirmation/avis-v2.json
+
+.PHONY: vigilance
+vigilance: executable
+	go build -buildvcs=false -trimpath -o bin/vigilance ./banc/vigilance
+	mkdir -p docs/mesures/dev.6-confirmation
+	python3 -B banc/vigilance/qualifier.py
+	python3 -B banc/vigilance/tri.py
+	python3 -Bu banc/vigilance/mesurer.py
+	python3 -B banc/vigilance/tri.py --sortie docs/mesures/dev.6-confirmation/classement-v2.json
+	python3 -Bu banc/vigilance/mesurer.py --sortie docs/mesures/dev.6-confirmation/vigilance-temps-v2.json
+	python3 -B banc/vigilance/verifier.py

@@ -53,6 +53,13 @@ func main() {
 		panic("avis incomplets")
 	}
 	fmt.Println("Cinq dossiers, dix avis, une action différente et quatre identiques vérifiés")
+	for _, f := range []string{"retours-ia", "validation", "local", "second", "equilibre"} {
+		lancer("/C2", "tester", f+".sialors")
+		if f == "retours-ia" || f == "validation" {
+			lancer("/C2", "compiler", f+".sialors", f)
+		}
+		verifier(os.Remove(f + ".sialors"))
+	}
 	lancer("/C2", "compiler", "prevision.sialors", "app")
 	lancer("/C2", "compiler", "devis", "devisapp")
 	lancer("/C2", "tester", "offres")
@@ -72,6 +79,10 @@ func main() {
 		panic(v)
 	}
 	fmt.Println("Module, référence générique et tarif JSON sans source vérifiés")
+	if lancer("/retours-ia") != "Dernier relevé · 200\nMédiane · 100\nPrévision · 100\npointe ou rupture à vérifier\nVérifier le comptage avant de modifier le planning.\n" || lancer("/validation") != "désaccord entre les avis\navis périmé ou daté dans le futur\nrefus de la règle\nDemander une validation distincte\n" {
+		panic("diagnostic ou accord incohérent")
+	}
+	fmt.Println("Prévision et confrontation sans sources, trois workflows testés")
 	r := lancer("/app")
 	if !bytes.HasPrefix([]byte(r), []byte("28\n")) {
 		panic(r)

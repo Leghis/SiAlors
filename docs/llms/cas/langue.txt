@@ -1,6 +1,6 @@
 # Orienter les messages par langue
 
-Service client · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Service client · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Une entreprise reçoit ses demandes en français et en anglais. Un client peut choisir la langue du contrat ou une autre langue pour sa réponse.
 

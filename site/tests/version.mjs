@@ -18,7 +18,7 @@ const fichier = (n) =>
   readFileSync("../docs/mesures/" + n + ".json", "utf8").trim();
 const mesures = ["flux-v2", "destinations-v2"].reduce(
   (n, f) => n + JSON.parse(fichier(f)).cas.length,
-  2 *
+  Object.keys(JSON.parse(fichier("vigilance-temps-v2")).cas).length + 2 *
     JSON.parse(fichier("avis-v2")).cas.filter((c) => c.dossiers === 10000)
       .length,
 );
@@ -123,6 +123,16 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth + 1,
       ),
     );
+    const vigilance=historique.find(h=>h.id==="2.0.0-dev.6");
+    if(vigilance.id!==version) {
+      await p.selectOption("#edition",vigilance.id);
+      await lire(vigilance.id);
+    }
+    await notice.getByRole("link",{name:vigilance.action,exact:true}).click();
+    await p.waitForURL(base+"/formation?projet=vigilance");
+    await p.waitForSelector("#vg-export:enabled");
+    assert.equal(await p.textContent("#vg-ligne"),"Ligne 8");
+    await suivre();
     const avis = historique.find((h) => h.id === "2.0.0-dev.5");
     if (avis.id !== version) {
       await p.selectOption("#edition", avis.id);
@@ -180,7 +190,7 @@ try {
       );
       await details.locator("summary").press("Enter");
     };
-    const series = ["", "dev.5-confirmation/"];
+    const series = ["", "dev.6-confirmation/"];
     const longs = series.map(
       (prefixe) => JSON.parse(fichier(prefixe + "latences-v2")).cas,
     );
@@ -188,7 +198,7 @@ try {
       "latences",
       longs[0].flatMap((_, i) =>
         longs.flatMap((lots) =>
-          ["Dev4", "Dev5"].map((k) => nombre(lots[i].stats[k].p99 / 1000, 1)),
+          ["Dev5", "Dev6"].map((k) => nombre(lots[i].stats[k].p99 / 1000, 1)),
         ),
       ),
     );
@@ -198,7 +208,7 @@ try {
         ["continu", "rafales"].flatMap((id) => {
           const mesures = JSON.parse(fichier(prefixe + id + "-v2")).cas;
           return ["debit", "p99Ns"].flatMap((cle) =>
-            ["Dev4", "Dev5"].map((k) => {
+            ["Dev5", "Dev6"].map((k) => {
               const v = mediane(mesures[k].map((essai) => essai[cle]));
               return cle === "debit"
                 ? nombre(v, 0)

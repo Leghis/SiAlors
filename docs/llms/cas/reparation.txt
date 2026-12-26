@@ -1,6 +1,6 @@
 # Un centime de trop sur un devis
 
-Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Un réparateur ajoute 2,50 € de frais par intervention payante. Une ligne à zéro est couverte par la garantie. Faut-il demander l’accord du client ?
 

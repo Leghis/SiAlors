@@ -1,6 +1,6 @@
 # Exiger un second avis avant une livraison
 
-Données et logiciels · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Données et logiciels · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Le vendredi, une équipe veut faire relire les mises à jour qui touchent le service utilisé par les clients. Les versions de test suivent une procédure plus légère.
 

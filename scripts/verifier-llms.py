@@ -21,8 +21,8 @@ if index["moteurAteliers"] == index["version"]:
     )
     assert index["version"] in (racine / "llms.txt").read_text().splitlines()[0]
 assert index["moteurAteliers"] in (site / "langage.txt").read_text()[:180]
-assert len(index["sections"]) == 16 and len(index["exemples"]) == 13
-assert len({e["fichier"] for e in index["exemples"]}) == 13
+assert len(index["sections"]) == 18 and len(index["exemples"]) == 15
+assert len({e["fichier"] for e in index["exemples"]}) == 15
 for s in index["sections"]:
     assert lignes[s["ligne"] - 1] == "## " + s["titre"]
 for chemin, res in index["ressources"].items():
@@ -41,6 +41,8 @@ attendu = {
     "affranchissement": "290 centimes\n490 centimes\nPlus de 2 kg\nPesée à vérifier",
     "plafond": "24\nLyon\n3.250000",
     "expedition": "A17 pour Lyon\nC12\n1000",
+    "retours": "Dernier relevé · 200\nMédiane · 100\nPrévision · 100\npointe ou rupture à vérifier\nVérifier le comptage avant de modifier le planning.",
+    "validation": "désaccord entre les avis\navis périmé ou daté dans le futur\nrefus de la règle\nDemander une validation distincte",
     "suivi": "Dossiers prévus : 76\nclassement local",
     "quais": "\n".join(f"{i + 1}\n{100001 * i + 1}" for i in range(8)),
 }
@@ -168,7 +170,7 @@ def verifier_depot():
         for chemin, res in depot["parcours"].items()
         if chemin.startswith("/formation?exemple=")
     ]
-    assert len(fiches) == 32
+    assert len(fiches) == 34
 
     def executer(outil, *args):
         exe = racine / "bin" / outil

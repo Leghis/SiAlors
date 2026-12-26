@@ -1,6 +1,6 @@
 # Un brouillon peut-il quitter l’équipe ?
 
-IA et contenu · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+IA et contenu · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Un assistant prépare un message pour un destinataire externe avec une pièce jointe. Qui peut proposer le passage en relecture externe ?
 

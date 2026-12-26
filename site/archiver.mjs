@@ -33,6 +33,7 @@ try {
     cpSync(chemin, join(dossier, chemin));
   node("hors-ligne.mjs", join(dossier, "Remboursement.html"));
   node("hors-ligne.mjs", join(dossier, "Colis.html"), "--types");
+  node("hors-ligne.mjs", join(dossier, "Vigilance.html"), "--vigilance");
   node("hors-ligne.mjs", join(dossier, "Avis.html"), "--avis");
   writeFileSync(
     join(dossier, "Lire avant de commencer.txt"),
@@ -44,7 +45,7 @@ Sur Mac avec Node.js, ouvrez « Ouvrir SiAlors.command ». Le site s’ouvre sur
 
 Sur les autres systèmes avec Node.js, placez-vous dans ce dossier, lancez « node serveur.mjs » et ouvrez l’adresse indiquée dans votre navigateur. Le serveur écoute uniquement sur 127.0.0.1. Utilisez Ctrl + C pour l’arrêter.
 
-Sans Node.js, ouvrez « Avis.html », « Colis.html » ou « Remboursement.html » dans un navigateur récent. Ces trois ateliers sont autonomes. Chacun contient le moteur, ses fichiers et ses polices.
+Sans Node.js, ouvrez « Vigilance.html », « Avis.html », « Colis.html » ou « Remboursement.html » dans un navigateur récent. Ces quatre ateliers sont autonomes. Chacun contient le moteur, ses fichiers et ses polices.
 
 Les programmes d’essai s’exécutent dans votre navigateur. N’utilisez que des données fictives. SiAlors est en développement.
 `,

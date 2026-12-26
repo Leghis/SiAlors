@@ -14,9 +14,9 @@ message, modifier = protocole["message"], protocole["modifier"]
 CAS = {"tri": ("si urgent", "si urgent_inconnu"),
        "relais": ("si marge", "si marge_inconnue"),
        "colisage": ("exiger pieces", "exiger pieces_inconnues")}
-VERSIONS = ("2.0.0-dev.4", "2.0.0-dev.5")
+VERSIONS = ("2.0.0-dev.5", "2.0.0-dev.6")
 FICHIER = ROOT/"docs/mesures/editeurs-v2.json"
-CHEMINS = ["sialors-dev4", "siac-dev4", "sialors-dev5", "siac-dev5"]
+CHEMINS = ["sialors-dev5", "siac-dev5", "sialors-dev6", "siac-dev6"]
 ORDRE = [o[j:]+o[:j] for o in (CHEMINS, CHEMINS[::-1]) for j in range(len(o))]*5
 
 
@@ -78,7 +78,7 @@ def campagne(ref=None, fichier=FICHIER):
             for liste in ORDRE:
                 for chemin in liste:
                     cli, version = chemin.split("-")
-                    (t, u), pos = essai((ref if version == "dev4" else ROOT)/"bin"/cli, actions, uri, ligne)
+                    (t, u), pos = essai((ref if version == "dev5" else ROOT)/"bin"/cli, actions, uri, ligne)
                     reperes[chemin].append(pos)
                     mesures[chemin]["diagnostic"].append(t)
                     mesures[chemin]["correction"].append(u)
@@ -88,7 +88,7 @@ def campagne(ref=None, fichier=FICHIER):
         assert set(mesures) == set(reperes) == set(CHEMINS)
         for chemin, positions in reperes.items():
             assert len(positions) == 40 and all(pos == positions[0] for pos in positions)
-            if chemin.endswith(("dev4","dev5")):
+            if chemin.endswith(("dev5","dev6")):
                 assert positions[0] == {"line": ligne, "character": col}, (nom, chemin, positions[0], ligne, col)
         stats = {}
         for k, v in mesures.items():

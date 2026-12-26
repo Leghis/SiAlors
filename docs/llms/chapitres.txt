@@ -1,17 +1,18 @@
-# Référence de SiAlors 2.0.0-dev.5 par parties
+# Référence de SiAlors 2.0.0-dev.6 par parties
 
-Moteur du site · 2.0.0-dev.5. Chaque partie en UTF-8 fait au plus 12 Kio.
+Moteur du site · 2.0.0-dev.6. Chaque partie en UTF-8 fait au plus 12 Kio.
 La concaténation dans cet ordre redonne [la référence complète](https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt).
 Le numéro de ligne indique le début du fichier dans la référence complète.
 
 - [1. Commencer · Des unités et des réponses précises · Dev.3](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/01.txt) · ligne 1
-- [2. Reçus et changements de règle · Dev.5 · Conserver explicitement une décision](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/02.txt) · ligne 149
-- [3. Services et données · Outils de la RC8 et extensions de la dev.4](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/03.txt) · ligne 249
-- [4. Un projet à plusieurs fichiers · Bibliothèque disponible](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/04.txt) · ligne 328
-- [5. Nouveautés de la 0.7 · Choisir un outil et enchaîner les calculs](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/05.txt) · ligne 449
-- [6. Nouveau dans la 0.5 · Dates civiles](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/06.txt) · ligne 598
-- [7. Explications et historique · Fonctions, modules, calculs et collections en 0.3](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/07.txt) · ligne 739
-- [8. Forme d’un fichier · Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/08.txt) · ligne 854
-- [9. Tables, index et sauvegarde · Réseau et files de travail](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/09.txt) · ligne 996
-- [10. Décider avec des données locales · 1.0 · Prévoir les ventes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/10.txt) · ligne 1082
-- [11. Notes historiques de compilation · Petites règles et gros fichiers · 1.0.1-rc.7](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/11.txt) · ligne 1192
+- [2. Prévision, avis datés et supervision · Dev.6 · Faut-il changer le planning ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/02.txt) · ligne 149
+- [3. Relire, recalculer et simuler · Relier un programme et une règle · Aperçu 2.0](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/03.txt) · ligne 214
+- [4. Outils de la RC8 et extensions de la dev.4 · Programmes autonomes de la 0.8](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/04.txt) · ligne 302
+- [5. Limites et diagnostics · Une règle](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/05.txt) · ligne 423
+- [6. Nouveautés de la 0.6 · Apprendre sur des exemples de texte](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/06.txt) · ligne 558
+- [7. Types et expressions · Version 0.4 · Dossiers, contrôles et capacités](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/07.txt) · ligne 696
+- [8. Fonctions, modules, calculs et collections en 0.3 · Fonctions et visibilité](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/08.txt) · ligne 795
+- [9. Dossiers CSV · Récupérer tous les changements](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/09.txt) · ligne 939
+- [10. Tables, index et sauvegarde · Réseau et files de travail](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/10.txt) · ligne 1038
+- [11. Décider avec des données locales · 1.0 · Prévoir les ventes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/11.txt) · ligne 1124
+- [12. Notes historiques de compilation · Petites règles et gros fichiers · 1.0.1-rc.7](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/12.txt) · ligne 1234

@@ -1,6 +1,6 @@
 # Repérer les doublons sans confondre deux clients
 
-Données et logiciels · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Données et logiciels · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Une entreprise importe le fichier clients d’une filiale. Deux personnes portent le même nom. Faut-il réunir leurs fiches ?
 

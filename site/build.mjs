@@ -11,6 +11,7 @@ import {
   bonjour,
   libre,
 } from "./contenu/programmes.mjs";
+import { pageVigilance, sourcesVigilance } from "./contenu/vigilance.mjs";
 import { pageAvis, situationsAvis } from "./contenu/avis.mjs";
 import { atelierTypes, coursTypes } from "./contenu/types.mjs";
 import { retour, essai, garantie, serviceRetours } from "./contenu/retours.mjs";
@@ -220,9 +221,18 @@ save(
 for (const id of ["tarifs", "plafond"])
   save("exemples/" + id + ".sialors", read("../banc/flux/" + id + ".sialors"));
 page(
+  "vigilance",
+  "Prévoir les retours et superviser un agent · SiAlors",
+  pageVigilance + '<p class="wrap r2-note"><a class="textlink" href="/performances#vigilance">Voir les erreurs et les relectures mesurées</a></p><script type="module" src="/vigilance.mjs"></script>',
+  "Les retours ont doublé. Testez la réaction du moteur à une pointe isolée, puis vérifiez les droits d’un agent sur une réclamation.",
+);
+save("sources-vigilance.mjs", "export const sourcesVigilance=" + JSON.stringify(sourcesVigilance) + ";");
+for (const nom of ["local", "second", "equilibre"])
+  save("exemples/reclamation-"+nom+".sialors", sourcesVigilance[nom]);
+page(
   "avis",
   "Expliquer un changement de règle · SiAlors",
-  pageAvis + '<script type="module" src="/avis.mjs"></script>',
+  pageAvis + '<p class="wrap r2-note"><a class="textlink" href="/vigilance">Suite · Prévoir les retours et contrôler deux avis</a></p><script type="module" src="/avis.mjs"></script>',
   "Relisez un reçu, recalculez la décision puis simulez une autre règle sur des dossiers fictifs.",
 );
 save("sources-avis.mjs", "export const situationsAvis=" + JSON.stringify(situationsAvis) + ";");
@@ -254,6 +264,9 @@ save("exemples/quais-direct.sialors", read("../banc/v2/quais-direct.sialors"));
 save("exemples/quais.sialors", read("../banc/v2/quais.sialors"));
 for (const n of [
   "quais",
+  "vigilance",
+  "classement",
+  "vigilance-temps",
   "avis",
   "variations",
   "destinations",
@@ -270,8 +283,8 @@ for (const n of [
   "previsions",
 ])
   save(n + "-v2.json", read("../docs/mesures/" + n + "-v2.json"));
-for (const n of ["destinations", "editeurs", "avis", "continu", "rafales", "latences"])
-  save(n + "-confirmation-v2.json", read("../docs/mesures/dev.5-confirmation/" + n + "-v2.json"));
+for (const n of ["destinations", "editeurs", "avis", "continu", "rafales", "latences", "classement", "vigilance-temps"])
+  save(n + "-confirmation-v2.json", read("../docs/mesures/dev.6-confirmation/" + n + "-v2.json"));
 page(
   "comparer",
   "Comparer les langages · SiAlors",
@@ -643,6 +656,7 @@ for (const f of [
   "types.mjs",
   "retours.mjs",
   "avis.mjs",
+  "vigilance.mjs",
   "editeur.mjs",
   "agents.mjs",
   "prudence.mjs",

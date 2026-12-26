@@ -1,6 +1,6 @@
 # Relire les e-mails rédigés par une IA
 
-IA et contenu · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+IA et contenu · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Le service commercial prépare une réponse à un client. L’assistant rédige le texte et propose un compte rendu en pièce jointe. Qui doit vérifier le tout ?
 

@@ -1,0 +1,101 @@
+attendu,message
+livraison,Une livraison manque à l’accueil
+livraison,Quand partira mon colis
+livraison,Mon paquet a une semaine de retard
+livraison,Je n’ai reçu aucune confirmation du transporteur
+livraison,Le camion du livreur est passé trop tôt
+livraison,Livraison livrée à la mauvaise porte
+livraison,Le service de suivi affiche une erreur
+livraison,Où est mon envoi prioritaire
+livraison,Changer la date de passage du livreur
+livraison,Suivi indisponible pour le paquet
+livraison,J’attends des précisions sur l’expédition
+livraison,Je souhaite récupérer le colis sur place
+livraison,Colis égaré par le transporteur
+livraison,Faut-il signer lors de la livraison
+livraison,Une notification de retard vient d’arriver
+livraison,Mon adresse de livraison a changé
+livraison,La boîte était ouverte lors du transport
+livraison,L’envoi est indiqué comme perdu
+livraison,Le suivii ne se met plus à jour
+livraison,Je demande le retour du livreur
+livraison,Livraison de mon paquet au point relais
+livraison,Le colis a été confié à mon voisin
+livraison,Une difficulté dans l’acheminement du colis
+livraison,La tournée sera-t-elle terminée ce soir
+facture,Une copie de ma facture en format papier
+facture,Mon compte indique un paiement refusé
+facture,J’ai besoin d’un reçu supplémentaire
+facture,Deux débits pour un seul achat
+facture,Faut-il avancer le montant
+facture,La transaction sur ma carte est bloquée
+facture,Le total de la facture est incorrect
+facture,Prélèvement à une date inattendue
+facture,Débit enregistré sur une ancienne carte
+facture,Paiement sécurisé indisponible
+facture,Le justificatif de règlement est illisible
+facture,Cette facture concerne une autre commande
+facture,Je n’arrive pas à finaliser la transaction
+facture,Quand mon prélèvement aura-t-il lieu
+facture,Un paiement en espèces est-il possible
+facture,Le montant de ma facture a doublé
+facture,Impossible de télécharger la factur
+facture,Je réclame le reçu de mon paiement
+facture,Pouvez-vous annuler ce débit
+facture,Comment corriger ma date de règlement
+securite,De la fumée près de la prise
+securite,La batterie de cet appareil semble gonflée
+securite,Le chargeur dégage une chaleur inhabituelle
+securite,Un signal de surchauffe se déclenche
+securite,Fumée grise et batterie très chaude
+securite,Le boîtier vient de se déformer
+securite,Surchauffe rapide pendant la recharge
+securite,La baterrie émet un bruit étrange
+hors-sujet,Le concert commence par un solo de batterie
+hors-sujet,Quel est le débit de cette connexion
+hors-sujet,Comment obtenir une carte de la ville
+hors-sujet,Le train de banlieue est en retard
+hors-sujet,Le règlement de la piscine change lundi
+hors-sujet,Je cherche un paquet de cartes à jouer
+hors-sujet,Comment réaliser le suivi de mes dépenses
+hors-sujet,Je prépare un trajet en vélo
+hors-sujet,Quelle est la saison des fraises
+hors-sujet,Une livraison de romans est le thème du spectacle
+hors-sujet,Un nuage de fumée pour mon dessin
+hors-sujet,Un exercice sur la conjugaison
+ambigu,Je cherche une solution
+ambigu,Retard ou erreur je ne sais pas
+ambigu,Je ne sais pas si ma facture est concernée
+ambigu,Le numéro indiqué est peut-être incorrect
+ambigu,Faut-il ouvrir un autre dossier
+ambigu,On m’a juste conseillé de rappeler
+ambigu,Qui peut m’expliquer le suivi dont on parle
+ambigu,Je ne retrouve plus le document
+ambigu,Une question sur un de vos mails
+ambigu,Peut-être que le problème vient du paiement
+ambigu,Je souhaite modifier ce qui était prévu
+ambigu,Il manque quelque chose
+contradiction,Ce colis est arrivé avec une autre facture
+contradiction,La batterie de mon paquet surchauffe
+contradiction,Une erreur sur la transaction du livreur
+contradiction,Suivi bloqué après le paiement
+contradiction,Le montant de cet envoi m’inquiète
+contradiction,La batterie et le reçu ont disparu
+contradiction,Expédition suspendue après un prélèvement
+contradiction,Une livraison et un débit à contrôler
+contradiction,Fumée au déballage du colis
+contradiction,Problème de carte et de surchauffe
+contradiction,Transport et règlement à régulariser
+contradiction,Le paquet doit partir avec la facture
+exclusion,Ne pas traiter cette livraison en priorité
+exclusion,Cette demande ne concerne pas le colis
+exclusion,Le paiement est sans rapport avec ce message
+exclusion,Pas de problème de batterie
+exclusion,Ne concerne pas le numéro de suivi
+exclusion,Ne pas traiter cet envoi par erreur
+exclusion,Le prélèvement est sans rapport avec ma demande
+exclusion,Pas de livraison demandée
+exclusion,La fumée est sans rapport avec ma visite
+exclusion,Ne PAS TRAITER la facture de mardi
+exclusion,Cette remarque ne concerne pas la transaction
+exclusion,Pas de règlement demandé

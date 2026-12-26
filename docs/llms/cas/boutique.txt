@@ -1,6 +1,6 @@
 # Diriger un retour vers le bon vendeur
 
-Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Sam a acheté une veste sur une place de marché. Le formulaire de retour arrive dans la boîte commune de la boutique.
 

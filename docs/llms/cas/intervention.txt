@@ -1,6 +1,6 @@
 # Regrouper les demandes d’intervention
 
-Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Dans un atelier, plusieurs équipes signalent le même défaut sur une imprimante industrielle. Le coordinateur cherche les demandes à rapprocher.
 

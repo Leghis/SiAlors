@@ -1,6 +1,6 @@
 # Qui doit lire ce message ?
 
-IA et contenu · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+IA et contenu · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Une boutique reçoit des questions sur ses colis et ses factures. Elle veut orienter les demandes simples et confier les autres à une personne.
 

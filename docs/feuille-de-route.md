@@ -2,7 +2,7 @@
 
 ## 2.0 · Périmètre validé
 
-Le [bilan de la dev.5](bilan-2.0-dev.5.md) indique les essais et les limites. Les [six chantiers de la 2.0](architecture-2.0.md) sont validés. La première étape de développement associe les types et le langage généraliste, les applications métier, les données, l’infrastructure, l’intelligence native et l’autonomie des outils. La première preuve commune porte sur un dossier de remboursement fictif. La dernière référence de qualification reste la [RC8](qualification.md).
+Le [bilan de la dev.6](bilan-2.0-dev.6.md) indique les essais et les limites. Les [six chantiers de la 2.0](architecture-2.0.md) sont validés. La première étape de développement associe les types et le langage généraliste, les applications métier, les données, l’infrastructure, l’intelligence native et l’autonomie des outils. La première preuve commune porte sur un dossier de remboursement fictif. La dernière référence de qualification reste la [RC8](qualification.md).
 
 La [dev.1](bilan-2.0-dev.1.md) a relié une application et une règle. La [dev.2](types-2.0-dev.2.md) étend le premier chantier aux structures et fonctions à plusieurs types, aux clés contrôlées et à la transformation de listes. La [dev.3](architecture-2.0-dev.3.md) distingue les unités, impose la couverture des variantes et ajoute deux contraintes de calcul. Elle optimise aussi les regroupements vérifiés. Les [essais de la dev.3](bilan-2.0-dev.3.md) restent consultables.
 
@@ -16,6 +16,12 @@ La [dev.4 publiée](publication-site-2.0-dev.4.md) réunit le moteur WebAssembly
 La [dev.5](architecture-2.0-dev.5.md) associe la preuve à une écriture protégée. Le reçu indique la règle, le moteur, le schéma et le chemin suivi. On peut relire ce reçu, recalculer la décision historique et essayer une nouvelle règle sur les mêmes faits. Les contrôles portent sur l’expiration, les pièces manquantes, les droits, la révocation et l’absence d’effet lors de la simulation.
 
 L’[atelier des avis](https://sialors.ayinamaerik.workers.dev/formation?projet=avis) met en regard les retours, les tickets et les achats. Le comparateur distingue le calcul des avis et l’écriture du rapport. Le [bilan](bilan-2.0-dev.5.md) et le [contrôle du site](publication-site-2.0-dev.5.md) précisent le périmètre vérifié. Aucun temps d’explication par une personne n’a été recueilli. La troisième tâche sur les avis de l’IA reste à engager. La régularité du stockage et la qualification des autres chantiers restent ouvertes.
+
+### Tâche 3 · Réduire les erreurs que l’IA laisse passer
+
+La [dev.6](architecture-2.0-dev.6.md) explicite la prévision, le dernier relevé, la médiane et l’alerte. Le [lot réservé](mesures/vigilance-v2.json) sépare les six profils, les deux premiers jours et les dossiers sans alerte. L’objectif de baisse de 50 % est atteint sur les groupes sans alerte propres à chaque version. Sur un groupe fixe, la lecture est différente. Le dernier point reste préférable sur les ruptures confirmées.
+
+Pour [les réclamations](../projets/intelligence/reclamation/README.md), la supervision conserve deux versions de modèles, la révision et la politique. La variante élargie commet trois erreurs graves sur les 100 messages de confirmation. Le [réglage prudent](https://sialors.ayinamaerik.workers.dev/formation?projet=vigilance) laisse 94 dossiers à relire. Aucun temps de travail humain n’a été relevé. [Mesures et limites](bilan-2.0-dev.6.md) · [Publication](publication-site-2.0-dev.6.md).
 
 ## Historique des jalons
 

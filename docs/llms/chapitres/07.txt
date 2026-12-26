@@ -1,4 +1,89 @@
 
+## Types et expressions
+
+| Type | Valeur d’exemple | Contrainte |
+| --- | --- | --- |
+| `date` | `"2028-02-29"` | Jour civil valide de 0001 à 9999 |
+| `entier` | `-4` | Entier signé sur 64 bits, sans séparateur de milliers |
+| `décimal` | `-2.50` | Nombre exact au millionième, avec un point si la partie fractionnaire est présente |
+| `durée` | `120 min` | Entier positif ou nul avec s, min, h ou j. Un jour vaut 86 400 secondes |
+| `booléen` | `vrai` | vrai ou faux |
+| `texte` | `"commande web"` | Chaîne UTF-8 entre guillemets doubles dans la règle, texte brut dans le CSV |
+| `liste(entier)` | `[1, 2, 3]` | Zéro à 32 éléments du même type. Les listes imbriquées et les listes de choix ne sont pas admises |
+| `choix(a, b)` | `a` | Liste fermée de deux identifiants distincts au minimum |
+
+Les opérateurs `=` et `!=` comparent deux valeurs scalaires de même type. Le préfixe `$` rend la référence à une variable explicite. À droite d’une comparaison avec un choix, il distingue le nom d’un champ d’une valeur littérale du choix. Une comparaison entre choix exige les mêmes libellés dans le même ordre. Les champs `entier` et `décimal` ont des types distincts. Les opérateurs `<`, `<=`, `>`, `>=` s’appliquent aux nombres, aux dates et aux durées. Les comparaisons sont évaluées avant `non`, puis viennent `et` et `ou`. Utilisez des parenthèses pour lever une ambiguïté. Les connecteurs évaluent le second membre uniquement si nécessaire. Toutes les données d’entrée sont validées, y compris celles des branches non retenues.
+
+## Version 0.4 · Dossiers, contrôles et capacités
+
+```text
+structure Message
+  champ externe : booléen
+  champ fichiers : entier
+fin
+règle diffusion
+  entrée message : Message
+  exiger message.fichiers >= 0 sinon erreur INVENTAIRE "Vérifiez le nombre de fichiers."
+  si message.externe et message.fichiers > 0 alors proposer "Relecture externe" requiert diffusion_externe
+  sinon conserver
+fin
+
+exemple "À relire sans autorisation"
+  avec message.externe = vrai, message.fichiers = 1
+  alors vérifier
+fin
+```
+
+### Structures personnalisées
+
+Une structure décrit les champs obligatoires d’une entrée. Placez-la après les modules, imports et fonctions, avant la règle. Un champ peut utiliser tout type de valeur ou une structure déjà déclarée. Les structures peuvent servir plusieurs fois. Les cycles sont impossibles dans cet ordre. Limites de 16 structures, quatre niveaux et 32 champs élémentaires après dépliage de toutes les entrées. Les structures ne sont pas des paramètres de fonctions en 0.4. Passez leurs champs individuellement.
+
+Le CSV, les exemples et l’API Go emploient les noms complets comme `message.externe`. Une structure imbriquée peut donner `commande.client.nom`. Les colonnes manquantes ou supplémentaires et les champs mal typés invalident le dossier.
+
+```text
+id,message.externe,message.fichiers
+D2,vrai,1
+D1,faux,1
+D3,vrai,0
+```
+
+### Erreurs explicites
+
+Placez les préconditions `exiger` après les entrées et avant les variables. La première précondition fausse arrête l’évaluation et le lot entier. Le code est un identifiant distinct par précondition, le message est un texte constant de 256 octets au plus. Avec `--json`, le champ `code` vaut ici `METIER.INVENTAIRE`. En Go, `errors.As` permet de retrouver `*moteur.ErreurMetier`. Le plafond est de 32 préconditions par règle.
+
+`essayer(expression, repli)` évalue le second argument uniquement en cas de division par zéro, de perte de précision, de dépassement arithmétique ou de durée négative. Les deux expressions doivent avoir le même type. Une erreur du repli remonte normalement. Un champ manquant, un index de liste hors limites, un quota dépassé ou une capacité absente ne peuvent être contournés ainsi. Exemple avec une cadence négative réservée aux calculs impossibles.
+
+```text
+règle cadence
+  entrée pièces : entier
+  entrée heures : entier
+  exiger pièces >= 0 et heures >= 0 sinon erreur MESURE "Vérifiez les valeurs."
+  soit rythme = essayer(pièces / heures, -1)
+  si rythme < 0 alors vérifier
+  sinon conserver
+fin
+
+exemple "Durée nulle"
+  avec pièces = 12, heures = 0
+  alors vérifier
+fin
+```
+
+Le nom de fonction `essayer` est désormais réservé à cette opération. Si un ancien projet a déclaré sa propre fonction de ce nom, renommez-la. Les nouveaux mots en tête de déclaration restent utilisables comme noms de champs dans les contextes appropriés.
+
+### Capacité d’une proposition
+
+Seule une décision `proposer` peut se terminer par `requiert nom`. Quand la condition est vraie et la capacité absente, le programme rend immédiatement `vérifier` à cette ligne. La règle ne reçoit aucun droit par défaut. En Go, `p.Capacites()` énumère les capacités requises, `p.AvecCapacites("diffusion_externe")` retourne une nouvelle vue et `q.AvecCapacites()` révoque les droits sur une autre copie. Un droit inconnu ou répété est refusé. Les fonctions et les modules ne peuvent pas accorder de droits.
+
+Dans le terminal, répétez `--autoriser` si plusieurs capacités sont nécessaires. Cette option s’applique aux commandes `evaluer`, `simuler` et `comparer`. En comparaison locale, les deux programmes doivent reconnaître tous les droits demandés. Dans l’atelier, les exemples et la référence restent sans droit, seule la règle de travail reçoit la capacité simulée. Une modification du programme ou un changement de scénario retire la capacité.
+
+```sh
+./bin/sialors --json --trace evaluer exemples/diffusion/regle.sialors message.externe=vrai message.fichiers=1
+./bin/sialors --autoriser diffusion_externe simuler exemples/diffusion/regle.sialors exemples/diffusion/lot.csv
+```
+
+Cette capacité régit une proposition de la branche annotée. L’hôte reste responsable du choix de la règle approuvée, de l’authentification et de la vérification réelle avant tout effet externe. Une règle modifiable librement pourrait omettre la clause. Aucun programme SiAlors n’envoie de message.
+
 ### Explications et historique
 
 L’API `p.Expliquer(donnees)` produit la décision, la trace et l’erreur éventuelle. `p.ExpliquerPremier(csv)` concerne exclusivement le premier dossier. Utilisez-la après validation de l’ensemble du lot. Une trace décrit les préconditions, les variables, les tests de branches, les replis et les capacités, dans la limite de 256 étapes. Elle ne reproduit ni identifiant CSV, ni valeurs, ni proposition libre. Les noms, les codes, les résultats logiques et les lignes peuvent néanmoins révéler des informations sur la règle ou le dossier.
@@ -12,104 +97,3 @@ mkdir -p journal-local
 ```
 
 L’empreinte SHA-256 identifie le texte principal et les modules fournis, rangés par nom. La version du moteur et les contrôles de capacité observés sont enregistrés séparément. Le journal est local, modifiable et sans rotation automatique. Il n’est ni signé ni certifié. Organisez sa conservation et son accès dans l’application.
-
-## Fonctions, modules, calculs et collections en 0.3
-
-```text
-module atelier
-  fonction facturable(montant : décimal) : booléen = montant > 0
-  fonction avec_frais(montant : décimal) : décimal = montant + 2.50
-  fonction total(lignes : liste(décimal)) : décimal = somme(transformer(filtrer(lignes, facturable), avec_frais))
-fin
-utiliser atelier
-règle reparation
-  entrée montants : liste(décimal)
-  entrée plafond : décimal
-  si taille(montants) = 0 ou minimum(montants) < 0 ou plafond < 0 alors vérifier
-  si atelier.total(montants) > $plafond alors proposer "Demander un accord"
-  sinon conserver
-fin
-
-exemple "Un centime de trop"
-  avec montants = [20.00, 0.00, 30.00], plafond = 54.99
-  alors proposer "Demander un accord"
-fin
-```
-
-L’intervention à zéro est gratuite. Deux frais de 2,50 € s’ajoutent aux 50 €. Le total atteint 55 €. Quand la liste est vide, le premier terme du `ou` suffit. Le minimum n’est alors jamais calculé.
-
-### Fonctions et visibilité
-
-Une fonction tient sur une ligne, reçoit de zéro à huit paramètres typés et retourne la valeur d’une expression de son type déclaré. Les arguments sont évalués une seule fois, de gauche à droite. Chaque fonction peut appeler d’autres fonctions déjà déclarées et les fonctions des modules qu’elle importe directement. Elle ne peut lire aucune entrée implicite de la règle. Ni récursion, ni accès aux fichiers, ni appel de service. Les fonctions d’un module sont publiques sous son nom. Les imports ne se propagent pas automatiquement à l’appelant.
-
-Les variables `soit` sont calculées dans l’ordre avant les conditions. Pour protéger une opération, placez-la dans la partie droite d’un `et` ou d’un `ou` dont la partie gauche vérifie le prérequis. Un calcul fautif dans `soit` est signalé même si la variable n’est pas utilisée ensuite.
-
-### Arithmétique exacte
-
-| Forme | Résultat et règle |
-| --- | --- |
-| `a + b`, `a - b` | Même type numérique ou deux durées. Une durée doit rester positive ou nulle |
-| `a * b` | Produit de deux entiers ou deux décimaux. Un entier peut multiplier une durée ou un décimal |
-| `a / b` | Quotient exact de deux entiers ou de deux décimaux. Un décimal ou une durée peut aussi être divisé par un entier. Deux durées donnent un rapport entier exact |
-| `a % b` | Reste entre deux entiers, du signe du dividende si non nul |
-| `-a` | Opposé d’un entier ou d’un décimal |
-
-Une valeur hors capacité, une division par zéro ou un résultat impossible à représenter exactement interrompt l’évaluation. `5 / 2` est refusé, `5.00 / 2` donne 2,50 et `1.00 / 3` nécessiterait un arrondi donc échoue. Utilisez un point pour expliciter les constantes décimales. Les variables de type entier ne sont jamais converties automatiquement en décimaux. Les types `entier`, `décimal` et `durée` restent distincts.
-
-### Collections immuables
-
-Une liste contient des entiers, des décimaux, des durées, des booléens ou des textes de même type. Les doublons sont permis et l’ordre est conservé. Les éléments d’un littéral sont des constantes. La première valeur détermine le type quand il n’est pas donné par le contexte. La liste vide `[]` exige un type connu, par exemple dans un exemple, un paramètre ou un résultat déclaré. Les listes ne se comparent pas directement.
-
-| Expression | Résultat |
-| --- | --- |
-| `taille(xs)` | Nombre d’éléments |
-| `élément(xs, 1)` | Premier élément. Les positions hors limites échouent |
-| `contient(xs, valeur)` | Booléen, avec vérification du type de la valeur |
-| `somme(xs)` | Somme dans l’ordre avec vérification de chaque addition. Zéro si la liste est vide |
-| `minimum(xs)`, `maximum(xs)` | Valeur extrême d’une liste non vide de nombres ou de durées |
-| `filtrer(xs, test)` | Éléments pour lesquels la fonction nommée renvoie vrai |
-| `transformer(xs, f)` | Nouvelle liste des résultats de la fonction nommée. Le type peut changer |
-
-Dans le terminal, passez une liste en un seul argument, par exemple `"montants=[20.00, 0.00, 30.00]"`. Dans le CSV, protégez par des guillemets les champs contenant des virgules. Pour une liste de textes, doublez les guillemets internes selon la syntaxe CSV.
-
-```text
-id,montants,plafond
-D1,"[20.00, 0.00, 30.00]",55.00
-D2,"[20.00, 0.00, 30.00]",54.99
-D3,[],55.00
-```
-
-### Projet à plusieurs fichiers
-
-Dans l’atelier, placez les modules au début du programme. En ligne de commande, un fichier externe nommé `atelier.sialors` doit contenir exactement le module `atelier`, délimité par `module atelier` et `fin`. L’option `--module` est répétable après `--json` ou `--jsonl` et avant la commande. Les deux versions comparées reçoivent le même registre de modules. Pour comparer deux définitions différentes du même module, placez chaque définition dans sa source principale respective.
-
-```sh
-cd projets/reparation
-../../bin/sialors --module atelier.sialors tester devis.sialors
-../../bin/sialors --module atelier.sialors comparer devis.sialors suivi.sialors lot.csv
-```
-
-En Go, `moteur.CompilerProjet(source, map[string]string{"atelier": texteDuModule})` reçoit les contenus en mémoire. Un import est un nom logique. Aucun chemin n’est déduit de ce nom. Toutes les sources fournies sont vérifiées, y compris les modules inutilisés. Les cycles, noms répétés et imports absents sont refusés.
-
-## Champs et intervalles introduits en 0.2
-
-```text
-règle remise
-  entrée taux : décimal
-  entrée plafond : décimal
-  entrée canal : choix(agence, web, partenaire)
-  si non (taux entre 0 et 100) alors vérifier
-  si taux > $plafond et canal dans (agence, web) alors proposer "Relire"
-  sinon conserver
-fin
-
-exemple "Le plafond est inclus"
-  avec taux = 14.50, plafond = 14.5, canal = web
-  alors conserver
-fin
-```
-
-- `taux > $plafond` lit le plafond du dossier actuel. La référence peut viser une entrée ou une variable booléenne déjà déclarée. Les affectations d’un exemple restent des constantes.
-- `entre` inclut les deux bornes constantes pour les entiers, les décimaux, les dates et les durées. La borne basse doit être inférieure ou égale à la borne haute. Le premier `et` sépare les deux bornes.
-- `dans` recherche la valeur dans une liste de 1 à 32 constantes du même type. Une valeur répétée est une erreur, y compris `1 h` et `60 min`. Les opérateurs `entre` et `dans` restent utilisables comme noms en dehors de cette position.
-- Les décimaux vont exactement de `-9223372036854.775808` à `9223372036854.775807`. Utiliser des chiffres avant le point et de un à six après, ou un nombre entier sans point. Ne pas écrire d’exposant ni de signe `+`. Le point est aussi obligatoire pour la partie fractionnaire dans les CSV. Les valeurs hors limites ou trop précises sont refusées sans arrondi.

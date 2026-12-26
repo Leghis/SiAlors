@@ -162,6 +162,9 @@ html[data-chargement] .pied {
   z-index: 100;
   transform: translateY(-130%);
 }
+.saut:not(:focus) {
+  clip-path: inset(50%);
+}
 .saut:focus {
   transform: none;
 }

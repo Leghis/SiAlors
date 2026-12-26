@@ -1,0 +1,9 @@
+id,refus,ambigu,accord,score,age
+A1,faux,vrai,vrai,100,5
+A2,faux,faux,vrai,90,300
+A3,faux,faux,vrai,60,299
+A4,vrai,faux,vrai,100,5
+A5,faux,faux,faux,95,12
+A6,faux,faux,vrai,59,20
+A7,faux,faux,vrai,91,-1
+A8,faux,faux,vrai,101,20

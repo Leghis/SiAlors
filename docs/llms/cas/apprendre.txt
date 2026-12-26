@@ -1,6 +1,6 @@
 # Comprendre ce qui se passe à la limite
 
-Formation · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Formation · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Dans une formation à la programmation, on demande si un trajet de 60 minutes dure plus d’une heure. Le piège est dans le mot « plus ».
 

@@ -18,6 +18,15 @@ let sourceAchats, approbation, exportSource, fluxSource, boutiqueSource;
 self.onmessage = async ({ data }) => {
   try {
     if (!(await ready)) throw Error("Moteur indisponible");
+    if (data.vigilance) {
+      const texte = JSON.stringify(data.vigilance);
+      if (texte.length > 32768) throw Error();
+      self.postMessage({
+        id: data.id,
+        resultat: JSON.parse(self.sialorsVigilance(texte)),
+      });
+      return;
+    }
     if (data.avis) {
       const texte = JSON.stringify(data.avis);
       if (texte.length > 98304) throw Error();

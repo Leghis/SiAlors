@@ -1,6 +1,6 @@
 # Savoir qui doit relire une remise
 
-Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Une agence prépare des devis. Les commerciaux aimeraient demander une relecture à partir de 15 % de remise, avec une attention particulière aux offres sur mesure.
 

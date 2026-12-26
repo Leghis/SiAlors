@@ -1,4 +1,4 @@
-"""Calculer les empreintes de la dev.5 et les vérifier sur une copie extraite.
+"""Calculer les empreintes de la dev.6 et les vérifier sur une copie extraite.
 
 Par défaut, lecture seule. Les conclusions d’essais externes restent distinctes
 des empreintes vérifiables sans relancer ces essais sur la machine de mesure.
@@ -14,9 +14,9 @@ RACINE = Path(__file__).resolve().parents[1]
 DONNEES = RACINE / "docs/mesures"
 SORTIE = DONNEES / "distribution-v2.json"
 SITE = RACINE / "site/dist"
-VERSION = "2.0.0-dev.5"
+VERSION = "2.0.0-dev.6"
 OUTILS = ("sialors", "siac", "siac1", "machine2")
-CONFIRMATIONS = ("destinations", "editeurs", "avis", "continu", "rafales", "latences")
+CONFIRMATIONS = ("destinations", "editeurs", "avis", "continu", "rafales", "latences", "classement", "vigilance-temps")
 
 
 def somme(f):
@@ -57,16 +57,17 @@ def inventaire():
         candidat = RACINE / racine
         return somme(candidat if candidat.is_file() else RACINE / "bin" / build)
     releves = {p.name: somme(p) for p in sorted(DONNEES.glob("*-v2.json")) if p != SORTIE}
-    confirmation = {f"{nom}-v2.json": somme(DONNEES / "dev.5-confirmation" / f"{nom}-v2.json")
+    confirmation = {f"{nom}-v2.json": somme(DONNEES / "dev.6-confirmation" / f"{nom}-v2.json")
                     for nom in CONFIRMATIONS}
-    if len(releves) != 19:
-        raise ValueError("19 relevés sont attendus")
+    if len(releves) != 22:
+        raise ValueError("22 relevés sont attendus")
     return dict(version=VERSION, amorceSIA2=somme(RACINE / "compilateur/independant.sia"),
                 sourceCompilateur=somme(RACINE / "compilateur/independant.sialors"),
                 wasm=sha256(wasm).hexdigest(), inventaireOutilsDuSite=outils,
                 validations=dict(atelierHorsLigne=atelier("Atelier.html","types.html"),
                     atelierRetours=atelier("Retours.html","atelier.html"),
-                    atelierAvis=atelier("Avis.html","avis.html"), mesures=releves,
+                    atelierAvis=atelier("Avis.html","avis.html"),
+                    atelierVigilance=atelier("Vigilance.html","vigilance.html"), mesures=releves,
                     confirmationProjets=confirmation,
                     contrats={k:somme(DONNEES/k) for k in ("envois-openapi.json","offres.json","retours-openapi.json","achats-openapi.json")},
                     fichiersSite=len(distribution)-2, site=distribution))
@@ -103,8 +104,8 @@ def verifier(d):
             raise ValueError("Exécutable différent · " + f["nom"])
     if d["validations"]["C0_C1_C2"] != d["executables"][1]["sha256"]:
         raise ValueError("La reconstruction ne porte pas sur ce binaire")
-    print(VERSION, "· quatre exécutables, amorce, compilateur, WebAssembly, outils, 19 relevés, six confirmations, trois contrats et un exemple JSON,",
-          d["validations"]["fichiersSite"], "fichiers du site, en-têtes, redirections et trois ateliers conformes.")
+    print(VERSION, "· quatre exécutables, amorce, compilateur, WebAssembly, outils, 22 relevés, huit confirmations, trois contrats et un exemple JSON,",
+          d["validations"]["fichiersSite"], "fichiers du site, en-têtes, redirections et quatre ateliers conformes.")
 
 
 if __name__ == "__main__":

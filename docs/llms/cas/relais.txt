@@ -1,6 +1,6 @@
 # Dans quel délai rappeler après un incident ?
 
-IA et contenu · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+IA et contenu · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Un service informatique prévoit 48 heures pour un incident matériel et 24 pour un logiciel. Une panne totale réduit ce délai de moitié.
 

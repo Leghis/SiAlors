@@ -37,7 +37,7 @@ ${tableau(
     ["0.8", "Langage généraliste et outils de développement", "Premiers programmes autonomes"],
     ["0.9", "Réseau, files, API, écrans et données", "Disponible en local · audit indépendant à venir"],
     ["1.0", "Intelligence locale et compilateur SIA2", "Version candidate · audit indépendant en attente"],
-    ["2.0", "Projets, types, échanges JSON et historique des décisions", `Version d’essai ${version}`],
+    ["2.0", "Projets, types, JSON, historique, prévisions et supervision des agents", `Version d’essai ${version}`],
   ],
 )}</section>`;
 const plusCourt = (langue) =>

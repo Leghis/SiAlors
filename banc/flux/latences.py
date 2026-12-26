@@ -10,14 +10,14 @@ import subprocess
 import os
 import mesurer
 
-ORDRE = list(permutations(("Dev4","Dev5","GoCompact")))*10
+ORDRE = list(permutations(("Dev5","Dev6","GoCompact")))*10
 GRAINE = 471619
 
 def mesurer_queues(ancien, debut=None, confirmation=False):
     racine=Path(__file__).resolve().parents[2]
     courant=racine/"bin/mesurer-flux"
     version=subprocess.check_output([racine/"bin/sialors","version"],text=True).strip()
-    if version!="SiAlors 2.0.0-dev.5" or subprocess.check_output([ancien.with_name("sialors"),"version"],text=True).strip()!="SiAlors 2.0.0-dev.4":
+    if version!="SiAlors 2.0.0-dev.6" or subprocess.check_output([ancien.with_name("sialors"),"version"],text=True).strip()!="SiAlors 2.0.0-dev.5":
         raise ValueError("versions inattendues")
     os.chdir(Path(__file__).resolve().parent)
     bilan=dict(version=version,unite="ns",ordre=ORDRE,graine=GRAINE,echauffement=5,mesures=20,cas=[])
@@ -41,7 +41,7 @@ def mesurer_queues(ancien, debut=None, confirmation=False):
                 continue
             entree=json.dumps(lots).encode()
             for moteur in ordre:
-                args=[ancien if moteur=="Dev4" else courant,nom,moteur if moteur!="Dev5" else "SiAlors"]
+                args=[ancien if moteur=="Dev5" else courant,nom,moteur if moteur!="Dev6" else "SiAlors"]
                 lignes=subprocess.check_output(args,input=entree).splitlines()
                 if len(lignes)!=25:raise ValueError("lot manquant")
                 for i,(ligne,attendu) in enumerate(zip(lignes,attendus)):
@@ -53,13 +53,13 @@ def mesurer_queues(ancien, debut=None, confirmation=False):
         print(nom,stats,flush=True)
     dossier=racine/"docs/mesures"
     if confirmation:
-        dossier=dossier/"dev.5-confirmation"
+        dossier=dossier/"dev.6-confirmation"
         dossier.mkdir(exist_ok=True)
     (dossier/"latences-v2.json").write_text(json.dumps(bilan,indent=2)+"\n")
 
 if __name__=="__main__":
     choix = ArgumentParser(description=__doc__)
-    choix.add_argument("ancien", type=Path, help="Témoin mesurer-flux de la dev.4")
+    choix.add_argument("ancien", type=Path, help="Témoin mesurer-flux de la dev.5")
     choix.add_argument("debut", nargs="?", type=Path, help="Premiers 240 fichiers déjà mesurés")
     choix.add_argument("--confirmation", action="store_true", help="Seconde série complète et distincte")
     args = choix.parse_args()

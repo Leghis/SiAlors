@@ -39,6 +39,17 @@ test "$(/usr/bin/env -i PATH=/sans-outils ./tarif)" = '[{"Tarif":{"port.Centimes
 /usr/bin/env -i PATH=/sans-outils ./C2 --jsonl avis comparer "$root/exemples/avis/regle.sialors" "$root/exemples/avis/inclusive.sialors" "$root/exemples/avis/retours.csv" > avis.jsonl
 test "$(/usr/bin/grep -c '"nature":"identique"' avis.jsonl)" -eq 4
 test "$(/usr/bin/grep -c '"nature":"action"' avis.jsonl)" -eq 1
+for sujet in retours validation; do
+ /usr/bin/env -i PATH=/sans-outils ./C2 tester "$root/projets/intelligence/$sujet"
+ /usr/bin/env -i PATH=/sans-outils ./C2 compiler "$root/projets/intelligence/$sujet" "ia-$sujet"
+ /usr/bin/codesign --verify --strict "ia-$sujet"
+ /usr/bin/env -i PATH=/sans-outils "./ia-$sujet" >"resultat-$sujet.txt"
+ /usr/bin/env -i PATH=/sans-outils "$root/bin/sialors" executer "$root/projets/intelligence/$sujet" >"attendu-$sujet.txt"
+ /usr/bin/cmp "attendu-$sujet.txt" "resultat-$sujet.txt"
+done
+for modele in local second equilibre; do
+ /usr/bin/env -i PATH=/sans-outils ./C2 tester "$root/projets/intelligence/reclamation/$modele.sialors"
+done
 for projet in achats boutique envois retours; do
  /usr/bin/env -i PATH=/sans-outils ./C2 compiler "$root/projets/services/$projet" "$projet"
  /usr/bin/codesign --verify --strict "$projet"

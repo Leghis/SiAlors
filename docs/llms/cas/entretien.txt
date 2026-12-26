@@ -1,6 +1,6 @@
 # À quelle visite contrôler la machine ?
 
-Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Une équipe souhaite proposer un contrôle dès le soixantième jour après la révision. La visite peut avoir lieu avant ou après cette limite.
 

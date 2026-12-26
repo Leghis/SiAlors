@@ -1,6 +1,16 @@
 // Dans chaque série, l'ordre est celui des tests du programme.
 // La situation reste compréhensible sans notation informatique.
 export const situations = {
+  vigilance: [
+    "La boutique vient de passer de 100 à 200 demandes en une journée.",
+    "Deux jours de suite, 200 puis 202 retours ont été comptés.",
+    "Quatre jours autour de 200 demandes confirment le changement.",
+  ],
+  concordance: [
+    "Le message est ambigu, malgré un score de 100.",
+    "Les avis datent de cinq minutes exactement.",
+    "Le moins net des deux avis atteint 60. Il reste une seconde.",
+  ],
   recours: [
     "Un colis est en retard. Le client attend depuis 30 heures.",
     "La question porte sur le montant du paiement. Elle date de 30 heures.",

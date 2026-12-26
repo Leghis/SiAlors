@@ -24,7 +24,7 @@ fin</code></pre><p>Le client attend toujours une réponse humaine. <a href="/avi
 fin</code></pre><p>Le test réussit quand la précondition COMPTAGE arrête le calcul.</p></div></section>
 <section class="bande-texte"><p class="eyebrow">Un seul fichier à maintenir</p><h2>Le bouton et l’API partagent la même règle.</h2><p>Quand deux canaux vendent la même lampe, il faut vérifier le stock au même endroit. Une action SiAlors rassemble le contrôle et les écritures. Un autre logiciel peut l’appeler même si vous gardez votre interface actuelle. Pour un site entièrement sur mesure, les composants de cette édition restent limités.</p>${action("/services","Suivre une réservation")}</section>
 <section class="bande-texte"><p class="eyebrow">Écrire un outil autonome</p><h2>Pourquoi séparer prix et quantités ?</h2><p>La même fonction calcule le panier dans deux projets. Un nouveau tarif se teste une fois et chaque projet choisit sa mise à jour. Le programme annonce le fichier qu’il lira.</p>${action("/programmes","Modifier les quantités")}</section>
-<section class="bande-texte"><p class="eyebrow">Une règle, plusieurs outils</p><h2>Et quand une IA hésite ?</h2><p>La même phrase peut arriver par un tableau ou par une API. Avec « colis », le modèle donne 75 sur 100. Fixez le seuil à 80 pour demander une relecture dans les deux outils. Pour changer ce choix, modifiez la règle et rejouez vos exemples.</p>${action("/ia#essai-ia", "Tester cette limite", "textlink")}</section>
+<section class="bande-texte"><p class="eyebrow">Une règle, plusieurs outils</p><h2>Et quand une IA hésite ?</h2><p>La même phrase peut arriver par un tableau ou par une API. Avec « colis », le modèle donne 75 sur 100. Fixez le seuil à 80 pour demander une relecture dans les deux outils. Pour changer ce choix, modifiez la règle et rejouez vos exemples. Sur une réclamation sensible, deux modèles peuvent aussi se tromper ensemble. <a href="/vigilance?activite=reclamation">Comparez leurs avis avant de donner un visa</a>.</p>${action("/ia#essai-ia", "Tester cette limite", "textlink")}</section>
 <section class="bande-texte"><p class="eyebrow">Choisir son outil</p><h2>Quand la règle mérite son propre fichier.</h2>${comparer}</section>
 ${preuves([
   [
@@ -48,6 +48,10 @@ export const ia = `<article class="wrap pad article">
 ${ouverture("Intelligence locale","Que peut prévoir le langage ?","Une boutique veut savoir combien de lampes commander. Un service client doit orienter un message. Dans les deux cas, le modèle utilise des exemples passés. Vous fixez ce qu’il peut proposer et quand il doit demander de l’aide.",action("/decision","Prévoir un achat")+action("#essai-ia","Classer un texte","textlink"),scene("prevoir","Six barres vertes suivies d’une barre orange translucide.","Le vert représente les ventes observées. En orange, une estimation à vérifier la semaine suivante.",true))}
 ${classifieur}
 ${prevoirV2}
+<section class="bande-texte" id="deux-avis"><p class="eyebrow">Réclamation · Deux modèles locaux</p><h2>Pourquoi relire un accord ?</h2>
+<p>« Une livraison de romans est le thème du spectacle. » Il n’y a aucun colis à suivre. Les mots du message suffisent pourtant à faire choisir la livraison par deux classements dans l’essai élargi. Leurs exemples se ressemblent. Une personne peut refuser le visa.</p>
+<p>Sur 100 demandes fictives nouvelles, la version élargie oriente correctement 22 demandes, en oriente trois à tort et en laisse 75 à relire. Le réglage prudent en oriente six sans erreur sur ce lot et en laisse 94 à relire. Dans les deux cas, il faut encore un visa pour continuer. Une mesure sur cet échantillon ne suffit pas à prévoir le taux d’erreur de votre service.</p>
+<div class="actions">${action("/vigilance?activite=reclamation","Relire les six messages")}${action("/performances#vigilance","Voir les résultats par classe","textlink")}</div></section>
 ${terrain}
 ${qualite10}
 ${enrichi}

@@ -103,6 +103,20 @@ try {
         await p.tap("#lancer08");
         await p.waitForSelector("#lancer08:enabled");
         assert.equal(await p.innerText("#reponse08"), "10");
+        await ouvrir(p, origine + "/formation?projet=vigilance");
+        await p.waitForSelector("#vg-export:enabled");
+        await p.tap('[data-vg-serie="2"]');
+        await p.waitForSelector("#vg-export:enabled");
+        assert.equal(await p.textContent("#vg-ligne"),"Ligne 11");
+        await p.tap('[data-vg-mode="1"]');
+        await p.waitForSelector('[data-vg-action="valider"]:enabled');
+        await p.tap('[data-vg-action="valider"]');
+        await p.waitForSelector('[data-vg-action="expirer"]:enabled');
+        await tourner(paysage);
+        await p.tap('[data-vg-action="expirer"]');
+        await p.getByText("Avis expirés",{exact:true}).waitFor();
+        await tourner(portrait);
+        assert.ok(await p.isHidden('[data-vg-action="reprendre"]'));
         await ouvrir(p, origine + "/formation?projet=avis");
         await p.waitForSelector("#av-export:enabled");
         await p.tap("#av-simuler");
@@ -130,7 +144,7 @@ try {
           profil,
           portrait.width + "×" + portrait.height,
           paysage.width + "×" + paysage.height,
-          "· toucher, rotation, recherche, saisie, calcul, reçus et progression OK",
+          "· toucher, rotation, recherche, saisie, calcul, supervision, reçus et progression OK",
         );
         await p.close();
       }

@@ -12,6 +12,7 @@ Depuis la racine du paquet, lancer `./bin/siac version` et `./bin/sialors --vers
 - La dev.3 ajoute les unités, les variantes et les contraintes de plafond et affranchissement.
 - La dev.4 permet de passer une fonction générique comme argument quand sa signature se déduit de l’appel. Elle ajoute les échanges JSON avec unités et variantes, les corps de requêtes imbriqués et les diagnostics de projets ouverts.
 - La dev.5 ajoute la conservation explicite d’un avis dans une action protégée et la comparaison détaillée en lecture seule.
+- En dev.6, utiliser `ia.surveiller` pour distinguer le premier écart d’un nouveau niveau. `ia.confronter` vérifie deux avis datés. La commande `supervision` conserve leur version et exige un visa séparé avant l’outil.
 - Sauf indication contraire, les exemples ciblent {{version}}. Chaque bloc sialors est un fichier complet et indépendant, à enregistrer sous le nom donné dans son titre. Les chemins de projets de la référence détaillée partent de la racine du paquet.
 
 Choisir un `programme` pour une suite d’instructions, une `règle` pour décider sur un dossier, un `workflow` pour enchaîner des étapes et un `service` pour écouter et persister. Isoler les effets externes des calculs. Ne pas coller une règle au milieu d’un programme.
@@ -128,7 +129,21 @@ Enregistrer les deux fichiers sous leurs noms respectifs. Exécuter `./bin/siac 
 
 Dans un service, utiliser `garantie.decider(faits)` pour une décision pure. Réserver `garantie.consigner(faits, code)` à une action protégée en transaction qui doit garder la preuve. La conservation vaut 90 jours par défaut. Les accès au reçu et au recalcul dépendent du rôle et du titulaire. Une preuve incomplète, expirée ou une autre version du moteur interdit de conclure sur l’effet d’une modification. Demander uniquement des exemples artificiels et masquer toute donnée sensible.
 
-## 16 · Contrôle final et accès direct
+## 16 · retours.sialors · diagnostic de rupture
+
+{{exemple:retours}}
+
+La boutique passe à 200 demandes. La médiane et la prévision valent encore 100. Le premier écart demande une vérification. Les tests montrent deux jours consécutifs puis quatre. L’horizon est de un jour. Lire `incertain` avant de retenir `valeur`. La dernière observation reste plus précise sur l’ensemble des ruptures du lot fictif inédit. Une pointe et un doublement durable peuvent commencer de la même manière.
+
+## 17 · validation.sialors · deux avis datés
+
+{{exemple:validation}}
+
+Les trois premiers appels rendent respectivement un désaccord, un avis périmé et un refus de la règle. Le dernier appelle à une validation distincte. Les horodatages sont en secondes. Une date future ou l’égalité avec l’échéance bloque l’accord. Les deux avis doivent viser le même dossier et la même politique avec deux versions de modèle distinctes et attendues.
+
+Le test typé est une fonction pure. Pour le parcours avec registre, lire `./bin/siac supervision aide` puis vérifier les deux workflows locaux. La durée maximale est de 900 secondes. Garder les secrets, les droits et le registre dans l’application hôte. Utiliser des messages fictifs au terminal. Un score n’écarte ni une exclusion, ni un sujet contradictoire, ni la nécessité d’un visa habilité.
+
+## 18 · Contrôle final et accès direct
 
 - Ouvrir ensemble les fichiers du projet dans le même dossier. Le serveur de langage relit uniquement les documents ouverts et les modules intégrés. `siac --json verifier chemin` et `sialors --json verifier chemin` précisent le fichier, la ligne et la colonne quand la position est connue. LSP compte en unités UTF-16 depuis zéro.
 

@@ -1,0 +1,56 @@
+# Faut-il prévoir une deuxième équipe ?
+
+Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
+
+La boutique reçoit d’habitude environ 100 demandes par jour. La dernière journée en compte 200. L’équipe compare les derniers relevés avant de modifier le planning.
+
+Un pic peut disparaître le lendemain. Prendre une pointe pour un nouveau niveau ferait déplacer une équipe inutilement.
+
+Le diagnostic fournit le nombre de contrôles, les écarts consécutifs, le rayon et la prévision. Le rayon est la plus grande erreur des derniers contrôles.
+
+Après deux journées à 200 et 202 demandes, la prévision provisoire vaut 201. La ligne 9 laisse la main à une personne.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/vigilance/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/vigilance/lot.csv)
+
+## Comment lire la décision
+
+### À vérifier · ligne 8
+
+La boutique vient de passer de 100 à 200 demandes en une journée.
+
+`temoins = 6, suite = 1, rayon = 100, volume = 100`
+
+`si suite = 1 alors vérifier`
+
+Le premier écart ne suffit pas pour distinguer un pic et un niveau durable.
+
+### À vérifier · ligne 9
+
+Deux jours de suite, 200 puis 202 retours ont été comptés.
+
+`temoins = 6, suite = 2, rayon = 100, volume = 201`
+
+`si suite = 2 ou suite = 3 alors vérifier`
+
+Deux jours confirment une hausse possible. La prévision reste provisoire.
+
+### Conserver · ligne 11
+
+Quatre jours autour de 200 demandes confirment le changement.
+
+`temoins = 6, suite = 4, rayon = 100, volume = 200`
+
+`sinon conserver`
+
+Quatre relevés au même niveau permettent de conserver l’estimation.
+
+## Limite et exercice
+
+La fourchette des erreurs passées ne garantit pas le prochain volume. Même une prévision retenue ne change pas le planning.
+
+Vérifier le comptage puis préparer deux plannings pour le jour suivant.
+
+```sh
+./bin/siac tester exemples/vigilance/regle.sialors
+./bin/siac simuler exemples/vigilance/regle.sialors exemples/vigilance/lot.csv
+```

@@ -1,6 +1,6 @@
-# SiAlors 2.0.0-dev.5 · Documentation pour les modèles de langage
+# SiAlors 2.0.0-dev.6 · Documentation pour les modèles de langage
 
-> Langage en français pour les programmes, les règles métier, les services et l’IA locale. Documentation de développement 2.0.0-dev.5. Moteur des ateliers de cette distribution ou de ce site · 2.0.0-dev.5. Commencer par vérifier la version réellement installée avec « siac version » ou « sialors --version ».
+> Langage en français pour les programmes, les règles métier, les services et l’IA locale. Documentation de développement 2.0.0-dev.6. Moteur des ateliers de cette distribution ou de ce site · 2.0.0-dev.6. Commencer par vérifier la version réellement installée avec « siac version » ou « sialors --version ».
 
 ## Lire sans ouvrir le site
 
@@ -12,10 +12,10 @@ Les liens ci-dessous donnent accès aux textes du dépôt, sans authentification
 
 ## Accès direct sans HTML
 - [Référence par chapitres de 12 Kio au plus](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres.txt)
-- [Guide autonome, commandes, limites et 13 sources complètes](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt)
+- [Guide autonome, commandes, limites et 15 sources complètes](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt)
 - [Sommaire JSON, versions, lignes et empreintes SHA-256](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.json)
-- [Grammaire des premiers programmes · 2.0.0-dev.5](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.5.ebnf)
-- [Référence détaillée · 2.0.0-dev.5](https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt)
+- [Grammaire des premiers programmes · 2.0.0-dev.6](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.6.ebnf)
+- [Référence détaillée · 2.0.0-dev.6](https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt)
 
 ## Exemples du guide à lire séparément
 - [bonjour.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/exemples/bonjour.sialors)
@@ -31,6 +31,8 @@ Les liens ci-dessous donnent accès aux textes du dépôt, sans authentification
 - [envois.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/envois/principal.sialors)
 - [garantie.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/regle.sialors)
 - [inclusive.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/inclusive.sialors)
+- [retours.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/retours/principal.sialors)
+- [validation.sialors](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/validation/principal.sialors)
 
 ## Compatibilité
 - RC8 et développement · programmes de base, règles, agents, workflows et files locales.
@@ -39,6 +41,7 @@ Les liens ci-dessous donnent accès aux textes du dépôt, sans authentification
 - 2.0 dev.3 · unités nominales, variantes avec cas vérifiés, contraintes nombre et ordonné.
 - 2.0 dev.4 · projets avec modules, fonctions génériques en argument, JSON typé et contrats de service imbriqués.
 - 2.0 dev.5 · conserver un reçu, vérifier le calcul et comparer deux règles avec la commande avis.
+- 2.0 dev.6 · prévoir une rupture avec ia.surveiller, confronter deux avis datés et suspendre un agent avant son outil.
 - Dans un doute sur la cible, utiliser le socle commun. Une demande de permission ne vaut jamais un accord. Ne pas copier de jetons ou de données privées dans le code.
 
 ## Comparer deux règles sur les mêmes faits
@@ -51,9 +54,13 @@ Les liens ci-dessous donnent accès aux textes du dépôt, sans authentification
 - [Contrat OpenAPI des retours et des reçus](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/retours-openapi.json)
 - [Contrat OpenAPI des achats et des accords](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/achats-openapi.json)
 - [Contrat OpenAPI des envois](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/envois-openapi.json)
+- [Prévision et contrôle du visa](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/reclamation/README.md)
+- [Premier avis enrichi](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/reclamation/local.sialors)
+- [Second avis prudent](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/reclamation/second.sialors)
+- [Variante élargie avec des erreurs connues](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/reclamation/equilibre.sialors)
 - [Exercice des avis depuis les sources](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/README.md)
 
-## Cas pratiques du site · 2.0.0-dev.5
+## Cas pratiques du site · 2.0.0-dev.6
 - [Prioriser les demandes sans réponse](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/apres.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/tickets.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/support.txt)
 - [Relire les e-mails rédigés par une IA](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/ia.txt)
 - [Repérer les doublons sans confondre deux clients](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/donnees/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/donnees/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/donnees.txt)
@@ -86,3 +93,5 @@ Les liens ci-dessous donnent accès aux textes du dépôt, sans authentification
 - [Un client attend depuis 30 heures. Faut-il ouvrir un dossier ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/recours.txt)
 - [Combien de cartons peut-on expédier ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/colisage/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/colisage/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/colisage.txt)
 - [Dans quel délai rappeler après un incident ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/relais.txt)
+- [Faut-il prévoir une deuxième équipe ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/vigilance/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/vigilance/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/vigilance.txt)
+- [Deux avis suffisent-ils pour proposer un visa ?](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/concordance/regle.sialors) · [CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/concordance/lot.csv) · [Explication](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/concordance.txt)

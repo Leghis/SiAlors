@@ -112,6 +112,7 @@ try {
     ["retours", "Remboursement"],
     ["types", "Colis"],
     ["avis", "Avis"],
+    ["vigilance", "Vigilance"],
   ])
     execFileSync(
       process.execPath,

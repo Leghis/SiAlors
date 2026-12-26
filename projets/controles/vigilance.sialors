@@ -1,0 +1,27 @@
+règle vigilance
+  entrée temoins : entier
+  entrée suite : entier
+  entrée rayon : entier
+  entrée volume : entier
+  exiger temoins >= 0 et temoins <= 6 et suite >= 0 et suite <= 8 et rayon >= 0 et volume >= 0 sinon erreur VALEUR "Diagnostic invalide."
+  si temoins < 3 alors vérifier
+  si suite = 1 alors vérifier
+  si suite = 2 ou suite = 3 alors vérifier
+  si (suite = 0 ou volume < 12) et rayon > volume - rayon alors vérifier
+  sinon conserver
+fin
+
+exemple "Premier jour"
+  avec temoins = 6, suite = 1, rayon = 100, volume = 100
+  alors vérifier
+fin
+
+exemple "Deux jours"
+  avec temoins = 6, suite = 2, rayon = 100, volume = 201
+  alors vérifier
+fin
+
+exemple "Quatre jours"
+  avec temoins = 6, suite = 4, rayon = 100, volume = 200
+  alors conserver
+fin

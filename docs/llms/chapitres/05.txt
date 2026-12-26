@@ -1,4 +1,72 @@
 
+### Limites et diagnostics
+
+Le terminal accepte jusqu’à 256 Kio de sources au total, 32 modules, des lignes de 2 048 octets, 64 appels imbriqués, 100 000 éléments par collection, 128 interactions avec le système, 8 Mio par fichier et 1 Mio de sortie. Chaque exécution dispose de 10 millions d’opérations et de 64 Mio d’allocations logiques. Ce compteur ne mesure pas la mémoire totale du processus. `--budget 5000` abaisse le plafond. Le navigateur limite le fichier à 64 Kio, l’exécution du programme à 2 millions d’opérations et la sortie à 32 Kio. Il refuse tous les droits système.
+
+`sialors doc` présente les commandes. `sialors deboguer dossier --ligne 6 --pause` attend une touche avant la ligne. Entrée avance, `c` continue et `q` arrête. Les points d’arrêt de module prennent la forme `--ligne tarif.sialors:8`. Le profilage comptabilise les opérations et la mémoire logique hors compilation. Le diagnostic indique la ligne à examiner.
+
+## Une règle
+
+```text
+règle suivi
+  entrée canal : choix(web, boutique)
+  entrée attente : durée
+  entrée confirmé : booléen
+  soit en_retard = attente >= 2 h
+  si non confirmé alors vérifier
+  si canal = web et en_retard alors proposer "Prioritaire"
+  sinon conserver
+fin
+
+exemple "La borne compte"
+  avec canal = web, attente = 120 min, confirmé = vrai
+  alors proposer "Prioritaire"
+fin
+```
+
+La source est en UTF-8. Les identifiants sont sensibles aux accents et à la casse. Ils commencent par une lettre latine ou un souligné et peuvent ensuite inclure des chiffres. Le nom `id` est réservé à l’identifiant du CSV dans les entrées et les variables. Utilisez des accents précomposés. Le langage ignore les lignes vides et le texte après `#` hors chaînes. L’indentation facilite la lecture. Chaque déclaration ou branche occupe une ligne.
+
+Une règle commence par les entrées et, éventuellement, les variables immuables `soit` dont le type est déduit de leur expression. Une variable peut lire les entrées et les variables précédentes. Le programme évalue les branches dans l’ordre et s’arrête à la première correspondance. Le dernier `sinon` couvre les autres cas. Une réponse contient l’action, la proposition éventuelle et le numéro de la ligne retenue.
+
+## Complément 0.7.1
+
+### Méthode enrichie
+
+La déclaration `modèle demande enrichi` change le mode d’apprentissage pour le seul bloc nommé. Les mêmes mots `classe`, `écarter`, `séparer`, `classer`, `score_ia` et `confier` restent disponibles. Omettre `enrichi` conserve le classement classique.
+
+```text
+modèle support enrichi
+  classe papier "imprimante impression papier"
+  classe papier "imprimer une feuille"
+  classe reseau "connexion internet wifi"
+  classe reseau "réseau routeur sans fil"
+  séparer papier reseau
+fin
+règle equipe
+  entrée message : texte
+  soit sujet = classer(support, message, 60)
+  si sujet = papier alors proposer "Impression"
+  si sujet = reseau alors proposer "Réseau"
+  sinon vérifier
+fin
+exemple "Imprimer"
+  avec message = "imprimer une feuille"
+  alors proposer "Impression"
+fin
+exemple "Deux équipes"
+  avec message = "imprimante et internet"
+  alors vérifier
+fin
+```
+
+La méthode enrichie distingue les catégories à partir des mots, de paires consécutives et de fragments de trois ou quatre caractères. Elle conserve les marques combinatoires au sein des mots. Le score est une transformation de la marge entre les deux premiers résultats. Il n’est pas interchangeable avec le score du modèle classique. Revalider le seuil sur des demandes hors apprentissage. À score nul, sans signal, en cas d’égalité ou de conflit explicite, la classe est `inconnu`. Un fragment ressemblant à un mot connu peut tromper le moteur. Les précautions détectent les termes déclarés, pas toutes leurs déformations.
+
+Une règle peut utiliser 64 classes, 128 exemples d’apprentissage et 512 mots distincts par modèle. La méthode enrichie ajoute 2 304 unités de coût par appel, même si son résultat est réutilisé. Une règle avec un classifieur coûteux peut nécessiter des lots plus petits. La bibliothèque Go `sialors/classement` est une interface séparée qui accepte jusqu’à 64 classes. Elle ne gère ni droits ni outils.
+
+### Lots
+
+Les grands CSV simples peuvent être répartis en quatre tranches au plus. L’ordre des lignes et la vérification des doublons restent globaux. Des identifiants ambigus, des formes non canoniques ou un diagnostic nécessitant une ligne précise peuvent ramener au lecteur de référence. Le coût maximal anticipe une seconde lecture. Le détail complet et les petits fichiers restent séquentiels. Les lots numériques préparés peuvent aussi être rejoués en parallèle.
+
 ## Nouveautés de la 0.7
 
 ### Choisir un outil et enchaîner les calculs
@@ -65,85 +133,3 @@ Après les lignes `classe` et avant le `fin` du modèle, on peut définir des si
 Une paire non ordonnée ne peut être déclarée qu’une fois. On peut écarter jusqu’à huit expressions distinctes de un à huit mots. Les exclusions ne modifient pas les fréquences apprises. Elles ajoutent un coût forfaitaire de 128 unités à chaque classement protégé. L’entrée reste limitée à 128 mots, même si l’une des premières expressions demande une relecture.
 
 En cas de conflit ou d’exclusion, `classer` retourne `inconnu` et `score_ia` retourne zéro, même si le seuil demandé vaut zéro. `confier` suspend immédiatement le workflow. Dans une règle simple, il faut expliciter le sort de la catégorie inconnue. La trace `prudence` signale le motif sans reproduire le message. [Essais et limites](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/modeles.txt).
-
-## Nouveautés de la 0.6
-
-### Apprendre sur des exemples de texte
-
-Dans ce magasin, « livraison » et « facture » sont deux catégories. Le programme apprend sur les phrases qui suivent chaque mot-clé `classe`. Un message reçu ne modifie jamais cet apprentissage. Les blocs `exemple` de la règle testent le résultat attendu. Ils ne servent pas à apprendre.
-
-```text
-modèle accueil
-  classe livraison "colis livraison retard"
-  classe livraison "commande colis suivi"
-  classe facture "facture paiement montant"
-  classe facture "facture paiement reçu"
-fin
-règle orientation
-  entrée message : texte
-  soit motif = classer(accueil, message, 80)
-  si motif = inconnu alors vérifier
-  si motif = livraison alors proposer "Logistique"
-  sinon proposer "Facturation"
-fin
-
-exemple "Le mot colis ne suffit pas"
-  avec message = "colis"
-  alors vérifier
-fin
-
-exemple "Deux indices"
-  avec message = "Mon colis est en retard"
-  alors proposer "Logistique"
-fin
-```
-
-`classer(nom, texte, seuil)` produit un choix fermé compris entre `inconnu` et les catégories dans leur ordre de première apparition. Le seuil est un entier littéral de 0 à 100 inclus. La valeur exacte du seuil est acceptée. `score_ia(nom, texte)` donne un entier de 0 à 100 avant ce filtre. Une égalité en tête ou l’absence de tout mot reconnu renvoie toujours zéro et `inconnu`. Un appel dans la règle produit une étape de trace avec le nom du modèle, le résultat et le score, sans le texte reçu.
-
-Le modèle naïf de Bayes multinomial est appris à la compilation. Une suite de lettres ou chiffres forme un mot. La casse est ignorée, les accents sont conservés. Les mots répétés comptent plusieurs fois, les mots inconnus sont ignorés et l’ordre est perdu. Les catégories ont le même poids initial. Pour chaque mot et chaque catégorie, le moteur divise le nombre d’occurrences augmenté de 1 par le nombre de mots de la catégorie augmenté de la taille du vocabulaire. Il additionne les logarithmes de ces poids arrondis au millionième puis normalise les poids relatifs. Le score arrondi est une préférence interne. Il ne garantit pas une probabilité de réussite.
-
-Avec ces exemples, « colis » vaut 75 et « colis en retard » vaut 86. « colis facture » donne une égalité. « Ceci ne concerne ni le paiement ni la facture » provoque une erreur de tri. Évaluer les refus et les erreurs sur des messages distincts des phrases d’apprentissage. Un classement ne confère jamais de permission. Les agents de la 0.7 choisissent des fonctions déclarées. La production de texte libre reste hors du moteur.
-
-Déclarer les modèles dans le fichier principal après les fonctions et avant les structures et la règle. Les limites suivantes s’appliquent.
-
-- Quatre modèles au maximum. De 2 à 64 catégories chacun. Le nom `inconnu` est réservé à l’abstention.
-- Au plus 128 phrases et 512 mots distincts par modèle. Une phrase d’apprentissage comporte de 1 à 128 mots.
-- Au plus 128 mots par message et 1 024 octets par valeur d’entrée. Le coût statique d’un appel inclut 128 unités par catégorie, en plus du texte et de l’opération.
-
-### Calculer un délai
-
-`jours_entre(date_a, date_b)` rend le nombre signé de jours de la première date à la seconde. À dates égales il vaut zéro. `ajouter_jours(date_a, entier)` décale la date en avant ou en arrière. Le calendrier civil est indépendant de la machine et du fuseau. La période admise va du 1er janvier 0001 au 31 décembre 9999. Sortir de cet intervalle déclenche `DATE_LIMITE`.
-
-```text
-règle location
-  entrée depart : date
-  entrée retour : date
-  exiger retour >= $depart sinon erreur DATES "Dates inversées."
-  soit limite = ajouter_jours(depart, 5)
-  si retour > $limite alors vérifier
-  sinon conserver
-fin
-
-exemple "Année bissextile"
-  avec depart = "2028-02-27", retour = "2028-03-03"
-  alors conserver
-fin
-```
-
-Les nouveaux noms de fonctions `jours_entre`, `ajouter_jours`, `classer` et `score_ia` sont réservés. Renommer toute fonction personnalisée homonyme avant migration.
-
-### Exécuter une règle depuis une application
-
-La règle produit une décision. Les adaptateurs du programme hôte choisissent les données et ce qui est fait du résultat. Le service écoute uniquement sur 127.0.0.1 avec un jeton obligatoire, sans capacité métier et sans chargement de code reçu. Utiliser un répertoire privé distinct pour chaque flux. Le fichier d’entrée .jsonl contient un objet de chaînes par ligne, avec un identifiant unique `id` de 1 à 64 lettres ASCII, chiffres, traits d’union ou soulignés.
-
-```sh
-mkdir -m 700 decisions
-./bin/sialors automatiser exemples/tri/regle.sialors projets/controles/messages.jsonl decisions
-./bin/sialors automatiser exemples/tri/regle.sialors exemples/tri/lot.csv decisions
-```
-
-Chaque commande vérifie les exemples et les données avant le premier dépôt. Un lot contient au plus 1 000 dossiers et 8 Mio, un objet JSON au plus 64 Kio. Un dépôt est créé sans écrasement. Un conflit avec un fichier existant ou une erreur disque peut laisser les décisions déjà déposées. Conserver les clés pour reprendre le travail. La commande de lot n’appelle aucun relais.
-
-Le serveur se lance avec `./bin/sialors servir exemples/tri/regle.sialors 8787 decisions` après définition de `SIALORS_JETON`. Chaque requête comporte un en-tête `Authorization` de type Bearer. Les routes `GET /v1/etat` et `POST /v1/decider`, `/v1/expliquer`, `/v1/simuler`, `/v1/evenements` sont décrites dans la page Technique. Le dépôt d’événement HTTP peut appeler une adresse HTTPS fixée par l’exploitant. Les doublons donnent 409. Un échec de livraison donne 202. `./bin/sialors livrer decisions demande-01` reprend le dépôt sous la même clé. Le destinataire doit dédupliquer. Aucune garantie de livraison unique de bout en bout.
-
-L’hôte Go peut exiger deux validations pour une proposition protégée. `hote.OuvrirDouble` reçoit le programme, la demande, une durée et une fonction qui vérifie les habilitations. Appeler `Valider` avec deux identités indépendantes distinctes du sujet, puis `Utiliser` avec la demande inchangée. Le contrôle vérifie de nouveau les habilitations et la révision. `Revoquer` bloque l’utilisation. L’hôte doit authentifier les personnes, protéger les données et vérifier l’action réelle. Les validations sont en mémoire.

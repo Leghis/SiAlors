@@ -1,4 +1,72 @@
 
+## Outils de la RC8 et extensions de la dev.4
+
+- `quotient(a, b)` donne la partie entière vers zéro, `a % b` donne le reste. `/` reste exact. Division par zéro et dépassement du quotient signé interrompent le calcul.
+- `minimum(liste)` et `maximum(liste)` sur une liste non vide d’entiers ou de décimaux exacts. `textes.decimal(s)` donne une option comme `textes.entier(s)`. `textes.remplacer(s, ancien, nouveau)` remplace toutes les occurrences disjointes. Le motif doit être non vide et la sortie ne peut dépasser 8 Mio.
+- `vérifier condition sinon "explication"` permet un diagnostic choisi dans un programme. L’explication est littérale. Une action conserve son refus métier.
+- En dev.4, `json.encoderType(v)` représente une unité par une seule clé portant son nom qualifié et une variante par son seul cas actif. Un cas sans donnée contient `null`. `json.decoderType(texte, "liste(port.Offre)")` lit ce format et renvoie un résultat à contrôler avec `valide`, `raison` et `valeur`. Le nom du type doit être un littéral connu à la compilation. Une expression variable, une branche ou une unité inconnue, un champ privé non exposable et les types récursifs sont refusés. Même `json.projeter` ne peut retirer un second cas. Les fonctions historiques `json.encoder` et `json.decoder` conservent la clé `valeur` pour les anciennes unités hors variante. Ce format ne prouve pas l’unité d’origine.
+- `json.decoder(texte, "Article")` retourne un `résultat(Article,texte)`. Le nom littéral désigne une structure ou une variante locale déclarée. Lecture stricte par défaut. `json.projeter` accepte les champs supplémentaires et les vérifie aussi pour les doublons et limites. Un champ `option(T)` manquant ou nul donne une option vide. Les autres champs sont obligatoires. Les objets, listes, booléens, textes, entiers et décimaux peuvent être imbriqués. Pas d’exposant pour les valeurs numériques lues, ni d’arrondi implicite. Profondeur 32, 32 768 valeurs et 1 Mio par document. Une option d’option est ambiguë et refusée. `json.encoder(valeur)` produit le texte JSON. Une option vide devient null.
+- `réseau.interroger(adresse, [parametre])` retourne un `résultat(texte,texte)`. Le programme principal déclare et reçoit le modèle littéral exact. Une à huit valeurs de requête de 256 octets au plus remplacent les marqueurs `{valeur}` dans leur ordre. Encodage par le client, aucun jeton ajouté, aucune redirection. HTTPS ou HTTP local sur 127.0.0.1 avec port. La réponse est limitée à 64 Kio. [Exemple complet](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/meteo/principal.sialors).
+- Une action GET et une action POST peuvent partager le même chemin. Les colonnes de table restent scalaires ou facultatives. Les réponses acceptent aussi les structures imbriquées, listes, décimaux et options. Les fichiers du service et les accès externes restent séparés.
+
+## Programmes autonomes de la 0.8
+
+**Point de départ.** Pour calculer, répéter une opération et produire un résultat, ouvrez [un exemple de programme](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/offres/README.md). Pour décider entre plusieurs réponses à partir d’un dossier, utilisez une règle. Les deux modes utilisent des fichiers `.sialors`. Le reste de cette référence, à partir de « Une règle », décrit le mode décision.
+
+```text
+programme colis
+  variable total = 0
+  pour chaque livraison dans [2, 5, 7]
+    total devient total + livraison
+  fin
+  afficher total
+fin
+```
+
+Le premier arrivage fait passer le compteur de 0 à 2. Les deux suivants le font monter à 7 puis à 14. Le premier `fin` ferme la boucle. Le second termine le programme. Pour essayer, enregistrez ce fichier sous `colis.sialors`, puis lancez `sialors executer colis.sialors`. Le terminal affiche `14`.
+
+### D’une fonction à un test
+
+```text
+fonction prix_unitaire(prix : entier, reduction : entier) : entier
+  vérifier reduction >= 0 et reduction <= prix
+  retourner prix - reduction
+fin
+programme magasin
+  soit montant = prix_unitaire(500, 50)
+  afficher monnaie(montant, "EUR")
+fin
+test "Réduction de cinquante centimes"
+  vérifier prix_unitaire(500, 50) = 450
+fin
+```
+
+`soit` fixe le résultat de l’expression à droite du signe égal. Une fonction reçoit des paramètres typés et retourne le type promis sur tous les chemins. `vérifier` arrête le calcul si la proposition est fausse. Le programme affiche `4,50 EUR`. `sialors tester magasin.sialors` lance seulement les tests. Les tests restent sans accès système. Le constructeur les rejoue avant de produire l’exécutable.
+
+### Règles de lecture et de portée
+
+1. Commencez par les `utiliser`, les structures et les fonctions. Déclarez exactement un `programme` et vos blocs `test "nom"`. Les commentaires commencent par `#`, en dehors des guillemets. Respectez les accents et la casse. Les espaces en début de ligne facilitent la lecture.
+2. Une déclaration est visible dans son bloc après son initialisation. Un même nom ne peut pas masquer une variable de son bloc parent. Les paramètres, les noms de boucle et les déclarations `soit` sont fixes. Seule une `variable` accepte `devient`. Une affectation conserve le type. Les changements ultérieurs d’une collection ne modifient pas les copies faites auparavant.
+3. Écrivez `si condition alors`, un bloc, éventuellement `sinon` et un deuxième bloc, puis `fin`. Pour plusieurs valeurs, utilisez `selon expression`, des branches `cas 1 alors`, un `sinon` et `fin`. Un seul chemin est retenu. Les deux branches sont vérifiées à la compilation. Les opérateurs `et` et `ou` s’arrêtent dès que la réponse est connue.
+4. `pour chaque i dans intervalle(0, 3)` parcourt 0, 1 et 2. La borne finale est exclue. `tant que condition` teste la condition avant chaque tour. Terminez chaque boucle par `fin`. Une boucle sur une liste parcourt la version de la liste au début du tour d’ensemble.
+5. Pour une fonction courte, utilisez `fonction double(n : entier) : entier = n * 2`. Les fonctions multilignes terminent par `fin`. La récursion est bornée. Le moteur refuse les accès au système depuis les fonctions, y compris celles d’une bibliothèque.
+6. Une fonction peut recevoir une autre fonction. `fonction(entier, booléen)` désigne une fonction qui reçoit un entier et répond par un booléen. `[T]` introduit un paramètre de type déduit à l’appel. Une fonction générique peut par exemple recevoir `liste(T)` et renvoyer `option(T)`. La dev.2 peut en déduire jusqu’à huit.
+
+### Valeurs et collections
+
+| Besoin | Écriture et comportement |
+|---|---|
+| Compter | `entier` signé sur 64 bits. Division exacte, `%` pour le reste. Un dépassement est une erreur. |
+| Calculer un prix | `décimal` à six décimales au plus. `monnaie(450, "EUR")` attend des centimes entiers. |
+| Approcher un calcul | `flottant(25)` convertit un entier. `maths.racine` et `maths.arrondir` servent aux calculs approchés. Les valeurs non finies sont refusées. |
+| Texte ou octets | `taille("été")` vaut 3 caractères Unicode. `taille(textes.encoder("été"))` vaut 5 octets en UTF-8. |
+| Liste | `variable panier = liste(entier)` puis `ajouter 12 à panier`. Le premier indice vaut zéro. `panier[0] devient 15` exige un indice existant. `trier` rend une copie et `somme` additionne les nombres exacts. |
+| Index | `variable prix = dictionnaire(texte, entier)` puis `prix["A"] devient 300`. Une clé est un texte ou un entier. `chercher(prix, "B")` rend une option. `prix["B"]` échoue si la clé manque. |
+| Ensemble | `variable vus = ensemble(texte)`, `ajouter "A" à vus`, `contient(vus, "A")`. `clés(vus)` suit l’ordre de première insertion. |
+| Absence | `option(entier)` est vide, `présent(0)` contient zéro. `valide` indique la présence. `valeur` lit le contenu et `ou_sinon(option, repli)` fournit un repli. Les arguments des fonctions sont évalués avant l’appel. |
+| Résultat | `succès(3, "")` et `échec(0, "rupture")` ont le type `résultat(entier, texte)`. Utilisez `valide`, puis `valeur` ou `raison`. Ce sont deux variantes explicites. |
+| Données structurées | `structure Ligne` suivie de déclarations `champ prix : entier` puis `fin`. Les valeurs sont fournies dans l’ordre des champs, par exemple `Ligne(300)`. Les champs se lisent avec un point. |
+
 ### Un projet à plusieurs fichiers
 
 ```text
@@ -51,71 +119,3 @@ Le bloc `programme` énumère les droits avant toute instruction. Le lanceur exi
 | `requiert hasard` | `--hasard` | `hasard(10)` entre 0 inclus et 10 exclu |
 
 Les fichiers déjà créés restent présents après une erreur ultérieure. N’accordez aucun droit inutile. Une donnée autorisée peut être affichée, envoyée à une sortie autorisée ou visible dans le débogueur. Utilisez des données fictives pour les tests et gardez le débogage privé.
-
-### Limites et diagnostics
-
-Le terminal accepte jusqu’à 256 Kio de sources au total, 32 modules, des lignes de 2 048 octets, 64 appels imbriqués, 100 000 éléments par collection, 128 interactions avec le système, 8 Mio par fichier et 1 Mio de sortie. Chaque exécution dispose de 10 millions d’opérations et de 64 Mio d’allocations logiques. Ce compteur ne mesure pas la mémoire totale du processus. `--budget 5000` abaisse le plafond. Le navigateur limite le fichier à 64 Kio, l’exécution du programme à 2 millions d’opérations et la sortie à 32 Kio. Il refuse tous les droits système.
-
-`sialors doc` présente les commandes. `sialors deboguer dossier --ligne 6 --pause` attend une touche avant la ligne. Entrée avance, `c` continue et `q` arrête. Les points d’arrêt de module prennent la forme `--ligne tarif.sialors:8`. Le profilage comptabilise les opérations et la mémoire logique hors compilation. Le diagnostic indique la ligne à examiner.
-
-## Une règle
-
-```text
-règle suivi
-  entrée canal : choix(web, boutique)
-  entrée attente : durée
-  entrée confirmé : booléen
-  soit en_retard = attente >= 2 h
-  si non confirmé alors vérifier
-  si canal = web et en_retard alors proposer "Prioritaire"
-  sinon conserver
-fin
-
-exemple "La borne compte"
-  avec canal = web, attente = 120 min, confirmé = vrai
-  alors proposer "Prioritaire"
-fin
-```
-
-La source est en UTF-8. Les identifiants sont sensibles aux accents et à la casse. Ils commencent par une lettre latine ou un souligné et peuvent ensuite inclure des chiffres. Le nom `id` est réservé à l’identifiant du CSV dans les entrées et les variables. Utilisez des accents précomposés. Le langage ignore les lignes vides et le texte après `#` hors chaînes. L’indentation facilite la lecture. Chaque déclaration ou branche occupe une ligne.
-
-Une règle commence par les entrées et, éventuellement, les variables immuables `soit` dont le type est déduit de leur expression. Une variable peut lire les entrées et les variables précédentes. Le programme évalue les branches dans l’ordre et s’arrête à la première correspondance. Le dernier `sinon` couvre les autres cas. Une réponse contient l’action, la proposition éventuelle et le numéro de la ligne retenue.
-
-## Complément 0.7.1
-
-### Méthode enrichie
-
-La déclaration `modèle demande enrichi` change le mode d’apprentissage pour le seul bloc nommé. Les mêmes mots `classe`, `écarter`, `séparer`, `classer`, `score_ia` et `confier` restent disponibles. Omettre `enrichi` conserve le classement classique.
-
-```text
-modèle support enrichi
-  classe papier "imprimante impression papier"
-  classe papier "imprimer une feuille"
-  classe reseau "connexion internet wifi"
-  classe reseau "réseau routeur sans fil"
-  séparer papier reseau
-fin
-règle equipe
-  entrée message : texte
-  soit sujet = classer(support, message, 60)
-  si sujet = papier alors proposer "Impression"
-  si sujet = reseau alors proposer "Réseau"
-  sinon vérifier
-fin
-exemple "Imprimer"
-  avec message = "imprimer une feuille"
-  alors proposer "Impression"
-fin
-exemple "Deux équipes"
-  avec message = "imprimante et internet"
-  alors vérifier
-fin
-```
-
-La méthode enrichie distingue les catégories à partir des mots, de paires consécutives et de fragments de trois ou quatre caractères. Elle conserve les marques combinatoires au sein des mots. Le score est une transformation de la marge entre les deux premiers résultats. Il n’est pas interchangeable avec le score du modèle classique. Revalider le seuil sur des demandes hors apprentissage. À score nul, sans signal, en cas d’égalité ou de conflit explicite, la classe est `inconnu`. Un fragment ressemblant à un mot connu peut tromper le moteur. Les précautions détectent les termes déclarés, pas toutes leurs déformations.
-
-Une règle peut utiliser 64 classes, 128 exemples d’apprentissage et 512 mots distincts par modèle. La méthode enrichie ajoute 2 304 unités de coût par appel, même si son résultat est réutilisé. Une règle avec un classifieur coûteux peut nécessiter des lots plus petits. La bibliothèque Go `sialors/classement` est une interface séparée qui accepte jusqu’à 64 classes. Elle ne gère ni droits ni outils.
-
-### Lots
-
-Les grands CSV simples peuvent être répartis en quatre tranches au plus. L’ordre des lignes et la vérification des doublons restent globaux. Des identifiants ambigus, des formes non canoniques ou un diagnostic nécessitant une ligne précise peuvent ramener au lecteur de référence. Le coût maximal anticipe une seconde lecture. Le détail complet et les petits fichiers restent séquentiels. Les lots numériques préparés peuvent aussi être rejoués en parallèle.

@@ -1,0 +1,27 @@
+règle concordance
+  entrée refus : booléen
+  entrée ambigu : booléen
+  entrée accord : booléen
+  entrée score : entier
+  entrée age : entier
+  si refus ou ambigu alors vérifier
+  si non accord alors vérifier
+  si age < 0 ou age >= 300 alors vérifier
+  si score < 60 ou score > 100 alors vérifier
+  sinon proposer "Demander un visa"
+fin
+
+exemple "Sujets mêlés"
+  avec refus = faux, ambigu = vrai, accord = vrai, score = 100, age = 5
+  alors vérifier
+fin
+
+exemple "Échéance"
+  avec refus = faux, ambigu = faux, accord = vrai, score = 90, age = 300
+  alors vérifier
+fin
+
+exemple "Avis concordants"
+  avec refus = faux, ambigu = faux, accord = vrai, score = 60, age = 299
+  alors proposer "Demander un visa"
+fin

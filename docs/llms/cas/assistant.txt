@@ -1,6 +1,6 @@
 # Limiter les actions proposées par un assistant
 
-IA et contenu · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+IA et contenu · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Un assistant de gestion de projet peut rechercher une tâche ou préparer sa modification. L’équipe doit décider quand une personne intervient.
 

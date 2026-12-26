@@ -118,7 +118,7 @@ const questions = [
   ],
   [
     "A-t-on besoin d’une intelligence artificielle ?",
-    `Pour les calculs et les règles, non. Pour trier des messages, un outil intégré peut apprendre à partir d’exemples, sur votre machine. Il peut se tromper. Prévoyez une relecture si deux sujets se contredisent. <a href="/formation?aide=ia#essai-ia">Tester le classement</a>.`,
+    `Pour les calculs et les règles, non. Pour trier des messages, un outil intégré peut apprendre à partir d’exemples, sur votre machine. Il peut se tromper. Une réclamation qui parle à la fois de livraison et de facture doit être relue. <a href="/formation?projet=vigilance">Tester la prévision et le classement</a> ou <a href="/formation?aide=ia#essai-ia">essayer un premier modèle</a>.`,
   ],
   [
     "Peut-on déjà l’utiliser en entreprise ?",

@@ -1,14 +1,15 @@
 """Comparer les prévisions avant d’examiner les cibles de contrôle."""
 
-from collections import Counter
-from pathlib import Path
 import argparse
 import json
 import shutil
 import statistics
 import subprocess
 import tempfile
-from protocole import ICI, MESURES, N, RACINE, graine, jeton, jumeaux, series
+from collections import Counter
+from pathlib import Path
+
+from protocole import ICI, MESURES, RACINE, N, graine, jeton, jumeaux, series
 
 SORTIE = MESURES / "vigilance-v2.json"
 

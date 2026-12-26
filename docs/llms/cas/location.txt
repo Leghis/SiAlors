@@ -1,6 +1,6 @@
 # Quand proposer une prolongation ?
 
-Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Un loueur prête du matériel cinq jours. Il souhaite repérer les retours tardifs, y compris lorsque le prêt traverse le mois de février.
 

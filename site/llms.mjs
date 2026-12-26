@@ -27,6 +27,8 @@ const exemples = {
   quais: lire("banc/v2/quais.sialors"),
   tri: lire("exemples/tri/regle.sialors"),
   relais: lire("projets/controles/relais.sialors"),
+  retours: lire("projets/intelligence/retours/principal.sialors"),
+  validation: lire("projets/intelligence/validation/principal.sialors"),
   suivi: lire("projets/intelligence/suivi/principal.sialors"),
   messagerie: lire("projets/services/messagerie/principal.sialors"),
 };
@@ -71,7 +73,8 @@ export function documenter(dist, moteur, catalogue) {
   // ateliers de la copie de destination est plus ancien.
   ecrire("/exemples/retours.csv", lire("exemples/avis/retours.csv"));
   if (moteur === version) {
-    for (const fichier of ["exemples/controle.sialors","exemples09/approbation.sialors",
+    for (const fichier of ["exemples/reclamation-local.sialors","exemples/reclamation-second.sialors","exemples/reclamation-equilibre.sialors",
+      "exemples/controle.sialors","exemples09/approbation.sialors",
       "exemples/retours-openapi.json","exemples/achats-openapi.json","exemples/envois-openapi.json"]){
       ecrire("/"+fichier,readFileSync(join(dist,fichier),"utf8"));
     }
@@ -107,6 +110,7 @@ ${index.map((entree) => `- [${entree.fichier}](${entree.url})`).join("\n")}
 - 2.0 dev.3 · unités nominales, variantes avec cas vérifiés, contraintes nombre et ordonné.
 - 2.0 dev.4 · projets avec modules, fonctions génériques en argument, JSON typé et contrats de service imbriqués.
 - 2.0 dev.5 · conserver un reçu, vérifier le calcul et comparer deux règles avec la commande avis.
+- 2.0 dev.6 · prévoir une rupture avec ia.surveiller, confronter deux avis datés et suspendre un agent avant son outil.
 - Dans un doute sur la cible, utiliser le socle commun. Une demande de permission ne vaut jamais un accord. Ne pas copier de jetons ou de données privées dans le code.
 
 ## Comparer deux règles sur les mêmes faits
@@ -119,7 +123,11 @@ ${moteur===version?`- [Contrôle des achats](${base}/exemples09/approbation.sial
 - [Contrat OpenAPI des retours et des reçus](${base}/exemples/retours-openapi.json)
 - [Contrat OpenAPI des achats et des accords](${base}/exemples/achats-openapi.json)
 - [Contrat OpenAPI des envois](${base}/exemples/envois-openapi.json)
-- [Atelier interactif](${base}/formation?projet=avis)`:"- La version des ateliers de cette copie précède la commande avis. Utiliser les règles du guide dans la dev.5."}
+- [Prévision et contrôle du visa](${base}/formation?projet=vigilance)
+- [Premier avis enrichi](${base}/exemples/reclamation-local.sialors)
+- [Second avis prudent](${base}/exemples/reclamation-second.sialors)
+- [Variante élargie avec des erreurs connues](${base}/exemples/reclamation-equilibre.sialors)
+- [Atelier interactif](${base}/formation?projet=avis)`:"- La version des ateliers de cette copie précède la commande avis. Utiliser les exemples du guide dans la dev.6."}
 
 ## Cas pratiques du site · ${moteur}
 ${catalogue.split("## Exemples exécutables\n").at(-1).trim()}

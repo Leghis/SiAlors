@@ -1,6 +1,14 @@
-# Architecture de SiAlors · 2.0.0-dev.5
+# Architecture de SiAlors · 2.0.0-dev.6
 
-[Périmètre des six chantiers](docs/architecture-2.0.md) · [Essai sur une application locale](projets/services/retours/README.md) · [Bilan](docs/bilan-2.0-dev.5.md)
+[Périmètre des six chantiers](docs/architecture-2.0.md) · [Essai sur une application locale](projets/services/retours/README.md) · [Bilan](docs/bilan-2.0-dev.6.md)
+
+## Des relevés au visa
+
+La [dev.6](docs/architecture-2.0-dev.6.md) sépare trois opérations. `intelligence.Surveiller` produit un diagnostic sur les blocs terminés. `intelligence.Confronter` vérifie deux avis datés sous une politique explicite. `conduite.Pilote.Superviser` fait respecter le contrôle avant l’outil, garde les versions dans un registre privé et exige un visa distinct avant la reprise. La décision de relire reste mesurable indépendamment du calcul.
+
+- [Programme de prévision](projets/intelligence/retours/principal.sialors) et [règle de relecture](projets/controles/vigilance.sialors). Une prévision ne change jamais le planning.
+- [Avis datés](projets/intelligence/validation/principal.sialors) et [workflows locaux](projets/intelligence/reclamation/README.md). La consultation du reçu ne rejoue pas l’outil. L’avis seul ne confère aucun droit.
+- L’atelier appelle les mêmes primitives dans un Worker WebAssembly isolé. Les données fictives et le registre restent en mémoire. Le profil de démonstration peut avancer son horloge de cinq minutes. Les hôtes natifs consultent leur propre horloge.
 
 ## De la décision au reçu
 

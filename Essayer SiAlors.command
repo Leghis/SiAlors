@@ -2,7 +2,13 @@
 set -eu
 cd "$(dirname "$0")"
 ./bin/sialors version
-echo "2.0.0-dev.5 · Un retour à 100 €, au trentième jour"
+echo "2.0.0-dev.6 · Une journée à 200 demandes suffit-elle pour changer le planning ?"
+./bin/siac executer projets/intelligence/retours
+./bin/siac tester projets/intelligence/retours
+echo "Deux avis ne donnent aucun droit"
+./bin/siac executer projets/intelligence/validation
+./bin/siac tester projets/intelligence/validation
+echo "Un retour à 100 €, au trentième jour"
 ./bin/siac avis comparer exemples/avis/regle.sialors exemples/avis/inclusive.sialors exemples/avis/retours.csv
 echo "Numéro de colis, ville et masse en grammes"
 ./bin/siac executer projets/programmes/expedition

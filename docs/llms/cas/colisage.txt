@@ -1,6 +1,6 @@
 # Combien de cartons peut-on expédier ?
 
-Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Un entrepôt remplit des cartons identiques. À partir de quatre cartons pleins, une palette est prévue. Pour les plus petites commandes, il faut savoir si le dernier carton est incomplet.
 

@@ -38,16 +38,16 @@ type tri struct {
 	Ligne  int    `json:"ligne"`
 }
 
-func classer(p *moteur.Programme, m map[string]string) tri {
+func classer(p *moteur.Programme, m map[string]string) (tri, moteur.Trace) {
 	var r tri
 	_, t, e := p.ExpliquerSousControle(m, func(a moteur.AvisAgent) bool {
 		r = tri{a.Classe, a.Score, a.Motif, a.Ligne}
 		return false
 	})
-	if e != nil || r.Ligne == 0 || outil(t) {
+	if e != nil {
 		panic("classement incomplet ou outil lancé")
 	}
-	return r
+	return r, t
 }
 func outil(t moteur.Trace) bool {
 	for _, e := range t.Etapes {
@@ -102,9 +102,9 @@ func mesuresTri(sortie, fichier, autre string) {
 				rang := (i + j + k) % 2
 				p := [2]*moteur.Programme{a, b}[rang]
 				t := time.Now()
-				actuel := classer(p, m)
+				actuel, trace := classer(p, m)
 				ns := time.Since(t).Nanoseconds()
-				if i != 0 && results[rang] != actuel {
+				if outil(trace) || actuel.Ligne == 0 || i != 0 && results[rang] != actuel {
 					panic(id)
 				}
 				results[rang] = actuel

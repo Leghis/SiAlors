@@ -30,6 +30,7 @@ const parcours = new Map([
   ["/formation", "llms-full.txt"],
   ["/formation?aide=installer", "docs/installation.md"],
   ["/formation?projet=programmes", "projets/programmes/offres/README.md"],
+  ["/formation?projet=vigilance", "projets/intelligence/reclamation/README.md"],
   ["/formation?projet=avis", "exemples/avis/README.md"],
 ]);
 function produire(nom, contenu) {
@@ -46,6 +47,9 @@ function declarer(route, nom, original = true) {
 
 // Conserver les programmes, CSV et contrats à leur emplacement d’origine.
 for (const [route, nom] of Object.entries({
+  "/exemples/reclamation-local.sialors":"projets/intelligence/reclamation/local.sialors",
+  "/exemples/reclamation-second.sialors":"projets/intelligence/reclamation/second.sialors",
+  "/exemples/reclamation-equilibre.sialors":"projets/intelligence/reclamation/equilibre.sialors",
   "/exemples/retours.csv": "exemples/avis/retours.csv",
   "/exemples/controle.sialors": "exemples/avis/controle.sialors",
   "/exemples09/approbation.sialors":
@@ -73,6 +77,8 @@ const programmes = {
   expedition: "projets/programmes/expedition/principal.sialors",
   envois: "projets/services/envois/principal.sialors",
   messagerie: "projets/services/messagerie/principal.sialors",
+  retours: "projets/intelligence/retours/principal.sialors",
+  validation: "projets/intelligence/validation/principal.sialors",
   suivi: "projets/intelligence/suivi/principal.sialors",
   garantie: "exemples/avis/regle.sialors",
   inclusive: "exemples/avis/inclusive.sialors",

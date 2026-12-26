@@ -1,22 +1,24 @@
-# Installer SiAlors 2.0.0-dev.5 sur Mac avec puce Apple
+# Installer SiAlors 2.0.0-dev.6 sur Mac avec puce Apple
 
 Pour construire la version publique depuis les sources, consultez [le démarrage du projet](../README.md#démarrer-depuis-les-sources). La procédure ci-dessous concerne l’archive Mac privée de développement. Conservez votre distribution de référence. Travaillez dans un nouveau dossier et sur des données fictives. La reprise depuis la dev.4 a été exercée sur un projet de test. La dev.4 reste disponible séparément. Cet essai ne modifie ni votre installation courante ni le site public.
 
 Dans le dossier extrait, `Bilan.pdf` présente les essais et `Comparatif.html` en reprend les mesures dans une version adaptée au téléphone. Le guide autonome s’appelle `Guide-LLM.txt`. La pièce jointe `Documentation-LLM.txt` contient également la référence et la grammaire. Les fichiers distribués à côté de l’archive portent leur numéro de version.
 
+Pour essayer les deux scénarios d’IA locale, ouvrez `Vigilance.html`, modifiez le dernier relevé ou retirez le droit après avoir donné le visa. Le registre en mémoire disparaît quand la page est fermée. Le fichier JSON exporté décrit une simulation.
+
 Pour suivre le cours sans lancer d’exécutable, ouvrez `Atelier.html` dans un navigateur récent. Choisissez la sixième étape pour modifier le calcul du tarif et télécharger les deux fichiers et le JSON. `Retours.html` conserve l’exercice à deux fichiers. Ouvrez `Avis.html` pour revoir le dossier à 100 €, simuler un nouveau seuil et exporter le rapport. Les trois ateliers embarquent le moteur WebAssembly et fonctionnent hors ligne.
 
 ## Premier essai
 
-1. Vérifiez la provenance de la distribution avant de l’ouvrir. Réunissez l’archive, le bilan, le guide LLM et la documentation complète en texte, les trois ateliers HTML, le comparatif HTML, l’archive du site et le fichier de contrôle dans le même dossier. Depuis ce dossier, exécutez `shasum -a 256 -c SiAlors-2.0.0-dev.5-SHA256.txt`. Toutes les lignes doivent indiquer `OK`. Une empreinte seule ne prouve pas l’identité de l’éditeur. Conservez une copie du fichier de contrôle obtenue par un canal de confiance.
-2. Décompressez `SiAlors-2.0.0-dev.5-mac-arm64.zip` dans un dossier neuf. Vérifiez `./bin/sialors version` et `./bin/siac version` depuis le dossier extrait. Les deux outils annoncent la version 2.0.0-dev.5. Les binaires possèdent une signature locale macOS. L’archive n’a pas été notariée par Apple. Respectez les contrôles de votre appareil.
+1. Vérifiez la provenance de la distribution avant de l’ouvrir. Réunissez l’archive, le bilan, le guide LLM et la documentation complète en texte, les quatre ateliers HTML, le comparatif HTML, l’archive du site et le fichier de contrôle dans le même dossier. Depuis ce dossier, exécutez `shasum -a 256 -c SiAlors-2.0.0-dev.6-SHA256.txt`. Toutes les lignes doivent indiquer `OK`. Une empreinte seule ne prouve pas l’identité de l’éditeur. Conservez une copie du fichier de contrôle obtenue par un canal de confiance.
+2. Décompressez `SiAlors-2.0.0-dev.6-mac-arm64.zip` dans un dossier neuf. Vérifiez `./bin/sialors version` et `./bin/siac version` depuis le dossier extrait. Les deux outils annoncent la version 2.0.0-dev.6. Les binaires possèdent une signature locale macOS. L’archive n’a pas été notariée par Apple. Respectez les contrôles de votre appareil.
 3. Lancez **Essayer SiAlors.command** pour tester les calculs sans serveur. **Essayer la boutique.command** et **Essayer les achats.command** créent chacun un service local de démonstration et des clés temporaires. Gardez le terminal privé. Ctrl + C arrête le service et efface ses données temporaires. Les deux démonstrations sont indépendantes.
 
 Pour contrôler les empreintes internes après extraction, lancez `python3 -B scripts/inventaire-v2.py`. Cette vérification lit les exécutables, le moteur compressé, les relevés et les ressources du site. L’essai ordinaire et les trois ateliers ne demandent pas Python.
 
-## Revenir à la dev.4 après l’essai
+## Revenir à la dev.5 après l’essai
 
-Si vous utilisez simplement le dossier extrait, fermez le service et rouvrez votre copie dev.4. N’utilisez pas avec la dev.4 les fichiers de travail créés avec l’aperçu. Conservez-les à part. Si vous avez essayé une migration sur une copie, retrouvez les données initiales dans la sauvegarde effectuée avant cet essai. Le retour ne transfère pas les nouvelles écritures. Le test sur copie s’exécute dans l’aperçu avec `python3 -B scripts/migration.py /chemin/dev3/bin/sialors /chemin/dev3/bin/siac`.
+Si vous utilisez simplement le dossier extrait, fermez le service et rouvrez votre copie dev.5. N’utilisez pas avec la dev.5 les fichiers de travail créés avec l’aperçu. Conservez-les à part. Si vous avez essayé une migration sur une copie, retrouvez les données initiales dans la sauvegarde effectuée avant cet essai. Le retour ne transfère pas les nouvelles écritures. Le test sur copie s’exécute dans l’aperçu avec `python3 -B scripts/migration.py /chemin/dev3/bin/sialors /chemin/dev3/bin/siac`.
 
 ## Installation facultative
 
@@ -28,7 +30,7 @@ L’archive s’utilise directement. Pour disposer d’un chemin constant vers l
 ../outils-sialors/courant/siac version
 ```
 
-Le script est prévu pour macOS et les distributions 0.9.0, 1.0.0, 1.0.1-rc.1, 1.0.1-rc.2, 1.0.1-rc.3, 1.0.1-rc.4, 1.0.1-rc.5, 1.0.1-rc.6, 1.0.1-rc.7, 1.0.1-rc.8, 2.0.0-dev.1, 2.0.0-dev.2, 2.0.0-dev.3, 2.0.0-dev.4 et 2.0.0-dev.5. Il copie uniquement les exécutables. Il vérifie que chaque copie est identique à sa source, vérifie la signature locale et lit les numéros de version. La bascule finale remplace un lien symbolique dans le même répertoire. Si l’opération s’arrête avant la bascule, le lien actif reste en place. Un répertoire incomplet peut rester dans `versions`. Vérifiez son contenu et la cible de `courant` avant toute suppression. Ne pointez jamais le script vers un emplacement partagé ou un dossier de données.
+Le script est prévu pour macOS et les distributions 0.9.0, 1.0.0, 1.0.1-rc.1, 1.0.1-rc.2, 1.0.1-rc.3, 1.0.1-rc.4, 1.0.1-rc.5, 1.0.1-rc.6, 1.0.1-rc.7, 1.0.1-rc.8, 2.0.0-dev.1, 2.0.0-dev.2, 2.0.0-dev.3, 2.0.0-dev.4, 2.0.0-dev.5 et 2.0.0-dev.6. Il copie uniquement les exécutables. Il vérifie que chaque copie est identique à sa source, vérifie la signature locale et lit les numéros de version. La bascule finale remplace un lien symbolique dans le même répertoire. Si l’opération s’arrête avant la bascule, le lien actif reste en place. Un répertoire incomplet peut rester dans `versions`. Vérifiez son contenu et la cible de `courant` avant toute suppression. Ne pointez jamais le script vers un emplacement partagé ou un dossier de données.
 
 ## Mettre à jour une boutique 0.9
 
@@ -44,7 +46,9 @@ Le script est prévu pour macOS et les distributions 0.9.0, 1.0.0, 1.0.1-rc.1, 1
 - Préservez la sauvegarde intacte. Travaillez sur une seconde copie. Vérifiez les comptes et les rôles, puis démarrez cette copie en 1.0, sans accès à un système externe. Vérifiez les commandes visibles par leur propriétaire, les stocks, les reçus et l’unicité des événements. Réutilisez un identifiant de demande déjà traité et vérifiez que le reçu reste identique.
 - Pour PostgreSQL, faites vérifier une sauvegarde et sa restauration selon les procédures du serveur. L’essai PostgreSQL de cette édition porte sur la concurrence et la propriété des données. L’exercice de restauration livré porte sur SQLite.
 
-## Transférer un dossier protégé depuis la 0.9.0, la 1.0.0, la 1.0.1-rc.1, la 1.0.1-rc.2, la 1.0.1-rc.3, la 1.0.1-rc.4, la 1.0.1-rc.5, la 1.0.1-rc.6, la 1.0.1-rc.7, la 1.0.1-rc.8 ou les dev.1 à dev.4
+## Transférer un dossier protégé depuis la 0.9.0, la 1.0.0, la 1.0.1-rc.1, la 1.0.1-rc.2, la 1.0.1-rc.3, la 1.0.1-rc.4, la 1.0.1-rc.5, la 1.0.1-rc.6, la 1.0.1-rc.7, la 1.0.1-rc.8 ou les dev.1 à dev.5
+
+Cette procédure concerne les workflows historiques. Les avis du nouveau parcours `supervision` sont liés au moteur et aux deux sources. Ils ne se transfèrent pas avec `migrer`. En cas de changement, ouvrir un autre dossier et demander de nouveaux avis.
 
 Le changement de version invalide l’utilisation directe du reçu. Sur un dossier en attente, l’opération explicite `migrer` réserve la place du visa de la version d’origine, conserve l’heure initiale et lie la reprise à la version candidate. Un ancien binaire ne peut plus valider le même dossier après cette étape. Préservez le registre des reçus, ne mélangez pas deux copies actives.
 

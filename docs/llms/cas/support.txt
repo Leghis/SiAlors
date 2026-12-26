@@ -1,6 +1,6 @@
 # Prioriser les demandes sans réponse
 
-Service client · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Service client · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Un responsable souhaite raccourcir le délai de quatre à deux heures. Son équipe veut d’abord savoir combien de demandes supplémentaires elle devra traiter.
 

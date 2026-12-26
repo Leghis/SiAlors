@@ -1,6 +1,6 @@
 # Combien restera-t-il après la commande ?
 
-Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Une librairie prépare une commande. Dès qu’il reste moins de cinq exemplaires, elle souhaite étudier un réassort.
 

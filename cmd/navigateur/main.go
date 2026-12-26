@@ -58,6 +58,7 @@ func calcul(source, donnees, autre string, expliquer bool, droit string) reponse
 	return r
 }
 func main() {
+	installerVigilance()
 	installerAvis()
 	installerAccord()
 	installerProjet()

@@ -2,7 +2,15 @@
 
 SiAlors est un langage de programmation en français. On y écrit des règles métier, des programmes et des services locaux. Chaque règle peut être accompagnée d’exemples exécutables. Quand une condition change, on peut retrouver les dossiers concernés, la décision prise et la ligne qui l’explique.
 
-**Version d’essai 2.0.0-dev.5** · [Essayer dans le navigateur](https://sialors.ayinamaerik.workers.dev/formation?projet=avis) · [Apprendre](https://sialors.ayinamaerik.workers.dev/formation) · [Comparer](https://sialors.ayinamaerik.workers.dev/comparer) · [Référence](docs/langage.md) · [Journal des versions](https://sialors.ayinamaerik.workers.dev/formation?aide=changelog) · [Documentation pour les assistants](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.txt)
+**Version d’essai 2.0.0-dev.6** · [Essayer dans le navigateur](https://sialors.ayinamaerik.workers.dev/formation?projet=vigilance) · [Apprendre](https://sialors.ayinamaerik.workers.dev/formation) · [Comparer](https://sialors.ayinamaerik.workers.dev/comparer) · [Référence](docs/langage.md) · [Journal des versions](https://sialors.ayinamaerik.workers.dev/formation?aide=changelog) · [Documentation pour les assistants](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.txt)
+
+## Les retours ont doublé. Que prévoir pour demain ?
+
+Une boutique passe de 100 à 200 demandes. Une pointe isolée et un changement durable commencent de la même façon. Le [programme des retours](projets/intelligence/retours/principal.sialors) compare le dernier relevé, la médiane et la prévision. Son premier diagnostic demande de vérifier le comptage. Deux jours à 200 et 202 donnent une prévision provisoire de 201. Au quatrième jour, l’estimation peut être retenue.
+
+Pour [une réclamation](projets/intelligence/reclamation/README.md), deux classements locaux peuvent suspendre un agent avant le calcul de l’outil. Un score élevé ne lève aucune exclusion. Même si les modèles s’accordent, il faut un visa distinct et le droit au moment de la reprise.
+
+Sur 1 000 ruptures fictives, la dev.6 laisse passer 557 prévisions sans alerte avec une erreur moyenne de 1,81 unité, contre 139 à 79,80 pour la dev.3. Les groupes sont différents. Sur toutes les ruptures, le dernier point reste plus précis. Le tri prudent laisse 94 messages sur 100 à relire. [Voir les erreurs, les contre-exemples et les délais](https://sialors.ayinamaerik.workers.dev/comparer?mesures=performances#vigilance).
 
 ## Un retour de 100 € au dernier jour
 
@@ -35,6 +43,9 @@ git clone --branch main https://github.com/Leghis/SiAlors.git
 cd SiAlors
 make executable
 ./bin/siac version
+./bin/siac executer projets/intelligence/retours
+./bin/sialors executer projets/intelligence/validation
+./bin/siac supervision aide
 ./bin/siac avis comparer exemples/avis/regle.sialors exemples/avis/inclusive.sialors exemples/avis/retours.csv
 ./bin/sialors --jsonl avis comparer exemples/support/avant.sialors exemples/support/apres.sialors exemples/support/tickets.csv
 ```
@@ -43,10 +54,11 @@ On obtient cinq paires pour les retours, puis six pour le support. Le second exe
 
 | Pour aller plus loin | Ressources |
 | --- | --- |
+| Contrôler les avis | [Prévision](projets/intelligence/retours/principal.sialors) · [Deux avis datés](projets/intelligence/validation/principal.sialors) · [Agent et visa](projets/intelligence/reclamation/README.md) |
 | Intégrer une règle | [Service de retours](projets/services/retours/README.md) · [Achats et accords distincts](projets/services/achats/README.md) |
 | Travailler sur plusieurs fichiers | [Calcul d’un tarif](projets/programmes/offres/README.md) · [Envois](projets/services/envois/README.md) |
-| Vérifier les résultats | [Bilan de l’édition](docs/bilan-2.0-dev.5.md) · [Comparatif reproductible](banc/README.md) · [Campagnes de mesures](docs/mesures) |
-| Comprendre le moteur | [Architecture](ARCHITECTURE.md) · [Choix de la dev.5](docs/architecture-2.0-dev.5.md) · [Feuille de route](docs/feuille-de-route.md) |
+| Vérifier les résultats | [Bilan de l’édition](docs/bilan-2.0-dev.6.md) · [Comparatif reproductible](banc/README.md) · [Campagnes de mesures](docs/mesures) |
+| Comprendre le moteur | [Architecture](ARCHITECTURE.md) · [Choix de la dev.6](docs/architecture-2.0-dev.6.md) · [Feuille de route](docs/feuille-de-route.md) |
 | Utiliser l’archive Mac distribuée séparément | [Installation et vérifications](docs/installation.md) |
 
 Le moteur inclut son classifieur local. Aucune clé d’API, aucun poids à installer et aucun service d’inférence ne sont nécessaires. Une décision automatique peut demander une relecture. Les déploiements critiques, l’audit indépendant et les autres plateformes restent à qualifier.
@@ -55,7 +67,7 @@ Le moteur inclut son classifieur local. Aucune clé d’API, aucun poids à inst
 
 [Accueil](https://sialors.ayinamaerik.workers.dev/) explique une règle avec douze places, [Formation](https://sialors.ayinamaerik.workers.dev/formation) propose un premier programme à modifier et [Comparer](https://sialors.ayinamaerik.workers.dev/comparer) montre la même tâche en SiAlors et dans quatorze autres langages. Essayez aussi [l’atelier des colis](https://sialors.ayinamaerik.workers.dev/formation?projet=types) pour voir la différence entre un poids et un prix.
 
-Le [journal des versions](https://sialors.ayinamaerik.workers.dev/formation?aide=changelog) décrit la dev.5 en ligne. Ouvrez [l’exercice à deux fichiers](https://sialors.ayinamaerik.workers.dev/formation?projet=types&etape=6) ou le [guide pour assistants](https://sialors.ayinamaerik.workers.dev/llms.txt). Pour une copie locale, lancez `make site`, puis `cd site && npm start`. Ouvrez l’adresse affichée. [Préparer le site et la copie hors ligne](docs/site.md) · [Choix de la refonte](docs/refonte-site.md) · [Vérifications du site publié](docs/publication-site-2.0-dev.5.md).
+Le [journal des versions](https://sialors.ayinamaerik.workers.dev/formation?aide=changelog) décrit la dev.6 en ligne. Ouvrez [l’exercice à deux fichiers](https://sialors.ayinamaerik.workers.dev/formation?projet=types&etape=6) ou le [guide pour assistants](https://sialors.ayinamaerik.workers.dev/llms.txt). Pour une copie locale, lancez `make site`, puis `cd site && npm start`. Ouvrez l’adresse affichée. [Préparer le site et la copie hors ligne](docs/site.md) · [Choix de la refonte](docs/refonte-site.md) · [Vérifications du site publié](docs/publication-site-2.0-dev.5.md).
 
 ## Où commencer
 
@@ -67,14 +79,14 @@ Pour un développeur qui rejoint le projet, les premiers usages conseillés sont
 
 Si un lecteur ne peut pas ouvrir le domaine du site, donnez-lui [le sommaire en texte brut sur GitHub](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.txt). Il permet de retrouver les règles, les données fictives et les explications sans ouvrir une page interactive.
 
-- [Référence complète](https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt) ou [onze chapitres de 12 Kio au plus](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres.txt).
-- [Guide autonome et treize exemples](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt) et [sommaire JSON](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.json) avec les lignes et les empreintes.
-- [Les 32 situations expliquées](docs/llms/cas) dont [les tickets en attente](docs/llms/cas/support.txt) et [la revue des achats](docs/llms/cas/achats.txt). Chaque fiche relie trois décisions à leurs conditions et indique les deux commandes à essayer.
+- [Référence complète](https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt) ou [douze chapitres de 12 Kio au plus](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres.txt).
+- [Guide autonome et quinze exemples](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt) et [sommaire JSON](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.json) avec les lignes et les empreintes.
+- [Les 34 situations expliquées](docs/llms/cas) dont [les tickets en attente](docs/llms/cas/support.txt) et [la revue des achats](docs/llms/cas/achats.txt). Chaque fiche relie trois décisions à leurs conditions et indique les deux commandes à essayer.
 - [Index LLM](https://sialors.ayinamaerik.workers.dev/llms.txt), [référence par chapitres](https://sialors.ayinamaerik.workers.dev/llms/chapitres.txt), [guide autonome](https://sialors.ayinamaerik.workers.dev/llms-full.txt) et [sommaire JSON](https://sialors.ayinamaerik.workers.dev/llms.json). Dans la distribution, les mêmes ressources se trouvent dans `site/dist`. L’index indique toujours la version exacte des ateliers concernés.
 
 ## Exercices et archive Mac
 
-Une fois le site construit, `cd site && npm run archive` prépare une archive pour navigateur avec trois ateliers utilisables hors connexion. L’archive Mac privée contient `Avis.html` pour relire et simuler les décisions. Son fichier `Atelier.html` contient les six exercices du cours et la machine WebAssembly. Ouvrez-le localement dans un navigateur récent. Convertissez une masse en texte et observez pourquoi l’addition s’arrête. À la sixième étape, corrigez une confusion entre grammes et centimes dans le module, puis téléchargez le prix en JSON. `Retours.html` conserve le premier atelier sur la règle de retour et `Comparatif.html` les mesures détaillées. [Décisions sur les types et les collections](docs/types-2.0-dev.2.md) · [Bilan de la dev.1](docs/bilan-2.0-dev.1.md).
+Une fois le site construit, `cd site && npm run archive` prépare une archive pour navigateur avec quatre ateliers utilisables hors connexion. L’archive Mac privée contient `Avis.html` pour relire et simuler les décisions. Son fichier `Atelier.html` contient les six exercices du cours et la machine WebAssembly. Ouvrez-le localement dans un navigateur récent. Convertissez une masse en texte et observez pourquoi l’addition s’arrête. À la sixième étape, corrigez une confusion entre grammes et centimes dans le module, puis téléchargez le prix en JSON. `Retours.html` conserve le premier atelier sur la règle de retour et `Comparatif.html` les mesures détaillées. [Décisions sur les types et les collections](docs/types-2.0-dev.2.md) · [Bilan de la dev.1](docs/bilan-2.0-dev.1.md).
 
 Depuis le dossier extrait sur un Mac avec puce Apple, les commandes suivantes n’ouvrent aucun accès réseau. Pour comparer les deux lecteurs, remplacez `siac` par `sialors`.
 
@@ -99,7 +111,7 @@ Depuis le dossier extrait sur un Mac avec puce Apple, les commandes suivantes n�
 - **Enregistrer.** Les tables prennent des décimaux et des valeurs facultatives. Les API permettent une adresse par référence et les méthodes GET, POST, PUT, PATCH et DELETE. Toute écriture exige un rôle, une transaction et une clé de reprise.
 - **Prévoir.** `ia.tendance` estime une prochaine période. `ia.arbitrer` permet d’organiser une relecture. La précision dépend de l’historique, y compris quand la charge change brusquement.
 
-Les programmes fournis dans le dossier [exemples](exemples/) utilisent des données fictives. Les [32 situations de la formation](https://sialors.ayinamaerik.workers.dev/formation?exemple=liste) proposent 96 essais. Pour reprendre un ancien projet, consultez les [parcours et exemples des séries 0.x et 1.0](docs/parcours-historiques.md).
+Les programmes fournis dans le dossier [exemples](exemples/) utilisent des données fictives. Les [34 situations de la formation](https://sialors.ayinamaerik.workers.dev/formation?exemple=liste) proposent 96 essais. Pour reprendre un ancien projet, consultez les [parcours et exemples des séries 0.x et 1.0](docs/parcours-historiques.md).
 
 ## Six exemples de départ
 

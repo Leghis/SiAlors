@@ -38,6 +38,9 @@ try {
         "/formation?projet=types&etape=6",
         "/comparer?mesure=colis-absentes#mesures",
         "/formation?projet=retours",
+        "/formation?projet=vigilance",
+        "/formation?projet=vigilance&activite=reclamation",
+        "/comparer?mesures=performances#vigilance",
         "/formation?projet=avis",
         "/formation?projet=avis&metier=support",
         "/comparer?mesure=avis-retours-rapport#mesures",
@@ -46,6 +49,14 @@ try {
         "/formation?projet=priorite",
       ]) {
     await ouvrir(p, url + route);
+    if(route.includes("?projet=vigilance")) {
+      await p.waitForSelector("#vg-export:enabled");
+      if(route.includes("activite=reclamation")) {
+        await p.locator('[data-vg-action="valider"]').press("Enter");
+        await p.waitForSelector('[data-vg-action="retirer"]:enabled');
+        await p.locator("#vg-justification summary").press("Enter");
+      }
+    }
     if (route.includes("?projet=avis")) {
       await p.waitForSelector("#av-export:enabled");
       if (route.includes("metier=support")) {

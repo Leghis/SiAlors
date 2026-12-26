@@ -19,7 +19,7 @@ const outils = ["../bin/sialors", "../bin/siac"];
 const projets = readdirSync("../projets", { recursive: true })
   .filter((n) => basename(n) === "principal.sialors")
   .sort();
-assert.ok(projets.length >= 21);
+assert.ok(projets.length >= 23);
 const cas = [];
 for (const nom of projets) {
   const src = join("../projets", nom);
@@ -33,11 +33,13 @@ for (const nom of projets) {
   cas.push({ nom, programme: lire(src), modules, verifier: true });
 }
 const projet = (n) =>
-  cas.find((x) => x.nom.endsWith("/" + n + "/principal.sialors"));
+  cas.find((x) => ("/"+x.nom).endsWith("/" + n + "/principal.sialors"));
 const offres = projet("offres");
 const tarifs = projet("affranchissement");
 const prix = '[{"Tarif":{"port.Centimes":290}},{"AVerifier":null}]';
 const executer = [
+  { ...projet("intelligence/retours"), attendu: "Dernier relevé · 200\nMédiane · 100\nPrévision · 100\npointe ou rupture à vérifier\nVérifier le comptage avant de modifier le planning." },
+  { ...projet("intelligence/validation"), attendu: "désaccord entre les avis\navis périmé ou daté dans le futur\nrefus de la règle\nDemander une validation distincte" },
   { ...offres, attendu: prix },
   {
     ...offres,
@@ -59,8 +61,8 @@ const executer = [
 ];
 const refus = [
   {
-    ...projet("retours"),
-    programme: projet("retours").programme.replace("garantie.decider(faits)", "garantie.consigner(faits, x.code)"),
+    ...projet("services/retours"),
+    programme: projet("services/retours").programme.replace("garantie.decider(faits)", "garantie.consigner(faits, x.code)"),
     motif: "action d’écriture protégée",
     colonne: "  retourner dresser(x, garantie.".length + 1,
   },
@@ -99,9 +101,9 @@ const refus = [
     motif: "AVerifier",
   },
   {
-    ...projet("retours"),
+    ...projet("services/retours"),
     modules: {
-      garantie: projet("retours").modules.garantie.replace(
+      garantie: projet("services/retours").modules.garantie.replace(
         "montant > 100.00",
         "prix_absent > 100.00",
       ),

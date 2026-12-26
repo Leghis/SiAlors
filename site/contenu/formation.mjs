@@ -197,6 +197,11 @@ const ateliers = [
     "Expliquer un changement de règle",
     "Relisez le reçu à 100 €, simulez un autre seuil et vérifiez les dossiers inchangés.",
   ],
+  [
+    "vigilance",
+    "Prévoir les retours et contrôler deux avis",
+    "Changez le dernier relevé, puis retirez un droit à un agent avant de reprendre une réclamation.",
+  ],
 ];
 const niveaux = [
   ["Pour débuter", 0, 3],

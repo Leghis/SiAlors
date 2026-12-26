@@ -1,6 +1,6 @@
 # Quels contrats arrivent à échéance ce trimestre ?
 
-Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Une équipe achats veut prévenir le responsable des contrats qui expirent au plus tard le 31 mars 2027. Les contrats déjà renouvelés sont écartés.
 

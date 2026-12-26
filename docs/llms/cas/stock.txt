@@ -1,6 +1,6 @@
 # Éviter une double commande de stock
 
-Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Une librairie envisage de commander à nouveau un titre dès que son stock passe sous cinq exemplaires. Une livraison peut déjà être en route.
 

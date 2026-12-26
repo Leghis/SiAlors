@@ -1,6 +1,6 @@
 # Que faire quand la division échoue ?
 
-Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Une usine mesure le nombre de pièces par heure. Certains lots ont une durée nulle ou un résultat qui n’est pas un nombre entier.
 

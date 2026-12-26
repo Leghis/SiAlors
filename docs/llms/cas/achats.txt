@@ -1,6 +1,6 @@
 # Qui peut proposer une revue des achats ?
 
-Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Un atelier achète plusieurs unités d’un même article. Dès 2 500 € au total, il veut une revue par le service achats.
 

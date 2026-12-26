@@ -1,6 +1,6 @@
 # Réduire les alertes répétées
 
-Données et logiciels · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Données et logiciels · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Une plateforme en ligne reçoit des alertes quand un service de test ralentit. Le responsable veut distinguer une pointe brève d’un problème qui dure.
 

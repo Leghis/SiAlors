@@ -155,10 +155,11 @@ function graphique() {
   const valeurs = cas.chiffres.map((v) => v[statistique]);
   const max = Math.max(...valeurs);
   q("#expliquer-mesure").textContent = cas.explication;
+  q("#taille-mesure").textContent=format(cas.dossiers??10000,0)+" entrées";
   const n = cas.lots ?? 40;
   q("#unite-mesure").textContent = statistique
     ? Math.ceil(n * 0.95) + " mesures sur " + n + " sont inférieures ou égales à ce temps."
-    : "Sur " + n + " mesures, la moitié des fichiers ont pris ce temps ou moins.";
+    : "Sur " + n + " mesures, la moitié des lots ont pris ce temps ou moins.";
   tous("[data-stat]").forEach((b, i) =>
     b.setAttribute("aria-pressed", String(i === statistique)),
   );
@@ -168,6 +169,10 @@ function graphique() {
       format(valeurs[i] / 1000000, 3) + " ms";
     ligne.querySelector("i").style.width = (100 * valeurs[i]) / max + "%";
   });
+  if(cas.ia) {
+    q("#evolution-mesure").textContent="Les quatre programmes ont répondu de façon identique sur les "+format(cas.dossiers,0)+" entrées de chaque passage. Nous comparons les réponses hors chronomètre. Les résultats détaillés distinguent les succès, les erreurs et les relectures.";
+    return;
+  }
   if(cas.phase) {
     q("#evolution-mesure").textContent = format(cas.nb,0)+" actions changeraient. Les "+format(cas.identiques,0)+" autres dossiers restent identiques. Le rapport de "+format(cas.octets,0)+" octets est le même dans les quatre langages.";
     return;
@@ -175,19 +180,19 @@ function graphique() {
   if(cas.lots) {
     const evolution =
       "Sur les mêmes fichiers, le temps médian de SiAlors a " +
-      (cas.evolution>0 ? "augmenté" : "baissé") + " de " + format(Math.abs(cas.evolution),2) + " % depuis la dev.4.";
+      (cas.evolution>0 ? "augmenté" : "baissé") + " de " + format(Math.abs(cas.evolution),2) + " % depuis la dev.5.";
     q("#evolution-mesure").textContent = evolution +
-      " Sans les optimisations de parcours, la médiane de la dev.5 est de " + format(cas.general/1e6,3) + " ms.";
+      " Sans les optimisations de parcours, la médiane de la dev.6 est de " + format(cas.general/1e6,3) + " ms.";
     return;
   }
   q("#evolution-mesure").textContent =
     "Un autre essai sur 1 200 fichiers compare deux versions de SiAlors. Pour « " +
     cas.titre +
-    " », le temps médian de la dev.5 est " +
+    " », le temps médian de la dev.6 est " +
     (cas.evolution >= 0 ? "plus long" : "plus court") +
     " de " +
     format(Math.abs(cas.evolution), 2) +
-    " % par rapport à la dev.4. Sur les " +
+    " % par rapport à la dev.5. Sur les " +
     historiques.length +
     " exercices, " +
     ralentissements +

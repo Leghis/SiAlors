@@ -1,6 +1,6 @@
 # Prévenir le client avant un retard de livraison
 
-Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Une équipe de transport suit les colis à l’approche de la dernière tournée. Elle veut contacter les clients quand le créneau promis devient difficile à tenir.
 

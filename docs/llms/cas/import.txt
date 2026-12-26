@@ -1,6 +1,6 @@
 # Écarter les lignes incomplètes d’un catalogue
 
-Données et logiciels · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Données et logiciels · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Un distributeur reçoit une nouvelle liste de produits de ses fournisseurs. Certains articles n’ont pas de référence ou pas de désignation.
 

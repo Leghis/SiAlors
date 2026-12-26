@@ -1,6 +1,6 @@
 # Référence SiAlors 2.0
 
-Aperçu de développement · 2.0.0-dev.5 · [Grammaire des premiers programmes](grammaire-2.0.0-dev.5.ebnf)
+Aperçu de développement · 2.0.0-dev.6 · [Grammaire des premiers programmes](grammaire-2.0.0-dev.6.ebnf)
 
 ## Commencer
 
@@ -145,6 +145,48 @@ Le premier ajout crée le groupe. La sortie est 400 puis 1 000. La copie précé
 Une à huit lettres majuscules distinctes de A à Z, à déduire entièrement des paramètres ou des champs. Une lettre liée conserve le même type pendant tout l’appel. Une fonction générique passée en argument acquiert sa signature à cet appel. Chaque occurrence a ses propres lettres. Les types fixés par l’appelant restent distincts. Une relation circulaire, une contrainte non prouvée ou une lettre libre produit un diagnostic. Les structures paramétrées peuvent contenir les structures déjà définies. Pour décrire un arbre, `structure Noeud[T]` peut contenir `champ enfants : liste(Noeud(T))`. La liste peut être vide. Une référence à soi-même conserve les mêmes paramètres et doit passer par une liste, une option ou un dictionnaire. Les schémas JSON cycliques sont refusés. Les échanges avec l’hôte restent limités à 32 niveaux. Aucune conversion implicite entre deux structures de noms différents. Pas de fonction générique en guise d’action HTTP. Les contrôles de droits s’appliquent après résolution des types.
 
 Limites de cet aperçu par projet, 256 instances de structures paramétrées et 4 096 champs matérialisés. Un type occupe au plus 1 024 octets avec 48 niveaux en comptant la feuille. La résolution est bornée à 1 048 576 unités de travail, comptées à partir des longueurs de types visitées. Pour une erreur de type, comparez le type déclaré et celui du résultat. Pour un doublon dans `indexer`, corrigez la donnée ou choisissez `regrouper` si les répétitions sont normales.
+
+## Prévision, avis datés et supervision · Dev.6
+
+### Faut-il changer le planning ?
+
+Dans `projets/intelligence/retours/principal.sialors`, une boutique passe d’environ 100 à 200 demandes. `ia.surveiller(serie, horizon)` rend un `ia.Diagnostic`. `ia.tendance` conserve sa signature et retourne la partie prévision de ce calcul. Les fonctions sont locales et déterministes. Elles ne chargent aucun modèle externe.
+
+| Champs du diagnostic | Interprétation |
+| --- | --- |
+| `valeur`, `bas`, `haut` | Total prévu pour le prochain bloc et fourchette fondée sur le pire écart de contrôle. La borne inférieure est limitée à zéro. Ce ne sont pas des quantiles garantis de la demande future. |
+| `erreur`, `temoins`, `methode` | Erreur absolue moyenne entière sur les témoins, leur nombre de 0 à 6 et méthode retenue. Zéro sans témoin ne mesure aucune précision. |
+| `dernier`, `mediane` | Total du bloc complet le plus récent et médiane des douze derniers blocs au plus. |
+| `suite`, `motif`, `incertain` | Nombre de blocs atypiques cohérents retenus, de 0 à 8, raison éventuelle et demande de relecture. |
+| `version`, `politique` | Version de la série et version du réglage, ici `vigilance-1`. |
+
+Fournir une `ia.Serie` du plus ancien au plus récent. L’horizon vaut de 1 à 90 observations. Le moteur utilise de 9 à 23 blocs complets alignés à droite. Il compare la médiane, le dernier point, une pente robuste et des cycles avant d’examiner les témoins. Il faut au moins trois témoins pour se passer d’une relecture. Au premier écart atypique, vérifier le relevé. Deux ou trois blocs de suite demandent encore confirmation. Un niveau cohérent peut être retenu à partir du quatrième. Le manque de recul et une erreur récente importante sur un petit volume peuvent encore imposer une relecture. Une prévision retenue ne valide aucune commande.
+
+Sur les ruptures synthétiques de contrôle, le dernier point reste plus précis toutes cibles confondues. Si la rupture est connue indépendamment du calcul, comparer d’abord avec ce repère. Sinon, vérifier l’origine du changement avant toute action. Une pointe et une hausse durable peuvent commencer par le même relevé.
+
+### Confronter deux avis en mémoire
+
+`ia.confronter(local, second, controle, politique)` rend un `ia.Orientation` avec `classe`, `motif` et `relire`. Pour rejouer le cas complet, exécuter `./bin/siac executer projets/intelligence/validation`.
+
+- `ia.AvisDate(avis, reference, politique, emis)` associe un `ia.Avis(classe, score, relire, version)` à un dossier et à une politique. `emis` est un entier en secondes UTC fourni par l’hôte.
+- `ia.Controle(classes, autorise, ambigu, minimum)` fixe les classes admises, le résultat du contrôle métier, l’ambiguïté et le seuil. Utiliser de 2 à 64 noms distincts et un seuil de 1 à 100.
+- `ia.Politique(reference, version, local, second, maintenant, validite)` fixe le dossier, la version de politique, les versions attendues des deux modèles, l’instant de contrôle et une durée de 1 à 900 secondes. Les deux versions de modèle doivent être distinctes.
+- Une date future, un âge supérieur ou égal à la durée, un refus, une ambiguïté, une relecture déjà demandée, une discordance de référence ou de version, un score insuffisant ou des classes différentes empêchent l’orientation. Le score mesure une marge. Deux modèles peuvent se tromper ensemble.
+
+### Suspendre l’agent avant son outil
+
+Les commandes `siac supervision aide` et `sialors supervision aide` décrivent le même parcours. La syntaxe commune est la suivante.
+
+```text
+supervision opération local.sialors second.sialors registre id revision auteur politique seuil secondes champ=valeur ...
+```
+
+Les deux workflows ont le même nom d’agent, la même liste ordonnée de classes et une seule capacité commune. Le répertoire de registre doit déjà exister, en dehors des fichiers publics. L’hôte d’essai emploie `SIALORS_CLE_FLUX`, une clé propre de 32 à 256 octets, et simule les droits avec `SIALORS_RELECTEUR` et `SIALORS_CAPACITE`. Ne mettre aucun secret dans les arguments. Le terminal est réservé aux dossiers fictifs. Une application doit authentifier ses utilisateurs et protéger le registre.
+
+1. `lancer` classe deux fois sans droit, avant les arguments de l’outil. Une exclusion, deux sujets incompatibles ou un avis insuffisant laissent le dossier à relire. Un accord admissible attend un visa.
+2. `etat` consulte le dossier sans relancer l’outil. `valider` ou `refuser` exige une autre personne habilitée. Cette même personne peut retirer son visa avec `revoquer` avant consommation.
+3. `reprendre` vérifie à nouveau les sources, les versions, le dossier, la révision, l’échéance et les droits. Le registre arbitre la consommation du visa. Seul le gagnant reçoit `nouveau=true`. Un outil local pur peut être calculé par plusieurs concurrents. Une proposition ne réalise aucun effet externe. L’hôte reste responsable de l’idempotence et de la livraison.
+4. En cas de modification, d’expiration ou de refus, recommencer avec un dossier distinct après examen. Ne jamais déduire une autorisation d’un reçu, d’un score ou d’une relecture.
 
 ## Reçus et changements de règle · Dev.5
 

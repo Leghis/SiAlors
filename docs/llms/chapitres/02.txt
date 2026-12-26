@@ -1,4 +1,46 @@
 
+## Prévision, avis datés et supervision · Dev.6
+
+### Faut-il changer le planning ?
+
+Dans `projets/intelligence/retours/principal.sialors`, une boutique passe d’environ 100 à 200 demandes. `ia.surveiller(serie, horizon)` rend un `ia.Diagnostic`. `ia.tendance` conserve sa signature et retourne la partie prévision de ce calcul. Les fonctions sont locales et déterministes. Elles ne chargent aucun modèle externe.
+
+| Champs du diagnostic | Interprétation |
+| --- | --- |
+| `valeur`, `bas`, `haut` | Total prévu pour le prochain bloc et fourchette fondée sur le pire écart de contrôle. La borne inférieure est limitée à zéro. Ce ne sont pas des quantiles garantis de la demande future. |
+| `erreur`, `temoins`, `methode` | Erreur absolue moyenne entière sur les témoins, leur nombre de 0 à 6 et méthode retenue. Zéro sans témoin ne mesure aucune précision. |
+| `dernier`, `mediane` | Total du bloc complet le plus récent et médiane des douze derniers blocs au plus. |
+| `suite`, `motif`, `incertain` | Nombre de blocs atypiques cohérents retenus, de 0 à 8, raison éventuelle et demande de relecture. |
+| `version`, `politique` | Version de la série et version du réglage, ici `vigilance-1`. |
+
+Fournir une `ia.Serie` du plus ancien au plus récent. L’horizon vaut de 1 à 90 observations. Le moteur utilise de 9 à 23 blocs complets alignés à droite. Il compare la médiane, le dernier point, une pente robuste et des cycles avant d’examiner les témoins. Il faut au moins trois témoins pour se passer d’une relecture. Au premier écart atypique, vérifier le relevé. Deux ou trois blocs de suite demandent encore confirmation. Un niveau cohérent peut être retenu à partir du quatrième. Le manque de recul et une erreur récente importante sur un petit volume peuvent encore imposer une relecture. Une prévision retenue ne valide aucune commande.
+
+Sur les ruptures synthétiques de contrôle, le dernier point reste plus précis toutes cibles confondues. Si la rupture est connue indépendamment du calcul, comparer d’abord avec ce repère. Sinon, vérifier l’origine du changement avant toute action. Une pointe et une hausse durable peuvent commencer par le même relevé.
+
+### Confronter deux avis en mémoire
+
+`ia.confronter(local, second, controle, politique)` rend un `ia.Orientation` avec `classe`, `motif` et `relire`. Pour rejouer le cas complet, exécuter `./bin/siac executer projets/intelligence/validation`.
+
+- `ia.AvisDate(avis, reference, politique, emis)` associe un `ia.Avis(classe, score, relire, version)` à un dossier et à une politique. `emis` est un entier en secondes UTC fourni par l’hôte.
+- `ia.Controle(classes, autorise, ambigu, minimum)` fixe les classes admises, le résultat du contrôle métier, l’ambiguïté et le seuil. Utiliser de 2 à 64 noms distincts et un seuil de 1 à 100.
+- `ia.Politique(reference, version, local, second, maintenant, validite)` fixe le dossier, la version de politique, les versions attendues des deux modèles, l’instant de contrôle et une durée de 1 à 900 secondes. Les deux versions de modèle doivent être distinctes.
+- Une date future, un âge supérieur ou égal à la durée, un refus, une ambiguïté, une relecture déjà demandée, une discordance de référence ou de version, un score insuffisant ou des classes différentes empêchent l’orientation. Le score mesure une marge. Deux modèles peuvent se tromper ensemble.
+
+### Suspendre l’agent avant son outil
+
+Les commandes `siac supervision aide` et `sialors supervision aide` décrivent le même parcours. La syntaxe commune est la suivante.
+
+```text
+supervision opération local.sialors second.sialors registre id revision auteur politique seuil secondes champ=valeur ...
+```
+
+Les deux workflows ont le même nom d’agent, la même liste ordonnée de classes et une seule capacité commune. Le répertoire de registre doit déjà exister, en dehors des fichiers publics. L’hôte d’essai emploie `SIALORS_CLE_FLUX`, une clé propre de 32 à 256 octets, et simule les droits avec `SIALORS_RELECTEUR` et `SIALORS_CAPACITE`. Ne mettre aucun secret dans les arguments. Le terminal est réservé aux dossiers fictifs. Une application doit authentifier ses utilisateurs et protéger le registre.
+
+1. `lancer` classe deux fois sans droit, avant les arguments de l’outil. Une exclusion, deux sujets incompatibles ou un avis insuffisant laissent le dossier à relire. Un accord admissible attend un visa.
+2. `etat` consulte le dossier sans relancer l’outil. `valider` ou `refuser` exige une autre personne habilitée. Cette même personne peut retirer son visa avec `revoquer` avant consommation.
+3. `reprendre` vérifie à nouveau les sources, les versions, le dossier, la révision, l’échéance et les droits. Le registre arbitre la consommation du visa. Seul le gagnant reçoit `nouveau=true`. Un outil local pur peut être calculé par plusieurs concurrents. Une proposition ne réalise aucun effet externe. L’hôte reste responsable de l’idempotence et de la livraison.
+4. En cas de modification, d’expiration ou de refus, recommencer avec un dossier distinct après examen. Ne jamais déduire une autorisation d’un reçu, d’un score ou d’une relecture.
+
 ## Reçus et changements de règle · Dev.5
 
 Une boutique accepte les retours jusqu’au trentième jour. Elle veut vérifier les achats dès 100 €, au lieu de vérifier seulement ceux qui dépassent 100 €. L’[atelier des reçus](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/README.md) présente les dossiers un par un. Voici la comparaison reproductible dans le terminal.
@@ -21,80 +63,3 @@ Dans une action d’écriture protégée en transaction, `garantie.consigner(fai
 La base conserve les instructions SIA2 de la règle et de ses modules, le schéma des entrées, les seuls faits utilisés par la règle, la référence, le moteur, l’horodatage, l’expiration, l’action, le motif, la branche et la ligne. Les faits et les instructions restent dans la base. L’empreinte détecte une incohérence accidentelle. Une personne qui contrôle le stockage pourrait réécrire aussi les empreintes. Protéger la base et les sauvegardes, séparer les comptes et ne conserver que le nécessaire. Le reçu ne contient aucun droit et ne remplace pas une preuve signée par un tiers.
 
 Le paramètre `SIALORS_AVIS_JOURS` vaut 90 par défaut et accepte un entier de 1 à 3650. Un nouveau délai s’applique aux nouveaux reçus. L’accès cesse à l’échéance. La base élimine les reçus expirés et les politiques inutilisées lors de la prochaine ouverture du service concerné ou de la prochaine consignation. Les tables métier, les réponses d’idempotence et les sauvegardes ont leur propre cycle de vie. Les anciens dossiers sans preuve ne sont pas reconstitués.
-
-### Relire, recalculer et simuler
-
-Le service connaît les comptes de `SIALORS_COMPTES`. Avec le rôle `lecture_avis:magasin`, un compte peut relire les reçus du titulaire fictif `magasin`. Le rôle `analyse_avis:magasin` ajoute le recalcul et l’essai d’une autre règle. Sans suffixe, la portée se limite aux propres reçus du compte. Un rôle métier seul ne donne aucun accès à ces routes. Réserver l’analyse aux personnes habilitées à connaître les faits, car des règles successives peuvent permettre de les déduire. Après une modification de la configuration, redémarrer le service avec les nouveaux rôles. Le serveur vérifie l’autorisation à chaque appel.
-
-Avec un service local déjà configuré, un dossier R1 existant et un jeton de lecture ou d’analyse injecté dans `SIALORS_JETON_AVIS`, utiliser les commandes suivantes. Le terminal refuse le renvoi vers une autre adresse et limite le service à une origine HTTP de boucle locale avec port.
-
-```sh
-./bin/siac avis relire http://127.0.0.1:9086 garantie R1
-./bin/siac avis recalculer http://127.0.0.1:9086 garantie R1
-./bin/siac --json avis simuler http://127.0.0.1:9086 garantie R1 exemples/avis/inclusive.sialors
-./bin/siac --json avis lot http://127.0.0.1:9086 garantie exemples/avis/inclusive.sialors
-```
-
-| Opération HTTP sur le service de retours | Effet de lecture |
-| --- | --- |
-| `GET /_avis/garantie/R1` | Relit la décision enregistrée, sans lancer de règle. |
-| `GET /_avis/garantie/R1/recalculer` | Vérifie les pièces et exécute les instructions archivées. |
-| `POST /_avis/garantie/R1/simuler` | Vérifie le recalcul, puis applique la candidate aux mêmes faits, sans accord ni écriture. |
-| `POST /_avis/garantie/simuler?limite=50` | Analyse les reçus encore valides du titulaire, dans l’ordre des références. |
-
-Les deux POST acceptent un objet JSON avec le texte complet dans `regle` et, au besoin, un objet `modules` qui associe chaque nom au texte du module. Ne pas transmettre un chemin de fichier. Le corps sérialisé est limité à 64 Kio. Le lot renvoie `avis` et éventuellement `suite`. Passer cette référence comme dernier argument de `avis lot` ou comme valeur de `apres` à la page suivante. La limite vaut 50 par défaut, 100 au plus. La lecture de plusieurs pages ne fige pas les écritures concurrentes.
-
-Les états `lu`, `conforme` et `simulé` correspondent aux trois opérations réussies. Un autre moteur, des faits manquants ou des instructions absentes empêchent de conclure. Examiner `incomplet` et `manques`. Un résultat historique différent donne `divergent` et bloque aussi la simulation. Le terminal rend 0 en cas de succès, 1 si un rapport est incomplet ou divergent et 2 pour une erreur. Un refus, un reçu absent, altéré ou expiré ne vaut jamais confirmation. Les commandes ne corrigent aucune pièce et ne remettent aucun message en file.
-
-Pour les achats, les accords distincts sont liés à la politique appliquée. Passer de 2 500 € à 3 000 € laisse la commande de 2 600 € et ses accords intacts pendant l’essai. La mise en service d’une autre règle ne permet pas de réutiliser ces accords pour engager l’achat. Repartir d’une nouvelle demande.
-
-## Relier un programme et une règle · Aperçu 2.0
-
-Le dossier `projets/services/retours` contient le service complet, sa règle `garantie.sialors` et un petit programme `essai.sialors`. Essayez `./bin/siac executer projets/services/retours/essai.sialors`. Les fichiers se trouvent dans la même distribution. Le code suivant suffit avec la règle fournie.
-
-```sialors
-utiliser garantie
-structure Faits
-  champ jours : entier
-  champ montant : décimal
-fin
-programme retour
-  soit faits = Faits(montant: 100.00, jours: 30)
-  soit d = garantie.decider(faits)
-  afficher d.action
-  afficher d.proposition
-  afficher d.ligne
-fin
-```
-
-On lit « proposer », « Revue simplifiée » puis 6. Remplacez 100.00 par 100.01. La règle demande une vérification à la ligne 5. Aucun montant ne quitte l’application. Le choix entre construction positionnelle et nommée est libre. Tous les champs sont obligatoires, dans une seule notation. Leurs valeurs sont évaluées dans l’ordre écrit. Les noms et les types de la structure doivent correspondre exactement aux entrées de la règle.
-
-Le nom de la règle correspond au fichier. Une règle importée peut utiliser les modules de calcul du projet. Une règle de service ne peut pas devenir un workflow. Les entrées simples utilisent leurs types SiAlors. Un choix, une date civile ou une durée dans la règle reçoit un texte à valider. Une proposition protégée reste bloquée. `d.empreinte` identifie les instructions de la règle, sans les données du dossier. Elle n’est jamais une preuve d’autorisation. `tester` rejoue les exemples de la règle avec les tests de l’application.
-
-### Ouvrir un projet dans un éditeur
-
-Les commandes `siac editeur` et `sialors editeur` utilisent LSP sur l’entrée et la sortie standard. Envoyez le texte complet du fichier principal et des modules locaux avec `didOpen` ou `didChange`. Dans un même dossier, ouvrir, modifier, fermer puis rouvrir un fichier met à jour les diagnostics des programmes qui y font appel. Un module ouvert seul est vérifié avec le projet qui l’importe. Les modules de la bibliothèque sont intégrés. L’éditeur accepte 64 documents ouverts au plus. Le terminal, lui, lit les dépendances autorisées du projet. Une URI de l’éditeur n’autorise jamais une lecture sur le disque. Le moteur autonome fournit la synchronisation et les diagnostics. Le pilote historique propose aussi le formatage et la navigation dans les symboles.
-
-Avec `siac --json verifier projet` ou `sialors --json verifier projet`, un diagnostic localisé comprend `erreur`, `fichier`, `ligne` et `colonne`. Le terminal et la machine web comptent les caractères Unicode à partir de 1. LSP compte les lignes et les unités UTF-16 à partir de 0. Les erreurs de ressources ou d’image sans source n’ont pas toujours de position. Si une expression comporte plusieurs occurrences du même nom, la colonne peut indiquer la première occurrence plausible.
-
-### Composer deux fonctions et transmettre un tarif
-
-```sialors
-utiliser json
-utiliser series
-type Centimes = entier
-variante Offre = Tarif(Centimes) ou AVerifier
-fonction copier[A](x : A) : A = x
-programme transmettre
-  soit prix = [Tarif(Centimes(290)), AVerifier()]
-  soit copie = series.appliquer(prix, copier)
-  soit document = json.encoderType(copie)
-  soit lu = json.decoderType(document, "liste(Offre)")
-  vérifier valide(lu)
-  afficher json.encoderType(valeur(lu))
-fin
-```
-
-Ce fichier affiche `[{"Tarif":{"Centimes":290}},{"AVerifier":null}]`. Dans `series.appliquer(prix, copier)`, la liste donne le type `Offre` et le compilateur déduit `fonction(Offre,Offre)`. Pour conserver une fonction sans l’appeler tout de suite, écrivez `soit copie : fonction(entier,entier) = copier`. Sans annotation ni argument pour fixer A, la déclaration est refusée. Les contraintes `nombre`, `ordonné` et `clé` continuent à s’appliquer. Une fonction générique reste interdite comme action de service.
-
-Pour le même calcul avec deux fichiers, ouvrez `projets/programmes/offres/principal.sialors` et `port.sialors` puis lancez `siac tester projets/programmes/offres` et `siac executer projets/programmes/offres`. Le prix porte alors la clé `port.Centimes`. Une masse à la place de ce prix est refusée. La correction consiste à passer le prix en centimes, sans renommer arbitrairement un poids.

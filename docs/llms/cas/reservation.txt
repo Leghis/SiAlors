@@ -1,6 +1,6 @@
 # Traiter une demande de salle trop petite
 
-Service client · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Service client · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Lors d’un salon, une personne réserve une salle de douze places. La liste des invités change plusieurs fois avant la rencontre.
 

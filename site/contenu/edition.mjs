@@ -6,6 +6,19 @@ export const edition = version.split(".").slice(0, 2).join(".");
 export const versionMesures = "1.0.1-rc.8";
 export const historique = [
   {
+    id:"2.0.0-dev.6",
+    titre:"Repérer une rupture et contrôler deux avis",
+    date:"26 décembre 2026",
+    url:"/vigilance",action:"Prévoir les retours et tester le visa",
+    details:[
+      ["Prévision","Le dernier relevé, la médiane et la prévision sont visibles ensemble. Avec ia.surveiller, un premier écart demande une vérification. Deux journées de hausse peuvent déjà modifier l’estimation."],
+      ["Mesure","Sur 1 000 ruptures fictives inédites, l’erreur moyenne sans alerte passe de 79,80 à 1,81 unité depuis la dev.3. Le nombre de cas sans alerte change aussi, de 139 à 557. Sur toutes les ruptures, le dernier point reste meilleur."],
+      ["Classement","Sur 100 réclamations de confirmation, le réglage prudent en transmet six pour validation et en laisse 94 à relire. L’autre réglage en transmet 25, dont trois à tort. Les deux résultats sont publiés."],
+      ["Agents","La commande supervision vérifie la révision du dossier, les versions des avis, la politique et le droit du relecteur. Un désaccord bloque l’outil. Un visa peut être refusé, révoqué ou périmé."],
+      ["Atelier","Rejouez une hausse de 100 à 200 demandes dans le navigateur. Comparez les classements, retirez un droit avant la reprise et exportez le résultat. L’atelier fonctionne aussi hors ligne."]
+    ],
+  },
+  {
     id:"2.0.0-dev.5",
     titre:"Expliquer un changement de règle",
     date:"26 décembre 2026",

@@ -38,6 +38,17 @@ try {
       "/formation?projet=atelier",
       "/formation?projet=types&etape=6",
       "/formation?projet=retours",
+      "/formation?projet=vigilance",
+      "/formation?projet=vigilance&activite=reclamation",
+      "/formation?exemple=concordance",
+      "/formation?exemple=vigilance",
+      "/formation?aide=guide#vigilance-guide",
+      "/formation?aide=ia#deux-avis",
+      "/formation?aide=technique#supervision",
+      "/formation?aide=securite#visa-perime",
+      "/formation?aide=automatisation#planning-ia",
+      "/comparer?mesure=ia-volume#mesures",
+      "/comparer?mesures=performances#vigilance",
       "/formation?projet=avis",
       "/formation?projet=avis&metier=support",
       "/formation?projet=avis&metier=achats",
@@ -54,6 +65,14 @@ try {
       if (route === "/recherche") {
         await p.click("header [data-index]");
         await p.waitForSelector("#reponses-index a");
+      }
+      if(route.includes("?projet=vigilance")) {
+        await p.waitForSelector("#vg-export:enabled");
+        if(route.includes("activite=reclamation")) {
+          await p.locator('[data-vg-action="valider"]').press("Enter");
+          await p.waitForSelector('[data-vg-action="retirer"]:enabled');
+          await p.locator("#vg-justification summary").press("Enter");
+        }
       }
       if (route.includes("?projet=avis")) {
         await p.waitForSelector("#av-export:enabled");

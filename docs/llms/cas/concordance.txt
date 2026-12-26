@@ -1,0 +1,56 @@
+# Deux avis suffisent-ils pour proposer un visa ?
+
+IA et contenu · SiAlors 2.0.0-dev.6 · Dossiers fictifs
+
+Deux classements locaux lisent une réclamation. Un relecteur doit décider si le dossier peut avancer.
+
+Un accord très net peut masquer une demande ambiguë ou un refus explicite.
+
+La règle contrôle le refus et l’ambiguïté avant l’accord. Ensuite viennent la validité des avis et le score le plus bas.
+
+À 299 secondes, avec deux avis concordants et un score minimum de 60, la ligne 11 propose de demander un visa.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/concordance/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/concordance/lot.csv)
+
+## Comment lire la décision
+
+### À vérifier · ligne 7
+
+Le message est ambigu, malgré un score de 100.
+
+`refus = faux, ambigu = vrai, accord = vrai, score = 100, age = 5`
+
+`si refus ou ambigu alors vérifier`
+
+Un sujet ambigu exige une relecture, même au score maximum.
+
+### À vérifier · ligne 9
+
+Les avis datent de cinq minutes exactement.
+
+`refus = faux, ambigu = faux, accord = vrai, score = 90, age = 300`
+
+`si age < 0 ou age >= 300 alors vérifier`
+
+Les avis expirent exactement à 300 secondes.
+
+### Demander un visa · ligne 11
+
+Le moins net des deux avis atteint 60. Il reste une seconde.
+
+`refus = faux, ambigu = faux, accord = vrai, score = 60, age = 299`
+
+`sinon proposer "Demander un visa"`
+
+Les deux avis atteignent le seuil. Il faut encore la validation d’une personne.
+
+## Limite et exercice
+
+Cet exemple isole une règle. L’application doit encore vérifier les versions, le relecteur et les droits avant toute reprise.
+
+Présenter deux propositions identiques à une personne puis retirer son droit avant la reprise.
+
+```sh
+./bin/siac tester exemples/concordance/regle.sialors
+./bin/siac simuler exemples/concordance/regle.sialors exemples/concordance/lot.csv
+```

@@ -146,6 +146,19 @@ try {
     assert.equal(releve.moteur,version);
     assert.equal(releve.cas.length,6);
   }
+  const suivi=JSON.parse(lirePublic("vigilance-v2.json"));
+  assert.equal(suivi.version,version);
+  assert.equal(suivi.controle.global.tous.n,6000);
+  for(const suffixe of ["","-confirmation"]){
+    const c=JSON.parse(lirePublic("classement"+suffixe+"-v2.json"));
+    const t=JSON.parse(lirePublic("vigilance-temps"+suffixe+"-v2.json"));
+    assert.equal(c.version,version);
+    assert.equal(t.version,version);
+    assert.equal(c.confirmation.second.comptes.tous.supervision.graves,0);
+    assert.equal(c.confirmation.equilibre.comptes.tous.supervision.graves,3);
+    assert.equal(Object.values(t.cas).reduce((n,x)=>n+x.dossiers,0),22200);
+  }
+  console.log("Prévisions et deux campagnes de supervision à jour");
   const journal = JSON.parse(lirePublic("ressources/aide-changelog.json"));
   assert.equal(historique[0].id, version);
   assert.equal(journal.html.match(/data-edition="([^"]+)"/)?.[1], version);

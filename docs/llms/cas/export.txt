@@ -1,6 +1,6 @@
 # Que vaut l’accord si le fichier a changé ?
 
-Données et logiciels · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Données et logiciels · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Un service prépare un extrait de données. Un export masqué de cent lignes ou plus doit être relu avec l’accord de la personne responsable.
 

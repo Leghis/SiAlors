@@ -1,6 +1,6 @@
 # Faut-il inspecter le lot ou corriger le comptage ?
 
-Commerce et opérations · SiAlors 2.0.0-dev.5 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.6 · Dossiers fictifs
 
 Un atelier étudie un contrôle dès que 2 % des pièces présentent un défaut. Avant de calculer ce seuil, il doit écarter les comptages impossibles.
 
