@@ -1,0 +1,27 @@
+{
+  "reglages": {
+    "version": "2.0.0-dev.6",
+    "minimum": 60,
+    "nombreParProfil": 1000,
+    "fichiers": {
+      "banc/vigilance/protocole.py": "51dea67781ff566cafb32418ebd74d8b3970c22ed0db4a0610df241981d736b8",
+      "banc/v2/previsions.py": "c13856a0e30879503629f025168aba0e61b5aa1d98811f8b38262807f37246b3",
+      "intelligence/tendance.go": "f96e231620ae7a9288cdf5b8f5b06c5d6133598d72fd33333acb7889383ee962",
+      "intelligence/stable.go": "6499169f8a53371bb582b0e2b1e6c0c927f4b12411fc2796abe0c0ec9d029b07",
+      "intelligence/calcul.go": "41b7caa851a96af42d9c760e94ea14ded3d60e61443adf5513333dd54190c187",
+      "intelligence/arbitrage.go": "d2018cac7f6338b3309b0bf53bea7b49c12b2a1110f5b04211ad731757c06baa",
+      "intelligence/confrontation.go": "ef5421272e1995c2a0acdc243ad36b83815796c893d04b66f1eabe68461c34fc",
+      "classement/modele.go": "ee411850b77dd308003af2af52212483877b0a7849a573bbf55b2fd3164edf99",
+      "classement/formes.go": "980adeb76714812a723df441a892825192fd2b196d950b0fd1f3589a314b299c",
+      "moteur/ia.go": "63885b047cc5e73af547825091916a2b0ad4c8bde5f3ce61d509a37afdcdf59b",
+      "moteur/prudence.go": "040eb382c7dedb793db24a05fc7895d7d41ed799dc9104609f9f03365afde14f",
+      "moteur/agents.go": "c74bdd84778da3dfdf8615cf655963b3423717b249b2982e56383049f4b5168a",
+      "programme/intelligence.go": "1c02d6104e52d5eb2997282d8bd7178d91dba77a99a44e28debb34bbd0f04e7e",
+      "conduite/supervision.go": "f09ed4acd989ff042fa6227b176aa4f3f4b14dedd7071c4546e968ddafc5694a",
+      "projets/intelligence/retours/principal.sialors": "dbfeaf3c7474a040b22e0125b14df6b6e360645c4f92b33d1243d5d4ddc5b3cf",
+      "projets/intelligence/reclamation/local.sialors": "f360b9d70d058d97336f7b735ca2d31173e8851fbf7ac51593068dfa49c8c4e9",
+      "projets/intelligence/reclamation/second.sialors": "762247beb0585699b43d13c96cc598577c139618ebad46a8f9f6fa160a1d2fac"
+    }
+  },
+  "graine": 82191858
+}
