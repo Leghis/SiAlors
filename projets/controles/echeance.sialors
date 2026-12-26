@@ -1,0 +1,22 @@
+règle renouvellement
+  entrée expiration : date
+  entrée renouvele : booléen
+  si renouvele alors conserver
+  si expiration <= "2027-03-31" alors proposer "Prévenir le responsable"
+  sinon conserver
+fin
+
+exemple "Contrat déjà renouvelé"
+  avec expiration = "2027-02-18", renouvele = vrai
+  alors conserver
+fin
+
+exemple "Dernier jour du trimestre"
+  avec expiration = "2027-03-31", renouvele = faux
+  alors proposer "Prévenir le responsable"
+fin
+
+exemple "Premier jour du trimestre suivant"
+  avec expiration = "2027-04-01", renouvele = faux
+  alors conserver
+fin

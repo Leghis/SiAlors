@@ -1,0 +1,21 @@
+règle assistant
+  entrée opération : choix(lecture, modification, suppression, inconnue)
+  si opération = inconnue alors vérifier
+  si opération dans (modification, suppression) alors proposer "Demander un accord"
+  sinon proposer "Préparer la consultation"
+fin
+
+exemple "Consulter"
+  avec opération = lecture
+  alors proposer "Préparer la consultation"
+fin
+
+exemple "Modifier"
+  avec opération = modification
+  alors proposer "Demander un accord"
+fin
+
+exemple "Non classée"
+  avec opération = inconnue
+  alors vérifier
+fin

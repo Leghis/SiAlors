@@ -1,0 +1,83 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+./bin/sialors version
+echo "2.0.0-dev.4 · Numéro de colis, ville et masse en grammes"
+./bin/siac executer projets/programmes/expedition
+./bin/siac tester projets/programmes/expedition
+echo "Un tarif, un refus ou une pesée à vérifier"
+./bin/siac executer projets/programmes/affranchissement
+./bin/siac tester projets/programmes/affranchissement
+echo "Un tarif avec son unité, calculé par deux fichiers"
+./bin/siac tester projets/programmes/offres
+./bin/siac executer projets/programmes/offres
+./bin/siac tester projets/services/envois
+echo "Une règle, une demande de retour et une prévision"
+./bin/siac executer projets/services/retours/essai.sialors
+./bin/siac tester projets/services/retours
+./bin/siac permissions projets/services/retours
+./bin/siac executer projets/intelligence/suivi
+echo "Prévoir, comparer deux offres et vérifier le compilateur"
+./bin/sialors executer projets/intelligence/prevision
+./bin/sialors tester projets/intelligence/approvisionnement
+./bin/sialors executer projets/intelligence/approvisionnement
+./bin/siac verifier compilateur/independant.sialors
+echo "0.9.0 · Vérifier la boutique sans ouvrir de port et calculer quatre carrés en parallèle"
+./bin/sialors verifier projets/services/boutique
+./bin/sialors executer projets/services/parallele
+echo "0.8.0 · Calculer 500 lignes à deux articles de trois euros"
+./bin/sialors tester projets/programmes/panier
+./bin/sialors executer projets/programmes/panier
+echo "Lire les deux lignes du devis avec votre autorisation de lecture"
+./bin/sialors executer projets/programmes/devis --lire commandes.csv
+echo "0.7.1 · Comprendre une faute de frappe puis laisser les sujets mixtes à une personne"
+./bin/sialors --trace evaluer projets/assistance/tri.sialors "message=imprimnte"
+./bin/sialors --trace evaluer projets/assistance/tri.sialors "message=imprimante et wifi"
+echo
+./bin/sialors tester exemples/support/apres.sialors
+echo
+echo "Effet du passage de quatre à deux heures"
+./bin/sialors comparer exemples/support/avant.sialors exemples/support/apres.sialors exemples/support/tickets.csv
+echo
+echo "Version 0.7 · un agent choisit l’outil de calcul"
+./bin/sialors --trace evaluer exemples/recours/regle.sialors "message=montant du paiement" heures=30
+echo "Le premier agent choisit le délai, le second mesure l’impact"
+./bin/sialors --trace evaluer exemples/relais/regle.sialors "incident=logiciel application panne totale" heures=12
+echo "Un seul message, deux sujets. La boutique demande une relecture."
+./bin/sialors --trace evaluer projets/tri/boutique.sialors "message=Le colis et la facture"
+echo "Version 0.6 · classement local avec une règle et quatre phrases"
+./bin/sialors --trace evaluer exemples/tri/regle.sialors "message=Mon colis est en retard" urgent=faux
+./bin/sialors --trace evaluer exemples/tri/regle.sialors "message=colis facture" urgent=vrai
+echo "Une commande à la limite, avec son module tarif"
+./bin/sialors --module projets/achats/tarif.sialors tester projets/achats/commande.sialors
+echo "Version 0.5 · contrats arrivant à échéance"
+./bin/sialors simuler exemples/echeance/regle.sialors exemples/echeance/lot.csv
+echo "Contrôle de fabrication et test du refus COMPTAGE"
+./bin/sialors tester exemples/qualite/regle.sialors
+echo "Relecture de 120 lignes avec une capacité simulée"
+./bin/sialors --trace --autoriser partage evaluer exemples/export/regle.sialors masque=vrai lignes=120
+echo "Une pièce jointe destinée à un client"
+echo "Sans capacité"
+./bin/sialors --trace evaluer exemples/diffusion/regle.sialors message.externe=vrai message.fichiers=1
+echo "Avec la capacité de relecture"
+./bin/sialors --trace --autoriser diffusion_externe evaluer exemples/diffusion/regle.sialors message.externe=vrai message.fichiers=1
+echo "Cadence sans durée connue"
+./bin/sialors --trace evaluer exemples/rendement/regle.sialors lot.pieces=44 lot.heures=0
+echo
+echo "Deux interventions, une garantie et 5 € de frais"
+atelier=projets/reparation
+./bin/sialors --module "$atelier/atelier.sialors" tester "$atelier/devis.sialors"
+echo "Comparer les deux règles qui utilisent le module atelier"
+./bin/sialors --module "$atelier/atelier.sialors" comparer "$atelier/devis.sialors" "$atelier/suivi.sialors" "$atelier/lot.csv"
+echo
+echo "La même règle pour deux capacités de salle"
+for places in 12 14; do
+  printf '13 personnes et %s places… ' "$places"
+  ./bin/sialors evaluer exemples/reservation/regle.sialors invités=13 "capacité=$places"
+done
+for cas in ia donnees boutique devops apprendre devis assistant reservation; do
+ printf '\n%s\n' "$cas"
+ ./bin/sialors tester "exemples/$cas/regle.sialors"
+done
+printf '\nAppuyez sur Entrée pour quitter. '
+read -r fin || true

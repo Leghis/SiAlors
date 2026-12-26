@@ -1,0 +1,22 @@
+utiliser fichiers
+utiliser series
+utiliser json
+utiliser port
+
+structure Colis
+  champ code : texte
+  champ ville : texte
+  champ grammes : entier
+fin
+fonction calculer(c : Colis) : port.Offre = port.calculer(port.Grammes(c.grammes))
+fonction copier[T](x : T) : T = x
+
+programme tarifs
+  requiert lecture "colis.csv"
+  soit colis = fichiers.lire_csv("colis.csv", Colis)
+  soit tarifs = series.appliquer(colis, calculer)
+  soit document = json.encoderType(series.appliquer(tarifs, copier))
+  soit retour = json.decoderType(document, "liste(port.Offre)")
+  vérifier valide(retour)
+  afficher json.encoderType(valeur(retour))
+fin

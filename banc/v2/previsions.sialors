@@ -1,0 +1,18 @@
+utiliser ia
+utiliser fichiers
+
+programme controle
+  requiert lecture "historique.txt"
+  variable serie = liste(entier)
+  pour chaque valeur_lue dans fichiers.entiers("historique.txt")
+    ajouter valeur_lue à serie
+    si taille(serie) = 23 alors
+      soit x = ia.Serie("controle-v2", serie)
+      soit p = ia.tendance(x, 1)
+      soit base = ia.prevoirStable(x, 1)
+      afficher texte(p.valeur) + "|" + texte(p.incertain) + "|" + p.methode + "|" + texte(base.valeur)
+      serie devient liste(entier)
+    fin
+  fin
+  vérifier taille(serie) = 0
+fin

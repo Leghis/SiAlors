@@ -1,0 +1,220 @@
+goos: darwin
+goarch: arm64
+pkg: sialors/moteur
+cpu: Apple M3
+BenchmarkAgentLocal/recours-8      	 2591491	       218.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-8       	 1491631	       400.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-8    	   66295	      9088 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/enrichi-8      	   21627	     27709 ns/op	    2794 B/op	     247 allocs/op
+BenchmarkCompiler-8                	  174354	      3460 ns/op	    1677 B/op	      17 allocs/op
+BenchmarkDecision-8                	19940179	        29.93 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSimulation10000-8         	    5410	    107970 ns/op	   16303 B/op	      19 allocs/op
+BenchmarkComparaison10000-8        	    5112	    119748 ns/op	   24530 B/op	      21 allocs/op
+BenchmarkComparaisonCitee10000-8   	    1027	    576908 ns/op	   23361 B/op	      10 allocs/op
+BenchmarkComparaisonTexte10000-8   	    5092	    115379 ns/op	   26615 B/op	      21 allocs/op
+BenchmarkPreparer10000-8           	    1538	    385288 ns/op	  394162 B/op	       9 allocs/op
+BenchmarkRejouer10000-8            	    9384	     61724 ns/op	   23768 B/op	      17 allocs/op
+BenchmarkProjet10000-8             	     348	   1697585 ns/op	   17912 B/op	       9 allocs/op
+BenchmarkTriMetier-8               	   36115	     16644 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPreparerLarge-8           	     157	   3802401 ns/op	 4269941 B/op	      19 allocs/op
+BenchmarkTrace-8                   	 3481164	       167.6 ns/op	     400 B/op	       2 allocs/op
+BenchmarkComparaison100000-8       	     674	    870910 ns/op	   24622 B/op	      21 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: sialors/moteur
+cpu: Apple M3
+BenchmarkAgentLocal/recours-8      	 2937699	       205.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-8       	 1541053	       390.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-8    	   66454	      9059 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/enrichi-8      	   21680	     27599 ns/op	    2794 B/op	     247 allocs/op
+BenchmarkCompiler-8                	  170962	      3466 ns/op	    1677 B/op	      17 allocs/op
+BenchmarkDecision-8                	19531010	        29.95 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSimulation10000-8         	    5392	    107219 ns/op	   16299 B/op	      19 allocs/op
+BenchmarkComparaison10000-8        	    4920	    120866 ns/op	   24506 B/op	      21 allocs/op
+BenchmarkComparaisonCitee10000-8   	    1053	    565074 ns/op	   23363 B/op	      10 allocs/op
+BenchmarkComparaisonTexte10000-8   	    5161	    114516 ns/op	   26623 B/op	      21 allocs/op
+BenchmarkPreparer10000-8           	    1537	    383755 ns/op	  394161 B/op	       9 allocs/op
+BenchmarkRejouer10000-8            	    9374	     63481 ns/op	   23764 B/op	      17 allocs/op
+BenchmarkProjet10000-8             	     360	   1642634 ns/op	   17862 B/op	       9 allocs/op
+BenchmarkTriMetier-8               	   36468	     16489 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPreparerLarge-8           	     158	   3821131 ns/op	 4269937 B/op	      19 allocs/op
+BenchmarkTrace-8                   	 3622024	       165.8 ns/op	     400 B/op	       2 allocs/op
+BenchmarkComparaison100000-8       	     556	    913118 ns/op	   24662 B/op	      21 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: sialors/moteur
+cpu: Apple M3
+BenchmarkAgentLocal/recours-8      	 2907880	       207.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-8       	 1521993	       394.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-8    	   65649	     10134 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/enrichi-8      	   21475	     27979 ns/op	    2794 B/op	     247 allocs/op
+BenchmarkCompiler-8                	  174746	      3495 ns/op	    1677 B/op	      17 allocs/op
+BenchmarkDecision-8                	19559582	        29.79 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSimulation10000-8         	    5467	    110220 ns/op	   16297 B/op	      19 allocs/op
+BenchmarkComparaison10000-8        	    4784	    118205 ns/op	   24523 B/op	      21 allocs/op
+BenchmarkComparaisonCitee10000-8   	    1038	    572849 ns/op	   23360 B/op	      10 allocs/op
+BenchmarkComparaisonTexte10000-8   	    5220	    115482 ns/op	   26585 B/op	      21 allocs/op
+BenchmarkPreparer10000-8           	    1516	    385944 ns/op	  394162 B/op	       9 allocs/op
+BenchmarkRejouer10000-8            	    9208	     63690 ns/op	   23771 B/op	      17 allocs/op
+BenchmarkProjet10000-8             	     356	   1661789 ns/op	   17876 B/op	       9 allocs/op
+BenchmarkTriMetier-8               	   35953	     16608 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPreparerLarge-8           	     156	   3848764 ns/op	 4269938 B/op	      19 allocs/op
+BenchmarkTrace-8                   	 3553302	       168.2 ns/op	     400 B/op	       2 allocs/op
+BenchmarkComparaison100000-8       	     682	    875800 ns/op	   24666 B/op	      21 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: sialors/moteur
+cpu: Apple M3
+BenchmarkAgentLocal/recours-8      	 2786470	       214.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-8       	 1477692	       406.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-8    	   63637	      9485 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/enrichi-8      	   21330	     27974 ns/op	    2795 B/op	     247 allocs/op
+BenchmarkCompiler-8                	  173613	      3449 ns/op	    1677 B/op	      17 allocs/op
+BenchmarkDecision-8                	19799311	        29.79 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSimulation10000-8         	    5456	    107046 ns/op	   16315 B/op	      19 allocs/op
+BenchmarkComparaison10000-8        	    4989	    118987 ns/op	   24528 B/op	      21 allocs/op
+BenchmarkComparaisonCitee10000-8   	    1039	    571894 ns/op	   23361 B/op	      10 allocs/op
+BenchmarkComparaisonTexte10000-8   	    5158	    115144 ns/op	   26587 B/op	      21 allocs/op
+BenchmarkPreparer10000-8           	    1524	    388409 ns/op	  394161 B/op	       9 allocs/op
+BenchmarkRejouer10000-8            	    9204	     62968 ns/op	   23764 B/op	      17 allocs/op
+BenchmarkProjet10000-8             	     357	   1676591 ns/op	   17873 B/op	       9 allocs/op
+BenchmarkTriMetier-8               	   36249	     16480 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPreparerLarge-8           	     157	   3786384 ns/op	 4269941 B/op	      19 allocs/op
+BenchmarkTrace-8                   	 3595994	       169.2 ns/op	     400 B/op	       2 allocs/op
+BenchmarkComparaison100000-8       	     684	    871899 ns/op	   24679 B/op	      21 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: sialors/moteur
+cpu: Apple M3
+BenchmarkAgentLocal/recours-8      	 2855995	       208.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-8       	 1531690	       391.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-8    	   64780	      9143 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/enrichi-8      	   21705	     27598 ns/op	    2794 B/op	     247 allocs/op
+BenchmarkCompiler-8                	  165632	      3619 ns/op	    1677 B/op	      17 allocs/op
+BenchmarkDecision-8                	19318278	        32.34 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSimulation10000-8         	    4111	    143150 ns/op	   16322 B/op	      19 allocs/op
+BenchmarkComparaison10000-8        	    3512	    160446 ns/op	   24537 B/op	      21 allocs/op
+BenchmarkComparaisonCitee10000-8   	     978	    594600 ns/op	   23361 B/op	      10 allocs/op
+BenchmarkComparaisonTexte10000-8   	    4670	    127624 ns/op	   26604 B/op	      21 allocs/op
+BenchmarkPreparer10000-8           	    1491	    392913 ns/op	  394162 B/op	       9 allocs/op
+BenchmarkRejouer10000-8            	    8439	     63328 ns/op	   23770 B/op	      17 allocs/op
+BenchmarkProjet10000-8             	     358	   1664660 ns/op	   17869 B/op	       9 allocs/op
+BenchmarkTriMetier-8               	   36986	     16289 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPreparerLarge-8           	     154	   3809673 ns/op	 4269938 B/op	      19 allocs/op
+BenchmarkTrace-8                   	 3590738	       166.2 ns/op	     400 B/op	       2 allocs/op
+BenchmarkComparaison100000-8       	     680	    871390 ns/op	   24681 B/op	      21 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: sialors/moteur
+cpu: Apple M3
+BenchmarkAgentLocal/recours-8      	 2860689	       207.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-8       	 1520335	       395.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-8    	   66138	      9113 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/enrichi-8      	   21573	     27659 ns/op	    2794 B/op	     247 allocs/op
+BenchmarkCompiler-8                	  175203	      3434 ns/op	    1677 B/op	      17 allocs/op
+BenchmarkDecision-8                	19941559	        29.81 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSimulation10000-8         	    5463	    126746 ns/op	   16300 B/op	      19 allocs/op
+BenchmarkComparaison10000-8        	    4970	    118647 ns/op	   24523 B/op	      21 allocs/op
+BenchmarkComparaisonCitee10000-8   	    1056	    567177 ns/op	   23360 B/op	      10 allocs/op
+BenchmarkComparaisonTexte10000-8   	    5198	    113810 ns/op	   26611 B/op	      21 allocs/op
+BenchmarkPreparer10000-8           	    1537	    379045 ns/op	  394162 B/op	       9 allocs/op
+BenchmarkRejouer10000-8            	    9277	     63742 ns/op	   23784 B/op	      17 allocs/op
+BenchmarkProjet10000-8             	     362	   1650854 ns/op	   17855 B/op	       9 allocs/op
+BenchmarkTriMetier-8               	   36570	     16455 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPreparerLarge-8           	     158	   3761600 ns/op	 4269937 B/op	      19 allocs/op
+BenchmarkTrace-8                   	 3574831	       166.6 ns/op	     400 B/op	       2 allocs/op
+BenchmarkComparaison100000-8       	     678	    867388 ns/op	   24617 B/op	      21 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: sialors/moteur
+cpu: Apple M3
+BenchmarkAgentLocal/recours-8      	 2910816	       205.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-8       	 1536771	       389.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-8    	   65952	      9128 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/enrichi-8      	   21628	     27693 ns/op	    2794 B/op	     247 allocs/op
+BenchmarkCompiler-8                	  174300	      3438 ns/op	    1677 B/op	      17 allocs/op
+BenchmarkDecision-8                	20001222	        30.41 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSimulation10000-8         	    4480	    132860 ns/op	   16314 B/op	      19 allocs/op
+BenchmarkComparaison10000-8        	    5212	    148452 ns/op	   24532 B/op	      21 allocs/op
+BenchmarkComparaisonCitee10000-8   	    1004	    590829 ns/op	   23366 B/op	      10 allocs/op
+BenchmarkComparaisonTexte10000-8   	    4332	    145457 ns/op	   26627 B/op	      21 allocs/op
+BenchmarkPreparer10000-8           	    1514	    402157 ns/op	  394161 B/op	       9 allocs/op
+BenchmarkRejouer10000-8            	    9292	     64558 ns/op	   23777 B/op	      17 allocs/op
+BenchmarkProjet10000-8             	     354	   1682965 ns/op	   17884 B/op	       9 allocs/op
+BenchmarkTriMetier-8               	   36447	     16448 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPreparerLarge-8           	     157	   3821223 ns/op	 4269941 B/op	      19 allocs/op
+BenchmarkTrace-8                   	 3628708	       165.1 ns/op	     400 B/op	       2 allocs/op
+BenchmarkComparaison100000-8       	     682	    897136 ns/op	   24647 B/op	      21 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: sialors/moteur
+cpu: Apple M3
+BenchmarkAgentLocal/recours-8      	 2852434	       209.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-8       	 1522357	       393.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-8    	   65846	      9098 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/enrichi-8      	   21967	     27302 ns/op	    2794 B/op	     247 allocs/op
+BenchmarkCompiler-8                	  173636	      3465 ns/op	    1677 B/op	      17 allocs/op
+BenchmarkDecision-8                	20040999	        29.87 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSimulation10000-8         	    5336	    106373 ns/op	   16295 B/op	      19 allocs/op
+BenchmarkComparaison10000-8        	    4867	    119070 ns/op	   24514 B/op	      21 allocs/op
+BenchmarkComparaisonCitee10000-8   	    1036	    584599 ns/op	   23360 B/op	      10 allocs/op
+BenchmarkComparaisonTexte10000-8   	    5017	    115374 ns/op	   26598 B/op	      21 allocs/op
+BenchmarkPreparer10000-8           	    1560	    384752 ns/op	  394168 B/op	       9 allocs/op
+BenchmarkRejouer10000-8            	    7920	     73321 ns/op	   23809 B/op	      17 allocs/op
+BenchmarkProjet10000-8             	     342	   1738889 ns/op	   17929 B/op	       9 allocs/op
+BenchmarkTriMetier-8               	   33190	     18054 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPreparerLarge-8           	     152	   3873820 ns/op	 4269938 B/op	      19 allocs/op
+BenchmarkTrace-8                   	 3592239	       166.5 ns/op	     400 B/op	       2 allocs/op
+BenchmarkComparaison100000-8       	     661	    949354 ns/op	   24625 B/op	      21 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: sialors/moteur
+cpu: Apple M3
+BenchmarkAgentLocal/recours-8      	 2841296	       210.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-8       	 1521080	       395.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-8    	   64870	     10281 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/enrichi-8      	   21676	     27684 ns/op	    2794 B/op	     247 allocs/op
+BenchmarkCompiler-8                	  174057	      3465 ns/op	    1677 B/op	      17 allocs/op
+BenchmarkDecision-8                	19702518	        29.96 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSimulation10000-8         	    5421	    107066 ns/op	   16311 B/op	      19 allocs/op
+BenchmarkComparaison10000-8        	    5317	    119714 ns/op	   24531 B/op	      21 allocs/op
+BenchmarkComparaisonCitee10000-8   	    1032	    568040 ns/op	   23361 B/op	      10 allocs/op
+BenchmarkComparaisonTexte10000-8   	    5098	    113121 ns/op	   26579 B/op	      21 allocs/op
+BenchmarkPreparer10000-8           	    1570	    382302 ns/op	  394161 B/op	       9 allocs/op
+BenchmarkRejouer10000-8            	    9396	     63423 ns/op	   23770 B/op	      17 allocs/op
+BenchmarkProjet10000-8             	     357	   1656195 ns/op	   17873 B/op	       9 allocs/op
+BenchmarkTriMetier-8               	   36703	     16330 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPreparerLarge-8           	     156	   3836896 ns/op	 4269938 B/op	      19 allocs/op
+BenchmarkTrace-8                   	 3577953	       167.2 ns/op	     400 B/op	       2 allocs/op
+BenchmarkComparaison100000-8       	     688	    883376 ns/op	   24604 B/op	      21 allocs/op
+PASS
+goos: darwin
+goarch: arm64
+pkg: sialors/moteur
+cpu: Apple M3
+BenchmarkAgentLocal/recours-8      	 2933445	       204.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-8       	 1525212	       392.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-8    	   66895	      9058 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/enrichi-8      	   21642	     27661 ns/op	    2794 B/op	     247 allocs/op
+BenchmarkCompiler-8                	  173232	      3461 ns/op	    1677 B/op	      17 allocs/op
+BenchmarkDecision-8                	19630350	        29.89 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSimulation10000-8         	    5466	    106811 ns/op	   16301 B/op	      19 allocs/op
+BenchmarkComparaison10000-8        	    4974	    117383 ns/op	   24514 B/op	      21 allocs/op
+BenchmarkComparaisonCitee10000-8   	    1047	    565811 ns/op	   23360 B/op	      10 allocs/op
+BenchmarkComparaisonTexte10000-8   	    5205	    115452 ns/op	   26607 B/op	      21 allocs/op
+BenchmarkPreparer10000-8           	    1533	    386370 ns/op	  394163 B/op	       9 allocs/op
+BenchmarkRejouer10000-8            	    9300	     63835 ns/op	   23772 B/op	      17 allocs/op
+BenchmarkProjet10000-8             	     356	   1681474 ns/op	   17876 B/op	       9 allocs/op
+BenchmarkTriMetier-8               	   35302	     16757 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPreparerLarge-8           	     157	   3781614 ns/op	 4269943 B/op	      19 allocs/op
+BenchmarkTrace-8                   	 3590463	       166.2 ns/op	     400 B/op	       2 allocs/op
+BenchmarkComparaison100000-8       	     682	    886722 ns/op	   24649 B/op	      21 allocs/op
+PASS

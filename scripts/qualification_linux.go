@@ -1,0 +1,82 @@
+//go:build linux && qualification
+
+// Ce lanceur s'exécute exclusivement comme PID 1 dans la machine éphémère.
+package main
+
+import (
+	"bytes"
+	"crypto/sha256"
+	"fmt"
+	"os"
+	"os/exec"
+	"runtime"
+	"syscall"
+)
+
+func verifier(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+func lire(f string) []byte { b, e := os.ReadFile(f); verifier(e); return b }
+func lancer(n string, a ...string) string {
+	c := exec.Command(n, a...)
+	c.Env = []string{"PATH=/sans-outils", "GOMAXPROCS=2"}
+	b, e := c.CombinedOutput()
+	if e != nil {
+		panic(fmt.Sprintf("%s %v %v %s", n, a, e, b))
+	}
+	return string(b)
+}
+func main() {
+	if os.Getpid() != 1 {
+		panic("lancer uniquement dans une machine isolée")
+	}
+	defer func() {
+		if x := recover(); x != nil {
+			fmt.Println("ECHEC", x)
+		}
+		_ = syscall.Reboot(syscall.LINUX_REBOOT_CMD_POWER_OFF)
+	}()
+	verifier(syscall.Mount("proc", "/proc", "proc", 0, ""))
+	fmt.Printf("Linux %s %s\n", runtime.GOARCH, lire("/proc/sys/kernel/osrelease"))
+	lancer("/machine", "amorcer", "independant.sia", "C0")
+	lancer("/C0", "reconstruire", "independant.sialors", "C1")
+	lancer("/C1", "reconstruire", "independant.sialors", "C2")
+	image := lire("C2")
+	if !bytes.Equal(image, lire("C0")) || !bytes.Equal(image, lire("C1")) {
+		panic("divergence")
+	}
+	fmt.Printf("C0 = C1 = C2 %x\n", sha256.Sum256(image))
+	lancer("/C2", "compiler", "prevision.sialors", "app")
+	lancer("/C2", "compiler", "devis", "devisapp")
+	lancer("/C2", "tester", "offres")
+	lancer("/C2", "compiler", "offres", "tarifs")
+	verifier(os.RemoveAll("offres"))
+	lancer("/C2", "compiler", "achats.sialors", "regle")
+	verifier(os.Remove("achats.sialors"))
+	verifier(os.RemoveAll("devis"))
+	for _, f := range []string{"prevision.sialors", "independant.sialors", "independant.sia", "C0", "C1", "C2", "machine"} {
+		verifier(os.Remove(f))
+	}
+	if !bytes.Contains([]byte(lancer("/regle", "quantite=10", "prix=500")), []byte("vérifier")) || !bytes.Contains([]byte(lancer("/regle", "--autoriser", "engagement", "quantite=10", "prix=500")), []byte("proposer")) {
+		panic("plan incohérent")
+	}
+	fmt.Println("Décision avec et sans capacité vérifiée")
+	if v := lancer("/tarifs"); v != `[{"Tarif":{"port.Centimes":290}},{"AVerifier":null}]`+"\n" {
+		panic(v)
+	}
+	fmt.Println("Module, référence générique et tarif JSON sans source vérifiés")
+	r := lancer("/app")
+	if !bytes.HasPrefix([]byte(r), []byte("28\n")) {
+		panic(r)
+	}
+	if e := exec.Command("/devisapp").Run(); e == nil {
+		panic("lecture sans accord")
+	}
+	d := lancer("/devisapp", "--lire", "commandes.csv")
+	if d != "24,00 EUR\n" {
+		panic(d)
+	}
+	fmt.Printf("Prévision %sDevis %sVALIDATION OK\n", r, d)
+}

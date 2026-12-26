@@ -1,0 +1,18 @@
+utiliser fichiers
+
+fonction facture(x : entier) : entier
+  si x <= 100 alors
+    retourner 500 + x * 12
+  fin
+  si x <= 600 alors
+    retourner 1700 + (x - 100) * 18
+  fin
+  retourner 10700 + (x - 600) * 25
+fin
+
+programme energie
+  requiert lecture "mesures.txt"
+  pour chaque valeur_lue dans fichiers.entiers("mesures.txt")
+    afficher facture(valeur_lue)
+  fin
+fin

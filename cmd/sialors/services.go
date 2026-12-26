@@ -1,0 +1,113 @@
+package main
+
+import (
+	"context"
+	"crypto/rand"
+	"fmt"
+	"io"
+	"os"
+	"os/signal"
+	"sialors/programme"
+	"sialors/services"
+	"slices"
+	"strings"
+	"syscall"
+)
+
+func piloterService(p *programme.Programme, op, dir string, args []string, out io.Writer) error {
+	var cfg services.Config
+	cfg.Dossier = dir
+	cfg.Sortie = out
+	permis := map[string]bool{}
+	var autres []string
+	for len(args) > 0 {
+		x := args[0]
+		args = args[1:]
+		if !strings.HasPrefix(x, "--") {
+			autres = append(autres, x)
+			continue
+		}
+		if len(args) == 0 {
+			return fmt.Errorf("valeur manquante pour %s", x)
+		}
+		v := args[0]
+		args = args[1:]
+		k := map[string]string{"--ecouter": "écoute", "--base": "base", "--connecter": "connexion"}[x]
+		if k == "" || !slices.Contains(p.Droits, k+":"+v) {
+			return fmt.Errorf("autorisation non déclarée pour %s", x)
+		}
+		permis[k+":"+v] = true
+	}
+	app := p.Service
+	if app.Base != "" && !permis["base:"+app.Base] {
+		return fmt.Errorf("base refusée, accordez --base %s", app.Base)
+	}
+	ctx, fin := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer fin()
+	if app.Pilote == "postgres" {
+		cfg.DSN = os.Getenv(app.Base)
+	}
+	if op == "sauvegarder" || op == "messages" || op == "reprendre" || op == "confirmer" {
+		b, e := services.Ouvrir(ctx, p, dir, cfg.DSN)
+		if e != nil {
+			return e
+		}
+		defer b.Fermer()
+		switch op {
+		case "sauvegarder":
+			if len(autres) != 1 {
+				return fmt.Errorf("sauvegarder projet copie.db --base nom.db")
+			}
+			return b.Sauvegarder(ctx, autres[0])
+		case "messages":
+			if len(autres) < 1 || len(autres) > 2 {
+				return fmt.Errorf("messages projet file [identifiant] --base nom.db")
+			}
+			key := ""
+			if len(autres) == 2 {
+				key = autres[1]
+			}
+			return b.Journal(ctx, autres[0], key, out)
+		default:
+			if len(autres) != 2 {
+				return fmt.Errorf("file et clé attendues")
+			}
+			return b.Decider(ctx, autres[0], autres[1], op)
+		}
+	}
+	if op != "executer" && op != "exécuter" && op != "lancer" || len(autres) > 0 {
+		return fmt.Errorf("lancer projet --ecouter protocole://127.0.0.1:port [--base nom.db]")
+	}
+	for _, d := range p.Droits {
+		if !permis[d] {
+			return fmt.Errorf("accès refusé : %s", d)
+		}
+	}
+	for _, v := range app.Ecoutes {
+		if v.File {
+			cfg.Cle = os.Getenv("SIALORS_CLE_RESEAU")
+		}
+		if v.Protocole == "tls" || v.Protocole == "https" {
+			cfg.Certificat = os.Getenv("SIALORS_CERTIFICAT")
+			cfg.CleTLS = os.Getenv("SIALORS_CLE_TLS")
+		}
+	}
+	if len(app.Actions) > 0 {
+		if s := os.Getenv("SIALORS_COMPTES"); s != "" {
+			cs, e := services.Comptes(s)
+			if e != nil {
+				return e
+			}
+			cfg.Comptes = cs
+		} else {
+			for _, a := range app.Actions {
+				if a.Role != "public" {
+					return fmt.Errorf("renseignez SIALORS_COMPTES pour les actions privées")
+				}
+			}
+		}
+	}
+	cfg.Pret = func() { fmt.Fprintf(out, "Service %s prêt · %s\n", app.Nom, listeDroits(p)) }
+	return services.Lancer(ctx, p, cfg)
+}
+func cleService() string { return rand.Text() + rand.Text() }

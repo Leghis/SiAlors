@@ -1,0 +1,23 @@
+utiliser fichiers
+
+programme repartition
+  requiert lecture "mesures.txt"
+  variable masses = dictionnaire(entier, entier)
+  variable groupes = dictionnaire(entier, liste(entier))
+  variable totaux = [0, 0, 0, 0, 0, 0, 0, 0]
+  pour chaque ligne dans fichiers.entiers("mesures.txt")
+    soit numero = quotient(ligne, 100000)
+    soit masse = ligne % 100000
+    vérifier non contient(masses, numero) sinon "clé répétée"
+    masses[numero] devient masse
+    soit quai = numero % 8
+    ajouter numero à groupes[quai]
+    totaux[quai] devient totaux[quai] + masse
+  fin
+  pour chaque quai dans intervalle(0, 8)
+    afficher totaux[quai]
+    pour chaque numero dans groupes[quai]
+      afficher numero * 100000 + masses[numero]
+    fin
+  fin
+fin

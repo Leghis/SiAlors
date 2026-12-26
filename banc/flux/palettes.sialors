@@ -1,0 +1,12 @@
+utiliser fichiers
+
+fonction calculer(unites : entier) : entier
+  retourner quotient(unites, 24)
+fin
+
+programme palettes
+  requiert lecture "mesures.txt"
+  pour chaque n dans fichiers.entiers("mesures.txt")
+    afficher calculer(n)
+  fin
+fin

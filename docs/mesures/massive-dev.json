@@ -1,0 +1,103 @@
+{
+  "corpus": "MASSIVE 1.0 · Amazon Science",
+  "archive": "7df623fd2d300a4d235d6ee5bd396c9a28258d3a0ccb29abdb054506eba153f8",
+  "partition": "dev",
+  "langues": {
+    "fr-FR": {
+      "Apprentissage": 11514,
+      "Classes": 60,
+      "TempsApprentissageMS": 211.751,
+      "TempsTestMS": 8.822,
+      "Mesures": {
+        "bayes60": {
+          "Dossiers": 2033,
+          "Justes": 1442,
+          "Erreurs": 588,
+          "Relectures": 3,
+          "MacroF1": 59.37
+        },
+        "classique6": {
+          "Dossiers": 2033,
+          "Justes": 1183,
+          "Erreurs": 810,
+          "Relectures": 40,
+          "MacroF1": 54.99
+        },
+        "corrigés": {
+          "Dossiers": 352,
+          "Justes": 352,
+          "Erreurs": 0,
+          "Relectures": 0,
+          "MacroF1": 100
+        },
+        "enrichi6": {
+          "Dossiers": 2033,
+          "Justes": 1452,
+          "Erreurs": 570,
+          "Relectures": 11,
+          "MacroF1": 66.96
+        },
+        "enrichi60": {
+          "Dossiers": 2033,
+          "Justes": 1734,
+          "Erreurs": 295,
+          "Relectures": 4,
+          "MacroF1": 85.41
+        },
+        "inéditsBayes": {
+          "Dossiers": 1928,
+          "Justes": 1348,
+          "Erreurs": 577,
+          "Relectures": 3,
+          "MacroF1": 57.79
+        },
+        "inéditsEnrichi": {
+          "Dossiers": 1928,
+          "Justes": 1633,
+          "Erreurs": 291,
+          "Relectures": 4,
+          "MacroF1": 85.16
+        },
+        "perdus": {
+          "Dossiers": 60,
+          "Justes": 0,
+          "Erreurs": 60,
+          "Relectures": 0,
+          "MacroF1": 0
+        },
+        "seuil20": {
+          "Dossiers": 2033,
+          "Justes": 1694,
+          "Erreurs": 219,
+          "Relectures": 120,
+          "MacroF1": 85.43
+        },
+        "seuil40": {
+          "Dossiers": 2033,
+          "Justes": 1635,
+          "Erreurs": 167,
+          "Relectures": 231,
+          "MacroF1": 84.38
+        },
+        "seuil60": {
+          "Dossiers": 2033,
+          "Justes": 1535,
+          "Erreurs": 89,
+          "Relectures": 409,
+          "MacroF1": 80.66
+        },
+        "seuil80": {
+          "Dossiers": 2033,
+          "Justes": 1369,
+          "Erreurs": 46,
+          "Relectures": 618,
+          "MacroF1": 72.76
+        }
+      },
+      "SansMot": {
+        "train": 0,
+        "dev": 0
+      }
+    }
+  }
+}

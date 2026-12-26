@@ -1,0 +1,13 @@
+utiliser ia
+programme anomalies
+  pour chaque i dans intervalle(0, 10000)
+    soit base = i % 47
+    soit serie = ia.Serie("controle-1", [base+3, base+5, base+4, base+6, base+1, base+7, base+2])
+    soit alerte = ia.anomalie(serie, base + i * 13 % 19, 3)
+    si alerte.anormale alors
+      afficher 1
+    sinon
+      afficher 0
+    fin
+  fin
+fin

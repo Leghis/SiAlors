@@ -1,0 +1,68 @@
+SiAlors 0.5.0 · comparaison sur huit scénarios
+
+Apple M3, macOS arm64. Go 1.27.5, Node.js 22.20.0 et Python 3.14.6.
+Chaque jeu comprend 10 000 dossiers synthétiques. Graine 76501.
+Les quatre programmes reçoivent le même texte CSV en mémoire. Chaque
+processus réalise 12 échauffements puis 25 chronométrages. Quatre passages
+avec rotation de l’ordre donnent 100 temps par implémentation et par jeu.
+Les valeurs ci-dessous sont les médianes en millisecondes.
+
+Chaque passage inclut le décodage, le contrôle des identifiants, l’application
+des deux politiques, les totaux et les 200 premiers écarts. Les temps excluent
+la compilation des règles, les lectures sur disque, le démarrage, la sortie
+JSON et le contrôle exhaustif des décisions. Le mode de lot préparé est exclu.
+
+Pour chaque implémentation, les 160 000 avis avant et après sont comparés
+par identifiant, ligne, action et libellé, même s’ils ne changent pas.
+Les témoins sont spécialisés pour trois colonnes sans guillemets. Le témoin
+Go valide directement les dix caractères d’une date civile. SiAlors est
+écrit en Go. Les contraintes et les contrôles des programmes diffèrent.
+Les 3 200 temps bruts sont dans /comparatif.json.
+
+Support · accusés automatiques · 4960 changements
+Go           0,3937 ms
+JavaScript   2,4007 ms
+Python       3,6843 ms
+SiAlors      0,4922 ms
+
+Support · quatre réponses · 877 changements
+Go           0,4866 ms
+JavaScript   2,6024 ms
+Python       3,9564 ms
+SiAlors      0,5355 ms
+
+Stock après commande · 492 changements
+Go           0,5016 ms
+JavaScript   2,9360 ms
+Python       3,6392 ms
+SiAlors      0,9390 ms
+
+Brouillons et pièces jointes · 965 changements
+Go           0,4266 ms
+JavaScript   2,4287 ms
+Python       3,2229 ms
+SiAlors      0,7347 ms
+
+Cadences de production · 1191 changements
+Go           0,4848 ms
+JavaScript   2,8072 ms
+Python       3,4880 ms
+SiAlors      1,1187 ms
+
+Échéances de contrats · 1652 changements
+Go           0,5751 ms
+JavaScript   3,1494 ms
+Python       3,8045 ms
+SiAlors      0,7428 ms
+
+Exports à relire · 1689 changements
+Go           0,4386 ms
+JavaScript   2,6174 ms
+Python       3,2745 ms
+SiAlors      0,7522 ms
+
+Contrôle de fabrication · 1973 changements
+Go           0,4993 ms
+JavaScript   2,8708 ms
+Python       3,9287 ms
+SiAlors      1,3024 ms

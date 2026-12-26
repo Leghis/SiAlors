@@ -1,0 +1,24 @@
+utiliser tarif
+règle commande
+  entrée quantite : entier
+  entrée prix : entier
+  exiger quantite > 0 et prix > 0 sinon erreur MONTANT "Quantité et prix positifs attendus."
+  soit montant = tarif.total(quantite, prix)
+  si montant >= 2500 alors proposer "Revue des achats" requiert engagement
+  sinon conserver
+fin
+
+exemple "Sous le seuil"
+  avec quantite = 4, prix = 500
+  alors conserver
+fin
+
+exemple "Autorisation absente"
+  avec quantite = 5, prix = 500
+  alors vérifier
+fin
+
+exemple "Prix nul"
+  avec quantite = 3, prix = 0
+  alors erreur MONTANT
+fin

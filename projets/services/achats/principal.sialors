@@ -1,0 +1,185 @@
+utiliser ia
+
+structure Situation
+  champ reference : texte
+  champ stock : entier
+  champ fournisseur : texte
+  champ prix : entier
+  champ jours : entier
+  champ plafond : entier
+  champ ouvert : booléen
+  champ revision : entier
+fin
+structure Modification
+  champ stock : entier
+  champ fournisseur : texte
+  champ prix : entier
+  champ jours : entier
+  champ plafond : entier
+  champ ouvert : booléen
+fin
+structure Demande
+  champ code : texte
+  champ reserve : entier
+fin
+structure Accord
+  champ code : texte
+  champ empreinte : texte
+fin
+structure Dossier
+  champ code : texte
+  champ empreinte : texte
+  champ auteur : texte
+  champ reserve : entier
+  champ fournisseur : texte
+  champ quantite : entier
+  champ montant : entier
+  champ responsable : texte
+  champ controle : texte
+  champ execute : booléen
+fin
+structure Comparaison
+  champ reserve : entier
+  champ prevision : entier
+  champ quantite : entier
+  champ montant : entier
+  champ validation : texte
+fin
+table faits de Situation
+  clé reference
+  initial "A", 12, "Chêne", 20000, 3, 300000, vrai, 1
+fin
+table dossiers de Dossier
+  clé code
+fin
+
+fonction ventes() : ia.Prevision
+  soit historique = ia.Serie("hiver-1", [2,3,2,4,3,3,2, 3,3,2,4,2,3,3, 2,2,4,4,3,3,2, 3,3,2,4,3,3,2, 2,3,2,4,3,3,2, 3,3,2,4,3,3,2, 2,3,2,4,3,3,3, 3,3,2,4,3,3,2])
+  retourner ia.prevoir(historique, 7)
+fin
+fonction acheter(s : Situation, reserve : entier, estimation : ia.Prevision) : ia.Plan
+  vérifier reserve >= 0 et reserve <= 100
+  variable besoin = estimation.valeur + reserve - s.stock
+  si besoin < 0 alors
+    besoin devient 0
+  fin
+  soit offres = [ia.Offre("Pin", 17000, 9, 50), ia.Offre(s.fournisseur, s.prix, s.jours, 30)]
+  retourner ia.choisir(besoin, s.plafond, 7, offres, 32)
+fin
+fonction signature(s : Situation, p : ia.Plan, v : ia.Prevision, reserve : entier, code : texte, auteur : texte, revision : texte) : texte
+  retourner ia.empreinte(["achat-1", revision, code, auteur, s.reference, texte(s.revision), v.version, texte(v.valeur), texte(v.bas), texte(v.haut), texte(s.stock), texte(reserve), s.fournisseur, texte(s.prix), texte(s.jours), texte(s.plafond), texte(p.quantite), texte(p.montant)])
+fin
+fonction valider(s : Situation, d : Dossier, cle : texte, revision : texte) : booléen
+  soit v = ventes()
+  soit p = acheter(s, d.reserve, v)
+  retourner s.ouvert et non d.execute et non v.incertain et non p.incertain et p.quantite > 0 et d.empreinte = cle et signature(s,p,v,d.reserve,d.code,d.auteur,revision) = cle
+fin
+fonction comparer(s : Situation, reserve : entier) : Comparaison
+  soit v = ventes()
+  soit p = acheter(s, reserve, v)
+  variable etat = "Un accord"
+  si p.montant >= 250000 alors
+    etat devient "Deux accords"
+  fin
+  si p.incertain ou v.incertain ou non s.ouvert ou p.quantite = 0 alors
+    etat devient "Suspendu"
+  fin
+  retourner Comparaison(reserve,v.valeur,p.quantite,p.montant,etat)
+fin
+fonction preparer(d : Dossier) : texte = "Dossier " + d.code + " · " + d.fournisseur + " · " + texte(d.quantite)
+file achats de Dossier
+  conserver sur disque
+  limite 1000 messages
+  traiter 2 en parallèle
+  ordre par fournisseur
+  réessayer 2 fois
+  sinon envoyer vers incidents
+  à chaque plan appeler preparer(plan)
+fin
+
+action simuler() : liste(Comparaison) requiert public
+  route GET "/simulation"
+  soit s = faits.lire("A")
+  retourner [comparer(s, 0), comparer(s, 5)]
+fin
+action catalogue() : liste(Dossier) requiert acheteur
+  route GET "/dossiers"
+  retourner dossiers.chercher("auteur", compte(), 50, 0)
+fin
+action a_signer() : liste(Dossier) requiert responsable
+  route GET "/attente"
+  retourner dossiers.lister(50, 0)
+fin
+action a_controler() : liste(Dossier) requiert controle
+  route GET "/revues"
+  retourner dossiers.lister(50, 0)
+fin
+action ajuster(x : Modification) : Situation requiert gestion
+  route POST "/situation" en transaction
+  vérifier x.stock >= 0 et x.stock <= 1000000 et x.prix > 0 et x.prix <= 100000000 et x.jours >= 0 et x.jours <= 365 et x.plafond >= 0 et taille(x.fournisseur) > 0 et taille(x.fournisseur) <= 30
+  soit s = faits.lire("A")
+  soit suivant = Situation("A",x.stock,x.fournisseur,x.prix,x.jours,x.plafond,x.ouvert,s.revision + 1)
+  vérifier faits.modifier(suivant)
+  retourner suivant
+fin
+action soumettre(x : Demande) : Dossier requiert acheteur
+  route POST "/projets" en transaction
+  soit s = faits.lire("A")
+  vérifier s.ouvert et taille(x.code) > 0 et taille(x.code) <= 40 et x.reserve >= 0 et x.reserve <= 100 sinon "Demande non admissible."
+  soit v = ventes()
+  soit p = acheter(s, x.reserve, v)
+  vérifier non v.incertain et non p.incertain et p.quantite > 0 sinon "Prévision incertaine, besoin nul ou offre impossible."
+  soit empreinte = signature(s, p, v, x.reserve, x.code, compte(), version_droits())
+  soit d = Dossier(x.code,empreinte,compte(),x.reserve,p.fournisseur,p.quantite,p.montant,"","",faux)
+  vérifier dossiers.creer(d) sinon "Ce dossier existe déjà."
+  retourner d
+fin
+action approuver(x : Accord) : Dossier requiert responsable
+  route POST "/accords" en transaction
+  soit d = dossiers.lire(x.code)
+  vérifier d.auteur != compte() et d.responsable = "" et habilite(d.auteur, "acheteur") et valider(faits.lire("A"), d, x.empreinte, version_droits()) sinon "Vérifiez le dossier et sa version."
+  soit suivant = Dossier(d.code,d.empreinte,d.auteur,d.reserve,d.fournisseur,d.quantite,d.montant,compte(),"",faux)
+  vérifier dossiers.modifier(suivant)
+  retourner suivant
+fin
+action revoir(x : Accord) : Dossier requiert controle
+  route POST "/controles" en transaction
+  soit d = dossiers.lire(x.code)
+  vérifier d.montant >= 250000 et d.controle = "" et d.auteur != compte() et d.responsable != compte() et habilite(d.responsable,"responsable") et habilite(d.auteur,"acheteur") et valider(faits.lire("A"), d, x.empreinte, version_droits()) sinon "Accord initial ou version à vérifier."
+  soit suivant = Dossier(d.code,d.empreinte,d.auteur,d.reserve,d.fournisseur,d.quantite,d.montant,d.responsable,compte(),faux)
+  vérifier dossiers.modifier(suivant)
+  retourner suivant
+fin
+action engager(x : Accord) : Dossier requiert acheteur
+  route POST "/engagements" en transaction
+  soit d = dossiers.lire(x.code)
+  soit s = faits.lire("A")
+  vérifier d.auteur = compte() et habilite(d.responsable, "responsable") et valider(s, d, x.empreinte, version_droits()) sinon "Dossier périmé, exécuté ou accord absent."
+  vérifier d.montant < 250000 ou habilite(d.controle, "controle") sinon "Deuxième validation manquante."
+  soit suivant = Dossier(d.code,d.empreinte,d.auteur,d.reserve,d.fournisseur,d.quantite,d.montant,d.responsable,d.controle,vrai)
+  vérifier dossiers.modifier(suivant)
+  vérifier faits.modifier(Situation(s.reference,s.stock,s.fournisseur,s.prix,s.jours,s.plafond,faux,s.revision + 1))
+  vérifier achats.envoyer(suivant)
+  retourner suivant
+fin
+écran pilotage "/"
+  titre "Réapprovisionner la boutique"
+  libellé reserve "Réserve"
+  libellé prevision "Ventes prévues"
+  libellé quantite "Quantité"
+  libellé montant "Total"
+  monnaie montant "EUR"
+  tableau "Simuler avant de décider" depuis simuler
+  graphique "Articles à commander" depuis simuler valeur quantite
+  formulaire "Préparer un dossier" appelle soumettre
+  tableau "Mes dossiers" depuis catalogue
+  tableau "Responsable" depuis a_signer
+  formulaire "Donner le premier accord" appelle approuver
+  tableau "Contrôle" depuis a_controler
+  formulaire "Donner le second accord" appelle revoir
+  formulaire "Confirmer en local" appelle engager
+fin
+service magasin
+  écouter http "127.0.0.1:9085"
+  base sqlite "achats.db"
+fin

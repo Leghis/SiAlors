@@ -1,0 +1,22 @@
+règle stock
+  entrée stock : entier
+  entrée livraison : booléen
+  si stock < 0 alors vérifier
+  si stock < 5 et non livraison alors proposer "Étudier le réassort"
+  sinon conserver
+fin
+
+exemple "Livraison prévue"
+  avec stock = 2, livraison = vrai
+  alors conserver
+fin
+
+exemple "Stock bas"
+  avec stock = 2, livraison = faux
+  alors proposer "Étudier le réassort"
+fin
+
+exemple "À la limite"
+  avec stock = 5, livraison = faux
+  alors conserver
+fin

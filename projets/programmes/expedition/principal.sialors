@@ -1,0 +1,40 @@
+utiliser series
+
+structure Colis
+  champ numero : texte
+  champ ville : texte
+  champ grammes : entier
+fin
+
+structure Etiquette[A, B]
+  champ code : A
+  champ contenu : B
+fin
+
+fonction ville(c : Colis) : texte = c.ville
+fonction numero(c : Colis) : texte = c.numero
+fonction peser(total : entier, c : Colis) : entier = total + c.grammes
+
+fonction etiqueter[T](c : T, cle : fonction(T, texte)) : Etiquette(texte, T)
+  retourner Etiquette(contenu: c, code: cle(c))
+fin
+
+programme expedition
+  soit colis = [Colis("A17", "Lyon", 400), Colis("B08", "Tours", 250), Colis("C12", "Lyon", 600)]
+  soit numeros = series.appliquer(colis, numero)
+  soit destinations = series.regrouper(colis, ville)
+  soit par_numero = series.indexer(colis, numero)
+  soit envoi = etiqueter(par_numero["A17"], numero)
+  afficher envoi.code + " pour " + envoi.contenu.ville
+  afficher numeros[2]
+  afficher series.reduire(destinations["Lyon"], 0, peser)
+fin
+
+test "La liste vide conserve la masse de départ"
+  vérifier series.reduire(liste(Colis), 50, peser) = 50
+fin
+
+test "Une étiquette peut aussi porter une simple masse"
+  soit sachet : Etiquette(texte, entier) = Etiquette("A17", 400)
+  vérifier sachet.contenu = 400
+fin

@@ -1,0 +1,18 @@
+utiliser fichiers
+
+fonction frais(g : entier) : entier
+  si g > 2000 alors
+    retourner -1
+  fin
+  si g <= 500 alors
+    retourner 290
+  fin
+  retourner 490
+fin
+
+programme tarifs
+  requiert lecture "mesures.txt"
+  pour chaque valeur_lue dans fichiers.entiers("mesures.txt")
+    afficher frais(valeur_lue)
+  fin
+fin

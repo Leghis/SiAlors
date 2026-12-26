@@ -1,0 +1,136 @@
+{
+  "lotsParSerie": 20,
+  "colis": 10000,
+  "mesures": {
+    "Go": [
+      {
+        "octets": 707200,
+        "allocations": 42
+      },
+      {
+        "octets": 707200,
+        "allocations": 42
+      },
+      {
+        "octets": 707200,
+        "allocations": 42
+      },
+      {
+        "octets": 707200,
+        "allocations": 42
+      },
+      {
+        "octets": 707200,
+        "allocations": 42
+      }
+    ],
+    "GoDense": [
+      {
+        "octets": 215040,
+        "allocations": 9
+      },
+      {
+        "octets": 215040,
+        "allocations": 9
+      },
+      {
+        "octets": 215040,
+        "allocations": 9
+      },
+      {
+        "octets": 215040,
+        "allocations": 9
+      },
+      {
+        "octets": 215040,
+        "allocations": 9
+      }
+    ],
+    "quais": [
+      {
+        "operations": 486352,
+        "memoireLogique": 5623470,
+        "octets": 107910,
+        "allocations": 3
+      },
+      {
+        "operations": 486352,
+        "memoireLogique": 5623470,
+        "octets": 107910,
+        "allocations": 3
+      },
+      {
+        "operations": 486352,
+        "memoireLogique": 5623470,
+        "octets": 107910,
+        "allocations": 3
+      },
+      {
+        "operations": 486352,
+        "memoireLogique": 5623470,
+        "octets": 107910,
+        "allocations": 3
+      },
+      {
+        "operations": 486352,
+        "memoireLogique": 5623470,
+        "octets": 107910,
+        "allocations": 3
+      }
+    ],
+    "quais-direct": [
+      {
+        "operations": 276286,
+        "memoireLogique": 3144110,
+        "octets": 108934,
+        "allocations": 9
+      },
+      {
+        "operations": 276286,
+        "memoireLogique": 3144110,
+        "octets": 108934,
+        "allocations": 9
+      },
+      {
+        "operations": 276286,
+        "memoireLogique": 3144110,
+        "octets": 108934,
+        "allocations": 9
+      },
+      {
+        "operations": 276286,
+        "memoireLogique": 3144110,
+        "octets": 108934,
+        "allocations": 9
+      },
+      {
+        "operations": 276286,
+        "memoireLogique": 3144110,
+        "octets": 108934,
+        "allocations": 9
+      }
+    ]
+  },
+  "stats": {
+    "Go": {
+      "allocations": 42,
+      "octets": 707200
+    },
+    "GoDense": {
+      "allocations": 9,
+      "octets": 215040
+    },
+    "quais": {
+      "allocations": 3,
+      "memoireLogique": 5623470,
+      "octets": 107910,
+      "operations": 486352
+    },
+    "quais-direct": {
+      "allocations": 9,
+      "memoireLogique": 3144110,
+      "octets": 108934,
+      "operations": 276286
+    }
+  }
+}

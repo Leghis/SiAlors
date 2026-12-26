@@ -1,0 +1,21 @@
+règle publication
+  entrée approuvé : booléen
+  entrée modifié : booléen
+  si non approuvé ou modifié alors proposer "Relire la version"
+  sinon proposer "Préparer la publication"
+fin
+
+exemple "Modification"
+  avec approuvé = vrai, modifié = vrai
+  alors proposer "Relire la version"
+fin
+
+exemple "Version relue"
+  avec approuvé = vrai, modifié = faux
+  alors proposer "Préparer la publication"
+fin
+
+exemple "Premier jet"
+  avec approuvé = faux, modifié = faux
+  alors proposer "Relire la version"
+fin

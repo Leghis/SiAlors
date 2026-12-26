@@ -1,0 +1,35 @@
+SiAlors 1.0.1-rc.4 · comparaison sur seize scénarios
+
+Apple M3, macOS arm64. Go 1.27.5, Node.js 22.20.0 et Python 3.14.6.
+Chaque jeu comprend 10 000 dossiers synthétiques. Graine 76501.
+Les quatre programmes reçoivent le même texte CSV en mémoire. Chaque
+processus réalise 12 échauffements puis 25 chronométrages. Quatre passages
+avec rotation de l’ordre donnent 100 temps par implémentation et par jeu.
+Les valeurs ci-dessous sont les médianes en millisecondes.
+
+Cas	Changements	SiAlors	Go	JavaScript	Python
+Support · accusés automatiques	4960	0.1199	0.3778	2.2201	4.3762
+Support · quatre réponses	877	0.1229	0.4481	2.3277	4.6079
+Stock après commande	492	0.1319	0.4654	2.7245	4.1677
+Brouillons et pièces jointes	965	0.1284	0.3897	2.0985	3.7759
+Cadences de production	1191	0.1412	0.4637	2.5329	4.1250
+Échéances de contrats	1652	0.1362	0.5290	3.0013	4.3967
+Exports à relire	1689	0.1331	0.4255	2.3934	3.9263
+Contrôle de fabrication	1973	0.1650	0.4589	2.6344	4.4881
+Durée des prêts	1602	0.1867	1.4200	13.4072	4.6166
+Calendrier de maintenance	2196	0.2661	1.8279	13.8057	8.6530
+Commandes de matériel	2566	0.1391	0.4627	2.6482	3.9373
+Classement local de messages	5195	0.6313	2.3317	5.0070	11.2921
+Agent de réclamation	1571	0.2757	1.4810	4.2931	8.3797
+Préparation des cartons	2137	0.1650	0.4569	2.7543	4.4585
+Messages tous distincts	3729	0.9494	3.6937	5.6416	15.6190
+Relais entre deux agents	618	0.4260	4.0952	7.2037	19.2364
+
+Chaque programme a rendu les mêmes 320 000 décisions, dans le même ordre.
+Le chronomètre inclut la lecture du texte CSV et le calcul des deux politiques.
+Il exclut les accès disque, la compilation, l’apprentissage, la sortie JSON
+et la vérification exhaustive. Le cas IA fait varier le seuil de 60 à 80.
+La concordance des programmes ne mesure pas la justesse du tri.
+Ces jeux sont synthétiques et les témoins spécialisés pour chaque scénario.
+SiAlors peut traiter quatre tranches en parallèle. Les témoins historiques suivent une boucle séquentielle.
+Le banc à budget égal est disponible dans duel.json. Les 10 000 messages du jeu « Messages tous distincts » ont chacun une référence différente.

@@ -1,0 +1,21 @@
+utiliser fichiers
+
+fonction alerte(messages : entier) : entier
+  si messages < 32 alors
+    retourner 0
+  fin
+  si messages < 80 alors
+    retourner 1
+  fin
+  si messages < 128 alors
+    retourner 2
+  fin
+  retourner 3
+fin
+
+programme attente
+  requiert lecture "mesures.txt"
+  pour chaque nombre dans fichiers.entiers("mesures.txt")
+    afficher alerte(nombre)
+  fin
+fin

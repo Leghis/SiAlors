@@ -1,0 +1,45 @@
+type Grammes = entier
+type Centimes = entier
+variante Offre = Tarif(Centimes) ou Refus(texte) ou AVerifier
+
+fonction offrir(poids : Grammes) : Offre
+  si poids.valeur <= 0 alors
+    retourner AVerifier()
+  fin
+  si poids.valeur > 2000 alors
+    retourner Refus("Plus de 2 kg")
+  fin
+  si poids.valeur <= 500 alors
+    retourner Tarif(Centimes(290))
+  fin
+  retourner Tarif(Centimes(490))
+fin
+
+fonction expliquer(offre : Offre) : texte
+  selon offre
+    cas Tarif(prix) alors
+      retourner texte(prix.valeur) + " centimes"
+    cas Refus(motif) alors
+      retourner motif
+    cas AVerifier() alors
+      retourner "Pesée à vérifier"
+  fin
+fin
+
+programme affranchissement
+  pour chaque grammes dans [400, 1250, 2100, 0]
+    afficher expliquer(offrir(Grammes(grammes)))
+  fin
+fin
+
+test "500 g sont encore au premier tarif"
+  vérifier expliquer(offrir(Grammes(500))) = "290 centimes"
+  vérifier expliquer(offrir(Grammes(501))) = "490 centimes"
+fin
+test "La limite inclut deux kilos"
+  vérifier expliquer(offrir(Grammes(2000))) = "490 centimes"
+  vérifier expliquer(offrir(Grammes(2001))) = "Plus de 2 kg"
+fin
+test "Une masse négative demande une vérification"
+  vérifier expliquer(offrir(Grammes(-1))) = "Pesée à vérifier"
+fin

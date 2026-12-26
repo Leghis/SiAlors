@@ -1,0 +1,33 @@
+utiliser ia
+
+fonction examiner(avis : ia.Avis, autorise : booléen, doute : booléen) : ia.Orientation
+  soit cadre = ia.Controle(classes: ["retour", "suivi"], minimum: 75, autorise: autorise, ambigu: doute)
+  retourner ia.arbitrer(avis, cadre)
+fin
+
+programme suivi
+  soit historique = ia.Serie("retours-v1", [7,10,13,16,19,22,25,28,31,34,37,40,43,46,49,52,55,58,61,64,67,70,73])
+  soit demain = ia.tendance(historique, 1)
+  si demain.incertain alors
+    afficher "Demander une revue"
+  sinon
+    afficher "Dossiers prévus : " + texte(demain.valeur)
+  fin
+  soit exemples = [ia.Exemple("retour", "renvoyer mon colis"), ia.Exemple("retour", "rendre mon achat"), ia.Exemple("suivi", "suivre le camion"), ia.Exemple("suivi", "localiser le livreur")]
+  soit modele = ia.apprendre(exemples, "tri-v1")
+  soit avis = ia.classer(modele, "renvoyer mon colis", 60)
+  soit orientation = examiner(avis, vrai, faux)
+  afficher orientation.motif
+fin
+
+test "Un excellent score ne crée aucun droit"
+  soit avis = ia.Avis("retour", 100, faux, "essai")
+  vérifier examiner(avis, faux, faux).relire
+  vérifier examiner(avis, vrai, vrai).relire
+  vérifier examiner(avis, vrai, faux).classe = "retour"
+fin
+test "Le seuil et la relecture restent prioritaires"
+  vérifier examiner(ia.Avis("retour", 74, faux, "essai"), vrai, faux).relire
+  vérifier examiner(ia.Avis("autre", 100, faux, "essai"), vrai, faux).relire
+  vérifier examiner(ia.Avis("suivi", 95, vrai, "essai"), vrai, faux).relire
+fin

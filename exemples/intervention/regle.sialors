@@ -1,0 +1,22 @@
+règle intervention
+  entrée identifiée : booléen
+  entrée dossier_ouvert : booléen
+  si non identifiée alors vérifier
+  si dossier_ouvert alors proposer "Rapprocher les demandes"
+  sinon proposer "Préparer un dossier"
+fin
+
+exemple "Même machine"
+  avec identifiée = vrai, dossier_ouvert = vrai
+  alors proposer "Rapprocher les demandes"
+fin
+
+exemple "Première demande"
+  avec identifiée = vrai, dossier_ouvert = faux
+  alors proposer "Préparer un dossier"
+fin
+
+exemple "Sans numéro"
+  avec identifiée = faux, dossier_ouvert = vrai
+  alors vérifier
+fin

@@ -1,0 +1,23 @@
+règle formation
+  entrée introduction : booléen
+  entrée exercice : booléen
+  si exercice et non introduction alors vérifier
+  si non introduction alors proposer "Découverte"
+  si non exercice alors proposer "Atelier pratique"
+  sinon conserver
+fin
+
+exemple "Nouveau"
+  avec introduction = faux, exercice = faux
+  alors proposer "Découverte"
+fin
+
+exemple "Prêt à pratiquer"
+  avec introduction = vrai, exercice = faux
+  alors proposer "Atelier pratique"
+fin
+
+exemple "À confirmer"
+  avec introduction = faux, exercice = vrai
+  alors vérifier
+fin

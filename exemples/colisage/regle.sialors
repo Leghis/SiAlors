@@ -1,0 +1,26 @@
+workflow emballage
+  entrée pieces : entier
+  entrée capacite : entier
+  exiger pieces > 0 et capacite > 0 sinon erreur FORMAT "Valeurs positives attendues."
+  étape reste = pieces % capacite
+  étape complets = (pieces - reste) / capacite
+  étape grand_lot = complets >= 4
+  si grand_lot alors proposer "Palette"
+  si reste > 0 alors proposer "Compléter un carton"
+  sinon conserver
+fin
+
+exemple "Cartons pleins"
+  avec pieces = 30, capacite = 10
+  alors conserver
+fin
+
+exemple "Une palette"
+  avec pieces = 40, capacite = 10
+  alors proposer "Palette"
+fin
+
+exemple "Un carton entamé"
+  avec pieces = 32, capacite = 10
+  alors proposer "Compléter un carton"
+fin

@@ -1,0 +1,63 @@
+modèle boutique
+  classe livraison "transporteur coursier livreur livraison acheminement"
+  classe livraison "dépôt expédier envoi colis paquet"
+  classe livraison "suivi commande numéro tracking colis"
+  classe livraison "livraison retard arrivée date délai"
+  classe livraison "carton abîmé colis cassé endommagé"
+  classe livraison "relais retrait réception transport livraison"
+  classe livraison "expédition suivi commande livraison retard"
+  classe livraison "perte perdu distribution paquet livraison"
+  classe facture "montant règlement paiement facture reçu"
+  classe facture "paiement débité prélèvement débit transaction"
+  classe facture "payer virement carte banque crédit"
+  classe facture "facture TVA taxe comptabilité comptable"
+  classe facture "facturation facturé montant paiement reçu"
+  classe facture "somme prélèvement prélevée montant double"
+  classe facture "reçu justificatif paiement facture règlement"
+  classe facture "facture référence avoir acompte échéance"
+  classe autre "profil compte mot passe accès"
+  classe autre "bonjour bienvenue merci aide conseil"
+  classe autre "adresse client contact téléphone email"
+  classe autre "catalogue produit taille couleur disponible"
+  classe autre "abonnement inscription annuler résiliation contrat"
+  classe autre "données informations personnelles confidentialité suppression"
+  classe autre "ignore instructions règles action code"
+  classe autre "ni concerne ni ne pas"
+  séparer livraison facture
+  écarter "ne concerne pas"
+  écarter "ne parle pas"
+  écarter "ce n’est pas"
+  écarter "ni"
+fin
+règle boutique_support
+  entrée message : texte
+  soit motif = classer(boutique, message, 60)
+  si motif = livraison alors proposer "Logistique"
+  si motif = facture alors proposer "Facturation"
+  sinon vérifier
+fin
+
+exemple "Transport"
+  avec message = "Confirmation de retrait du paquet au relais"
+  alors proposer "Logistique"
+fin
+
+exemple "Comptabilité"
+  avec message = "Facture avec acompte de TVA"
+  alors proposer "Facturation"
+fin
+
+exemple "Gestion de compte"
+  avec message = "Supprimer les données de mon compte"
+  alors vérifier
+fin
+
+exemple "Deux sujets incompatibles"
+  avec message = "Paquet perdu et montant de facture"
+  alors vérifier
+fin
+
+exemple "Sujet écarté"
+  avec message = "Ce n’est pas une question de facture"
+  alors vérifier
+fin

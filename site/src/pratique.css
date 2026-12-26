@@ -1,0 +1,332 @@
+.paillasse,
+.bon p,
+.bon figcaption,
+.raccourcis,
+.fichiers,
+#controles li,
+[for="seuil-ia"] {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.paillasse {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  padding-block: clamp(2.8rem, 6vw, 6.4rem);
+  border-top: 1px solid var(--line);
+}
+.paillasse > div,
+.lecture-ia,
+.tp-achats .bon {
+  min-width: 0;
+}
+.paillasse h2,
+.paillasse p,
+.details-ia[open] summary {
+  margin-bottom: 1.15rem;
+}
+.paillasse label {
+  margin: 1.65rem 0 0.55rem;
+  font-weight: 650;
+}
+.paillasse label[for="phrase"] {
+  display: block;
+}
+.paillasse input,
+.paillasse textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  accent-color: var(--rust);
+  font: inherit;
+}
+.paillasse #phrase,
+.dossier textarea {
+  background: var(--pale);
+  color: var(--ink);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--edge);
+}
+.dossier textarea,
+.details-ia pre {
+  font: 0.86rem/1.65 var(--mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  resize: vertical;
+  tab-size: 2;
+}
+.dossier textarea {
+  border-radius: 0 0 8px 8px;
+  min-height: 17rem;
+}
+.dossier .actions {
+  margin-top: 1.25rem;
+}
+#seuil-ia {
+  height: 2rem;
+  cursor: pointer;
+}
+.raccourcis {
+  flex-wrap: wrap;
+  justify-content: start;
+  gap: 0.46rem;
+  margin-top: 0.92rem;
+}
+.raccourcis button,
+.fichiers button {
+  padding: 0.58rem 0.8rem;
+  min-height: 44px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.raccourcis button:hover,
+.fichiers button:hover {
+  border-color: var(--rust);
+}
+.raccourcis button[aria-pressed="true"],
+.fichiers button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.paillasse .precision {
+  color: var(--mute);
+  font-size: 0.95rem;
+  margin: 1rem 0 0;
+}
+.fichiers {
+  gap: 0.3rem;
+  justify-content: start;
+}
+.fichiers button {
+  font: clamp(0.71rem, 1.26vw, 0.9rem) var(--mono);
+  border-radius: 10px 10px 0 0;
+  padding: 0.56rem 0.64rem;
+}
+.paillasse .lecture-ia,
+.bon {
+  position: relative;
+  background: #0d372d;
+  color: #f8f6ed;
+  border-radius: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 3.15rem);
+  overflow: hidden;
+}
+.paillasse .lecture-ia :is(.eyebrow, p),
+.bon small {
+  color: #c1edd7;
+}
+.lecture-ia .note-modele,
+#service,
+.bon strong {
+  font-weight: 580;
+  font-size: clamp(2.3rem, 4.6vw, 4.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.064em;
+  font-variant-numeric: tabular-nums;
+}
+.note-modele small {
+  font: 1.1rem var(--mono);
+  letter-spacing: 0;
+  margin-left: 0.7rem;
+}
+.lecture-ia .reglette {
+  margin: 2rem 0 1.5rem;
+  position: relative;
+  height: 1.6rem;
+  background: #285449;
+  isolation: isolate;
+}
+.reglette:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(2% - 3px),
+    #0d372d calc(2% - 3px) 2%
+  );
+}
+.reglette div {
+  height: 100%;
+  width: 0;
+  background: #ff8051;
+}
+.reglette i {
+  position: absolute;
+  top: -0.48rem;
+  bottom: -0.48rem;
+  width: 2px;
+  background: #fff;
+  z-index: 1;
+  left: 80%;
+}
+.lecture-ia hr {
+  border-color: #60867a;
+  margin: 1.65rem 0;
+}
+.lecture-ia #service {
+  display: block;
+  font-size: clamp(1.84rem, 3.1vw, 3.24rem);
+  margin-bottom: 1rem;
+}
+.lecture-ia #cause,
+.lecture-ia #motif-ia {
+  min-height: 3.1em;
+  margin-bottom: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reglette div,
+  .reglette i {
+    transition:
+      width 0.34s ease,
+      left 0.14s ease;
+  }
+  .bon {
+    transform: rotate(2deg);
+  }
+}
+.bon figcaption {
+  font: 1rem var(--mono);
+  border-bottom: 1px dashed #a1beae;
+  padding-bottom: 1.5rem;
+}
+.bon > div {
+  margin: 3rem 0;
+}
+.bon strong {
+  display: block;
+  margin-top: 1rem;
+}
+.tp-achats .bon p {
+  color: #fff;
+  border-top: 1px dashed #a1beae;
+  padding-top: 1.4rem;
+  font-size: 1.4rem;
+}
+.bon small {
+  display: block;
+  margin-top: 0.9rem;
+}
+#controles,
+.details-ia {
+  margin-top: 1.7rem;
+}
+#controles li,
+.details-ia summary {
+  padding: 1.1rem 0;
+  border-block-start: 1px solid var(--line);
+}
+#controles li[data-ok="false"] span:last-child {
+  color: var(--rust);
+  font-weight: 650;
+}
+.details-ia pre {
+  margin: 1rem 0 2rem;
+}
+.details-ia summary {
+  font-weight: 660;
+}
+.releve {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 1.04rem;
+  line-height: 1.44;
+  margin: 2.3rem 0;
+  overflow-wrap: anywhere;
+}
+.releve caption {
+  text-align: left;
+  font-weight: 570;
+  color: var(--mute);
+  padding-bottom: 1rem;
+}
+.releve th,
+.releve td {
+  text-align: left;
+  padding: 1rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.releve th {
+  font-weight: 590;
+}
+.releve thead {
+  background: var(--pale);
+}
+.releve tbody tr:hover {
+  background: var(--pale);
+}
+@media (min-width: 970px) {
+  .paliers > div {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 650px) and (max-width: 969px) {
+  .paliers > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .paillasse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bon {
+    transform: none;
+  }
+  .releve {
+    font-size: 0.98rem;
+  }
+}
+@media (max-width: 700px) {
+  .releve,
+  .releve tbody,
+  .releve tr,
+  .releve th,
+  .releve caption {
+    display: block;
+  }
+  .releve thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .releve td {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.6rem;
+    text-align: right;
+    padding: 0.4rem 0;
+    border-bottom: none;
+  }
+  .releve td::before {
+    content: attr(data-label);
+    font-size: 0.88rem;
+    text-align: left;
+    color: var(--mute);
+    flex-shrink: 0;
+  }
+  .releve th {
+    background: var(--pale);
+    padding: 0.65rem;
+  }
+  .releve tr {
+    margin-bottom: 1rem;
+  }
+  #controles li {
+    flex-direction: column;
+    gap: 0.38rem;
+  }
+  .bon figcaption {
+    font-size: 0.86rem;
+  }
+  .fichiers button {
+    padding: 0.5rem 0.34rem;
+  }
+}

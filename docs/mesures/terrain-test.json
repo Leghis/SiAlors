@@ -1,0 +1,103 @@
+{
+  "empreinte": "3afaf343719a0d06548a896250056f958fe2558aabb40daac54940cf7ba78b2b",
+  "partition": "test",
+  "provenance": {
+    "sms": {
+      "bruts": 5574,
+      "train": 3590,
+      "dev": 781,
+      "test": 756
+    },
+    "ventes": {
+      "brutes": 541909,
+      "admissibles": 502665,
+      "eligibles": 1729,
+      "produits": 100
+    }
+  },
+  "sms": {
+    "apprendre": {
+      "cout": 60,
+      "faussesAlertes": 3,
+      "manques": 10,
+      "relectures": 0,
+      "justes": 743,
+      "cas": 756,
+      "indesirables": 86,
+      "seuils": [
+        0,
+        0
+      ]
+    },
+    "renforcer": {
+      "cout": 60,
+      "faussesAlertes": 3,
+      "manques": 10,
+      "relectures": 0,
+      "justes": 743,
+      "cas": 756,
+      "indesirables": 86,
+      "seuils": [
+        0,
+        0
+      ]
+    },
+    "apprendreFormes": {
+      "cout": 31,
+      "faussesAlertes": 1,
+      "manques": 7,
+      "relectures": 0,
+      "justes": 748,
+      "cas": 756,
+      "indesirables": 86,
+      "seuils": [
+        0,
+        0
+      ]
+    },
+    "politique": {
+      "cout": 19,
+      "faussesAlertes": 0,
+      "manques": 4,
+      "relectures": 7,
+      "justes": 745,
+      "cas": 756,
+      "indesirables": 86,
+      "seuils": [
+        70,
+        70
+      ]
+    }
+  },
+  "choix": {
+    "methode": "apprendreFormes",
+    "seuils": [
+      70,
+      70
+    ]
+  },
+  "ventes": {
+    "derniere": {
+      "erreurAbsolue": 207858,
+      "mae": 173.215,
+      "cas": 1200
+    },
+    "moyenne4": {
+      "erreurAbsolue": 167409,
+      "mae": 139.5075,
+      "cas": 1200
+    },
+    "prevoir": {
+      "erreurAbsolue": 187633,
+      "mae": 156.36083333333335,
+      "cas": 1200,
+      "incertains": 1186
+    },
+    "prevoirStable": {
+      "erreurAbsolue": 165856,
+      "mae": 138.21333333333334,
+      "cas": 1200,
+      "incertains": 1197
+    }
+  }
+}

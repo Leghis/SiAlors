@@ -1,0 +1,22 @@
+règle contacts
+  entrée même_nom : booléen
+  entrée même_email : booléen
+  si même_nom et même_email alors proposer "Doublon possible"
+  si même_email alors vérifier
+  sinon conserver
+fin
+
+exemple "Nom seul"
+  avec même_nom = vrai, même_email = faux
+  alors conserver
+fin
+
+exemple "Nom et e-mail"
+  avec même_nom = vrai, même_email = vrai
+  alors proposer "Doublon possible"
+fin
+
+exemple "E-mail seul"
+  avec même_nom = faux, même_email = vrai
+  alors vérifier
+fin

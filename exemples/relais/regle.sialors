@@ -1,0 +1,47 @@
+fonction materiel() : entier = 48
+fonction logiciel() : entier = 24
+fonction accelerer(h : entier) : entier = h / 2
+fonction garder(h : entier) : entier = h
+modèle domaine
+  classe poste "ordinateur écran"
+  classe logiciel "logiciel application"
+fin
+modèle impact
+  classe bloquant "panne totale"
+  classe ordinaire "simple question"
+fin
+agent diagnostic
+  modèle domaine seuil 80
+  outil poste = materiel
+  outil logiciel = logiciel
+fin
+agent priorite
+  modèle impact seuil 80
+  outil bloquant = accelerer
+  outil ordinaire = garder
+fin
+workflow assistance
+  entrée incident : texte
+  entrée heures : entier
+  exiger heures >= 0 sinon erreur DELAI "Durée négative."
+  étape base = confier(diagnostic, incident)
+  étape limite = confier(priorite, incident, base)
+  étape marge = limite - heures
+  si marge <= 0 alors proposer "Rappeler"
+  sinon conserver
+fin
+
+exemple "Blocage complet"
+  avec incident = "logiciel application panne totale", heures = 12
+  alors proposer "Rappeler"
+fin
+
+exemple "Question ordinaire"
+  avec incident = "ordinateur écran simple question", heures = 12
+  alors conserver
+fin
+
+exemple "Impact manquant"
+  avec incident = "ordinateur écran", heures = 48
+  alors vérifier
+fin

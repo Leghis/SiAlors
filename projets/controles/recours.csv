@@ -1,0 +1,6 @@
+id,message,heures
+D01,montant du paiement,30
+D02,colis en retard,30
+D03,colis facture,90
+D04,livraison du colis,48
+D05,ma facture,24

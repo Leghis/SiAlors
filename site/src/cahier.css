@@ -1,0 +1,352 @@
+.cahier {
+  padding-block: clamp(2.5rem, 5vw, 5rem) 7rem;
+}
+.tete-cahier,
+.plan-cahier {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  align-items: start;
+}
+.tete-cahier {
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  align-items: end;
+  padding-bottom: clamp(1.7rem, 3vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+.interieur .tete-cahier h1 {
+  font-size: clamp(3rem, 5.65vw, 6rem);
+  line-height: 0.99;
+  letter-spacing: -0.067em;
+  margin: 0.9rem 0 0;
+  max-width: 15ch;
+  text-wrap: balance;
+}
+.tete-cahier h1 span {
+  color: var(--orange);
+}
+.jalon > div,
+.suite-base,
+.bas-feuille {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.jalon > div:first-child {
+  font-size: 1rem;
+  font-weight: 650;
+}
+.jalon .ruban-bases {
+  margin: 1rem 0 0.6rem;
+  gap: 4px;
+}
+.ruban-bases i {
+  flex: 1;
+  height: 19px;
+  background: var(--line);
+  border-radius: 2px;
+  transform: skewX(-12deg);
+}
+.ruban-bases i:is(:nth-child(5), :nth-child(10), :nth-child(14)) {
+  margin-right: 6px;
+}
+.ruban-bases [data-etat="ici"] {
+  background: var(--orange);
+}
+.ruban-bases [data-etat="fait"] {
+  background: var(--ink);
+}
+.cahier button,
+.cahier a {
+  min-height: 44px;
+}
+.plan-cahier {
+  padding-block: clamp(2rem, 4vw, 4rem);
+  border-bottom: 1px solid var(--line);
+}
+.plan-cahier > * {
+  min-width: 0;
+}
+.interieur .cahier h2 {
+  font-size: clamp(2rem, 3.3vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  margin: 0.85rem 0 1.25rem;
+  max-width: 23ch;
+}
+.cahier p:not(.eyebrow) {
+  max-width: 54ch;
+  margin: 0 0 1rem;
+  color: var(--mute);
+  text-wrap: pretty;
+}
+.cahier h3 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+.cahier .mission-base {
+  margin: 1.75rem 0 0.5rem;
+  padding-left: 1.3rem;
+  border-left: 3px solid var(--orange);
+}
+.cahier .mission-base p {
+  color: var(--ink);
+}
+.cahier .sujet details {
+  margin-top: 1.1rem;
+  border-block: 1px solid var(--line);
+}
+.sujet summary {
+  font-size: 1rem;
+  padding: 1rem 0;
+  font-weight: 650;
+}
+.sujet button,
+.jalon button,
+.suite-base button {
+  font-size: 0.98rem;
+}
+.sujet button {
+  margin-top: 0.5rem;
+}
+.feuille-base {
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background: #0d332b;
+  color: #e2f1e7;
+}
+.feuille-base .fichier08,
+.bas-feuille {
+  padding: 0.65rem 1.4rem;
+}
+.feuille-base .fichier08 {
+  min-height: 56px;
+  color: #d6f2e3;
+}
+.feuille-base textarea {
+  min-height: 195px;
+  max-height: 65vh;
+  background: #0d332b;
+  color: white;
+  width: 100%;
+  font-family: var(--mono);
+}
+.cahier .saisie-sa {
+  border-radius: 0;
+}
+.bas-feuille {
+  padding-block: 1rem;
+  border-top: 1px solid #42675a;
+}
+.bas-feuille a {
+  display: flex;
+  align-items: center;
+  font-size: 0.94rem;
+  color: #cef2db;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#lancer-base {
+  background: #ffac81;
+  border-radius: 100px;
+  display: inline-flex;
+  gap: 1.2rem;
+  color: #112f28;
+  padding: 0.68rem 1.3rem;
+  align-items: center;
+  font-weight: 700;
+}
+#lancer-base:hover {
+  background: #ffc49d;
+}
+.cahier button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.retour-base {
+  margin: 1rem 0 0.35rem;
+  padding: 1.3rem 1.6rem;
+  background: var(--pale);
+  border-radius: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.retour-base output {
+  font-size: clamp(1.45rem, 2.5vw, 2.4rem);
+  letter-spacing: -0.04em;
+  display: block;
+  white-space: pre-wrap;
+  max-height: 12rem;
+  overflow: auto;
+  line-height: 1.2;
+  margin: 0.6rem 0;
+  font-weight: 650;
+}
+.retour-base[data-etat="erreur"] {
+  box-shadow: inset 4px 0 var(--rust);
+}
+.retour-base[data-etat="ok"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.cahier .retour-base p {
+  font-size: 1rem;
+  margin-bottom: 0;
+  color: inherit;
+}
+.cahier .retour-base p.eyebrow {
+  font-size: 0.78rem;
+}
+.suite-base {
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+}
+#apres-base {
+  margin-left: auto;
+}
+.cahier :is(#chapitres, .suite-lecture) {
+  padding: clamp(3.5rem, 7vw, 7rem) 0 0;
+}
+.sommaire-bases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 5vw;
+  margin: 2.5rem 0;
+}
+.sommaire-bases h3 {
+  padding-bottom: 0.75rem;
+}
+.sommaire-bases button {
+  display: grid;
+  grid-template-columns: 2ch 1fr 1.2rem;
+  width: 100%;
+  gap: 1rem;
+  align-items: center;
+  text-align: left;
+  padding: 0.85rem 0.4rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.02rem;
+}
+.sommaire-bases button span {
+  font: 0.9rem var(--mono);
+  color: var(--rust);
+}
+.sommaire-bases button:hover,
+.sommaire-bases [aria-current="step"] {
+  background: var(--pale);
+}
+.plateformes dt {
+  font-weight: 700;
+  border-top: 1px solid var(--line);
+  padding-top: 0.85rem;
+}
+.plateformes dt:first-child {
+  border: 0;
+  padding-top: 0;
+}
+.plateformes dd {
+  margin: 0.3rem 0 1.3rem;
+  font-size: 1rem;
+  color: var(--mute);
+}
+.installer .tete-cahier h1 {
+  max-width: 13ch;
+}
+.cahier [hidden] {
+  display: none !important;
+}
+@media (max-width: 900px) {
+  .plan-cahier,
+  .tete-cahier {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+  .jalon {
+    max-width: 31rem;
+  }
+  .cahier .mission-base {
+    margin: 1rem 0;
+  }
+  .cahier .sujet details {
+    margin-top: 0;
+  }
+  .tete-cahier {
+    padding-bottom: 1rem;
+  }
+  .cahier .tete-cahier h1 {
+    font-size: clamp(2.65rem, 9.6vw, 4.5rem);
+  }
+  .jalon .ruban-bases {
+    margin: 0.5rem 0;
+  }
+  .ruban-bases i {
+    height: 12px;
+  }
+}
+@media (max-width: 630px) {
+  .sommaire-bases {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .cahier {
+    padding-top: 1.6rem;
+  }
+  .feuille-base .fichier08,
+  .bas-feuille {
+    padding: 0.6rem 0.85rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .feuille-base .fichier08 label {
+    font-size: 0.8rem;
+  }
+  .retour-base {
+    padding: 1.1rem;
+  }
+  .bas-feuille a {
+    font-size: 0.84rem;
+  }
+  #lancer-base {
+    padding: 0.64rem 0.95rem;
+    gap: 0.4rem;
+  }
+  .cahier .textlink {
+    font-size: 0.95rem;
+  }
+  .plan-cahier {
+    padding-top: 1.6rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ruban-bases i {
+    transition: background-color 0.24s;
+  }
+  .retour-base[data-etat="ok"] {
+    animation: lu 0.32s ease-out;
+  }
+  @keyframes lu {
+    from {
+      transform: translateY(5px);
+      opacity: 0.76;
+    }
+  }
+}
+
+.epreuve-limite.cahier {
+  margin-top: 4rem;
+  padding: clamp(2rem, 4vw, 4rem) 0;
+  border-top: 1px solid var(--line);
+}
+.epreuve-limite.cahier .retour-base {
+  margin-bottom: 1.4rem;
+}
+.epreuve-limite.cahier .retour-base p.eyebrow {
+  margin-bottom: 0.5rem;
+}
+.epreuve-limite.cahier .bas-feuille button {
+  background: #ffac81;
+  color: #112f28;
+}

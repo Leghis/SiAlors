@@ -1,0 +1,25 @@
+goos: darwin
+goarch: arm64
+pkg: sialors/moteur
+cpu: Apple M3
+BenchmarkAgentLocal/recours-4         	 2897960	       207.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/recours-4         	 2897082	       208.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/recours-4         	 2915850	       211.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/recours-4         	 2848966	       208.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/recours-4         	 2834953	       209.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/recours-4         	 2870932	       209.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/recours-4         	 2874608	       208.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/recours-4         	 2915161	       205.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/recours-4         	 2861540	       208.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/recours-4         	 2791437	       212.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-4          	 1533502	       390.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-4          	 1539602	       389.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-4          	 1535467	       390.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-4          	 1551890	       385.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-4          	 1531942	       391.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-4          	 1521224	       393.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-4          	 1516854	       391.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-4          	 1549772	       386.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-4          	 1569055	       381.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAgentLocal/relais-4          	 1521172	       392.4 ns/op	       0 B/op	       0 allocs/op
+PASS

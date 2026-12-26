@@ -1,0 +1,18 @@
+utiliser fichiers
+
+fonction ecart(v : entier) : entier
+  si v < 20 alors
+    retourner 20 - v
+  fin
+  si v > 80 alors
+    retourner v - 80
+  fin
+  retourner 0
+fin
+
+programme thermostat
+  requiert lecture "mesures.txt"
+  pour chaque n dans fichiers.entiers("mesures.txt")
+    afficher ecart(n)
+  fin
+fin

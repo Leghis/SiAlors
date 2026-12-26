@@ -1,0 +1,86 @@
+<section class="wrap lab">
+  <h1>Tester une règle</h1>
+  <p class="description">Modifiez la règle ou les données fictives. « Exécuter » montre chaque décision. « Comparer » isole les différences avec la règle de départ.</p>
+  <div class="toolbar">
+    <label for="scenario"
+      >Exemple
+      <select id="scenario"></select
+    ></label>
+    <button id="reset" type="button">Rétablir l’exemple</button>
+    <button id="save" type="button">Télécharger ma règle</button>
+  </div>
+  <div class="bench">
+    <div class="workspace">
+      <label for="programme"><span id="nom"></span><span>SiAlors</span></label>
+      <textarea
+        id="programme"
+        spellcheck="false"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        aria-label="Programme SiAlors"
+        maxlength="65536"
+      ></textarea>
+      <label for="lot"><span>Données de l’essai</span><span>CSV</span></label>
+      <textarea
+        id="lot"
+        spellcheck="false"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        aria-label="Dossiers au format CSV"
+        maxlength="131072"
+      ></textarea>
+    </div>
+    <div class="lecture">
+      <div id="droits" hidden>
+        <label for="autorisation">Simuler une capacité</label>
+        <select id="autorisation" aria-describedby="aide-droit"></select>
+        <p id="aide-droit">
+          Les tests et la référence restent sans droit. Le choix s’applique aux
+          dossiers de cet essai. Modifier le programme ou les données retire le
+          droit.
+        </p>
+      </div>
+      <p id="conseil"></p>
+      <a class="textlink" id="contexte-cas" href="/cas/support"
+        >Comprendre ce cas d’usage ↗</a
+      >
+      <div class="lancer">
+        <button type="button" id="run" class="button dark">Exécuter</button
+        ><button type="button" id="compare" class="button light">
+          Comparer
+        </button>
+      </div>
+      <p id="status" role="status" aria-live="polite">
+        Chargement de l’interpréteur…
+      </p>
+      <div id="sortie"></div>
+      <div id="explication"></div>
+      <details id="journal">
+        <summary>Historique de l’onglet <span id="nb-traces"></span></summary>
+        <p>
+          Les huit derniers calculs réussis restent en mémoire jusqu’au
+          rechargement. Seule la trace du premier dossier est conservée, sans
+          ses valeurs.
+        </p>
+        <div id="traces"></div>
+        <button id="vider" class="textlink" type="button">
+          Effacer les traces
+        </button>
+      </details>
+      <details id="base">
+        <summary>Afficher la règle de référence</summary>
+        <pre><code></code></pre>
+      </details>
+    </div>
+  </div>
+  <p class="remarque">
+    Pour exécuter, pressez ⌘ + Entrée ou Ctrl + Entrée. Téléchargez votre règle
+    avant de quitter ou de recharger la page.
+    <a class="textlink" href="/guide#version-07" target="_blank" rel="noopener"
+      >Consulter le guide ↗</a
+    >
+  </p>
+</section>
+<script type="module" src="/atelier.mjs"></script>

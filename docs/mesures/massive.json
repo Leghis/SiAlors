@@ -1,0 +1,589 @@
+{
+  "corpus": "MASSIVE 1.0 · Amazon Science",
+  "archive": "7df623fd2d300a4d235d6ee5bd396c9a28258d3a0ccb29abdb054506eba153f8",
+  "partition": "test",
+  "langues": {
+    "fr-FR": {
+      "HorsLimites": 0,
+      "Apprentissage": 11514,
+      "Classes": 60,
+      "TempsApprentissageMS": 198.017,
+      "TempsTestMS": 12.933,
+      "Mesures": {
+        "bayes60": {
+          "Dossiers": 2974,
+          "Justes": 2108,
+          "Erreurs": 858,
+          "Relectures": 8,
+          "MacroF1": 60.9
+        },
+        "classique6": {
+          "Dossiers": 2974,
+          "Justes": 1724,
+          "Erreurs": 1203,
+          "Relectures": 47,
+          "MacroF1": 55.26
+        },
+        "corrigés": {
+          "Dossiers": 498,
+          "Justes": 498,
+          "Erreurs": 0,
+          "Relectures": 0,
+          "MacroF1": 100
+        },
+        "enrichi6": {
+          "Dossiers": 2974,
+          "Justes": 2076,
+          "Erreurs": 878,
+          "Relectures": 20,
+          "MacroF1": 66.1
+        },
+        "enrichi60": {
+          "Dossiers": 2974,
+          "Justes": 2518,
+          "Erreurs": 452,
+          "Relectures": 4,
+          "MacroF1": 82.07
+        },
+        "inéditsBayes": {
+          "Dossiers": 2814,
+          "Justes": 1960,
+          "Erreurs": 846,
+          "Relectures": 8,
+          "MacroF1": 59.01
+        },
+        "inéditsEnrichi": {
+          "Dossiers": 2814,
+          "Justes": 2363,
+          "Erreurs": 447,
+          "Relectures": 4,
+          "MacroF1": 81.26
+        },
+        "perdus": {
+          "Dossiers": 88,
+          "Justes": 0,
+          "Erreurs": 88,
+          "Relectures": 0,
+          "MacroF1": 0
+        },
+        "seuil20": {
+          "Dossiers": 2974,
+          "Justes": 2440,
+          "Erreurs": 327,
+          "Relectures": 207,
+          "MacroF1": 82.23
+        },
+        "seuil40": {
+          "Dossiers": 2974,
+          "Justes": 2348,
+          "Erreurs": 256,
+          "Relectures": 370,
+          "MacroF1": 79.19
+        },
+        "seuil60": {
+          "Dossiers": 2974,
+          "Justes": 2205,
+          "Erreurs": 163,
+          "Relectures": 606,
+          "MacroF1": 77.24
+        },
+        "seuil80": {
+          "Dossiers": 2974,
+          "Justes": 1952,
+          "Erreurs": 82,
+          "Relectures": 940,
+          "MacroF1": 72.36
+        }
+      },
+      "SansMot": {
+        "train": 0,
+        "test": 0
+      }
+    },
+    "en-US": {
+      "HorsLimites": 0,
+      "Apprentissage": 11514,
+      "Classes": 60,
+      "TempsApprentissageMS": 158.183,
+      "TempsTestMS": 10.339,
+      "Mesures": {
+        "bayes60": {
+          "Dossiers": 2974,
+          "Justes": 2244,
+          "Erreurs": 725,
+          "Relectures": 5,
+          "MacroF1": 65.91
+        },
+        "classique6": {
+          "Dossiers": 2974,
+          "Justes": 1822,
+          "Erreurs": 1079,
+          "Relectures": 73,
+          "MacroF1": 59.64
+        },
+        "corrigés": {
+          "Dossiers": 375,
+          "Justes": 375,
+          "Erreurs": 0,
+          "Relectures": 0,
+          "MacroF1": 100
+        },
+        "enrichi6": {
+          "Dossiers": 2974,
+          "Justes": 2127,
+          "Erreurs": 832,
+          "Relectures": 15,
+          "MacroF1": 68.49
+        },
+        "enrichi60": {
+          "Dossiers": 2974,
+          "Justes": 2522,
+          "Erreurs": 447,
+          "Relectures": 5,
+          "MacroF1": 80.87
+        },
+        "inéditsBayes": {
+          "Dossiers": 2952,
+          "Justes": 2222,
+          "Erreurs": 725,
+          "Relectures": 5,
+          "MacroF1": 65.76
+        },
+        "inéditsEnrichi": {
+          "Dossiers": 2952,
+          "Justes": 2502,
+          "Erreurs": 445,
+          "Relectures": 5,
+          "MacroF1": 80.97
+        },
+        "perdus": {
+          "Dossiers": 97,
+          "Justes": 0,
+          "Erreurs": 96,
+          "Relectures": 1,
+          "MacroF1": 0
+        },
+        "seuil20": {
+          "Dossiers": 2974,
+          "Justes": 2474,
+          "Erreurs": 335,
+          "Relectures": 165,
+          "MacroF1": 81.63
+        },
+        "seuil40": {
+          "Dossiers": 2974,
+          "Justes": 2409,
+          "Erreurs": 237,
+          "Relectures": 328,
+          "MacroF1": 82.05
+        },
+        "seuil60": {
+          "Dossiers": 2974,
+          "Justes": 2275,
+          "Erreurs": 156,
+          "Relectures": 543,
+          "MacroF1": 80.1
+        },
+        "seuil80": {
+          "Dossiers": 2974,
+          "Justes": 2028,
+          "Erreurs": 77,
+          "Relectures": 869,
+          "MacroF1": 72.63
+        }
+      },
+      "SansMot": {
+        "train": 0,
+        "test": 0
+      }
+    },
+    "es-ES": {
+      "HorsLimites": 0,
+      "Apprentissage": 11514,
+      "Classes": 60,
+      "TempsApprentissageMS": 188.389,
+      "TempsTestMS": 13.279,
+      "Mesures": {
+        "bayes60": {
+          "Dossiers": 2974,
+          "Justes": 2131,
+          "Erreurs": 835,
+          "Relectures": 8,
+          "MacroF1": 62.35
+        },
+        "classique6": {
+          "Dossiers": 2974,
+          "Justes": 1691,
+          "Erreurs": 1188,
+          "Relectures": 95,
+          "MacroF1": 55.65
+        },
+        "corrigés": {
+          "Dossiers": 431,
+          "Justes": 431,
+          "Erreurs": 0,
+          "Relectures": 0,
+          "MacroF1": 100
+        },
+        "enrichi6": {
+          "Dossiers": 2974,
+          "Justes": 2019,
+          "Erreurs": 933,
+          "Relectures": 22,
+          "MacroF1": 64.57
+        },
+        "enrichi60": {
+          "Dossiers": 2974,
+          "Justes": 2481,
+          "Erreurs": 490,
+          "Relectures": 3,
+          "MacroF1": 79.86
+        },
+        "inéditsBayes": {
+          "Dossiers": 2838,
+          "Justes": 2004,
+          "Erreurs": 826,
+          "Relectures": 8,
+          "MacroF1": 61.14
+        },
+        "inéditsEnrichi": {
+          "Dossiers": 2838,
+          "Justes": 2347,
+          "Erreurs": 488,
+          "Relectures": 3,
+          "MacroF1": 80.31
+        },
+        "perdus": {
+          "Dossiers": 81,
+          "Justes": 0,
+          "Erreurs": 78,
+          "Relectures": 3,
+          "MacroF1": 0
+        },
+        "seuil20": {
+          "Dossiers": 2974,
+          "Justes": 2418,
+          "Erreurs": 372,
+          "Relectures": 184,
+          "MacroF1": 79.86
+        },
+        "seuil40": {
+          "Dossiers": 2974,
+          "Justes": 2319,
+          "Erreurs": 276,
+          "Relectures": 379,
+          "MacroF1": 78.39
+        },
+        "seuil60": {
+          "Dossiers": 2974,
+          "Justes": 2183,
+          "Erreurs": 165,
+          "Relectures": 626,
+          "MacroF1": 76.52
+        },
+        "seuil80": {
+          "Dossiers": 2974,
+          "Justes": 1907,
+          "Erreurs": 76,
+          "Relectures": 991,
+          "MacroF1": 69.83
+        }
+      },
+      "SansMot": {
+        "train": 0,
+        "test": 0
+      }
+    },
+    "sw-KE": {
+      "HorsLimites": 0,
+      "Apprentissage": 11514,
+      "Classes": 60,
+      "TempsApprentissageMS": 184.168,
+      "TempsTestMS": 12.304,
+      "Mesures": {
+        "bayes60": {
+          "Dossiers": 2974,
+          "Justes": 2222,
+          "Erreurs": 743,
+          "Relectures": 9,
+          "MacroF1": 66.6
+        },
+        "classique6": {
+          "Dossiers": 2974,
+          "Justes": 1898,
+          "Erreurs": 968,
+          "Relectures": 108,
+          "MacroF1": 62.54
+        },
+        "corrigés": {
+          "Dossiers": 359,
+          "Justes": 359,
+          "Erreurs": 0,
+          "Relectures": 0,
+          "MacroF1": 100
+        },
+        "enrichi6": {
+          "Dossiers": 2974,
+          "Justes": 2123,
+          "Erreurs": 838,
+          "Relectures": 13,
+          "MacroF1": 68.91
+        },
+        "enrichi60": {
+          "Dossiers": 2974,
+          "Justes": 2475,
+          "Erreurs": 495,
+          "Relectures": 4,
+          "MacroF1": 80.79
+        },
+        "inéditsBayes": {
+          "Dossiers": 2804,
+          "Justes": 2056,
+          "Erreurs": 739,
+          "Relectures": 9,
+          "MacroF1": 64.38
+        },
+        "inéditsEnrichi": {
+          "Dossiers": 2804,
+          "Justes": 2307,
+          "Erreurs": 493,
+          "Relectures": 4,
+          "MacroF1": 79.32
+        },
+        "perdus": {
+          "Dossiers": 106,
+          "Justes": 0,
+          "Erreurs": 105,
+          "Relectures": 1,
+          "MacroF1": 0
+        },
+        "seuil20": {
+          "Dossiers": 2974,
+          "Justes": 2409,
+          "Erreurs": 391,
+          "Relectures": 174,
+          "MacroF1": 80.48
+        },
+        "seuil40": {
+          "Dossiers": 2974,
+          "Justes": 2344,
+          "Erreurs": 270,
+          "Relectures": 360,
+          "MacroF1": 80.52
+        },
+        "seuil60": {
+          "Dossiers": 2974,
+          "Justes": 2211,
+          "Erreurs": 172,
+          "Relectures": 591,
+          "MacroF1": 78.83
+        },
+        "seuil80": {
+          "Dossiers": 2974,
+          "Justes": 1944,
+          "Erreurs": 76,
+          "Relectures": 954,
+          "MacroF1": 72.22
+        }
+      },
+      "SansMot": {
+        "train": 0,
+        "test": 0
+      }
+    },
+    "ar-SA": {
+      "HorsLimites": 0,
+      "Apprentissage": 11514,
+      "Classes": 60,
+      "TempsApprentissageMS": 166.023,
+      "TempsTestMS": 11.705,
+      "Mesures": {
+        "bayes60": {
+          "Dossiers": 2974,
+          "Justes": 2141,
+          "Erreurs": 804,
+          "Relectures": 29,
+          "MacroF1": 64.77
+        },
+        "classique6": {
+          "Dossiers": 2974,
+          "Justes": 1696,
+          "Erreurs": 962,
+          "Relectures": 316,
+          "MacroF1": 55.7
+        },
+        "corrigés": {
+          "Dossiers": 315,
+          "Justes": 315,
+          "Erreurs": 0,
+          "Relectures": 0,
+          "MacroF1": 100
+        },
+        "enrichi6": {
+          "Dossiers": 2974,
+          "Justes": 1916,
+          "Erreurs": 1016,
+          "Relectures": 42,
+          "MacroF1": 61.27
+        },
+        "enrichi60": {
+          "Dossiers": 2974,
+          "Justes": 2343,
+          "Erreurs": 623,
+          "Relectures": 8,
+          "MacroF1": 75.53
+        },
+        "inéditsBayes": {
+          "Dossiers": 2737,
+          "Justes": 1944,
+          "Erreurs": 764,
+          "Relectures": 29,
+          "MacroF1": 62.83
+        },
+        "inéditsEnrichi": {
+          "Dossiers": 2737,
+          "Justes": 2140,
+          "Erreurs": 589,
+          "Relectures": 8,
+          "MacroF1": 74.27
+        },
+        "perdus": {
+          "Dossiers": 113,
+          "Justes": 0,
+          "Erreurs": 110,
+          "Relectures": 3,
+          "MacroF1": 0
+        },
+        "seuil20": {
+          "Dossiers": 2974,
+          "Justes": 2262,
+          "Erreurs": 469,
+          "Relectures": 243,
+          "MacroF1": 75.22
+        },
+        "seuil40": {
+          "Dossiers": 2974,
+          "Justes": 2159,
+          "Erreurs": 330,
+          "Relectures": 485,
+          "MacroF1": 74
+        },
+        "seuil60": {
+          "Dossiers": 2974,
+          "Justes": 2001,
+          "Erreurs": 217,
+          "Relectures": 756,
+          "MacroF1": 70.08
+        },
+        "seuil80": {
+          "Dossiers": 2974,
+          "Justes": 1737,
+          "Erreurs": 99,
+          "Relectures": 1138,
+          "MacroF1": 63.52
+        }
+      },
+      "SansMot": {
+        "train": 0,
+        "test": 0
+      }
+    },
+    "hi-IN": {
+      "HorsLimites": 1,
+      "Apprentissage": 11514,
+      "Classes": 60,
+      "TempsApprentissageMS": 193.64,
+      "TempsTestMS": 15.735,
+      "Mesures": {
+        "bayes60": {
+          "Dossiers": 2974,
+          "Justes": 1703,
+          "Erreurs": 1265,
+          "Relectures": 6,
+          "MacroF1": 42.97
+        },
+        "classique6": {
+          "Dossiers": 2974,
+          "Justes": 1730,
+          "Erreurs": 1231,
+          "Relectures": 13,
+          "MacroF1": 52.92
+        },
+        "corrigés": {
+          "Dossiers": 868,
+          "Justes": 868,
+          "Erreurs": 0,
+          "Relectures": 0,
+          "MacroF1": 100
+        },
+        "enrichi6": {
+          "Dossiers": 2974,
+          "Justes": 2055,
+          "Erreurs": 898,
+          "Relectures": 21,
+          "MacroF1": 64.63
+        },
+        "enrichi60": {
+          "Dossiers": 2974,
+          "Justes": 2483,
+          "Erreurs": 485,
+          "Relectures": 6,
+          "MacroF1": 79.3
+        },
+        "inéditsBayes": {
+          "Dossiers": 2814,
+          "Justes": 1591,
+          "Erreurs": 1217,
+          "Relectures": 6,
+          "MacroF1": 41.75
+        },
+        "inéditsEnrichi": {
+          "Dossiers": 2814,
+          "Justes": 2332,
+          "Erreurs": 476,
+          "Relectures": 6,
+          "MacroF1": 78.55
+        },
+        "perdus": {
+          "Dossiers": 88,
+          "Justes": 0,
+          "Erreurs": 88,
+          "Relectures": 0,
+          "MacroF1": 0
+        },
+        "seuil20": {
+          "Dossiers": 2974,
+          "Justes": 2425,
+          "Erreurs": 370,
+          "Relectures": 179,
+          "MacroF1": 80.32
+        },
+        "seuil40": {
+          "Dossiers": 2974,
+          "Justes": 2314,
+          "Erreurs": 249,
+          "Relectures": 411,
+          "MacroF1": 78.2
+        },
+        "seuil60": {
+          "Dossiers": 2974,
+          "Justes": 2146,
+          "Erreurs": 149,
+          "Relectures": 679,
+          "MacroF1": 74.55
+        },
+        "seuil80": {
+          "Dossiers": 2974,
+          "Justes": 1875,
+          "Erreurs": 66,
+          "Relectures": 1033,
+          "MacroF1": 68.62
+        }
+      },
+      "SansMot": {
+        "train": 0,
+        "test": 0
+      }
+    }
+  }
+}

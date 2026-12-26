@@ -1,0 +1,15 @@
+utiliser fichiers
+utiliser tarif
+programme devis
+  requiert lecture "commandes.csv"
+  soit lignes = fichiers.lire_csv("commandes.csv", tarif.Ligne)
+  soit montant = tarif.total(lignes)
+  afficher monnaie(montant, "EUR")
+fin
+
+test "Deux articles à trois euros"
+  vérifier tarif.total([tarif.Ligne("A", 300, 2)]) = 600
+fin
+test "Le panier vide"
+  vérifier tarif.total(liste(tarif.Ligne)) = 0
+fin

@@ -1,0 +1,3 @@
+module tarif
+  fonction total(q : entier, prix : entier) : entier = q * prix
+fin

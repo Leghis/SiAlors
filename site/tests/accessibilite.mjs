@@ -1,0 +1,102 @@
+import { chromium } from "playwright-core";
+import { local } from "../serveur.mjs";
+import { ouvrir } from "./ouvrir.mjs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+const server = process.env.PUBLIC_URL ? null : await local(0);
+const url =
+  process.env.PUBLIC_URL || "http://127.0.0.1:" + server.address().port;
+const b = await chromium.launch({ channel: "chrome" });
+const report = {};
+mkdirSync("test-results", { recursive: true });
+const analyse = readFileSync(
+  new URL(import.meta.resolve("axe-core/axe.min.js")),
+  "utf8",
+);
+try {
+  for (const [w, theme] of [
+    [1440, "clair"],
+    [320, "sombre"],
+    [390, "clair"],
+    [800, "sombre"],
+  ]) {
+    const p = await b.newPage({
+      viewport: { width: w, height: 900 },
+      reducedMotion: "reduce",
+    });
+    await p.addInitScript(
+      (t) => localStorage.setItem("sialors.theme", t),
+      theme,
+    );
+    for (const route of [
+      "/",
+      "/formation",
+      "/formation#lecon-1",
+      "/formation#integration",
+      "/comparer",
+      "/formation?exemple=ia",
+      "/formation?projet=programmes",
+      "/formation?projet=atelier",
+      "/formation?projet=types&etape=6",
+      "/formation?projet=retours",
+      "/comparer?mesure=colis-absentes#mesures",
+      "/formation?aide=guide",
+      "/formation?aide=changelog",
+      "/formation?aide=changelog#feuille",
+      "/comparer?mesures=performances#mesures-v2",
+      "/comparer?mesures=performances#duel",
+      "/recherche",
+    ]) {
+      await ouvrir(p, url + (route === "/recherche" ? "/" : route));
+      if (route === "/recherche") {
+        await p.click("header [data-index]");
+        await p.waitForSelector("#reponses-index a");
+      }
+      await p.evaluate(analyse);
+      const reponse = await p.evaluate(async () =>
+        (
+          await axe.run({
+            runOnly: {
+              type: "tag",
+              values: [
+                "wcag2a",
+                "wcag2aa",
+                "wcag21a",
+                "wcag21aa",
+                "wcag22aa",
+                "best-practice",
+              ],
+            },
+          })
+        ).violations.map((v) => [
+          v.id,
+          v.nodes.length,
+          v.nodes.slice(0, 5).map((x) => [x.target, x.failureSummary]),
+        ]),
+      );
+      report[w + route] = reponse;
+      console.log(
+        w,
+        route,
+        reponse.map((x) => x[0] + "(" + x[1] + ")").join(","),
+      );
+      writeFileSync(
+        "test-results/accessibilite.json",
+        JSON.stringify(report, null, 2),
+      );
+    }
+    await p.close();
+  }
+  const erreurs = Object.values(report).filter((x) => x.length);
+  if (erreurs.length)
+    throw Error(
+      erreurs.length +
+        " vues à contrôler. Voir test-results/accessibilite.json",
+    );
+  console.log(
+    Object.keys(report).length,
+    "vues, aucune violation détectée par axe-core",
+  );
+} finally {
+  await b.close();
+  server?.close();
+}

@@ -1,0 +1,37 @@
+fonction suivi(h : entier) : entier = h - 48
+fonction comptes(h : entier) : entier = h - 24
+modèle sujet
+  classe livraison "colis livraison retard"
+  classe livraison "commande colis suivi"
+  classe facture "facture paiement montant"
+  classe facture "facture paiement reçu"
+fin
+agent accueil
+  modèle sujet seuil 80
+  outil livraison = suivi
+  outil facture = comptes
+fin
+workflow reclamation
+  entrée message : texte
+  entrée heures : entier
+  exiger heures >= 0 sinon erreur DELAI "Durée négative."
+  étape ecart = confier(accueil, message, heures)
+  étape hors_delai = ecart >= 0
+  si hors_delai alors proposer "Ouvrir un dossier" requiert escalade
+  sinon conserver
+fin
+
+exemple "Livraison dans les temps"
+  avec message = "colis en retard", heures = 30
+  alors conserver
+fin
+
+exemple "Accord nécessaire"
+  avec message = "montant du paiement", heures = 30
+  alors vérifier
+fin
+
+exemple "Sujet ambigu"
+  avec message = "colis facture", heures = 90
+  alors vérifier
+fin

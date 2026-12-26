@@ -1,0 +1,7 @@
+programme cumul
+  variable points = 0
+  pour chaque numero dans intervalle(0, 10000)
+    points devient points + numero
+  fin
+  afficher points
+fin

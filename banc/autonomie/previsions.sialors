@@ -1,0 +1,20 @@
+fonction prevision(historique : liste(entier)) : entier
+  si taille(historique) != 12 alors
+    retourner -1
+  fin
+  pour chaque vente dans historique
+    si vente < 0 ou vente > 1000000000 alors
+      retourner -1
+    fin
+  fin
+  soit ventes = trier(historique)
+  soit somme_centrale = ventes[5] + ventes[6]
+  retourner (somme_centrale + somme_centrale % 2) / 2
+fin
+
+programme previsions
+  pour chaque i dans intervalle(0, 10000)
+    soit d = i % 47
+    afficher prevision([d+3,d+25,d+7,d+26,d+6,d+26,d+8,d+22,d+12,d+28,d+5,d+23+i%21])
+  fin
+fin

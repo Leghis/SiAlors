@@ -1,0 +1,16 @@
+utiliser ia
+fonction notifier(anormale : booléen, reference : entier) : entier
+  si anormale alors
+    retourner reference
+  fin
+  retourner -1
+fin
+
+programme derive
+  pour chaque i dans intervalle(0, 10000)
+    soit base = i * 13
+    soit serie = ia.Serie("consommation", [base+3, base+5, base+4, base+6, base+1, base+7, base+2])
+    soit alerte = ia.anomalie(serie, base + i * 11 % 31, 4)
+    afficher notifier(alerte.anormale, alerte.centre)
+  fin
+fin

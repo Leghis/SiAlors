@@ -1,0 +1,22 @@
+règle déploiement
+  entrée cible : choix(test, production)
+  entrée vendredi : booléen
+  si cible = test alors proposer "Essai isolé"
+  si vendredi alors proposer "Double relecture"
+  sinon proposer "Relecture habituelle"
+fin
+
+exemple "En test"
+  avec cible = test, vendredi = vrai
+  alors proposer "Essai isolé"
+fin
+
+exemple "En semaine"
+  avec cible = production, vendredi = faux
+  alors proposer "Relecture habituelle"
+fin
+
+exemple "Vendredi"
+  avec cible = production, vendredi = vrai
+  alors proposer "Double relecture"
+fin

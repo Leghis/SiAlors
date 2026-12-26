@@ -1,0 +1,29 @@
+utiliser fichiers
+utiliser series
+
+structure Colis[A, B]
+  champ numero : A
+  champ masse : B
+fin
+
+fonction ouvrir(ligne : entier) : Colis(entier, entier)
+  retourner Colis(quotient(ligne, 100000), ligne % 100000)
+fin
+fonction numero(c : Colis(entier, entier)) : entier = c.numero
+fonction quai(c : Colis(entier, entier)) : entier = c.numero % 8
+fonction peser(total : entier, c : Colis(entier, entier)) : entier = total + c.masse
+
+programme quais
+  requiert lecture "mesures.txt"
+  soit colis = series.appliquer(fichiers.entiers("mesures.txt"), ouvrir)
+  soit index = series.indexer(colis, numero)
+  soit groupes = series.regrouper(colis, quai)
+  pour chaque file dans intervalle(0, 8)
+    soit lot = groupes[file]
+    afficher series.reduire(lot, 0, peser)
+    pour chaque c dans lot
+      soit trouve = index[c.numero]
+      afficher trouve.numero * 100000 + trouve.masse
+    fin
+  fin
+fin

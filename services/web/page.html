@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{.Titre}}</title><link rel="stylesheet" href="/_ui/app.css"><script defer src="/_ui/app.js"></script></head>
+<body><header><strong>SiAlors <small>2.0 · développement</small></strong><button type="button" id="theme">Changer le thème</button></header>
+<main><h1>{{.Titre}}</h1>
+<section class="session">
+<form id="connexion"><label>Clé de session<input type="password" name="cle" autocomplete="off" required maxlength="256"></label><button>Se connecter</button></form>
+<div id="identite" hidden><strong></strong><button type="button" id="sortir">Se déconnecter</button></div>
+<p id="statut" role="status">Les données privées nécessitent une connexion.</p></section>
+<div class="vues">
+{{range .Vues}}{{$vue:=.}}
+<section class="{{.Genre}}" data-role="{{.Role}}" {{if ne .Role "public"}}hidden{{end}}>
+<h2>{{.Libelle}}</h2>
+{{if or (eq .Genre "tableau") (eq .Genre "graphique")}}
+<div class="donnees" data-lire="{{.URL}}" data-champ="{{.Champ}}">
+{{if eq .Genre "tableau"}}
+<div class="defile" role="region" aria-label="{{.Libelle}}" tabindex="0"><table><thead><tr>{{range .Colonnes}}<th data-col="{{.Nom}}" data-devise="{{index $vue.Monnaies .Nom}}" scope="col">{{label . $vue}}</th>{{end}}</tr></thead><tbody>{{range .Donnees}}{{$ligne:=.}}<tr>{{range $vue.Colonnes}}<td data-titre="{{label . $vue}}">{{affiche (index $ligne .Nom) (index $vue.Monnaies .Nom)}}</td>{{end}}</tr>{{end}}</tbody></table></div>
+{{else}}<div class="barres"></div>{{end}}
+<p class="vide">{{if not .Donnees}}Aucune donnée affichée.{{end}}</p>
+</div>
+{{else}}
+<form data-post="{{.URL}}" data-schema="{{.Signature}}">
+{{range .Champs}}<label>{{label . $vue}}<input name="{{.Nom}}" {{if eq .Type "entier"}}type="number" step="1" value="1" required{{else if eq .Type "booléen"}}type="checkbox"{{else}}type="text" maxlength="4096" required{{end}}></label>{{end}}
+<button disabled>{{.Libelle}}</button><output role="status"></output></form>
+{{end}}
+</section>
+{{end}}
+</div>
+<footer><span>Application SiAlors</span><a href="/_contrat">Contrat de l’API</a></footer>
+</main></body></html>

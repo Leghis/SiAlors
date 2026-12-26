@@ -1,0 +1,17 @@
+utiliser fichiers
+
+fonction moindre[T: ordonné](x : T, y : T) : T
+  si x < y alors
+    retourner x
+  fin
+  retourner y
+fin
+
+fonction places(demande : entier) : entier = moindre(demande, 24)
+
+programme plafond
+  requiert lecture "mesures.txt"
+  pour chaque valeur_lue dans fichiers.entiers("mesures.txt")
+    afficher places(valeur_lue)
+  fin
+fin

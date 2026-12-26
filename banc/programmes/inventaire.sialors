@@ -1,0 +1,10 @@
+programme inventaire
+  variable compte = dictionnaire(entier, entier)
+  pour chaque article dans intervalle(0, 10000)
+    soit reference = article % 97
+    compte[reference] devient ou_sinon(chercher(compte, reference), 0) + 1
+  fin
+  pour chaque reference dans intervalle(0, 97)
+    afficher compte[reference]
+  fin
+fin

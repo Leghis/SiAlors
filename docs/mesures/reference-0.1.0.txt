@@ -1,0 +1,31 @@
+goos: darwin
+goarch: arm64
+pkg: sialors/moteur
+cpu: Apple M3
+BenchmarkComparaisonCitee10000-8   	     146	   3869681 ns/op	 1208180 B/op	   20311 allocs/op
+BenchmarkComparaisonCitee10000-8   	     160	   3708577 ns/op	 1208145 B/op	   20311 allocs/op
+BenchmarkComparaisonCitee10000-8   	     160	   3770849 ns/op	 1208146 B/op	   20311 allocs/op
+BenchmarkComparaisonCitee10000-8   	     154	   3841719 ns/op	 1208144 B/op	   20311 allocs/op
+BenchmarkComparaisonCitee10000-8   	     157	   3821805 ns/op	 1208146 B/op	   20311 allocs/op
+BenchmarkCompiler-8                	   53805	     11143 ns/op	   12544 B/op	     200 allocs/op
+BenchmarkCompiler-8                	   52954	     11410 ns/op	   12544 B/op	     200 allocs/op
+BenchmarkCompiler-8                	   50178	     11429 ns/op	   12544 B/op	     200 allocs/op
+BenchmarkCompiler-8                	   53841	     11188 ns/op	   12544 B/op	     200 allocs/op
+BenchmarkCompiler-8                	   53829	     11209 ns/op	   12544 B/op	     200 allocs/op
+BenchmarkDecision-8                	 5577094	       108.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecision-8                	 5504870	       107.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecision-8                	 5585343	       107.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecision-8                	 5487956	       108.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecision-8                	 5520015	       107.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSimulation10000-8         	     225	   2646949 ns/op	 1198519 B/op	   20109 allocs/op
+BenchmarkSimulation10000-8         	     226	   2640818 ns/op	 1198518 B/op	   20109 allocs/op
+BenchmarkSimulation10000-8         	     228	   2656694 ns/op	 1198519 B/op	   20109 allocs/op
+BenchmarkSimulation10000-8         	     224	   2653500 ns/op	 1198518 B/op	   20109 allocs/op
+BenchmarkSimulation10000-8         	     226	   2638206 ns/op	 1198519 B/op	   20109 allocs/op
+BenchmarkComparaison10000-8        	     160	   3718101 ns/op	 1208144 B/op	   20311 allocs/op
+BenchmarkComparaison10000-8        	     162	   3704345 ns/op	 1208178 B/op	   20311 allocs/op
+BenchmarkComparaison10000-8        	     160	   3717389 ns/op	 1208142 B/op	   20311 allocs/op
+BenchmarkComparaison10000-8        	     160	   3723528 ns/op	 1208141 B/op	   20311 allocs/op
+BenchmarkComparaison10000-8        	     160	   3720351 ns/op	 1208142 B/op	   20311 allocs/op
+PASS
+ok  	sialors/moteur	15.121s

@@ -1,0 +1,23 @@
+règle prêt
+  entrée depart : date
+  entrée retour : date
+  exiger retour >= $depart sinon erreur DATES "Retour avant le départ."
+  soit jours = jours_entre(depart, retour)
+  si jours > 5 alors proposer "Prolongation"
+  sinon conserver
+fin
+
+exemple "Cinq jours"
+  avec depart = "2028-02-27", retour = "2028-03-03"
+  alors conserver
+fin
+
+exemple "Six jours"
+  avec depart = "2028-02-27", retour = "2028-03-04"
+  alors proposer "Prolongation"
+fin
+
+exemple "Dates inversées"
+  avec depart = "2028-03-04", retour = "2028-02-27"
+  alors erreur DATES
+fin

@@ -1,0 +1,23 @@
+règle maintenance
+  entrée revision : date
+  entrée visite : date
+  exiger visite >= $revision sinon erreur ORDRE "La visite doit suivre la révision."
+  soit limite = ajouter_jours(revision, 60)
+  si visite >= $limite alors proposer "Prévoir un contrôle"
+  sinon conserver
+fin
+
+exemple "La veille"
+  avec revision = "2028-01-01", visite = "2028-02-29"
+  alors conserver
+fin
+
+exemple "Au soixantième jour"
+  avec revision = "2028-01-01", visite = "2028-03-01"
+  alors proposer "Prévoir un contrôle"
+fin
+
+exemple "Après la date"
+  avec revision = "2028-01-01", visite = "2028-04-01"
+  alors proposer "Prévoir un contrôle"
+fin

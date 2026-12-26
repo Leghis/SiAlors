@@ -1,0 +1,28 @@
+module atelier
+  fonction facturable(montant : décimal) : booléen = montant > 0
+  fonction avec_frais(montant : décimal) : décimal = montant + 2.50
+  fonction total(lignes : liste(décimal)) : décimal = somme(transformer(filtrer(lignes, facturable), avec_frais))
+fin
+utiliser atelier
+règle reparation
+  entrée montants : liste(décimal)
+  entrée plafond : décimal
+  si taille(montants) = 0 ou minimum(montants) < 0 ou plafond < 0 alors vérifier
+  si atelier.total(montants) > $plafond alors proposer "Demander un accord"
+  sinon conserver
+fin
+
+exemple "Plafond atteint"
+  avec montants = [20.00, 0.00, 30.00], plafond = 55.00
+  alors conserver
+fin
+
+exemple "Un centime de trop"
+  avec montants = [20.00, 0.00, 30.00], plafond = 54.99
+  alors proposer "Demander un accord"
+fin
+
+exemple "Devis vide"
+  avec montants = [], plafond = 55.00
+  alors vérifier
+fin

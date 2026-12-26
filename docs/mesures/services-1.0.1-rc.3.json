@@ -1,0 +1,390 @@
+{
+  "version": "SiAlors 1.0.1-rc.3",
+  "connexions": 100,
+  "octets": 64,
+  "demandes": 10000,
+  "cas": {
+    "echo": {
+      "SiAlors": [
+        {
+          "dureeNs": 66752000,
+          "debit": 149808,
+          "p50Ns": 510229.0,
+          "p95Ns": 1652709,
+          "rssDepartKio": 13648,
+          "rssObserveKio": 18160,
+          "rssReposKio": 18176,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 62225959,
+          "debit": 160705,
+          "p50Ns": 486500.5,
+          "p95Ns": 1519708,
+          "rssDepartKio": 13616,
+          "rssObserveKio": 19696,
+          "rssReposKio": 19696,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 46638708,
+          "debit": 214414,
+          "p50Ns": 438229.5,
+          "p95Ns": 636667,
+          "rssDepartKio": 13600,
+          "rssObserveKio": 19280,
+          "rssReposKio": 19280,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 52438750,
+          "debit": 190699,
+          "p50Ns": 470771.0,
+          "p95Ns": 931083,
+          "rssDepartKio": 13712,
+          "rssObserveKio": 19648,
+          "rssReposKio": 19648,
+          "verifies": 10000
+        }
+      ],
+      "Go": [
+        {
+          "dureeNs": 57973708,
+          "debit": 172492,
+          "p50Ns": 440395.5,
+          "p95Ns": 1497041,
+          "rssDepartKio": 11088,
+          "rssObserveKio": 14816,
+          "rssReposKio": 14816,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 44068500,
+          "debit": 226919,
+          "p50Ns": 422417.0,
+          "p95Ns": 642500,
+          "rssDepartKio": 11072,
+          "rssObserveKio": 14736,
+          "rssReposKio": 14736,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 55501625,
+          "debit": 180175,
+          "p50Ns": 427312.0,
+          "p95Ns": 1634916,
+          "rssDepartKio": 11216,
+          "rssObserveKio": 14784,
+          "rssReposKio": 14784,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 68791875,
+          "debit": 145366,
+          "p50Ns": 509291.0,
+          "p95Ns": 1475708,
+          "rssDepartKio": 11168,
+          "rssObserveKio": 14736,
+          "rssReposKio": 11664,
+          "verifies": 10000
+        }
+      ],
+      "JavaScript": [
+        {
+          "dureeNs": 80556500,
+          "debit": 124136,
+          "p50Ns": 614854.5,
+          "p95Ns": 1616209,
+          "rssDepartKio": 45280,
+          "rssObserveKio": 57232,
+          "rssReposKio": 57232,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 83332667,
+          "debit": 120001,
+          "p50Ns": 594917.0,
+          "p95Ns": 1842208,
+          "rssDepartKio": 45744,
+          "rssObserveKio": 58832,
+          "rssReposKio": 58832,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 77241000,
+          "debit": 129465,
+          "p50Ns": 597895.5,
+          "p95Ns": 1536958,
+          "rssDepartKio": 45328,
+          "rssObserveKio": 58368,
+          "rssReposKio": 58368,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 72606625,
+          "debit": 137728,
+          "p50Ns": 558979.0,
+          "p95Ns": 1348875,
+          "rssDepartKio": 45200,
+          "rssObserveKio": 57728,
+          "rssReposKio": 57728,
+          "verifies": 10000
+        }
+      ],
+      "Python": [
+        {
+          "dureeNs": 105430916,
+          "debit": 94849,
+          "p50Ns": 924541.5,
+          "p95Ns": 1631292,
+          "rssDepartKio": 27504,
+          "rssObserveKio": 28320,
+          "rssReposKio": 28320,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 86366333,
+          "debit": 115786,
+          "p50Ns": 786542.0,
+          "p95Ns": 1436500,
+          "rssDepartKio": 27568,
+          "rssObserveKio": 28320,
+          "rssReposKio": 28320,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 89065208,
+          "debit": 112277,
+          "p50Ns": 784917.0,
+          "p95Ns": 1381792,
+          "rssDepartKio": 27584,
+          "rssObserveKio": 28432,
+          "rssReposKio": 28432,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 89680583,
+          "debit": 111507,
+          "p50Ns": 790937.0,
+          "p95Ns": 1469875,
+          "rssDepartKio": 27664,
+          "rssObserveKio": 28496,
+          "rssReposKio": 28496,
+          "verifies": 10000
+        }
+      ]
+    },
+    "file": {
+      "SiAlors": [
+        {
+          "dureeNs": 243942833,
+          "debit": 40993,
+          "p50Ns": 1892354.0,
+          "p95Ns": 4381375,
+          "rssDepartKio": 15696,
+          "rssObserveKio": 24592,
+          "rssReposKio": 22192,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 706998291,
+          "debit": 14144,
+          "p50Ns": 7229229.0,
+          "p95Ns": 12742750,
+          "rssDepartKio": 16000,
+          "rssObserveKio": 25104,
+          "rssReposKio": 24464,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 184731792,
+          "debit": 54133,
+          "p50Ns": 1759687.5,
+          "p95Ns": 2858958,
+          "rssDepartKio": 15792,
+          "rssObserveKio": 24976,
+          "rssReposKio": 24976,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 219750041,
+          "debit": 45506,
+          "p50Ns": 1960687.5,
+          "p95Ns": 3695708,
+          "rssDepartKio": 16032,
+          "rssObserveKio": 25040,
+          "rssReposKio": 23968,
+          "verifies": 10000
+        }
+      ],
+      "Go": [
+        {
+          "dureeNs": 479213541,
+          "debit": 20868,
+          "p50Ns": 3637146.0,
+          "p95Ns": 12621458,
+          "rssDepartKio": 12480,
+          "rssObserveKio": 17360,
+          "rssReposKio": 17376,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 485012958,
+          "debit": 20618,
+          "p50Ns": 3139417.0,
+          "p95Ns": 13935334,
+          "rssDepartKio": 12608,
+          "rssObserveKio": 18112,
+          "rssReposKio": 18112,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 596346708,
+          "debit": 16769,
+          "p50Ns": 3258021.0,
+          "p95Ns": 8956833,
+          "rssDepartKio": 12384,
+          "rssObserveKio": 18288,
+          "rssReposKio": 18288,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 418579209,
+          "debit": 23890,
+          "p50Ns": 2834854.5,
+          "p95Ns": 11498792,
+          "rssDepartKio": 12496,
+          "rssObserveKio": 18048,
+          "rssReposKio": 18048,
+          "verifies": 10000
+        }
+      ],
+      "JavaScript": [
+        {
+          "dureeNs": 592347917,
+          "debit": 16882,
+          "p50Ns": 4965395.5,
+          "p95Ns": 10593125,
+          "rssDepartKio": 46576,
+          "rssObserveKio": 59616,
+          "rssReposKio": 55888,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 494314541,
+          "debit": 20230,
+          "p50Ns": 4520625.0,
+          "p95Ns": 8369541,
+          "rssDepartKio": 46528,
+          "rssObserveKio": 59632,
+          "rssReposKio": 59632,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 455968292,
+          "debit": 21931,
+          "p50Ns": 3913750.0,
+          "p95Ns": 7360625,
+          "rssDepartKio": 46576,
+          "rssObserveKio": 60320,
+          "rssReposKio": 60320,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 702800500,
+          "debit": 14229,
+          "p50Ns": 3978958.5,
+          "p95Ns": 8616750,
+          "rssDepartKio": 46512,
+          "rssObserveKio": 60320,
+          "rssReposKio": 60320,
+          "verifies": 10000
+        }
+      ],
+      "Python": [
+        {
+          "dureeNs": 897748917,
+          "debit": 11139,
+          "p50Ns": 6533146.0,
+          "p95Ns": 20985750,
+          "rssDepartKio": 28320,
+          "rssObserveKio": 29232,
+          "rssReposKio": 19312,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 558709583,
+          "debit": 17898,
+          "p50Ns": 4948437.5,
+          "p95Ns": 9584042,
+          "rssDepartKio": 28288,
+          "rssObserveKio": 29616,
+          "rssReposKio": 22560,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 486393083,
+          "debit": 20560,
+          "p50Ns": 4311791.5,
+          "p95Ns": 8687333,
+          "rssDepartKio": 28144,
+          "rssObserveKio": 29648,
+          "rssReposKio": 23360,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 647516208,
+          "debit": 15444,
+          "p50Ns": 4201438.0,
+          "p95Ns": 7966667,
+          "rssDepartKio": 28144,
+          "rssObserveKio": 29600,
+          "rssReposKio": 29600,
+          "verifies": 10000
+        }
+      ],
+      "GoLots": [
+        {
+          "dureeNs": 127676292,
+          "debit": 78323,
+          "p50Ns": 1095708.0,
+          "p95Ns": 2593583,
+          "rssDepartKio": 12416,
+          "rssObserveKio": 18384,
+          "rssReposKio": 18384,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 128798833,
+          "debit": 77640,
+          "p50Ns": 958583.5,
+          "p95Ns": 2972125,
+          "rssDepartKio": 12544,
+          "rssObserveKio": 18944,
+          "rssReposKio": 18944,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 123442125,
+          "debit": 81010,
+          "p50Ns": 1007854.5,
+          "p95Ns": 2538333,
+          "rssDepartKio": 12496,
+          "rssObserveKio": 18768,
+          "rssReposKio": 18768,
+          "verifies": 10000
+        },
+        {
+          "dureeNs": 201323500,
+          "debit": 49671,
+          "p50Ns": 1365854.0,
+          "p95Ns": 4629667,
+          "rssDepartKio": 12624,
+          "rssObserveKio": 18752,
+          "rssReposKio": 18752,
+          "verifies": 10000
+        }
+      ]
+    }
+  }
+}

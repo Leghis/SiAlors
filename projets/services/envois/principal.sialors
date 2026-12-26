@@ -1,0 +1,59 @@
+type Grammes = entier
+type Centimes = entier
+variante Offre = Tarif(Centimes) ou Refus(texte) ou AVerifier
+
+structure Colis
+  champ masse : Grammes
+  champ note : option(texte)
+fin
+
+structure Demande
+  champ code : texte
+  champ colis : liste(Colis)
+  champ plafond : option(Centimes)
+fin
+
+structure Simulation
+  champ code : texte
+  champ masse : Grammes
+  champ offre : Offre
+fin
+
+fonction peser(d : Demande) : Simulation
+  variable total = 0
+  pour chaque c dans d.colis
+    si c.masse.valeur <= 0 alors
+      retourner Simulation(d.code, Grammes(0), AVerifier())
+    fin
+    total devient total + c.masse.valeur
+  fin
+  si total = 0 alors
+    retourner Simulation(d.code, Grammes(0), AVerifier())
+  fin
+  si total > 2000 alors
+    retourner Simulation(d.code, Grammes(total), Refus("Plus de 2 kg"))
+  fin
+  variable prix = Centimes(290)
+  si total > 500 alors
+    prix devient Centimes(490)
+  fin
+  si valide(d.plafond) et prix.valeur > valeur(d.plafond).valeur alors
+    retourner Simulation(d.code, Grammes(total), Refus("Plafond dépassé"))
+  fin
+  retourner Simulation(d.code, Grammes(total), Tarif(prix))
+fin
+
+action proposer_tarif(d : Demande) : Simulation requiert gestion
+  route POST "/envois/{code}" en transaction
+  retourner peser(d)
+fin
+
+service envois
+  écouter http "127.0.0.1:9087"
+  base sqlite "envois.db"
+fin
+
+test "Une masse nulle demande une pesée"
+  soit essai = peser(Demande("A17", [Colis(Grammes(0), option(texte))], option(Centimes)))
+  vérifier essai.masse.valeur = 0
+fin

@@ -1,0 +1,56 @@
+goos: darwin
+goarch: arm64
+pkg: sialors/banc
+cpu: Apple M3
+BenchmarkDuel/site/Go-4         	    2247	    117663 ns/op	   22553 B/op	      17 allocs/op
+BenchmarkDuel/site/Go-4         	    2530	    110085 ns/op	   22466 B/op	      17 allocs/op
+BenchmarkDuel/site/Go-4         	    2528	    111830 ns/op	   22513 B/op	      17 allocs/op
+BenchmarkDuel/site/Go-4         	    2529	    110165 ns/op	   22464 B/op	      17 allocs/op
+BenchmarkDuel/site/Go-4         	    2511	    111424 ns/op	   22464 B/op	      17 allocs/op
+BenchmarkDuel/site/SiAlors-4    	    2287	    119991 ns/op	   24430 B/op	      21 allocs/op
+BenchmarkDuel/site/SiAlors-4    	    2352	    116892 ns/op	   24436 B/op	      21 allocs/op
+BenchmarkDuel/site/SiAlors-4    	    2356	    116240 ns/op	   24418 B/op	      21 allocs/op
+BenchmarkDuel/site/SiAlors-4    	    2379	    115917 ns/op	   24407 B/op	      21 allocs/op
+BenchmarkDuel/site/SiAlors-4    	    2372	    115407 ns/op	   24421 B/op	      21 allocs/op
+BenchmarkDuel/tri/Go-4          	     421	    718907 ns/op	  503280 B/op	   10026 allocs/op
+BenchmarkDuel/tri/Go-4          	     416	    654122 ns/op	  502983 B/op	   10026 allocs/op
+BenchmarkDuel/tri/Go-4          	     427	    688310 ns/op	  502980 B/op	   10026 allocs/op
+BenchmarkDuel/tri/Go-4          	     428	    644830 ns/op	  502886 B/op	   10026 allocs/op
+BenchmarkDuel/tri/Go-4          	     426	    649934 ns/op	  503172 B/op	   10026 allocs/op
+BenchmarkDuel/tri/SiAlors-4     	     436	    627337 ns/op	   25437 B/op	      22 allocs/op
+BenchmarkDuel/tri/SiAlors-4     	     420	    639619 ns/op	   25358 B/op	      22 allocs/op
+BenchmarkDuel/tri/SiAlors-4     	     432	    635986 ns/op	   25124 B/op	      22 allocs/op
+BenchmarkDuel/tri/SiAlors-4     	     438	    630989 ns/op	   25210 B/op	      22 allocs/op
+BenchmarkDuel/tri/SiAlors-4     	     436	    633924 ns/op	   25171 B/op	      22 allocs/op
+BenchmarkDuel/relais/Go-4       	     231	   1167524 ns/op	 1116458 B/op	   17999 allocs/op
+BenchmarkDuel/relais/Go-4       	     232	   1166783 ns/op	 1115934 B/op	   17999 allocs/op
+BenchmarkDuel/relais/Go-4       	     237	   1183050 ns/op	 1116269 B/op	   17999 allocs/op
+BenchmarkDuel/relais/Go-4       	     238	   1168623 ns/op	 1115739 B/op	   17999 allocs/op
+BenchmarkDuel/relais/Go-4       	     237	   1155283 ns/op	 1116092 B/op	   17999 allocs/op
+BenchmarkDuel/relais/SiAlors-4  	     642	    424319 ns/op	   25239 B/op	      20 allocs/op
+BenchmarkDuel/relais/SiAlors-4  	     649	    425100 ns/op	   25075 B/op	      20 allocs/op
+BenchmarkDuel/relais/SiAlors-4  	     619	    432010 ns/op	   25096 B/op	      20 allocs/op
+BenchmarkDuel/relais/SiAlors-4  	     639	    428137 ns/op	   25142 B/op	      20 allocs/op
+BenchmarkDuel/relais/SiAlors-4  	     648	    427376 ns/op	   25144 B/op	      20 allocs/op
+BenchmarkDuel/colisage/Go-4     	    1996	    138995 ns/op	   22684 B/op	      21 allocs/op
+BenchmarkDuel/colisage/Go-4     	    2018	    137718 ns/op	   22641 B/op	      21 allocs/op
+BenchmarkDuel/colisage/Go-4     	    2020	    139647 ns/op	   22621 B/op	      21 allocs/op
+BenchmarkDuel/colisage/Go-4     	    2006	    138288 ns/op	   22600 B/op	      21 allocs/op
+BenchmarkDuel/colisage/Go-4     	    1984	    137324 ns/op	   22621 B/op	      21 allocs/op
+BenchmarkDuel/colisage/SiAlors-4         	    1696	    162842 ns/op	   25859 B/op	      41 allocs/op
+BenchmarkDuel/colisage/SiAlors-4         	    1688	    162228 ns/op	   25806 B/op	      41 allocs/op
+BenchmarkDuel/colisage/SiAlors-4         	    1707	    162538 ns/op	   25810 B/op	      41 allocs/op
+BenchmarkDuel/colisage/SiAlors-4         	    1506	    166889 ns/op	   25811 B/op	      41 allocs/op
+BenchmarkDuel/colisage/SiAlors-4         	    1681	    163397 ns/op	   25824 B/op	      41 allocs/op
+BenchmarkDuel/uniques/Go-4               	     258	   1075669 ns/op	 1391699 B/op	   20028 allocs/op
+BenchmarkDuel/uniques/Go-4               	     254	   1105639 ns/op	 1391064 B/op	   20028 allocs/op
+BenchmarkDuel/uniques/Go-4               	     252	   1090716 ns/op	 1391226 B/op	   20028 allocs/op
+BenchmarkDuel/uniques/Go-4               	     249	   1088722 ns/op	 1391392 B/op	   20028 allocs/op
+BenchmarkDuel/uniques/Go-4               	     254	   1080449 ns/op	 1391069 B/op	   20028 allocs/op
+BenchmarkDuel/uniques/SiAlors-4          	     292	    952310 ns/op	   25874 B/op	      22 allocs/op
+BenchmarkDuel/uniques/SiAlors-4          	     290	    939489 ns/op	   25344 B/op	      22 allocs/op
+BenchmarkDuel/uniques/SiAlors-4          	     296	    930734 ns/op	   25531 B/op	      22 allocs/op
+BenchmarkDuel/uniques/SiAlors-4          	     295	    943984 ns/op	   25335 B/op	      22 allocs/op
+BenchmarkDuel/uniques/SiAlors-4          	     289	    949377 ns/op	   25477 B/op	      22 allocs/op
+PASS
+ok  	sialors/banc	14.055s

@@ -1,0 +1,22 @@
+règle incidents
+  entrée déjà_suivi : booléen
+  entrée durée_signal : durée
+  si déjà_suivi alors conserver
+  si durée_signal >= 5 min alors proposer "Ouvrir une analyse"
+  sinon conserver
+fin
+
+exemple "Déjà traité"
+  avec déjà_suivi = vrai, durée_signal = 10 min
+  alors conserver
+fin
+
+exemple "Seuil atteint"
+  avec déjà_suivi = faux, durée_signal = 5 min
+  alors proposer "Ouvrir une analyse"
+fin
+
+exemple "Pic bref"
+  avec déjà_suivi = faux, durée_signal = 45 s
+  alors conserver
+fin

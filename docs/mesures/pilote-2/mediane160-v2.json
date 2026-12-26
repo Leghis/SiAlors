@@ -1,0 +1,1010 @@
+{
+  "A": {
+    "version": "1.0.1-rc.8",
+    "autonomie": {
+      "version": "1.0.1-rc.8",
+      "tours": 160,
+      "cas": [
+        {
+          "Phase": "compilation",
+          "Nom": "colisage",
+          "Dossiers": 1,
+          "Empreinte": "68bb57108298eae3a504bbf89a742f5facd6b8affd1d747d51c84a9ef1919b4c",
+          "Go": {
+            "P50": 8187.5,
+            "P95": 15042,
+            "Alloues": 3768.0
+          },
+          "SiAlors": {
+            "P50": 7875.0,
+            "P95": 14084,
+            "Alloues": 5480.0
+          },
+          "Rapport": 0.9618320610687023
+        },
+        {
+          "Phase": "execution",
+          "Nom": "colisage",
+          "Dossiers": 10000,
+          "Empreinte": "68bb57108298eae3a504bbf89a742f5facd6b8affd1d747d51c84a9ef1919b4c",
+          "Go": {
+            "P50": 268646.0,
+            "P95": 282250,
+            "Alloues": 17776.0
+          },
+          "SiAlors": {
+            "P50": 269104.0,
+            "P95": 283000,
+            "Alloues": 17776.0
+          },
+          "Rapport": 1.0017048457821818
+        },
+        {
+          "Phase": "compilation",
+          "Nom": "tri",
+          "Dossiers": 1,
+          "Empreinte": "0db5579fd2ac133394586bd829a3feef387abda5df94ccb1900598e0c5006dde",
+          "Go": {
+            "P50": 9166.0,
+            "P95": 12250,
+            "Alloues": 4320.0
+          },
+          "SiAlors": {
+            "P50": 8416.5,
+            "P95": 11250,
+            "Alloues": 6352.0
+          },
+          "Rapport": 0.9182304167575823
+        },
+        {
+          "Phase": "execution",
+          "Nom": "tri",
+          "Dossiers": 10000,
+          "Empreinte": "0db5579fd2ac133394586bd829a3feef387abda5df94ccb1900598e0c5006dde",
+          "Go": {
+            "P50": 1773667.0,
+            "P95": 1821375,
+            "Alloues": 17344.0
+          },
+          "SiAlors": {
+            "P50": 1770583.0,
+            "P95": 1801375,
+            "Alloues": 17344.0
+          },
+          "Rapport": 0.998261229419051
+        },
+        {
+          "Phase": "compilation",
+          "Nom": "relais",
+          "Dossiers": 1,
+          "Empreinte": "9139e79299a14d42e649bdb8e79d29319a9e9e8e84dd3c5bebf8768700685fe6",
+          "Go": {
+            "P50": 12291.0,
+            "P95": 16375,
+            "Alloues": 7376.0
+          },
+          "SiAlors": {
+            "P50": 12083.0,
+            "P95": 17375,
+            "Alloues": 10432.0
+          },
+          "Rapport": 0.9830770482466845
+        },
+        {
+          "Phase": "execution",
+          "Nom": "relais",
+          "Dossiers": 10000,
+          "Empreinte": "9139e79299a14d42e649bdb8e79d29319a9e9e8e84dd3c5bebf8768700685fe6",
+          "Go": {
+            "P50": 1396521.0,
+            "P95": 1430542,
+            "Alloues": 17152.0
+          },
+          "SiAlors": {
+            "P50": 1394395.5,
+            "P95": 1432542,
+            "Alloues": 17152.0
+          },
+          "Rapport": 0.9984780035531152
+        },
+        {
+          "Phase": "compilation",
+          "Nom": "remises",
+          "Dossiers": 1,
+          "Empreinte": "80999f7231ce615e0eeb472cb2537cf59ef0baccbff7853ad50919ef064cd42a",
+          "Go": {
+            "P50": 13958.0,
+            "P95": 18667,
+            "Alloues": 38664.0
+          },
+          "SiAlors": {
+            "P50": 12354.5,
+            "P95": 17416,
+            "Alloues": 22792.0
+          },
+          "Rapport": 0.8851196446482305
+        },
+        {
+          "Phase": "execution",
+          "Nom": "remises",
+          "Dossiers": 10000,
+          "Empreinte": "80999f7231ce615e0eeb472cb2537cf59ef0baccbff7853ad50919ef064cd42a",
+          "Go": {
+            "P50": 2333.5,
+            "P95": 2833,
+            "Alloues": 1280.0
+          },
+          "SiAlors": {
+            "P50": 2334.0,
+            "P95": 2917,
+            "Alloues": 1280.0
+          },
+          "Rapport": 1.0002142704092565
+        },
+        {
+          "Phase": "compilation",
+          "Nom": "anomalies",
+          "Dossiers": 1,
+          "Empreinte": "736ae939803c304912c5dee2e10e41962308e9541bdd136ce861ebde92f2b9ea",
+          "Go": {
+            "P50": 15333.0,
+            "P95": 21458,
+            "Alloues": 58800.0
+          },
+          "SiAlors": {
+            "P50": 13167.0,
+            "P95": 18209,
+            "Alloues": 24816.0
+          },
+          "Rapport": 0.8587360594795539
+        },
+        {
+          "Phase": "execution",
+          "Nom": "anomalies",
+          "Dossiers": 10000,
+          "Empreinte": "736ae939803c304912c5dee2e10e41962308e9541bdd136ce861ebde92f2b9ea",
+          "Go": {
+            "P50": 16084.0,
+            "P95": 16583,
+            "Alloues": 22096.0
+          },
+          "SiAlors": {
+            "P50": 16125.0,
+            "P95": 16791,
+            "Alloues": 22096.0
+          },
+          "Rapport": 1.0025491171350411
+        },
+        {
+          "Phase": "compilation",
+          "Nom": "stable",
+          "Dossiers": 1,
+          "Empreinte": "8d85f861e782cd24f5b437484ba89cc49591d3e67e862d1d1cba8ad28e770e4a",
+          "Go": {
+            "P50": 17292.0,
+            "P95": 21834,
+            "Alloues": 67144.0
+          },
+          "SiAlors": {
+            "P50": 15291.5,
+            "P95": 19500,
+            "Alloues": 29528.0
+          },
+          "Rapport": 0.8843106638908166
+        },
+        {
+          "Phase": "execution",
+          "Nom": "stable",
+          "Dossiers": 10000,
+          "Empreinte": "8d85f861e782cd24f5b437484ba89cc49591d3e67e862d1d1cba8ad28e770e4a",
+          "Go": {
+            "P50": 98688.0,
+            "P95": 102417,
+            "Alloues": 67920.0
+          },
+          "SiAlors": {
+            "P50": 98500.0,
+            "P95": 102375,
+            "Alloues": 67920.0
+          },
+          "Rapport": 0.9980950064850843
+        },
+        {
+          "Phase": "compilation",
+          "Nom": "boutique",
+          "Dossiers": 1,
+          "Empreinte": "11e1bd4dbe1c44ea71d0e7a0bf1a49c77ee8e3b115c46c237a86377592cdd5a7",
+          "Go": {
+            "P50": 54042.0,
+            "P95": 66333,
+            "Alloues": 137040.0
+          },
+          "SiAlors": {
+            "P50": 45062.5,
+            "P95": 59250,
+            "Alloues": 72952.0
+          },
+          "Rapport": 0.8338421968098886
+        },
+        {
+          "Phase": "compilation",
+          "Nom": "achats",
+          "Dossiers": 1,
+          "Empreinte": "de98a54d4f361f5a912c0f694aed98cf01a706b7b7772d51a568ac2a7c9266c1",
+          "Go": {
+            "P50": 196250.5,
+            "P95": 226125,
+            "Alloues": 782576.0
+          },
+          "SiAlors": {
+            "P50": 157854.0,
+            "P95": 194750,
+            "Alloues": 322840.0
+          },
+          "Rapport": 0.804349543058489
+        },
+        {
+          "Phase": "compilation",
+          "Nom": "compilateur",
+          "Dossiers": 1,
+          "Empreinte": "cca9b15ef4b8e23d0e1f7a24fd00f8bc442068942208515586129a160a1db0f2",
+          "Go": {
+            "P50": 1243187.5,
+            "P95": 1327417,
+            "Alloues": 2938968.0
+          },
+          "SiAlors": {
+            "P50": 538520.5,
+            "P95": 588292,
+            "Alloues": 1067256.0
+          },
+          "Rapport": 0.43317721582625307
+        },
+        {
+          "Phase": "algorithme",
+          "Nom": "colis",
+          "Dossiers": 10000,
+          "Empreinte": "d08e4d31776164c8ead4bb623c85c056a7581346a328d2e638a302bd9ed5a156",
+          "Go": {
+            "P50": 79416.5,
+            "P95": 85875,
+            "Alloues": 85552.0
+          },
+          "SiAlors": {
+            "P50": 13917.0,
+            "P95": 16500,
+            "Alloues": 34736.0
+          },
+          "Rapport": 0.17524066157536533
+        },
+        {
+          "Phase": "algorithme",
+          "Nom": "previsions",
+          "Dossiers": 10000,
+          "Empreinte": "9987b55e8c6bd0b93cda366aec46742e663792f28ff4a9b16dde7592b83423a8",
+          "Go": {
+            "P50": 333521.0,
+            "P95": 350083,
+            "Alloues": 154384.0
+          },
+          "SiAlors": {
+            "P50": 13167.0,
+            "P95": 15292,
+            "Alloues": 37072.0
+          },
+          "Rapport": 0.039478773450547344
+        }
+      ]
+    },
+    "phases": {
+      "version": "1.0.1-rc.8",
+      "tours": 160,
+      "cas": [
+        {
+          "Nom": "colis",
+          "Empreinte": "ec646da0e7728559eb8f93bdfc7d119ba485138e5e98993ad66a44d542639d44",
+          "Mesures": {
+            "GoCompact": {
+              "P50": 15645.5,
+              "P95": 18291,
+              "Alloues": 32784.0
+            },
+            "GoCompactPremier": {
+              "P50": 28270.5,
+              "P95": 32625,
+              "Alloues": 81936.0
+            },
+            "GoDirect": {
+              "P50": 53208.0,
+              "P95": 58917,
+              "Alloues": 32784.0
+            },
+            "GoPremier": {
+              "P50": 39270.5,
+              "P95": 44250,
+              "Alloues": 65552.0
+            },
+            "GoSuivant": {
+              "P50": 34520.5,
+              "P95": 37625,
+              "Alloues": 32784.0
+            },
+            "SIA2Premier": {
+              "P50": 143062.5,
+              "P95": 148291,
+              "Alloues": 122800.0
+            },
+            "SIA2Suivant": {
+              "P50": 15208.0,
+              "P95": 18000,
+              "Alloues": 35664.0
+            }
+          }
+        },
+        {
+          "Nom": "previsions",
+          "Empreinte": "85192921f55cbd465fd6442ba25da882e713c2b6e4377d936b24b8d251c55511",
+          "Mesures": {
+            "GoCompact": {
+              "P50": 15916.5,
+              "P95": 17500,
+              "Alloues": 32784.0
+            },
+            "GoCompactPremier": {
+              "P50": 50104.5,
+              "P95": 53500,
+              "Alloues": 45072.0
+            },
+            "GoDirect": {
+              "P50": 345020.5,
+              "P95": 357083,
+              "Alloues": 32784.0
+            },
+            "GoPremier": {
+              "P50": 66062.5,
+              "P95": 73166,
+              "Alloues": 40976.0
+            },
+            "GoSuivant": {
+              "P50": 34958.0,
+              "P95": 41083,
+              "Alloues": 32784.0
+            },
+            "SIA2Premier": {
+              "P50": 40333.0,
+              "P95": 45417,
+              "Alloues": 84320.0
+            },
+            "SIA2Suivant": {
+              "P50": 15020.5,
+              "P95": 16625,
+              "Alloues": 38160.0
+            }
+          }
+        },
+        {
+          "Nom": "achats",
+          "Empreinte": "64f2642f2020de0baf0876f48ea52cf867501b853fd7ffa1b6c7f4abb50cf4d0",
+          "Lignes": 176,
+          "Mesures": {
+            "Edition": {
+              "P50": 189854.0,
+              "P95": 226625,
+              "Alloues": 118912.0
+            },
+            "Go": {
+              "P50": 203354.5,
+              "P95": 262125,
+              "Alloues": 782576.0
+            },
+            "SIA2": {
+              "P50": 165645.5,
+              "P95": 216042,
+              "Alloues": 322840.0
+            }
+          }
+        },
+        {
+          "Nom": "anomalies",
+          "Empreinte": "644af570f1eef526ce04d075e73cbcba314a12ec0b367d05afddd34eafe8964a",
+          "Mesures": {
+            "SIA2Premier": {
+              "P50": 26812.5,
+              "P95": 31583,
+              "Alloues": 112112.0
+            },
+            "SIA2Suivant": {
+              "P50": 14521.0,
+              "P95": 16583,
+              "Alloues": 22096.0
+            }
+          }
+        },
+        {
+          "Nom": "offres",
+          "Empreinte": "4a303ac1e1897927129c38d1c70e2b0dd6cdc0ff33842811a6100bad1cec92ba",
+          "Mesures": {
+            "SIA2Premier": {
+              "P50": 527875.5,
+              "P95": 539042,
+              "Alloues": 318528.0
+            },
+            "SIA2Suivant": {
+              "P50": 105479.5,
+              "P95": 110208,
+              "Alloues": 58960.0
+            }
+          }
+        },
+        {
+          "Nom": "stable",
+          "Empreinte": "2ecd640131e063b7d3a27adb18839fbefe3c9adaca3588bac83c92caf08abcb6",
+          "Mesures": {
+            "SIA2Premier": {
+              "P50": 117000.0,
+              "P95": 121042,
+              "Alloues": 165056.0
+            },
+            "SIA2Suivant": {
+              "P50": 98167.0,
+              "P95": 102833,
+              "Alloues": 67920.0
+            }
+          }
+        },
+        {
+          "Nom": "rythme",
+          "Empreinte": "7b1f5155a6a1fbdc44ee1c91eb7f9e92b4074ca202658f4269e4e3d4e7a4d9d7",
+          "Mesures": {
+            "SIA2Premier": {
+              "P50": 635312.0,
+              "P95": 705250,
+              "Alloues": 2222640.0
+            },
+            "SIA2Suivant": {
+              "P50": 15896.0,
+              "P95": 16750,
+              "Alloues": 22864.0
+            }
+          }
+        },
+        {
+          "Nom": "seuils",
+          "Empreinte": "1df47a166726d5d242098ae8b626ffd2232a69b585291dfabb374d6bab5b42ac",
+          "Mesures": {
+            "SIA2Premier": {
+              "P50": 35250.0,
+              "P95": 40084,
+              "Alloues": 176512.0
+            },
+            "SIA2Suivant": {
+              "P50": 13917.0,
+              "P95": 16417,
+              "Alloues": 37072.0
+            }
+          }
+        },
+        {
+          "Nom": "derive",
+          "Empreinte": "735419bd36248d5c0b4e16fbb61e5a9594d65ef2a4f6ca1e560c04aa3653e542",
+          "Mesures": {
+            "SIA2Premier": {
+              "P50": 136687.0,
+              "P95": 143375,
+              "Alloues": 200320.0
+            },
+            "SIA2Suivant": {
+              "P50": 118479.5,
+              "P95": 123750,
+              "Alloues": 94416.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "B": {
+    "version": "2.0.0-dev.1",
+    "autonomie": {
+      "version": "2.0.0-dev.1",
+      "tours": 160,
+      "cas": [
+        {
+          "Phase": "compilation",
+          "Nom": "colisage",
+          "Dossiers": 1,
+          "Empreinte": "68bb57108298eae3a504bbf89a742f5facd6b8affd1d747d51c84a9ef1919b4c",
+          "Go": {
+            "P50": 8167.0,
+            "P95": 15750,
+            "Alloues": 3768.0
+          },
+          "SiAlors": {
+            "P50": 7750.0,
+            "P95": 15208,
+            "Alloues": 5480.0
+          },
+          "Rapport": 0.9489408595567528
+        },
+        {
+          "Phase": "execution",
+          "Nom": "colisage",
+          "Dossiers": 10000,
+          "Empreinte": "68bb57108298eae3a504bbf89a742f5facd6b8affd1d747d51c84a9ef1919b4c",
+          "Go": {
+            "P50": 271125.0,
+            "P95": 285625,
+            "Alloues": 17776.0
+          },
+          "SiAlors": {
+            "P50": 270729.0,
+            "P95": 283959,
+            "Alloues": 17776.0
+          },
+          "Rapport": 0.998539419087137
+        },
+        {
+          "Phase": "compilation",
+          "Nom": "tri",
+          "Dossiers": 1,
+          "Empreinte": "0db5579fd2ac133394586bd829a3feef387abda5df94ccb1900598e0c5006dde",
+          "Go": {
+            "P50": 9166.0,
+            "P95": 12875,
+            "Alloues": 4320.0
+          },
+          "SiAlors": {
+            "P50": 8334.0,
+            "P95": 12458,
+            "Alloues": 6352.0
+          },
+          "Rapport": 0.909229762164521
+        },
+        {
+          "Phase": "execution",
+          "Nom": "tri",
+          "Dossiers": 10000,
+          "Empreinte": "0db5579fd2ac133394586bd829a3feef387abda5df94ccb1900598e0c5006dde",
+          "Go": {
+            "P50": 1775396.0,
+            "P95": 1818625,
+            "Alloues": 17344.0
+          },
+          "SiAlors": {
+            "P50": 1773500.0,
+            "P95": 1818250,
+            "Alloues": 17344.0
+          },
+          "Rapport": 0.998932069239764
+        },
+        {
+          "Phase": "compilation",
+          "Nom": "relais",
+          "Dossiers": 1,
+          "Empreinte": "9139e79299a14d42e649bdb8e79d29319a9e9e8e84dd3c5bebf8768700685fe6",
+          "Go": {
+            "P50": 12459.0,
+            "P95": 17500,
+            "Alloues": 7376.0
+          },
+          "SiAlors": {
+            "P50": 12208.5,
+            "P95": 16916,
+            "Alloues": 10432.0
+          },
+          "Rapport": 0.9798940524921743
+        },
+        {
+          "Phase": "execution",
+          "Nom": "relais",
+          "Dossiers": 10000,
+          "Empreinte": "9139e79299a14d42e649bdb8e79d29319a9e9e8e84dd3c5bebf8768700685fe6",
+          "Go": {
+            "P50": 1395521.0,
+            "P95": 1440042,
+            "Alloues": 17152.0
+          },
+          "SiAlors": {
+            "P50": 1395333.5,
+            "P95": 1437416,
+            "Alloues": 17152.0
+          },
+          "Rapport": 0.9998656415775901
+        },
+        {
+          "Phase": "compilation",
+          "Nom": "remises",
+          "Dossiers": 1,
+          "Empreinte": "80999f7231ce615e0eeb472cb2537cf59ef0baccbff7853ad50919ef064cd42a",
+          "Go": {
+            "P50": 14021.0,
+            "P95": 19291,
+            "Alloues": 39440.0
+          },
+          "SiAlors": {
+            "P50": 12167.0,
+            "P95": 17291,
+            "Alloues": 23216.0
+          },
+          "Rapport": 0.8677697739105628
+        },
+        {
+          "Phase": "execution",
+          "Nom": "remises",
+          "Dossiers": 10000,
+          "Empreinte": "80999f7231ce615e0eeb472cb2537cf59ef0baccbff7853ad50919ef064cd42a",
+          "Go": {
+            "P50": 2583.0,
+            "P95": 3708,
+            "Alloues": 1280.0
+          },
+          "SiAlors": {
+            "P50": 2584.0,
+            "P95": 3375,
+            "Alloues": 1280.0
+          },
+          "Rapport": 1.00038714672861
+        },
+        {
+          "Phase": "compilation",
+          "Nom": "anomalies",
+          "Dossiers": 1,
+          "Empreinte": "736ae939803c304912c5dee2e10e41962308e9541bdd136ce861ebde92f2b9ea",
+          "Go": {
+            "P50": 15958.0,
+            "P95": 22209,
+            "Alloues": 59576.0
+          },
+          "SiAlors": {
+            "P50": 13375.0,
+            "P95": 19333,
+            "Alloues": 25240.0
+          },
+          "Rapport": 0.8381376112294774
+        },
+        {
+          "Phase": "execution",
+          "Nom": "anomalies",
+          "Dossiers": 10000,
+          "Empreinte": "736ae939803c304912c5dee2e10e41962308e9541bdd136ce861ebde92f2b9ea",
+          "Go": {
+            "P50": 16417.0,
+            "P95": 16916,
+            "Alloues": 22096.0
+          },
+          "SiAlors": {
+            "P50": 16375.0,
+            "P95": 16792,
+            "Alloues": 22096.0
+          },
+          "Rapport": 0.9974416763111409
+        },
+        {
+          "Phase": "compilation",
+          "Nom": "stable",
+          "Dossiers": 1,
+          "Empreinte": "8d85f861e782cd24f5b437484ba89cc49591d3e67e862d1d1cba8ad28e770e4a",
+          "Go": {
+            "P50": 17083.0,
+            "P95": 21750,
+            "Alloues": 67920.0
+          },
+          "SiAlors": {
+            "P50": 15333.0,
+            "P95": 20083,
+            "Alloues": 29952.0
+          },
+          "Rapport": 0.8975589767605222
+        },
+        {
+          "Phase": "execution",
+          "Nom": "stable",
+          "Dossiers": 10000,
+          "Empreinte": "8d85f861e782cd24f5b437484ba89cc49591d3e67e862d1d1cba8ad28e770e4a",
+          "Go": {
+            "P50": 101959.0,
+            "P95": 105083,
+            "Alloues": 67920.0
+          },
+          "SiAlors": {
+            "P50": 102063.0,
+            "P95": 106625,
+            "Alloues": 67920.0
+          },
+          "Rapport": 1.0010200178503124
+        },
+        {
+          "Phase": "compilation",
+          "Nom": "boutique",
+          "Dossiers": 1,
+          "Empreinte": "11e1bd4dbe1c44ea71d0e7a0bf1a49c77ee8e3b115c46c237a86377592cdd5a7",
+          "Go": {
+            "P50": 53354.0,
+            "P95": 67042,
+            "Alloues": 137072.0
+          },
+          "SiAlors": {
+            "P50": 45104.0,
+            "P95": 61416,
+            "Alloues": 72632.0
+          },
+          "Rapport": 0.8453724181879522
+        },
+        {
+          "Phase": "compilation",
+          "Nom": "achats",
+          "Dossiers": 1,
+          "Empreinte": "de98a54d4f361f5a912c0f694aed98cf01a706b7b7772d51a568ac2a7c9266c1",
+          "Go": {
+            "P50": 197521.0,
+            "P95": 222458,
+            "Alloues": 784048.0
+          },
+          "SiAlors": {
+            "P50": 158833.0,
+            "P95": 192708,
+            "Alloues": 323960.0
+          },
+          "Rapport": 0.8041322188526789
+        },
+        {
+          "Phase": "compilation",
+          "Nom": "compilateur",
+          "Dossiers": 1,
+          "Empreinte": "f36c32c289ccfe13209a1fbc5cd36dd00d7f53e8b9af3b8584be930bd6190ebf",
+          "Go": {
+            "P50": 1275854.5,
+            "P95": 1369250,
+            "Alloues": 2978360.0
+          },
+          "SiAlors": {
+            "P50": 556166.5,
+            "P95": 592375,
+            "Alloues": 1068744.0
+          },
+          "Rapport": 0.43591686983116024
+        },
+        {
+          "Phase": "algorithme",
+          "Nom": "colis",
+          "Dossiers": 10000,
+          "Empreinte": "d08e4d31776164c8ead4bb623c85c056a7581346a328d2e638a302bd9ed5a156",
+          "Go": {
+            "P50": 80104.0,
+            "P95": 86958,
+            "Alloues": 85552.0
+          },
+          "SiAlors": {
+            "P50": 14167.0,
+            "P95": 17917,
+            "Alloues": 34736.0
+          },
+          "Rapport": 0.17685758513931887
+        },
+        {
+          "Phase": "algorithme",
+          "Nom": "previsions",
+          "Dossiers": 10000,
+          "Empreinte": "9987b55e8c6bd0b93cda366aec46742e663792f28ff4a9b16dde7592b83423a8",
+          "Go": {
+            "P50": 339292.0,
+            "P95": 359333,
+            "Alloues": 154384.0
+          },
+          "SiAlors": {
+            "P50": 13250.0,
+            "P95": 14625,
+            "Alloues": 37072.0
+          },
+          "Rapport": 0.03905190809096589
+        }
+      ]
+    },
+    "phases": {
+      "version": "2.0.0-dev.1",
+      "tours": 160,
+      "cas": [
+        {
+          "Nom": "colis",
+          "Empreinte": "ec646da0e7728559eb8f93bdfc7d119ba485138e5e98993ad66a44d542639d44",
+          "Mesures": {
+            "GoCompact": {
+              "P50": 16854.5,
+              "P95": 18458,
+              "Alloues": 32784.0
+            },
+            "GoCompactPremier": {
+              "P50": 29208.5,
+              "P95": 34083,
+              "Alloues": 81936.0
+            },
+            "GoDirect": {
+              "P50": 55208.5,
+              "P95": 63042,
+              "Alloues": 32784.0
+            },
+            "GoPremier": {
+              "P50": 42375.0,
+              "P95": 44667,
+              "Alloues": 65552.0
+            },
+            "GoSuivant": {
+              "P50": 35750.0,
+              "P95": 39334,
+              "Alloues": 32784.0
+            },
+            "SIA2Premier": {
+              "P50": 144166.5,
+              "P95": 153708,
+              "Alloues": 122800.0
+            },
+            "SIA2Suivant": {
+              "P50": 16187.0,
+              "P95": 19000,
+              "Alloues": 35664.0
+            }
+          }
+        },
+        {
+          "Nom": "previsions",
+          "Empreinte": "85192921f55cbd465fd6442ba25da882e713c2b6e4377d936b24b8d251c55511",
+          "Mesures": {
+            "GoCompact": {
+              "P50": 16000.0,
+              "P95": 17583,
+              "Alloues": 32784.0
+            },
+            "GoCompactPremier": {
+              "P50": 49375.0,
+              "P95": 52917,
+              "Alloues": 45072.0
+            },
+            "GoDirect": {
+              "P50": 346375.0,
+              "P95": 355709,
+              "Alloues": 32784.0
+            },
+            "GoPremier": {
+              "P50": 65875.0,
+              "P95": 69500,
+              "Alloues": 40976.0
+            },
+            "GoSuivant": {
+              "P50": 34917.0,
+              "P95": 37583,
+              "Alloues": 32784.0
+            },
+            "SIA2Premier": {
+              "P50": 41792.0,
+              "P95": 48084,
+              "Alloues": 84320.0
+            },
+            "SIA2Suivant": {
+              "P50": 15042.0,
+              "P95": 16875,
+              "Alloues": 38160.0
+            }
+          }
+        },
+        {
+          "Nom": "achats",
+          "Empreinte": "64f2642f2020de0baf0876f48ea52cf867501b853fd7ffa1b6c7f4abb50cf4d0",
+          "Lignes": 176,
+          "Mesures": {
+            "Edition": {
+              "P50": 191083.0,
+              "P95": 226041,
+              "Alloues": 120064.0
+            },
+            "Go": {
+              "P50": 202250.0,
+              "P95": 266125,
+              "Alloues": 784048.0
+            },
+            "SIA2": {
+              "P50": 164125.0,
+              "P95": 222250,
+              "Alloues": 323960.0
+            }
+          }
+        },
+        {
+          "Nom": "anomalies",
+          "Empreinte": "644af570f1eef526ce04d075e73cbcba314a12ec0b367d05afddd34eafe8964a",
+          "Mesures": {
+            "SIA2Premier": {
+              "P50": 27125.0,
+              "P95": 29750,
+              "Alloues": 112112.0
+            },
+            "SIA2Suivant": {
+              "P50": 14167.0,
+              "P95": 16459,
+              "Alloues": 22096.0
+            }
+          }
+        },
+        {
+          "Nom": "offres",
+          "Empreinte": "4a303ac1e1897927129c38d1c70e2b0dd6cdc0ff33842811a6100bad1cec92ba",
+          "Mesures": {
+            "SIA2Premier": {
+              "P50": 528167.0,
+              "P95": 540375,
+              "Alloues": 318560.0
+            },
+            "SIA2Suivant": {
+              "P50": 108291.5,
+              "P95": 113209,
+              "Alloues": 58960.0
+            }
+          }
+        },
+        {
+          "Nom": "stable",
+          "Empreinte": "2ecd640131e063b7d3a27adb18839fbefe3c9adaca3588bac83c92caf08abcb6",
+          "Mesures": {
+            "SIA2Premier": {
+              "P50": 121645.5,
+              "P95": 132166,
+              "Alloues": 165056.0
+            },
+            "SIA2Suivant": {
+              "P50": 100959.0,
+              "P95": 108167,
+              "Alloues": 67920.0
+            }
+          }
+        },
+        {
+          "Nom": "rythme",
+          "Empreinte": "7b1f5155a6a1fbdc44ee1c91eb7f9e92b4074ca202658f4269e4e3d4e7a4d9d7",
+          "Mesures": {
+            "SIA2Premier": {
+              "P50": 693458.5,
+              "P95": 792291,
+              "Alloues": 2222640.0
+            },
+            "SIA2Suivant": {
+              "P50": 14479.0,
+              "P95": 19250,
+              "Alloues": 22864.0
+            }
+          }
+        },
+        {
+          "Nom": "seuils",
+          "Empreinte": "1df47a166726d5d242098ae8b626ffd2232a69b585291dfabb374d6bab5b42ac",
+          "Mesures": {
+            "SIA2Premier": {
+              "P50": 35229.5,
+              "P95": 39500,
+              "Alloues": 176512.0
+            },
+            "SIA2Suivant": {
+              "P50": 13958.0,
+              "P95": 16667,
+              "Alloues": 37072.0
+            }
+          }
+        },
+        {
+          "Nom": "derive",
+          "Empreinte": "735419bd36248d5c0b4e16fbb61e5a9594d65ef2a4f6ca1e560c04aa3653e542",
+          "Mesures": {
+            "SIA2Premier": {
+              "P50": 138375.0,
+              "P95": 145375,
+              "Alloues": 200320.0
+            },
+            "SIA2Suivant": {
+              "P50": 120895.5,
+              "P95": 125959,
+              "Alloues": 94416.0
+            }
+          }
+        }
+      ]
+    }
+  }
+}

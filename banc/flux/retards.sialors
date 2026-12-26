@@ -1,0 +1,21 @@
+utiliser fichiers
+
+fonction niveau(x : entier) : entier
+  si x < 15 alors
+    retourner 0
+  fin
+  si x < 60 alors
+    retourner 1
+  fin
+  si x < 180 alors
+    retourner 2
+  fin
+  retourner 3
+fin
+
+programme retards
+  requiert lecture "mesures.txt"
+  pour chaque valeur_lue dans fichiers.entiers("mesures.txt")
+    afficher niveau(valeur_lue)
+  fin
+fin

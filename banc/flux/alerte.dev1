@@ -1,0 +1,10 @@
+utiliser fichiers
+
+fonction alerter(minutes : entier) : booléen = minutes >= 45
+
+programme alerte
+  requiert lecture "mesures.txt"
+  pour chaque minutes dans fichiers.entiers("mesures.txt")
+    afficher alerter(minutes)
+  fin
+fin

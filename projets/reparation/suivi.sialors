@@ -1,0 +1,13 @@
+utiliser atelier
+règle suivi
+  entrée montants : liste(décimal)
+  entrée plafond : décimal
+  si taille(montants) = 0 ou minimum(montants) < 0 ou plafond < 0 alors vérifier
+  si atelier.total(montants) >= $plafond alors proposer "Demander un accord"
+  sinon conserver
+fin
+
+exemple "Plafond atteint"
+  avec montants = [20.00, 0.00, 30.00], plafond = 55.00
+  alors proposer "Demander un accord"
+fin

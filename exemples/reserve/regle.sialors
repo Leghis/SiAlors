@@ -1,0 +1,27 @@
+structure Article
+  champ stock : entier
+  champ quantite : entier
+fin
+règle reserve
+  entrée article : Article
+  exiger article.stock >= 0 et article.quantite > 0 sinon erreur QUANTITE "Vérifiez le stock et la quantité demandée."
+  soit reste = article.stock - article.quantite
+  si reste < 0 alors vérifier
+  si reste < 5 alors proposer "Réassort"
+  sinon conserver
+fin
+
+exemple "Réserve intacte"
+  avec article.stock = 12, article.quantite = 7
+  alors conserver
+fin
+
+exemple "Réserve basse"
+  avec article.stock = 12, article.quantite = 8
+  alors proposer "Réassort"
+fin
+
+exemple "Commande impossible"
+  avec article.stock = 12, article.quantite = 13
+  alors vérifier
+fin

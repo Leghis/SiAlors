@@ -1,0 +1,20 @@
+module calculs
+  fonction minimum(a : entier, b : entier) : entier
+    si a < b alors
+      retourner a
+    sinon
+      retourner b
+    fin
+  fin
+  fonction maximum(a : entier, b : entier) : entier
+    si a > b alors
+      retourner a
+    sinon
+      retourner b
+    fin
+  fin
+  fonction borner(x : entier, bas : entier, haut : entier) : entier
+    vérifier bas <= haut
+    retourner minimum(haut, maximum(bas, x))
+  fin
+fin

@@ -1,0 +1,49 @@
+module series
+  fonction premier[T](elements : liste(T)) : option(T)
+    si taille(elements) = 0 alors
+      retourner option(T)
+    sinon
+      retourner présent(elements[0])
+    fin
+  fin
+  fonction filtrer[T](elements : liste(T), garder : fonction(T, booléen)) : liste(T)
+    variable resultat = liste(T)
+    pour chaque element dans elements
+      si garder(element) alors
+        ajouter element à resultat
+      fin
+    fin
+    retourner resultat
+  fin
+  fonction appliquer[T, U](elements : liste(T), operation : fonction(T, U)) : liste(U)
+    variable resultat = liste(U)
+    pour chaque element dans elements
+      ajouter operation(element) à resultat
+    fin
+    retourner resultat
+  fin
+  fonction reduire[T, U](elements : liste(T), depart : U, cumuler : fonction(U, T, U)) : U
+    variable total = depart
+    pour chaque element dans elements
+      total devient cumuler(total, element)
+    fin
+    retourner total
+  fin
+  fonction indexer[T, K: clé](elements : liste(T), identifiant : fonction(T, K)) : dictionnaire(K, T)
+    variable index = dictionnaire(K, T)
+    pour chaque element dans elements
+      soit code = identifiant(element)
+      vérifier non contient(index, code) sinon "clé répétée dans series.indexer"
+      index[code] devient element
+    fin
+    retourner index
+  fin
+  fonction regrouper[T, K: clé](elements : liste(T), categorie : fonction(T, K)) : dictionnaire(K, liste(T))
+    variable groupes = dictionnaire(K, liste(T))
+    pour chaque element dans elements
+      soit code = categorie(element)
+      ajouter element à groupes[code]
+    fin
+    retourner groupes
+  fin
+fin

@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+ffmpeg -loglevel error -y -framerate 20 -i rendus/ruban%03d.png -filter_complex "color=black:size=880x880:rate=20[base];[base][0:v]overlay=shortest=1:format=auto,scale=800:800:flags=lanczos,format=yuv420p" -crf 25 -c:v libx264 -preset slow -threads 4 -movflags +faststart -an ../site/public/ruban.mp4

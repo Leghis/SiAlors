@@ -1,0 +1,25 @@
+structure Message
+  champ externe : booléen
+  champ fichiers : entier
+fin
+règle diffusion
+  entrée message : Message
+  exiger message.fichiers >= 0 sinon erreur INVENTAIRE "Vérifiez le nombre de fichiers."
+  si message.externe et message.fichiers > 0 alors proposer "Relecture externe" requiert diffusion_externe
+  sinon conserver
+fin
+
+exemple "Brouillon interne"
+  avec message.externe = faux, message.fichiers = 1
+  alors conserver
+fin
+
+exemple "Accord absent"
+  avec message.externe = vrai, message.fichiers = 1
+  alors vérifier
+fin
+
+exemple "Sans fichier"
+  avec message.externe = vrai, message.fichiers = 0
+  alors conserver
+fin

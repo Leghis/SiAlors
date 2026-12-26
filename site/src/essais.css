@@ -1,0 +1,177 @@
+.tabs {
+  margin-top: 3rem;
+  flex-wrap: wrap;
+  gap: 0.58rem;
+}
+.tabs button,
+.choices button {
+  min-height: 44px;
+  border-radius: 100px;
+  border: 1px solid #74988b;
+  line-height: 1.3;
+  font-weight: 520;
+  font-size: 1rem;
+  padding: 0.69em 1.15em;
+  letter-spacing: -0.018em;
+}
+.tabs button:hover,
+.choices button:hover {
+  background: #245749;
+}
+.tabs button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+.demo {
+  display: grid;
+  grid-template-columns: 0.87fr 1.13fr;
+  align-items: stretch;
+  gap: 6%;
+  border-top: 1px solid #467065;
+  margin-top: 1.4rem;
+  padding-top: 2.75rem;
+}
+.situation {
+  display: flex;
+  flex-direction: column;
+  padding: 0.38rem 0;
+  min-width: 0;
+}
+.situation > p,
+.out p {
+  margin-top: 0.88em;
+  color: #ccdfd5;
+  line-height: 1.45;
+}
+fieldset {
+  min-width: 0;
+  margin: 1.7rem 0 2.1rem;
+}
+legend {
+  font-weight: 600;
+  font-size: 0.92em;
+}
+.choices {
+  margin-top: 0.7rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.choices button {
+  border-radius: 10px;
+  min-width: 4em;
+}
+.choices button[aria-pressed="true"] {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--ink);
+}
+.out {
+  border-top: 1px dashed #7c9e8e;
+  padding-top: 1.5rem;
+  margin-top: auto;
+}
+.out .eyebrow:before {
+  height: 0.68em;
+  width: 0.68em;
+  border-radius: 50%;
+}
+.out strong {
+  display: block;
+  font-size: 1.57em;
+  line-height: 1.18;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  margin-top: 0.4em;
+}
+.out p {
+  margin-top: 0.42rem;
+}
+.paper {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 20px;
+  padding: 0 clamp(1.3rem, 2.1vw, 2.3rem) 1.13rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.file {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 0.82rem 0;
+  gap: 0.7rem;
+  font: 400 0.94rem var(--mono);
+}
+.file button {
+  min-height: 44px;
+  font:
+    600 0.95rem DM,
+    sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.file button:hover {
+  color: var(--rust);
+}
+#code {
+  margin: 1.47rem -0.6rem;
+  flex-grow: 1;
+  font: 400 clamp(0.96rem, 1.18vw, 1.13rem)/1.6 var(--mono);
+  letter-spacing: -0.03em;
+}
+#code > div {
+  display: grid;
+  grid-template-columns: 2em auto;
+  gap: 0.3em;
+  padding: 0.32em 0.46em;
+  border-left: 3px solid transparent;
+}
+#code div:before {
+  content: attr(data-n);
+  color: var(--mute);
+  font-size: 0.87em;
+  align-self: start;
+  padding-top: 0.1em;
+}
+#code div:not(:first-child, :last-child) code {
+  padding-left: 1.25em;
+}
+#code div.active {
+  background: #ffe0cb;
+  border-color: var(--rust);
+}
+#code b {
+  color: #9c3114;
+  font-weight: 570;
+}
+#code i {
+  color: #1a644d;
+  font-style: normal;
+}
+.entry {
+  border-top: 1px solid var(--line);
+  padding-block: 1.15em 0.5em;
+}
+.entry .eyebrow {
+  color: var(--mute);
+  font-size: 0.74rem;
+}
+.entry .eyebrow:before {
+  display: none;
+}
+.entry code {
+  display: block;
+  font-size: 0.84em;
+  margin-top: 0.5em;
+}
+.paper .textlink {
+  align-self: flex-start;
+  font-size: 0.96rem;
+}
+.caption {
+  margin-top: 2.1rem;
+  font-size: 0.88em;
+  color: #b9d3c6;
+}

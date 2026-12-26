@@ -1,0 +1,215 @@
+// Remettre les mêmes captures au relecteur, y compris hors connexion. Ce
+// document ne fait jamais partie des fichiers servis par le site de SiAlors.
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chromium } from "playwright-core";
+import { local } from "./serveur.mjs";
+import { ouvrir } from "./tests/ouvrir.mjs";
+import { icone } from "./contenu/cadre.mjs";
+import { version, historique } from "./contenu/edition.mjs";
+import { fileURLToPath } from "node:url";
+
+process.chdir(fileURLToPath(new URL(".", import.meta.url)));
+const tailles = [
+  ["ordinateur", "Ordinateur", 1440, 972],
+  ["tablette", "Tablette", 820, 1100],
+  ["mobile", "Mobile", 390, 844],
+  ["compact", "Petit mobile", 320, 720],
+  ["large", "Grand écran", 1920, 1080],
+];
+const vues = {
+  accueil: ["Accueil", "Définition du langage et premier exemple."],
+  exemple: [
+    "La salle",
+    "Treize invités pour douze places. La ligne 5 propose une autre salle.",
+  ],
+  formation: ["Formation", "Le premier programme affiche Bonjour."],
+  resultat: ["Exercice réussi", "Le programme modifié affiche Bonjour Léa."],
+  comparer: ["Comparer", "La même condition en SiAlors et en Python."],
+  mesures: ["Performances", "Mesures sur des fichiers de 10 000 valeurs."],
+  destinations: [
+    "Destinations",
+    "Cinq des huit destinations ne reçoivent aucun colis. Leur total doit rester visible.",
+  ],
+  tarif: [
+    "Tarif JSON",
+    "Un tarif de 290 centimes et une pesée à vérifier. La réponse conserve les unités.",
+  ],
+  journal: ["Journal des versions", version + " · " + historique[0].titre],
+  module: [
+    "Erreur de type",
+    "Le module exprime un prix en grammes. La ligne 14 doit employer Centimes.",
+  ],
+};
+const images = {};
+const suffixe = process.argv.includes("--versionner") ? "-" + version : "";
+const dossier = "../bin/apercus" + suffixe;
+mkdirSync(dossier, { recursive: true });
+const s = process.env.PUBLIC_URL ? null : await local(0);
+const url = process.env.PUBLIC_URL || "http://127.0.0.1:" + s.address().port;
+const navigateur = await chromium.launch({ channel: "chrome" });
+try {
+  for (const [taille, , width, height] of tailles)
+    for (const theme of ["clair", "sombre"]) {
+      const p = await navigateur.newPage({
+        viewport: { width, height },
+        hasTouch: width <= 820,
+        isMobile: width <= 450,
+        reducedMotion: "reduce",
+      });
+      await p.addInitScript(
+        (t) => localStorage.setItem("sialors.theme", t),
+        theme,
+      );
+      const capture = async (vue) => {
+        const nom = [vue, taille, theme].join("-");
+        await p.evaluate(
+          () =>
+            new Promise((ok) =>
+              requestAnimationFrame(() => requestAnimationFrame(ok)),
+            ),
+        );
+        if (
+          await p.evaluate(
+            () => document.documentElement.scrollWidth > innerWidth + 1,
+          )
+        )
+          throw Error(nom);
+        const png = await p.screenshot({
+          path: dossier + "/" + nom + ".png",
+          animations: "disabled",
+          caret: "hide",
+        });
+        images[nom] = "data:image/png;base64," + png.toString("base64");
+      };
+      await ouvrir(p, url + "/");
+      await capture("accueil");
+      await p.click('a[href="#comprendre"]');
+      await p.click('[data-invites="13"]');
+      await p.click('[data-lire="code"]');
+      await p.evaluate(() =>
+        document
+          .getElementById("comprendre")
+          .scrollIntoView({ block: "center" }),
+      );
+      await capture("exemple");
+      await ouvrir(p, url + "/formation");
+      await capture("formation");
+      await p.click("#lancer-base");
+      await p.waitForSelector(".retour-base[data-etat=essai]");
+      await p.click("#modifier-message");
+      await p.keyboard.insertText(" Léa");
+      await p.click("#lancer-base");
+      await p.waitForSelector(".retour-base[data-etat=ok]");
+      await p.evaluate(() =>
+        document.querySelector(".carnet").scrollIntoView({ block: "center" }),
+      );
+      await capture("resultat");
+      await ouvrir(p, url + "/comparer");
+      await capture("comparer");
+      await p.click('a[href="#mesures"]');
+      await capture("mesures");
+      const centrer = (sel) =>
+        p.locator(sel).evaluate((el) => el.scrollIntoView({ block: "center" }));
+      await p.selectOption("#scenario-mesure", "colis-absentes");
+      await centrer(".essai-mesure");
+      await capture("destinations");
+      await ouvrir(p, url + "/formation?projet=types&etape=6");
+      await p.waitForSelector("#export-json:visible");
+      await centrer(".typ-colis");
+      await capture("tarif");
+      await p.click("#provoquer");
+      await p.waitForSelector("#ligne-types:visible");
+      await p.locator("#ligne-types").press("Enter");
+      await centrer(".r2-ed");
+      await capture("module");
+      await ouvrir(p, url + "/formation?aide=changelog");
+      await p.locator('[data-edition="' + version + '"]:visible').waitFor();
+      await capture("journal");
+      await p.close();
+    }
+} finally {
+  await navigateur.close();
+  s?.close();
+}
+const police = readFileSync("public/polices/dm-sans.woff2").toString("base64");
+const logo = readFileSync("public/logo.svg", "utf8");
+const html = `<!doctype html><html lang="fr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SiAlors ${version} · Aperçus hors ligne</title>
+<style>
+@font-face{font-family:DM;src:url(data:font/woff2;base64,${police});font-weight:100 1000}
+*{box-sizing:border-box}
+body{margin:0;background:#e4eae4;color:#10382f;font:500 16px/1.44 DM,sans-serif;height:100dvh;display:grid;grid-template-rows:auto minmax(250px,1fr) auto}
+body.nuit{background:#112f26}
+header,footer,header>div,button,a,h1{display:flex;align-items:center}
+header,footer{background:#faf9f3;justify-content:space-between;padding:12px 2.2vw;gap:8px 16px;flex-wrap:wrap}
+header{border-bottom:1px solid #c3cec5}
+h1{font-size:1rem;font-weight:550;gap:12px;margin:0}
+h1 svg{width:115px;height:auto}
+h1 span{border-left:1px solid #bbc7bd;padding:3px 0 3px 12px}
+header>div{gap:8px}
+button,a,select{border:1px solid #abbdb1;color:inherit;background:transparent;font:600 .94rem/1.1 DM,sans-serif;min-height:44px;padding:5px 13px;cursor:pointer;border-radius:99px;gap:7px;text-decoration:none}
+button:hover,a:hover,select:hover{background:#d8ecde}
+:focus-visible{outline:3px solid #ad3714;outline-offset:2px}
+#precedent,#suivant{width:44px;justify-content:center;padding:0}
+#palette{color:#faf9f3;background:#10382f}
+main{overflow:auto;display:flex;padding:1.5vw;overscroll-behavior:contain}
+#image{margin:auto;max-width:100%;max-height:100%;aspect-ratio:auto;object-fit:contain;box-shadow:0 8px 40px #0c322515;cursor:zoom-in;outline:1px solid #0c32251a;flex:none}
+main.grand #image{max-width:none;max-height:none;cursor:zoom-out}
+footer{border-top:1px solid #c3cec5;padding-block:8px;font-size:.94rem}
+footer p{margin:0;margin-right:auto}
+footer button,footer a{border:none;font-size:.92rem;padding-inline:6px}
+@media(max-width:965px){header{justify-content:center}h1{width:100%;justify-content:center}footer p{width:100%;text-align:center}footer{justify-content:center}}
+@media(max-width:620px){h1{display:none}header{padding:.5rem;gap:6px}header>div{gap:5px}select,button,a{font-size:.85rem;min-height:42px;padding-inline:9px}footer{font-size:.83rem;gap:4px 12px;padding:6px 15px}footer button,footer a{font-size:.83rem}main{padding:.75rem}}
+</style>
+<header><h1>${logo}<span>Aperçus</span></h1>
+<div><button id="precedent" aria-label="Vue précédente">${icone("retour")}</button>
+<select aria-label="Écran" id="vue">${Object.entries(vues)
+  .map(([id, [nom]], i) => `<option value="${id}">${i + 1}. ${nom}</option>`)
+  .join("")}</select>
+<button id="suivant" aria-label="Vue suivante">${icone("suivant")}</button></div>
+<div><select id="taille" aria-label="Largeur de l’écran">${tailles.map(([id, label, w]) => `<option value="${id}">${label} · ${w} px</option>`).join("")}</select>
+<button id="palette" aria-pressed="false">${icone("sombre", 17)} Sombre</button></div></header>
+<main><img id="image" alt=""></main>
+<footer><p role="status" id="description"></p><button id="zoom">Taille réelle</button><a id="fichier" download>${icone("bas", 17)} Enregistrer le PNG</a></footer>
+<script>
+const images=${JSON.stringify(images)},vues=${JSON.stringify(vues)}
+const q=id=>document.getElementById(id)
+const vue=q("vue"),taille=q("taille"),cadre=document.querySelector("main")
+let nuit=false
+function zoom(actif){
+ cadre.classList.toggle("grand",actif)
+ q("zoom").textContent=actif?"Ajuster à l’écran":"Taille réelle"
+ cadre.scrollTo(0,0)
+}
+function afficher(){
+  zoom(false)
+  const id=[vue.value,taille.value,nuit?"sombre":"clair"].join("-")
+  q("image").alt=vues[vue.value][1]
+  q("fichier").href=q("image").src=images[id]
+  q("fichier").download="SiAlors-"+id+".png"
+  q("description").textContent=vues[vue.value][1]
+  document.body.classList.toggle("nuit",nuit)
+  q("palette").setAttribute("aria-pressed",String(nuit))
+  q("palette").innerHTML=nuit?'${icone("clair", 17)} Clair':'${icone("sombre", 17)} Sombre'
+}
+function tourner(n){
+ vue.selectedIndex=(vue.selectedIndex+n+vue.length)%vue.length
+ afficher()
+}
+q("suivant").onclick=()=>tourner(1)
+q("precedent").onclick=()=>tourner(-1)
+q("zoom").onclick=q("image").onclick=()=>zoom(!cadre.classList.contains("grand"))
+q("palette").onclick=()=>{nuit=!nuit;afficher()}
+vue.onchange=taille.onchange=afficher
+if(innerWidth<620)taille.value="mobile"
+else if(innerWidth<960)taille.value="tablette"
+afficher()
+</script></html>`;
+const sortie = "bin/Apercu-SiAlors" + suffixe + ".html";
+writeFileSync("../" + sortie, html);
+console.log(
+  Object.keys(images).length,
+  "captures réunies dans " + sortie,
+);

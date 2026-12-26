@@ -1,0 +1,5 @@
+id,expiration,renouvele
+C1,2027-02-18,vrai
+C2,2027-03-31,faux
+C3,2027-04-01,faux
+C4,2028-02-29,faux

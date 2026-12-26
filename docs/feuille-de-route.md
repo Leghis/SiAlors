@@ -1,0 +1,71 @@
+# Feuille de route de SiAlors
+
+## 2.0 · Périmètre validé
+
+Le [bilan de la dev.4](bilan-2.0-dev.4.md) indique les essais et les limites. Les [six chantiers de la 2.0](architecture-2.0.md) sont validés. La première étape de développement associe les types et le langage généraliste, les applications métier, les données, l’infrastructure, l’intelligence native et l’autonomie des outils. La première preuve commune porte sur un dossier de remboursement fictif. La dernière référence de qualification reste la [RC8](qualification.md).
+
+La [dev.1](bilan-2.0-dev.1.md) a relié une application et une règle. La [dev.2](types-2.0-dev.2.md) étend le premier chantier aux structures et fonctions à plusieurs types, aux clés contrôlées et à la transformation de listes. La [dev.3](architecture-2.0-dev.3.md) distingue les unités, impose la couverture des variantes et ajoute deux contraintes de calcul. Elle optimise aussi les regroupements vérifiés. Les [essais de la dev.3](bilan-2.0-dev.3.md) restent consultables.
+
+### Tâche 1 · Un même projet dans les outils
+
+La [dev.4](architecture-2.0-dev.4.md) relie les fichiers ouverts, localise les erreurs, déduit des signatures de fonctions génériques et préserve les variantes et les unités en JSON. Elle mesure les petites règles, les regroupements par clé textuelle, les groupes vides et le coût de l’échange JSON. Le site d’essai propose six exercices sur les types et 22 comparaisons chronométrées. Les 42 exercices du parcours principal conservent leurs identifiants.
+
+La [dev.4 publiée](publication-site-2.0-dev.4.md) réunit le moteur WebAssembly, les ateliers, les comparatifs et l’accès direct aux documents des assistants. Le [journal](https://sialors.ayinamaerik.workers.dev/formation?aide=changelog) reprend les fonctions et les mesures de cette édition. La tâche 2, qui concerne l’historique des décisions, attend un nouveau feu vert. La régularité du stockage et la qualification des autres chantiers restent ouvertes.
+
+## Historique des jalons
+
+La 0.8 ouvre le canevas des six chantiers validés. Les jalons regroupent chacun deux chantiers. Les numéros historiques restent inchangés. La ligne 0.5 distingue les fonctions effectivement livrées avec cette édition et le complément disponible en 0.6.
+
+| Version | Objectif principal | État et vérification |
+| --- | --- | --- |
+| 0.1 | Moteur de décision, syntaxe, tests et simulations | Disponible. [Support et six tickets](../exemples/support) |
+| 0.2 | Enrichissement du langage et optimisation des performances | Disponible. Comparaisons, intervalles, décimaux, lots et [mesures](validation-0.7.1.md) |
+| 0.3 | Fonctions, collections et modules | Disponible. [Réparation](../projets/reparation) et [achats](../projets/achats) |
+| 0.4 | Permissions et architecture de sécurité | Disponible. Capacités, contrôles, traces et [double validation ajoutée en 0.6](../hote/double.go) |
+| 0.5 | Automatisation, API et connecteurs | Complété en 0.6. Les accords et lots étaient présents. [Service HTTP, CSV, JSON Lines et relais](integration.md) sont maintenant testés ensemble |
+| 0.6 | Intelligence artificielle native | Disponible pour le classement de textes. [Modèle local](../exemples/tri/regle.sialors) et [évaluation](mesures/ia.json) |
+| 0.7 | Agents IA et workflows | Disponible. [Agents typés, étapes et reprise protégée](workflows.md) et [classement natif](modeles.md) |
+| 0.7.1 | Deux défis avant la 0.8 | Disponible. [Calcul parallèle et classement enrichi](validation-0.7.1.md) |
+| 0.8 | 1. Langage généraliste et compilation. 2. Bibliothèque et environnement | Disponible en version expérimentale. [Programmes, preuves et limites](architecture-0.8.md) |
+| 0.9 | 3. Réseau, concurrence et files durables. 4. Écrans, API et données | Disponible en local, expérimental. [Messagerie, boutique et validations](validation-0.9.md). Audit indépendant à venir |
+| 1.0 | 5. Prévisions, raisonnement et agents supervisés. 6. Compilateur en SiAlors | [Qualification de la 1.0.1-rc.8](qualification.md). Compilateur SIA2 autocompilable, machine en Go. Audit et essai en entreprise ouverts |
+
+Les travaux transversaux restent les tests, la sécurité, la performance, la documentation, le site et la formation. Pour les chantiers 5 et 6, valider désormais des données inédites en entreprise, étendre le noyau aux services et reproduire la distribution sur d’autres machines. L’intégration réseau de la 0.9 reste locale pour les écoutes, avec des destinations sortantes déclarées. Les agents utilisent des fonctions locales bornées. Les actions réelles et l’identité des personnes restent sous le contrôle de l’hôte.
+
+
+## Bilan de la huitième candidate
+
+Le [bilan mesuré](qualification.md) distingue les compilations, les lots et l’enregistrement durable. Les objectifs de médiane des petites compilations et des trois lots visés à quatre processeurs sont atteints sur le Mac de développement. Deux P95 de compilation et le support automatique à quatre restent en retrait. L’avantage en débit sur une série d’écritures continues ne se reproduit pas systématiquement. Poursuivre les essais sur les rafales, les points de contrôle et plusieurs disques.
+
+Le [registre des trois analyses](decisions-rapports-rc8.md) distingue les changements compatibles, les limites et les décisions qui nécessitent une migration. À l’ouverture de la 2.0, commencer par démontrer un remboursement décidé par une règle au sein d’une action, étendre le stockage typé avec retour arrière, puis vérifier un service intégrant recherche, pagination et effets différés. Leur état à la fin de la RC8 est conservé ici comme point de départ.
+
+La première étape pour apprendre est [un programme en trois lignes](https://sialors.ayinamaerik.workers.dev/debuter). Faire ensuite observer le parcours sans assistance par des débutants et relever les étapes bloquantes avec leur accord.
+
+## Avant toute mise en production
+
+Faire participer cinq personnes au même exercice, avec le tableur puis avec SiAlors, en alternant l’ordre des outils. Leur demander de changer le seuil et de distinguer un accusé automatique d’une réponse humaine. Mesurer le temps et les erreurs. Le critère proposé est de voir au moins quatre personnes réussir en dix minutes sans aide, avec moins d’erreurs qu’au tableur, et deux personnes souhaiter réessayer. Les résultats restent à recueillir.
+
+## Progression par domaine
+
+| Domaine | Ce que fait la version 1.0 | Étape suivante et critère de sortie |
+| --- | --- | --- |
+| Support | Lit des exports et compare la priorité avant et après | Importer en lecture seule un export anonymisé et faire valider chaque différence par l’équipe |
+| Agents IA | Sélectionne les outils typés, transmet les résultats et suspend les propositions protégées | Faire produire au service de test une révision de chaque brouillon et vérifier les modifications de pièces jointes et de destinataires |
+| Données | Oriente les fiches selon deux indicateurs | Calculer les indicateurs sur un jeu de référence et mesurer les rapprochements incorrects |
+| Commerce | Réserve le dernier article et prépare un événement par commande | Vérifier le canal et le stock sur une boutique de test, sans modifier une commande réelle |
+| DevOps | Simule le circuit de relecture | Ajouter un rapport de contrôle dans un dépôt de test et bloquer toute publication automatique |
+| Apprentissage | Explique une première consigne sans code, corrige vingt-quatre leçons, deux mini-projets et un projet en deux fichiers | Observer des débutants puis ajouter une intégration à une application hôte avec des vérifications progressives |
+
+## Moteur et distribution
+
+La 0.2 ajoute les comparaisons entre champs, les intervalles, les listes de constantes et les nombres décimaux exacts. Les diagnostics indiquent les incompatibilités de types. La commande locale peut exporter tous les changements en JSON Lines. Les contrôles de compatibilité et la méthode de mesure sont dans [le bilan](validation-0.7.1.md).
+
+La 0.3 intègre les fonctions typées, les calculs exacts, les listes et les modules. [Le projet de réparation](../projets/reparation) les utilise ensemble. La 0.4 ajoute les [structures, capacités, erreurs métier et traces](architecture-0.4.md). La [0.5](architecture-0.5.md) vérifie les dates et les refus attendus. Elle propose un lot réutilisable et un accord local à usage unique dans une application Go. Avant de brancher un système réel, il reste à tester l’intégration avec un fournisseur d’identité, la gestion des révisions et des révocations, la conservation des données et l’autorisation de l’action finale. L’historique reste local et modifiable.
+
+Maintenir les vingt-quatre [scénarios](../banc/README.md), en ajouter à chaque édition et mesurer d’autres machines. Suivre les coûts des comparaisons à identifiants numériques et le cas des cartons. Évaluer la robustesse du classement intégré sur des messages inédits représentatifs. Prévoir une revue indépendante et une distribution signée.
+
+## Du premier exercice aux projets autonomes
+
+Les vingt-quatre leçons de décision, les quatre exercices de programmes, les quatre exercices de services et les huit exercices de décision et de compilation permettent de découvrir les conditions, les calculs, les fonctions, les structures et les contrôles. Les deux mini-projets montrent comment lire une différence et corriger un fichier. Le projet d’achat peut démarrer depuis deux pages blanches. La 0.8 permet de partager une bibliothèque locale et de construire un exécutable sans exiger d’écrire du Go. Un parcours avancé devra aussi apprendre à mesurer, diagnostiquer une erreur et définir la frontière entre le programme et les droits de son application. Observer des débutants et des équipes techniques avant de présenter ce parcours comme une formation complète.
+
+L’achat d’un domaine et l’ouverture d’un dépôt public sont des décisions séparées. Le site actuel utilise l’adresse temporaire de Cloudflare.

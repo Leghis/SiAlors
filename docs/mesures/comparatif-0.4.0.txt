@@ -1,0 +1,46 @@
+SiAlors 0.4.0 · tests comparatifs
+
+Go go1.27.5 · JavaScript v22.20.0 · Python 3.14.6 · SiAlors SiAlors 0.4.0
+Apple M3, macOS arm64. Chaque scénario comporte 10 000 dossiers synthétiques.
+Graine 76501. Les quatre programmes reçoivent le même CSV en mémoire.
+Quatre passages par programme, avec rotation de l’ordre, 12 échauffements
+puis 25 mesures à chaque passage. Les chiffres indiquent les médianes des
+100 temps en millisecondes. Lecture disque, démarrage, compilation des règles,
+sérialisation et audit exhaustif exclus. Le bilan standard contient les totaux
+et les 200 premiers écarts. Le contrôle séparé compare également les 20 000
+décisions, avec leur identifiant, leur ligne, leur action et leur proposition.
+
+Les programmes témoins traitent chacun trois colonnes fixes sans guillemets.
+Le témoin Go a été optimisé en 0.4. Les temps ne sont pas comparables aux
+anciennes implémentations. SiAlors est écrit en Go. Les mesures concernent
+ces programmes précis. Données brutes sur /comparatif.json.
+
+Support · accusés automatiques · 4960 changements
+Go           0,4028 ms
+JavaScript   2,3879 ms
+Python       3,6450 ms
+SiAlors      0,5342 ms
+
+Support · quatre réponses · 877 changements
+Go           0,4654 ms
+JavaScript   2,5346 ms
+Python       3,9144 ms
+SiAlors      0,5694 ms
+
+Stock après commande · 492 changements
+Go           0,4676 ms
+JavaScript   2,7297 ms
+Python       3,2904 ms
+SiAlors      0,9084 ms
+
+Brouillons et pièces jointes · 965 changements
+Go           0,4179 ms
+JavaScript   2,1737 ms
+Python       3,0718 ms
+SiAlors      0,7376 ms
+
+Cadences de production · 1191 changements
+Go           0,4827 ms
+JavaScript   2,6788 ms
+Python       3,3402 ms
+SiAlors      1,1446 ms

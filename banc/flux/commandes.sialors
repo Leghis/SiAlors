@@ -1,0 +1,21 @@
+utiliser fichiers
+
+fonction facture(quantite : entier) : entier
+  si quantite = 0 alors
+    retourner 0
+  fin
+  si quantite < 20 alors
+    retourner quantite * 125 + 490
+  fin
+  si quantite < 200 alors
+    retourner quantite * 110 + 250
+  fin
+  retourner quantite * 95
+fin
+
+programme commandes
+  requiert lecture "mesures.txt"
+  pour chaque quantite dans fichiers.entiers("mesures.txt")
+    afficher facture(quantite)
+  fin
+fin

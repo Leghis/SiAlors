@@ -1,0 +1,12 @@
+utiliser fichiers
+
+fonction restant(v : entier) : entier
+  retourner v % 12
+fin
+
+programme cartons
+  requiert lecture "mesures.txt"
+  pour chaque n dans fichiers.entiers("mesures.txt")
+    afficher restant(n)
+  fin
+fin

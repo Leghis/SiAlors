@@ -1,0 +1,21 @@
+structure Ligne
+  champ prix_centimes : entier
+  champ quantite : entier
+fin
+fonction total(lignes : liste(Ligne)) : entier
+  variable montant = 0
+  pour chaque ligne dans lignes
+    montant devient montant + ligne.prix_centimes * ligne.quantite
+  fin
+  retourner montant
+fin
+programme panier
+  variable lignes = liste(Ligne)
+  pour chaque numero dans intervalle(0, 500)
+    ajouter Ligne(300, 2) à lignes
+  fin
+  afficher monnaie(total(lignes), "EUR")
+fin
+test "Deux lignes"
+  vérifier total([Ligne(300, 2), Ligne(150, 3)]) = 1050
+fin

@@ -1,0 +1,10 @@
+utiliser réseau
+programme envoi
+  requiert connexion "tcp://127.0.0.1:9081"
+  variable messages = liste(texte)
+  pour chaque i dans intervalle(0, 10000)
+    ajouter "Colis " + texte(i) à messages
+  fin
+  soit recus = réseau.lot("tcp://127.0.0.1:9081", "lot", messages, 100)
+  afficher taille(recus)
+fin

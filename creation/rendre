@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+/Applications/Blender.app/Contents/MacOS/Blender --factory-startup -b --python-exit-code 1 -t 5 -P lumiere.py -- "$@" > "rendus/$6.log" 2>&1
+tail -8 "rendus/$6.log"

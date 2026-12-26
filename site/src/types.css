@@ -1,0 +1,314 @@
+.typ .typ-etapes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+  margin-bottom: 1.65rem;
+}
+.typ-etapes button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.8rem;
+  padding: 1.1rem 0.6rem;
+  color: var(--mute);
+  font-size: 1.04rem;
+  position: relative;
+}
+.typ-etapes button span {
+  white-space: nowrap;
+  flex: none;
+  font: 0.84rem var(--mono);
+  color: var(--rust);
+}
+.typ-etapes button[aria-pressed="true"] {
+  box-shadow: inset 0 -3px #ff5b2b;
+  color: var(--ink);
+}
+.typ-etapes button:hover {
+  background: var(--pale);
+}
+.typ-etapes .typ-ok::after {
+  content: "✓";
+  margin-left: auto;
+  font: 1rem var(--mono);
+}
+.typ button:focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 3px;
+}
+.typ-objectif {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  gap: 1rem 2rem;
+  margin-bottom: 1.35rem;
+  align-items: center;
+}
+.typ-objectif h2,
+.typ-guide h2 {
+  font:
+    630 clamp(1.55rem, 2.5vw, 2.3rem)/1.05 DM,
+    sans-serif;
+  letter-spacing: -0.048em;
+  margin: 0;
+}
+.typ-objectif p,
+.typ-guide p {
+  font-size: 1.05rem;
+  line-height: 1.45;
+  margin: 0;
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+.typ .r2-tabs {
+  justify-content: space-between;
+  min-height: 3.4rem;
+  font: 0.9rem var(--mono);
+  color: #deefe4;
+}
+.typ #provoquer {
+  color: #ffb093;
+  font:
+    550 0.95rem DM,
+    sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.typ #provoquer:disabled {
+  opacity: 0.55;
+  cursor: default;
+  text-decoration: none;
+}
+.typ .r2-ed {
+  height: calc(12 * var(--pas) + 2.4rem);
+}
+.typ .r2-code {
+  display: flex;
+  flex-direction: column;
+}
+.typ .r2-ed {
+  flex: 1 0 auto;
+}
+.typ-colis {
+  position: relative;
+  padding: clamp(1.25rem, 2.2vw, 2.1rem);
+  background: var(--recu);
+  color: var(--texte-recu);
+  border-radius: 5px 5px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.typ-repere {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font: 0.86rem var(--mono);
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 1.25rem;
+}
+.typ-repere span:nth-child(2) {
+  color: var(--rust);
+  font-size: 1.45rem;
+}
+.typ-bilan {
+  margin: 1.6rem 0 0.8rem;
+}
+.typ-colis samp {
+  display: block;
+  font:
+    625 clamp(2rem, 3vw, 3rem)/1.08 DM,
+    sans-serif;
+  letter-spacing: -0.045em;
+  margin: 0.7rem 0 1rem;
+  white-space: pre-wrap;
+  max-height: 15rem;
+  overflow: auto;
+}
+.typ .typ-fichiers:not([hidden]) {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.typ .typ-fichiers button {
+  padding-inline: 0.3rem;
+  font-size: clamp(0.76rem, 1.15vw, 0.93rem);
+}
+.typ .r2-tabs button:focus-visible {
+  outline-color: #ffb093;
+  outline-offset: -3px;
+}
+.typ .typ-fichiers[hidden],
+.typ #fichier-types[hidden],
+.typ #export-json[hidden],
+.typ #guide-module[hidden] {
+  display: none;
+}
+.typ-colis #export-json {
+  align-self: flex-start;
+  background: transparent;
+  border: 1px solid currentColor;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+.typ-colis #export-json:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.typ-colis.typ-document samp {
+  font: 1rem/1.55 var(--mono);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.typ-erreur samp {
+  font: 0.95rem/1.5 var(--mono);
+  letter-spacing: 0;
+  color: var(--rust);
+}
+.typ-bilan p {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin: 0;
+}
+.typ-colis .typ-fin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  gap: 0.4rem 1rem;
+}
+.typ-colis #progres-types {
+  font: 0.81rem var(--mono);
+}
+.typ-colis button {
+  border-radius: 3rem;
+  padding: 0.6rem 1rem;
+  color: var(--paper);
+  background: var(--ink);
+  font-size: 0.98rem;
+}
+.typ-colis button:hover {
+  background: var(--rust);
+}
+.typ-colis #ligne-types {
+  align-self: flex-start;
+  color: var(--ink);
+  background: none;
+  padding: 0.25rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.23rem;
+  margin-bottom: 0.6rem;
+}
+.typ-colis #ligne-types[hidden] {
+  display: none;
+}
+.typ-guide {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: 1fr 1.4fr 1.4fr;
+  border-top: 1px solid var(--line);
+  margin-top: 3rem;
+  padding-top: 2rem;
+}
+.typ-guide code {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .typ-objectif,
+  .typ-guide {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .typ .r2-plan {
+    display: flex;
+    flex-direction: column;
+  }
+  .typ-colis {
+    order: -1;
+  }
+  .typ-bilan {
+    margin: 0.9rem 0;
+  }
+  .typ-repere {
+    padding-bottom: 0.6rem;
+  }
+  .typ-colis .typ-fin {
+    padding-top: 0.65rem;
+  }
+  .typ-etapes button {
+    font-size: 0.98rem;
+    gap: 0.5rem;
+  }
+}
+@media (min-width: 681px) and (max-width: 1024px) {
+  .typ .typ-etapes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .typ .typ-etapes button {
+    font-size: 0.88rem;
+    gap: 0.3rem;
+    padding-inline: 0.25rem;
+  }
+}
+@media (max-width: 680px) {
+  .typ .typ-etapes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 1.25rem;
+  }
+  .typ-etapes button {
+    font-size: clamp(0.84rem, 4.2vw, 0.96rem);
+    gap: 0.3rem;
+    padding: 0.65rem 0.2rem;
+  }
+  .typ-etapes button span {
+    font-size: 0.72rem;
+  }
+  .typ .r2-tabs,
+  .typ-repere {
+    font-size: 0.78rem;
+  }
+  .typ .typ-fichiers:not([hidden]) {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: 0.1rem;
+  }
+  .typ .typ-fichiers button {
+    font-size: 0.76rem;
+    padding-inline: 0.1rem;
+  }
+  .typ .typ-fichiers:not([hidden]) + #provoquer {
+    padding-block: 0.4rem;
+    margin-inline-start: auto;
+  }
+  .typ #provoquer {
+    font-size: 0.84rem;
+    padding-inline: 0;
+  }
+  .typ .r2-ed {
+    height: 17.2rem;
+  }
+  .typ-objectif p,
+  .typ-guide p,
+  .typ-bilan p {
+    font-size: 1rem;
+  }
+  .typ-colis {
+    padding: 1rem;
+  }
+  .typ-colis button {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.9rem;
+  }
+  .typ-colis #progres-types {
+    font-size: 0.72rem;
+  }
+  .typ-guide {
+    margin-top: 1.7rem;
+  }
+}

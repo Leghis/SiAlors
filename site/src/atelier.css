@@ -1,0 +1,195 @@
+.lab {
+  padding-top: clamp(2.5rem, 4.2vw, 4.8rem);
+}
+.lab .description {
+  max-width: 40em;
+}
+.toolbar,
+.toolbar label,
+.lancer,
+.workspace label {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+.toolbar {
+  margin: 2rem 0 1.15rem;
+  font-size: 1rem;
+  gap: 1.5rem;
+}
+.toolbar label {
+  margin-right: auto;
+  font-weight: 570;
+}
+.toolbar button {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.27em;
+}
+.toolbar button:hover {
+  color: var(--rust);
+}
+.toolbar select {
+  background: var(--paper);
+  border: 1px solid #719585;
+  border-radius: 8px;
+  min-height: 46px;
+  padding: 0.6rem 0.88rem;
+}
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  gap: 4.2%;
+  align-items: start;
+}
+.workspace {
+  border-radius: 15px;
+  background: var(--night);
+  color: var(--white);
+  padding: 0 1.5rem 1.4rem;
+  min-width: 0;
+}
+.workspace label {
+  justify-content: space-between;
+  color: var(--mint);
+  font-size: 0.93rem;
+  font-weight: 500;
+  padding: 1rem 0;
+}
+.workspace textarea {
+  background: #0c2820;
+  width: 100%;
+  resize: vertical;
+  height: 21rem;
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #f7f9f6;
+  display: block;
+  border: 1px solid #56816f;
+  border-radius: 8px;
+  font: 400 clamp(0.95rem, 1.08vw, 1.12rem)/1.64 var(--mono);
+  padding: 1.1em;
+  letter-spacing: -0.028em;
+  min-height: 7rem;
+}
+.workspace textarea:focus {
+  outline-color: var(--mint);
+}
+.workspace #lot {
+  height: 13rem;
+  color: #d9f1e2;
+}
+.lecture {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#conseil {
+  font-size: 1em;
+  color: var(--mute);
+}
+.lancer {
+  margin: 1.5rem 0;
+}
+.lancer button {
+  font-size: 1rem;
+  padding: 0.81em 1.45em;
+}
+.lancer button:disabled {
+  opacity: 0.63;
+  cursor: wait;
+}
+#status {
+  padding: 0.95rem 1.16rem;
+  background: var(--pale);
+  border-left: 4px solid var(--green);
+  font-weight: 590;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+#status.erreur,
+.diff {
+  color: #8b341a;
+}
+#status.erreur {
+  background: #ffe4d8;
+  border-color: var(--rust);
+}
+#status.modif {
+  background: #f3ebce;
+  border-color: #806400;
+}
+.lab details {
+  font-size: 0.89em;
+  border-bottom: 0;
+  margin-top: 0.7rem;
+}
+.lab #base,
+.lab #sortie details {
+  border-top: 1px solid var(--line);
+}
+.lab details p {
+  font-size: 0.97em;
+  margin-bottom: 0.83em;
+}
+.lab summary {
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+.lab h2 {
+  font-size: 1.5em;
+  margin: 0.81em 0 0.68em;
+}
+.ligne {
+  display: grid;
+  grid-template-columns: 4.25em 1fr;
+  border-top: 1px solid var(--line);
+  padding: 0.72em 0.12em;
+  gap: 1em;
+  font-size: 0.94em;
+}
+.ligne code {
+  font-size: 0.93em;
+  color: var(--mute);
+}
+.lab .remarque {
+  font-size: 0.91rem;
+  margin-top: 1.1rem;
+  color: var(--mute);
+}
+.lab .remarque a {
+  margin-left: 0.5em;
+}
+@container root (max-width:58rem) {
+  .bench {
+    display: block;
+  }
+  .lecture {
+    margin-top: 1.65rem;
+  }
+  .toolbar {
+    gap: 0.4rem 1rem;
+  }
+  .toolbar label {
+    width: 100%;
+  }
+  .workspace {
+    padding: 0 1rem 1rem;
+  }
+  .workspace textarea {
+    font-size: 1rem;
+    padding: 0.73rem;
+    height: 18.6rem;
+  }
+  .workspace #lot {
+    height: 9rem;
+  }
+  .lancer {
+    gap: 0.85rem;
+  }
+  .lancer button {
+    flex: 1;
+    padding-inline: 0.9rem;
+  }
+}

@@ -1,0 +1,23 @@
+règle synthese
+  entrée sources : entier
+  entrée accessibles : booléen
+  si sources < 0 alors vérifier
+  si sources = 0 alors proposer "Rechercher les sources"
+  si non accessibles alors vérifier
+  sinon proposer "Relire le résumé"
+fin
+
+exemple "Sans référence"
+  avec sources = 0, accessibles = faux
+  alors proposer "Rechercher les sources"
+fin
+
+exemple "Lien manquant"
+  avec sources = 3, accessibles = faux
+  alors vérifier
+fin
+
+exemple "Sources ouvertes"
+  avec sources = 3, accessibles = vrai
+  alors proposer "Relire le résumé"
+fin

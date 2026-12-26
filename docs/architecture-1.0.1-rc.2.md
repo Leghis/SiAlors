@@ -1,0 +1,24 @@
+# 1.0.1-rc.2 · Traduire plus vite et exécuter moins d’instructions
+
+## Protocole fixé avant les modifications
+
+Le témoin est le dépôt b09574b, étiquette v1.0.1-rc.1. Sur le même Mac, la reconstruction du compilateur par SIA2 prend environ 25 ms et 7,8 Mo alloués. Une boucle de 10 000 calculs d’emballage prend 1,77 ms et les médianes de ventes prennent 14,8 ms. Les deux chemins de traduction produisent un programme pour une même machine. Comparer séparément les coûts de traduction, de préparation éventuelle et d’exécution sur chaque entrée. Conserver les séries de la première candidate. Le lecteur historique doit bénéficier des optimisations communes et rester disponible.
+
+Les profils de la première version et la lecture des chemins critiques font apparaître quatre dépenses à localiser par échantillonnage. Il s’agit du découpage caractère par caractère et des concaténations du compilateur, des allocations de l’édition de liens, du passage répété dans la boucle de la machine, enfin de la construction des collections et de la mise en texte des résultats. Mesurer séparément avant de retenir une transformation.
+
+## Architecture et conditions de refus
+
+- Conserver la grammaire, le décodage des expressions et la production de SIA2 en SiAlors. Privilégier des opérations générales bornées sur les textes et les listes, sans processus externe et sans code exécutable chargé depuis une source. Refaire l’amorce, puis changer la grammaire d’une copie pour vérifier l’indépendance.
+- Réduire les copies inutiles à la liaison et les conversions répétées pendant l’exécution. Ne jamais confondre le gain d’une réutilisation de code avec une première compilation. Les comparaisons de traduction utilisent des programmes neufs. Les performances de lecture directe du terminal, de la machine et des programmes natifs restent distinctes.
+- Étudier des transformations sur les plages, les calculs purs et les séries numériques. Un plan spécialisé doit provenir des instructions typées, sans dépendre du nom du fichier, des noms de variables ou d’un jeu de tests. Si un domaine fini est exploitable, borner son coût de préparation et le rendre visible. Interdire la mise en cache des sorties des programmes. Mesurer le démarrage complet séparément et confronter les résultats à des entrées modifiées à l’exécution.
+- Interdire tout effet de bord dans un calcul anticipé. Conserver les limites d’entiers, le budget de travail, la mémoire logique, la taille de sortie, la possibilité d’annuler et les lignes d’erreur. En cas d’incertitude, d’observation, de manque de budget ou de risque de débordement, emprunter le chemin général.
+- Ajouter des cas en SiAlors, Go, Python et JavaScript. Vérifier intégralement les résultats hors chronomètre. Contrôler les refus, les limites et les variations de données par rapport au chemin de référence. Une différence de quelques pour cent sur une seule machine appelle une conclusion prudente.
+- Conserver les parcours actuels du site, relire les mesures et mettre à jour les sections qui en dépendent. Afficher conjointement le coût de compilation, la latence d’exécution et la limite des transformations. Le changement de version reste dans la série 1.0.
+
+## Choix retenus et vérifications
+
+Le code de `compilateur/independant.sialors` choisit les signes, la précédence, la structure et la traduction. Des opérations texte générales découpent les lignes, identifient des groupes de mots et encadrent les valeurs par leur longueur UTF-8. L’édition conserve au plus 4 096 traductions de lignes du document courant avec leurs mots, le bloc, la hauteur de pile et leurs coûts. Les textes sont copiés et les entrées oubliées lors du changement de document. Les types et les capacités ne sont jamais repris du résultat précédent.
+
+Après vérification, la machine choisit des opérations internes et des plans de boucle. La somme conditionnelle exige un accumulateur additif, une plage et un seuil. Elle vérifie les limites des valeurs intermédiaires avant de modifier les registres. La préparation des petits domaines est limitée au programme principal et à deux projections périodiques. Elle exige au moins 256 éléments et deux fois la taille du domaine. Le calcul interne ne reçoit aucun droit. Il est borné à 4 096 opérations par point et 800 000 au total, 64 Kio logiques par point et 12 Mio cumulés. La table conservée ne dépasse pas 64 Kio. Les textes des demandes, les sorties de lots et les arguments de l’hôte n’y figurent pas.
+
+Les entrées restent contrôlées à chaque passage, y compris après une préparation réussie. Le plan restitue les coûts de chaque réponse et de la pile. Le suivi ligne par ligne, l’annulation et le budget personnalisé font reprendre le chemin normal. L’écriture par blocs ne concerne que les petits entiers. Les témoins Go incluent une version qui prépare aussi la sortie courte. Voir le [bilan](qualification.md) et le [protocole](../banc/README.md).

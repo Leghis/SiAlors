@@ -1,0 +1,29 @@
+SiAlors 0.6.0 · comparaison sur douze scénarios
+
+Apple M3, macOS arm64. Go 1.27.5, Node.js 22.20.0 et Python 3.14.6.
+Chaque jeu comprend 10 000 dossiers synthétiques. Graine 76501.
+Les quatre programmes reçoivent le même texte CSV en mémoire. Chaque
+processus réalise 12 échauffements puis 25 chronométrages. Quatre passages
+avec rotation de l’ordre donnent 100 temps par implémentation et par jeu.
+Les valeurs ci-dessous sont les médianes en millisecondes.
+
+Cas	Changements	SiAlors	Go	JavaScript	Python
+Support · accusés automatiques	4960	0.5664	0.4283	2.7800	5.0497
+Support · quatre réponses	877	0.6785	1.0845	3.6950	6.1714
+Stock après commande	492	1.1125	0.5362	3.2483	4.2572
+Brouillons et pièces jointes	965	0.8008	0.4326	2.3298	3.8260
+Cadences de production	1191	1.5988	1.0464	4.7665	5.5040
+Échéances de contrats	1652	0.8495	0.5590	3.6051	4.8841
+Exports à relire	1689	0.7907	0.4201	2.3916	3.4502
+Contrôle de fabrication	1973	1.3086	0.4599	2.5971	3.9498
+Durée des prêts	1602	1.4859	1.4754	14.1970	4.1388
+Calendrier de maintenance	2196	2.0185	1.8689	13.9681	8.0859
+Commandes de matériel	2566	1.2014	0.4590	2.6436	3.3839
+Classement local de messages	5195	3.9177	2.2735	4.9971	10.8504
+
+Chaque programme a rendu les mêmes 240 000 décisions, dans le même ordre.
+Le chronomètre inclut la lecture du texte CSV et le calcul des deux politiques.
+Il exclut les accès disque, la compilation, l’apprentissage, la sortie JSON
+et la vérification exhaustive. Le cas IA fait varier le seuil de 60 à 80.
+La concordance des programmes ne mesure pas la justesse du tri.
+Ces jeux sont synthétiques et les témoins spécialisés pour chaque scénario.

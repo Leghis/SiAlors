@@ -1,0 +1,15 @@
+utiliser fichiers
+
+fonction places(demande : entier) : entier
+  si demande > 24 alors
+    retourner 24
+  fin
+  retourner demande
+fin
+
+programme plafond
+  requiert lecture "mesures.txt"
+  pour chaque valeur_lue dans fichiers.entiers("mesures.txt")
+    afficher places(valeur_lue)
+  fin
+fin

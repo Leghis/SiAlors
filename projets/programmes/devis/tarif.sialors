@@ -1,0 +1,15 @@
+module tarif
+  structure Ligne
+    champ reference : texte
+    champ prix_centimes : entier
+    champ quantite : entier
+  fin
+  fonction total(lignes : liste(Ligne)) : entier
+    variable montant = 0
+    pour chaque ligne dans lignes
+      vérifier ligne.quantite > 0 et ligne.prix_centimes >= 0
+      montant devient montant + ligne.prix_centimes * ligne.quantite
+    fin
+    retourner montant
+  fin
+fin

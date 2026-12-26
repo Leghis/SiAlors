@@ -1,0 +1,13 @@
+utiliser garantie
+utiliser json
+
+structure Faits
+  champ jours : entier
+  champ montant : décimal
+fin
+
+programme retour
+  soit achat = Faits(montant: 100.00, jours: 30)
+  soit avis = garantie.decider(achat)
+  afficher json.encoder(avis)
+fin

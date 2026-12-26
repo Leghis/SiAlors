@@ -1,0 +1,26 @@
+goos: darwin
+goarch: arm64
+pkg: sialors/moteur
+cpu: Apple M3
+BenchmarkAssistance/classique-4         	   60540	      9982 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-4         	   62564	      9972 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-4         	   62073	      9607 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-4         	   63535	     10373 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-4         	   51972	     10172 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-4         	   60772	      9933 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-4         	   63222	      9551 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-4         	   59011	     10442 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-4         	   58178	     10035 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/classique-4         	   52027	     10060 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAssistance/enrichi-4           	   19870	     31810 ns/op	    2793 B/op	     247 allocs/op
+BenchmarkAssistance/enrichi-4           	   20262	     29003 ns/op	    2793 B/op	     247 allocs/op
+BenchmarkAssistance/enrichi-4           	   20431	     28882 ns/op	    2793 B/op	     247 allocs/op
+BenchmarkAssistance/enrichi-4           	   19210	     31420 ns/op	    2793 B/op	     247 allocs/op
+BenchmarkAssistance/enrichi-4           	   18393	     33693 ns/op	    2793 B/op	     247 allocs/op
+BenchmarkAssistance/enrichi-4           	   18808	     32085 ns/op	    2793 B/op	     247 allocs/op
+BenchmarkAssistance/enrichi-4           	   16051	     41495 ns/op	    2793 B/op	     247 allocs/op
+BenchmarkAssistance/enrichi-4           	   17971	     32005 ns/op	    2794 B/op	     247 allocs/op
+BenchmarkAssistance/enrichi-4           	   20636	     29665 ns/op	    2793 B/op	     247 allocs/op
+BenchmarkAssistance/enrichi-4           	   20550	     31205 ns/op	    2793 B/op	     247 allocs/op
+PASS
+ok  	sialors/moteur	12.285s

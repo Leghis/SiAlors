@@ -1,0 +1,30 @@
+utiliser series
+fonction positif(n : entier) : booléen = n > 0
+fonction classer_prix(valeurs : liste(entier)) : liste(entier)
+  variable tri = liste(entier)
+  pour chaque prix dans valeurs
+    variable i = taille(tri)
+    ajouter prix à tri
+    tant que i > 0 et tri[i - 1] > prix
+      tri[i] devient tri[i - 1]
+      i devient i - 1
+    fin
+    tri[i] devient prix
+  fin
+  retourner tri
+fin
+programme catalogue
+  soit prix = classer_prix(series.filtrer([315, 0, 210, 315, 112], positif))
+  variable index = dictionnaire(texte, entier)
+  pour chaque p dans prix
+    soit cle = texte(p)
+    index[cle] devient ou_sinon(chercher(index, cle), 0) + 1
+    afficher monnaie(p, "EUR")
+  fin
+  afficher index["315"]
+fin
+test "Tri et doublons"
+  vérifier taille(classer_prix(liste(entier))) = 0
+  soit prix = classer_prix([2, 1, 2])
+  vérifier prix[0] = 1 et prix[1] = 2 et prix[2] = 2
+fin

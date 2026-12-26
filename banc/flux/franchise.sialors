@@ -1,0 +1,16 @@
+utiliser fichiers
+utiliser series
+
+fonction facturable(grammes : entier) : entier
+  si grammes <= 1000 alors
+    retourner 0
+  fin
+  retourner grammes - 1000
+fin
+
+programme franchise
+  requiert lecture "mesures.txt"
+  pour chaque poids dans series.appliquer(fichiers.entiers("mesures.txt"), facturable)
+    afficher poids
+  fin
+fin

@@ -1,0 +1,27 @@
+structure Production
+  champ pieces : entier
+  champ heures : entier
+fin
+règle rendement
+  entrée lot : Production
+  exiger lot.pieces >= 0 et lot.heures >= 0 sinon erreur MESURE "Les mesures négatives sont interdites."
+  soit cadence = essayer(lot.pieces / lot.heures, -1)
+  si cadence < 0 alors vérifier
+  si cadence < 12 alors proposer "Renfort"
+  sinon conserver
+fin
+
+exemple "Cadence normale"
+  avec lot.pieces = 48, lot.heures = 4
+  alors conserver
+fin
+
+exemple "Cadence faible"
+  avec lot.pieces = 44, lot.heures = 4
+  alors proposer "Renfort"
+fin
+
+exemple "Temps manquant"
+  avec lot.pieces = 44, lot.heures = 0
+  alors vérifier
+fin

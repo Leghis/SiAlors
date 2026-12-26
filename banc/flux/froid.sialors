@@ -1,0 +1,21 @@
+utiliser fichiers
+
+fonction classe_froid(x : entier) : entier
+  si x < 2 alors
+    retourner 1
+  fin
+  si x <= 8 alors
+    retourner 0
+  fin
+  si x < 25 alors
+    retourner 2
+  fin
+  retourner 3
+fin
+
+programme froid
+  requiert lecture "mesures.txt"
+  pour chaque valeur_lue dans fichiers.entiers("mesures.txt")
+    afficher classe_froid(valeur_lue)
+  fin
+fin

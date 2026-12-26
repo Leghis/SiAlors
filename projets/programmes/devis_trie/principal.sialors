@@ -1,0 +1,40 @@
+utiliser fichiers
+
+structure Ligne
+  champ reference : texte
+  champ prix : entier
+  champ quantite : entier
+fin
+fonction montant(l : Ligne) : entier
+  vérifier l.prix >= 0 et l.quantite > 0
+  retourner l.prix * l.quantite
+fin
+fonction ordonner(lignes : liste(Ligne)) : liste(Ligne)
+  variable resultat = liste(Ligne)
+  pour chaque ligne dans lignes
+    variable i = taille(resultat)
+    soit prix = montant(ligne)
+    ajouter ligne à resultat
+    tant que i > 0 et montant(resultat[i - 1]) > prix
+      resultat[i] devient resultat[i - 1]
+      i devient i - 1
+    fin
+    resultat[i] devient ligne
+  fin
+  retourner resultat
+fin
+programme devis
+  requiert lecture "commandes.csv"
+  soit lignes = fichiers.lire_csv("commandes.csv", Ligne)
+  vérifier taille(lignes) <= 500
+  variable total = 0
+  pour chaque ligne dans ordonner(lignes)
+    afficher ligne.reference + " " + monnaie(montant(ligne), "EUR")
+    total devient total + montant(ligne)
+  fin
+  afficher monnaie(total, "EUR")
+fin
+test "Tri stable sur un montant identique"
+  soit liste_triee = ordonner([Ligne("B", 450, 4), Ligne("A", 300, 2), Ligne("C", 600, 1)])
+  vérifier liste_triee[0].reference = "A" et liste_triee[1].reference = "C"
+fin

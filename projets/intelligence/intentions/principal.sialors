@@ -1,0 +1,14 @@
+utiliser fichiers
+utiliser ia
+
+programme intentions
+  requiert lecture "apprentissage.csv"
+  requiert lecture "controle.csv"
+  soit exemples = fichiers.lire_csv("apprentissage.csv", ia.Exemple)
+  soit demandes = fichiers.lire_csv("controle.csv", ia.Exemple)
+  soit modele = ia.apprendre(exemples, "intentions-1")
+  pour chaque demande dans demandes
+    soit avis = ia.classer(modele, demande.phrase, 0)
+    afficher avis.classe + "," + texte(avis.score)
+  fin
+fin

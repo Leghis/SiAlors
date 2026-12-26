@@ -1,0 +1,11 @@
+utiliser fichiers
+utiliser series
+
+fonction alerter(minutes : entier) : booléen = minutes >= 45
+
+programme alerte
+  requiert lecture "mesures.txt"
+  pour chaque retard dans series.appliquer(fichiers.entiers("mesures.txt"), alerter)
+    afficher retard
+  fin
+fin

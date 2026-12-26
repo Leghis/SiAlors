@@ -1,0 +1,182 @@
+import { mesuresV2 } from "./resultats-v2.mjs";
+import { interne } from "./qualification.mjs";
+import { mesures10 } from "./ateliers.mjs";
+import { reseau09 } from "./services.mjs";
+import { mesuresProgrammes } from "./programmes.mjs";
+import { duel, victoires, supportRC } from "./defis.mjs";
+import { suivi07, temps07, securite07, pilotage, triLocal } from "./agents.mjs";
+import { flux, api, protections, couts } from "./pratique.mjs";
+import { scene } from "./decouverte.mjs";
+import { simulation } from "./autorisation.mjs";
+import { comparables, mesures, temps } from "./mesures.mjs";
+import { ouverture, comparateur, reperes } from "./blocs.mjs";
+import { edition, version } from "./edition.mjs";
+import { action, arrow, e, ref, intro, question } from "./outils.mjs";
+const changelog = `<section class="limits"><div><h3>Disponible dans la version ${edition}</h3><p>Créez un service avec son écran et sa base. <a href="/services"><u>Essayer les nouveautés</u></a>.</p></div><div><h3>Prévu pour la suite</h3><p>La prochaine validation concerne la distribution sur un autre Mac et le comportement en entreprise. Un audit indépendant reste à mener.</p></div></section>`;
+function fin(url, label) {
+  return `<a class="following" href="${url}"><span>À découvrir</span><strong>${label}</strong>${arrow()}</a>`;
+}
+function items(rs) {
+  return `<div class="notes">${rs.map(([t, p], i) => `<div><span class="seq">0${i + 1}</span><div><h3>${t}</h3><p>${p}</p></div></div>`).join("")}</div>`;
+}
+export const automatisation = `<article class="wrap pad article">
+${ouverture("Automatisation", "De la demande à la décision.", "Votre application reçoit un message. SiAlors propose une équipe, conserve une réponse par demande et peut la transmettre à votre outil. L’application reste responsable de l’action finale.", action("#connecteurs", "Traiter trois messages") + action("/technique#api", "Utiliser l’API", "textlink"), scene("automate","Trois colis approchent d’un arrêt orange sur un tapis de transport.", "À chaque étape, un contrôle peut interrompre le traitement. Le message ambigu attend une personne.",true))}
+<section class="bande-texte"><p class="eyebrow">En arrière-plan</p><h2>Une commande, puis une expédition.</h2><p>La boutique enregistre la commande et la consigne d’expédition ensemble. Un traitement reprend ensuite cette consigne. Si la réponse du transporteur se perd, renvoyer le colis peut créer un doublon. Si le destinataire ne reconnaît pas les demandes déjà reçues, SiAlors attend une vérification.</p>${action("/services#simulation","Simuler une réponse perdue")}</section>
+${suivi07}
+<div class="lien08">Pour traiter un fichier sur votre poste, un programme peut lire un CSV et produire un nouveau fichier avec deux autorisations distinctes. <a href="/programmes#ordinateur">Construire le devis local →</a></div>
+<section class="bande-texte"><p class="eyebrow">Exemple · Réapprovisionnement</p><h2>Où arrêter l’automatisation ?</h2><p>Chaque semaine, calculez le besoin à partir des ventes passées. Si le total dépasse le budget, demandez une nouvelle offre. Une fois les accords réunis, enregistrez l’événement dans la file locale. Le destinataire doit reconnaître un envoi répété avant tout achat réel.</p>${action("/decision","Modifier la réserve","textlink")}</section>
+${flux}
+<section class="bande-texte"><p class="eyebrow">Autre exemple · Relecture d’un e-mail</p><h2>Une pièce jointe oubliée.</h2><p>Imaginons une intégration à une messagerie. La règle est disponible dans l’atelier. Le raccordement à votre messagerie reste à réaliser.</p></section>
+<section class="split" id="flux"><div><p class="eyebrow">Le piège</p><h2>Le brouillon et le fichier se contredisent.</h2><p>Le texte dit qu’il n’y a pas de fichier. La messagerie en compte un. Si la décision se fonde uniquement sur le texte généré, la relecture risque d’être oubliée.</p><p>Le programme reçoit l’inventaire fourni par la messagerie. Une consigne écrite dans le message ne modifie pas la règle.</p></div>
+<figure class="mail"><div class="eyebrow">Brouillon fictif · Non envoyé</div><p>Bonjour Inès,</p><p>Voici le résumé de notre échange. Tu n’as aucun document à ouvrir.</p><p>Bonne journée,<br>Camille</p><div class="attachment">1 fichier joint · compte-rendu.pdf</div><figcaption>Décision proposée <b>Relecture par un responsable</b></figcaption></figure></section>
+<section class="split"><div><p class="eyebrow">Architecture envisagée</p><h2>Du brouillon à l’envoi.</h2><p>Vous pouvez déjà tester la décision avec des données fictives. Les étapes de messagerie et d’approbation décrivent le fonctionnement d’une future intégration.</p></div>
+${items([
+  [
+    "L’assistant prépare le texte.",
+    "Il peut rédiger ou résumer. L’application garde le message en brouillon.",
+  ],
+  [
+    "La messagerie fournit les faits.",
+    "Elle indique si l’inventaire est connu et combien de fichiers sont joints. Un inventaire absent conduit à une vérification.",
+  ],
+  [
+    "SiAlors propose la suite.",
+    "Une pièce jointe demande la relecture d’un responsable. Sans pièce jointe, l’auteur relit le brouillon. La décision donne aussi la ligne de la règle.",
+  ],
+  [
+    "L’application contrôle l’envoi.",
+    "Elle doit vérifier les droits et l’accord sur cette version précise. Si le destinataire, le texte ou la pièce jointe changent, il faut réexaminer le message.",
+  ],
+])}</section>
+<section class="bande-texte"><p class="eyebrow">Cas pratique</p><h2>Le fichier change après la relecture.</h2><p>Une personne approuve 120 lignes et l’automatisation en ajoute une. L’application doit présenter la nouvelle version à la personne qui la valide. L’accord initial ne peut plus servir.</p>${action("/securite#accord", "Essayer avec 121 lignes", "textlink")}</section>
+<section class="reading"><h2>Comment évaluer l’automatisation ?</h2><p>Gardez le même ensemble de brouillons pour comparer deux règles. Si vous faites rédiger de nouveaux messages entre les essais, vous ne saurez plus si les écarts viennent de la règle ou du modèle.</p>
+<p>Un outil comme ${ref("https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools", "n8n")} peut déjà demander une validation humaine avant un appel d’outil. Si cette fonction suffit, gardez-la. L’intérêt de SiAlors apparaît lorsque plusieurs assistants doivent suivre une même règle, relue et testée indépendamment du modèle.</p>
+<div class="actions">${action("/cas/assistant", "Encadrer un assistant", "textlink")}${action("/cas/publication", "Revoir une approbation", "textlink")}${action("/cas/synthese", "Vérifier les sources", "textlink")}</div></section>
+${changelog}${fin("/securite", "Que protège réellement le moteur ?")}</article>`;
+export const securite = (proposition) => `<article class="wrap pad article">
+${ouverture("Sécurité et données", "Que peut faire une règle ?", "Une règle peut proposer une relecture. Elle ne peut pas envoyer le fichier. Essayez d’abord une permission, puis un accord qui ne sert qu’une fois.", action("/atelier?cas=diffusion", "Simuler un refus") + action("#accord", "Tester un accord unique", "textlink"), `<aside class="bascule-droit"><p class="eyebrow">Message externe · 1 fichier</p><div class="position" role="group" aria-label="Capacité simulée"><button type="button" aria-pressed="true" data-droit="non" data-resultat="Vérifier" disabled>Sans capacité</button><button type="button" aria-pressed="false" data-droit="oui" data-resultat="${e(proposition)}" disabled>Avec capacité</button></div><div class="etat-droit" role="status">Vérifier</div><p>Faites varier l’autorisation. Seule la proposition change, aucun message ne part.</p></aside>`)}
+<section class="split"><div><p class="eyebrow">Refus par défaut</p><h2>Une permission doit venir de l’hôte.</h2><p>Un brouillon destiné à un client contient une pièce jointe. La branche requiert <code>diffusion_externe</code>. Sans ce droit, le verdict est « vérifier ». Le moteur s’arrête là. Un fichier de règles ne peut pas s’accorder ce droit.</p><p>L’hôte doit vérifier l’identité et la version du programme autorisé. Une règle modifiable par un utilisateur ne constitue pas à elle seule un dispositif de contrôle d’accès.</p></div><div class="snippet"><div>Trace du brouillon · sans autorisation</div><pre><code>L7   précondition  validée
+L8   condition     vraie
+L8   capacité      refusée
+L8   décision      vérifier</code></pre><p>Les traces contiennent les noms de règle et de capacité. Les valeurs des champs et le texte du brouillon restent hors du journal.</p></div></section>
+<section class="bande-texte"><p class="eyebrow">Droits et identité</p><h2>Un accord peut perdre sa validité.</h2><p>L’offre passe de 200 € à 210 €. Même si le prix initial est rétabli, sa révision a changé. Le service relit aussi le stock et les droits dans la transaction. L’acheteur ne peut pas se donner les deux accords requis.</p><p>Les exemples fonctionnent sur la machine locale avec des données fictives. Identités réelles, sauvegardes testées, revue indépendante et surveillance restent à organiser avant une exploitation sensible.</p>${action("/decision","Tester les conditions d’achat","textlink")}</section>
+<section class="contrast"><div><p class="eyebrow">Ce qui reste dans l’onglet</p><h2>Les textes et les résultats</h2><p>Les huit dernières traces de l’atelier et les modifications vivent en mémoire. Elles sont perdues quand vous rechargez la page. Un téléchargement enregistre sur votre appareil la règle et les exemples qu’elle contient. Utilisez des données fictives.</p></div><div><p class="eyebrow">Ce qui passe par le réseau</p><h2>Les fichiers publics du site</h2><p>Cloudflare héberge le site, le moteur et les illustrations. Comme pour toute page web, les demandes de fichiers passent par l’hébergeur. Le navigateur peut mémoriser votre thème et les numéros des exercices réussis sur cet appareil.</p></div></section>
+<section class="split" id="protections"><div><p class="eyebrow">Dans le moteur actuel</p><h2>Que se passe-t-il en cas d’erreur ?</h2><p>Ouvrez l’exemple du support et remplacez <code>2 h</code> par <code>2</code>. La règle attend une durée. Le moteur vous demandera son unité au lieu de choisir entre heures et minutes.</p>${action("/atelier?cas=support", "Essayer cette erreur", "textlink")}</div>
+${items([
+  [
+    "Les entrées sont vérifiées.",
+    "Une valeur en dehors des choix possibles, une colonne manquante ou un identifiant répété interrompt la simulation. Aucun bilan partiel n’est présenté comme complet.",
+  ],
+  [
+    "La règle ne peut pas agir seule.",
+    "Une règle et une fonction de calcul ne peuvent ni ouvrir un fichier ni lancer une commande. Un programme local doit nommer le fichier et obtenir un accord distinct. Les accès système sont refusés dans l’atelier web.",
+  ],
+  [
+    "Le calcul a des limites.",
+    "Pour une règle, les sources sont limitées ensemble à 64 Kio. Une liste contient au plus 32 valeurs. Le compilateur refuse les cycles et les calculs trop coûteux. Un lot local accepte 100 000 dossiers et 8 Mio. Dans l’atelier, le CSV est plus court et le calcul est interrompu après 16 secondes.",
+  ],
+  [
+    "Les tests rendent les erreurs visibles.",
+    "Un test indique un résultat inattendu et sa ligne. Il ne prouve pas qu’une règle est juste dans tous les cas. La simulation reste accessible pour comprendre l’écart.",
+  ],
+])}</section>
+${simulation}
+<section class="bande-texte" id="services"><p class="eyebrow">Services locaux</p><h2>Qui décide du prix ?</h2><p>Votre navigateur transmet l’article et la quantité. Le serveur contrôle la session et le rôle, puis lit le prix en base. Il refuse un champ ajouté, comme un prix inventé. Il filtre les commandes par propriétaire avant de les retourner.</p><p>Les services écoutent uniquement sur cet ordinateur. Les secrets sont fournis au démarrage. Une écoute, une base et une connexion sortante requièrent chacune une permission. Les exemples restent expérimentaux et n’ont pas fait l’objet d’un audit indépendant.</p>${action("/services#apprendre","Tester ces limites")}</section>
+<section class="split"><div><p class="eyebrow">Distribuer une application</p><h2>Que garantit le contrôle&nbsp;?</h2><p>Au lancement, SiAlors vérifie les instructions embarquées et les droits. Le destinataire doit encore autoriser le fichier ou la connexion demandés. Une empreinte permet de détecter une différence avec un fichier de référence.</p></div><div><h3>Identifier l’éditeur</h3><p>La signature locale du Mac de développement ne certifie pas l’identité de l’éditeur. La diffusion macOS avec Developer ID et notarisation, le test sur un second Mac et l’audit indépendant restent à faire. Réservez cette version aux essais supervisés.</p><a class="textlink" href="/compilateur">Essayer une lecture refusée</a></div></section>
+${securite07}
+${protections}
+<section class="reading"><h2>Avant de connecter un service réel.</h2><p>Une application doit authentifier la personne, vérifier ses droits au moment de l’action et limiter les opérations que l’assistant peut demander. L’accord doit concerner le bon contenu et le bon destinataire. Ces contrôles appartiennent à l’intégration qui reste à construire.</p><p>SiAlors ${edition} est expérimental. Il n’a pas fait l’objet d’un audit indépendant. Aucune conformité réglementaire ou certification n’est revendiquée. Les données d’entrée peuvent être fausses même lorsque leur type est correct.</p>
+<p class="small">Pour approfondir, consultez les recommandations de l’OWASP sur ${ref("https://genai.owasp.org/llmrisk/llm062025-excessive-agency/", "les permissions excessives des agents IA")}.</p></section>
+${fin("/technique", "Lire les contraintes techniques du langage")}</article>`;
+export const performances = `<article class="wrap pad article">
+${ouverture("Aperçu 2.0 · Apple M3", "Chronométrer 10 000 dossiers.", `Deux versions d’une règle lisent les mêmes dossiers. Sur 16 situations, SiAlors finit devant Go dans ${victoires(4)} cas avec quatre processeurs logiques. Changez le nombre de processeurs et observez aussi les requêtes les plus lentes.`, action("#duel", "Comparer à Go") + action("#rafales", "Tester une pointe de trafic", "textlink") + action("#duel-interne","Les deux compilateurs","textlink") + action("#mesurer", "Tester cet appareil", "textlink"), `<aside class="chrono-hero"><span class="eyebrow">Support · ${version}</span><strong>${temps(supportRC.SiAlors4.p50)} <small>ms</small></strong><p>Temps médian pour comparer deux règles de priorité avec quatre processeurs logiques.</p><div class="jauge" aria-hidden="true">${Array.from({ length: 41 }, (_, i) => "<i></i>").join("")}</div><span>1 processeur · ${temps(supportRC.SiAlors1.p50)} ms</span><span>2 processeurs · ${temps(supportRC.SiAlors2.p50)} ms</span></aside>`)}
+<div class="stats">${[1,2,4].map(n=>`<div><strong>${victoires(n)} <small>/ 16</small></strong><h3>${n} processeur${n===1?" logique":"s logiques"}</h3><p>Situations où SiAlors passe devant Go optimisé en médiane.</p></div>`).join("")}</div>
+${duel}
+${mesuresV2}
+<section class="bande-texte"><p class="eyebrow">Archive · Version 1.0.1-rc.8</p><h2>Comment la série 1.0 a-t-elle été mesurée ?</h2><p>Les comparaisons suivantes proviennent des campagnes historiques. Les mentions RC7 et RC8 identifient les deux versions précédentes. <a class="textlink" href="#mesures-v2">Revenir aux chiffres de la 2.0</a></p></section>
+${interne}
+${reseau09}
+${mesuresProgrammes}
+${mesures10}
+${comparateur()}
+${temps07}
+${couts}
+<section class="split" id="rejouer"><div><p class="eyebrow">Même fichier, plusieurs essais</p><h2>Faut-il relire le tableau à chaque fois ?</h2><p>Pour comparer deux règles une seule fois, vous pouvez lire le fichier directement. Pour recommencer sur les mêmes données, SiAlors peut conserver en mémoire les valeurs déjà vérifiées.</p>
+<p>La préparation prend ${temps(mesures.preparation / 1e6)} ms et alloue environ ${mesures.volumePrepare} Mo sur ce lot. Chaque nouvelle comparaison prend ensuite ${temps(mesures.relecture / 1e6)} ms. Les règles et les permissions restent vérifiées à chaque essai.</p>
+${action("/technique#lots", "Comment réutiliser un lot", "textlink")}</div>
+<div class="calcul-temps"><label for="passages">Comparaisons sur le même fichier</label><select id="passages">${[1, 2, 5, 10, 50].map((n) => `<option value="${n}" ${n === 5 ? "selected" : ""}>${n} ${n === 1 ? "comparaison" : "comparaisons"}</option>`).join("")}</select>
+<div aria-live="polite">${[1, 2, 5, 10, 50]
+  .map((n) => {
+    const direct = n * mesures.tempsBrut,
+      reprise = mesures.preparation + n * mesures.relecture;
+    return `<div data-passages="${n}" ${n === 5 ? "" : "hidden"}><p>Lecture à chaque fois <b>${temps(direct / 1e6)} ms</b></p><p>Préparation comprise <b>${temps(reprise / 1e6)} ms</b></p><strong>${direct < reprise ? "La lecture directe est plus courte." : "Préparer le lot réduit le temps total."}</strong></div>`;
+  })
+  .join("")}</div>
+<p>Estimation par addition des médianes du support. Ce calcul ne fait pas partie du comparatif entre langages.</p></div></section>
+<section class="split" id="mesurer"><div><p class="eyebrow">Essai dans le navigateur</p><h2>Et sur votre appareil ?</h2><p>Votre navigateur utilise WebAssembly, une technologie qui permet de faire tourner le moteur localement. Il exécute le calcul sur un lot fictif. Vous pouvez choisir le volume. Le résultat est la médiane de cinq comparaisons après un premier essai de préparation.</p><p>Les règles passent d’un délai de quatre heures à deux heures. Les données restent dans votre navigateur.</p></div>
+<div class="meter"><label for="volume">Demandes à comparer</label><select id="volume"><option value="100">100 demandes</option><option value="1000">1 000 demandes</option><option selected value="10000">10 000 demandes</option></select>
+<button id="mesure" type="button" class="button dark">Lancer la mesure ${arrow()}</button>
+<div id="chrono" role="status" aria-live="polite">Prêt à mesurer. Le moteur se charge au premier essai.</div></div></section>
+<section class="reading" id="methode"><p class="eyebrow">Méthode · SiAlors 1.0.1-rc.8</p><h2>Ce que les chiffres mesurent.</h2><p>Nous avons généré 10 000 identifiants uniques, avec un accusé automatique et un temps d’attente qui varie de 0 à 239 minutes. Sur ce lot, 4 960 demandes changent de priorité. Les valeurs sont fictives.</p>
+<h3>Sur le Mac de développement · 0.9.0 et 1.0.0</h3><p>Nous avons alterné dix séries par version sur le même Apple M3, sous macOS arm64 et Go 1.27.5. Le moteur reçoit le CSV en mémoire et les deux règles compilées. Les deux versions ont le même plafond de huit processeurs logiques, avec au plus quatre tranches par lot. Le chronomètre inclut lecture, validation, comparaison et bilan. Le résultat est la médiane de ces séries.</p>
+<h3>Que deviennent les anciens programmes ?</h3><p>Les champs cités passent de ${mesures.citeAvant} à ${mesures.cite} ms. Avec des identifiants textuels et des réponses variées, le calcul passe de ${mesures.varianteAvant} à ${mesures.variante} ms. Les 10 000 devis avec des listes et des modules passent de ${mesures.projetAvant} à ${mesures.projet} ms. Le temps d’une décision isolée passe de ${mesures.seulAvant} à ${mesures.decision} ns.</p>
+<h3>Où va la mémoire ?</h3><p>Sur le lot du support, les allocations passent de ${mesures.allocationsAvant} à ${mesures.allocations}, pour une comparaison complète. Les tâches conservent des résultats intermédiaires. Ce relevé après échauffement ne donne pas la mémoire maximale du processus. <a href="/memoire-duel.txt" class="textlink">Consulter les cinq essais par mesure de la 0.7.1</a></p>
+<h3>Comparer quatre implémentations</h3><p>Le graphique présente un autre protocole avec 100 mesures par solution et ${comparables.length} jeux de 10 000 dossiers. Les décisions avant et après, leur ordre, leur libellé et leur ligne ont été comparés hors chronomètre. Les programmes témoins sont spécialisés pour les colonnes de chaque scénario. Le premier comparateur impose la même limite de processeurs logiques à Go et à SiAlors. Dans le second, les témoins historiques exécutent une boucle séquentielle. SiAlors, lui-même écrit en Go, charge des règles modifiables. Les temps reflètent ce code et ces données. Ils ne classent pas les langages en général.</p><a href="/comparatif.json" class="textlink">Télécharger les ${(comparables.length * 400).toLocaleString("fr-FR")} mesures</a>
+<h3>Sur votre appareil</h3><p>Le chronomètre démarre une fois le moteur chargé et le jeu de données créé. Il inclut la compilation des deux programmes, les exemples intégrés, la lecture du CSV, la comparaison et la production du résultat JSON. Le chargement réseau et l’affichage sont exclus. Ce test et le test natif ne font donc pas exactement le même travail.</p>
+<h3>Ce que ces mesures ne démontrent pas</h3><p>La taille des textes, les conditions et la machine modifient le résultat. Le tri, les réclamations et le relais entre agents incluent des prédictions de modèles locaux déjà entraînés. Lorsque les deux programmes ont les mêmes étapes initiales, le moteur peut calculer ces étapes une seule fois par dossier. Les décisions et les droits restent propres à chaque programme. <a href="/ia#prudence" class="textlink">Vérifier la qualité du classement</a> Les mesures CSV excluent le disque, les bases de données et le réseau. Pour ces opérations, consultez les <a href="#reseau09" class="textlink">essais des serveurs locaux</a>. Ces chiffres ne garantissent ni la rapidité d’une application complète ni un avantage sur un autre langage.</p>
+<div class="actions">${action("/mesures.txt", "Consulter les mesures brutes", "textlink")}${action("/cas/support", "Comprendre la règle testée", "textlink")}</div></section>
+${fin("/technique", "Examiner le fonctionnement du moteur")}</article>`;
+export const technique = `<article class="wrap pad article">
+${ouverture("Référence technique", "Où exécuter votre règle ?", "Le moteur est la partie du logiciel qui lit la règle et calcule la décision. Sa version pour navigateur utilise WebAssembly. Le même moteur est disponible en Go, en ligne de commande et via l’API locale.", action("/guide", "Lire le guide") + action("/llms.txt", "Référence IA", "textlink"), scene("moteur", "Une même fiche alimente un terminal et un ordinateur affichant une page web.", "Un seul fichier de règles, utilisable dans la commande locale et dans le navigateur.", true))}
+${pilotage}
+${triLocal}
+<section class="split"><div><p class="eyebrow">Deux commandes · ${version}</p><h2>Quelle commande choisir ?</h2><p>Gardez <code>sialors</code> pour le développement quotidien, le débogage et les simulations. Avec <code>siac</code>, traduisez un programme, un service ou une règle en instructions SIA2. La machine vérifie les droits avant de les exécuter. Le compilateur se reconstruit avec son propre code SiAlors. La grammaire officielle est aussi traduite en code natif pendant la fabrication du socle. La machine exécute directement les instructions des versions modifiées.</p>${action("/compilateur","Comprendre les instructions","textlink")}</div><pre><code>./bin/sialors executer projets/intelligence/prevision
+./bin/siac verifier compilateur/independant.sialors
+./bin/siac reconstruire compilateur/independant.sialors C1</code></pre></section>
+<section class="bande-texte"><p class="eyebrow">Bibliothèque et programmes</p><h2>Exécuter un lot et entraîner un classifieur.</h2>
+<p>Les CSV simples à partir de 2 048 lignes peuvent utiliser jusqu’à quatre tâches dans la commande native. Le programme contrôle les identifiants sur tout le fichier. Une anomalie ramène au lecteur séquentiel pour indiquer la première erreur. Un lot invalide ne retourne aucun bilan partiel.</p>
+<p>Dans un fichier SiAlors, ajoutez <code>enrichi</code> après le nom du modèle pour apprendre les fragments de mots. Pour classer jusqu’à 64 sujets dans un programme, utilisez <code>ia.apprendre</code> avec les exemples et un identifiant de version. Mesurez les erreurs sur un autre jeu avec <code>ia.evaluer</code>. La décision reste une proposition. <a class="textlink" href="/ia#enrichi">Essayer l’assistance</a></p></section>
+${api}
+<section class="bande-texte" id="services"><p class="eyebrow">Services · 1.0</p><h2>Une même action pour deux clients.</h2><p>Le service publie le contrat de ses actions sur <code>GET /_contrat</code>. La boutique accepte <code>POST /reservations</code> avec un jeton de session, une clé de demande et un objet contenant <code>reference</code> et <code>quantite</code>. Un client existant peut d’abord utiliser cette API et adopter l’écran ensuite.</p>${action("/guide#services","Lancer la boutique")} ${action("/exemples09/boutique.sialors","Lire le fichier complet","textlink")}</section>
+<section class="bande-texte" id="projet08"><p class="eyebrow">Programmes autonomes · 1.0</p><h2>Créer, tester et livrer un outil.</h2><p>Le projet généré inclut une bibliothèque de prix, un programme, deux tests et un jeu de données fictif. Le verrou conserve les empreintes des modules et les droits demandés.</p>
+<pre><code>sialors creer boutique
+sialors verifier boutique
+sialors tester boutique
+sialors deboguer boutique --ligne 6 --lire commandes.csv
+sialors construire boutique devis</code></pre>
+<p>Sur Mac avec puce Apple, le lanceur intégré produit un fichier autonome signé localement. Les sources SiAlors sont embarquées et vérifiées au lancement. La compilation directe du programme en code machine reste à développer.</p>
+<p>Pour l’éditeur, utilisez <code>sialors editeur</code> en mode LSP sur l’entrée standard. Ouvrez les modules voisins dans le même éditeur. Pour les limites, les fonctions disponibles et les options, consultez la <a class="textlink" href="/langage.txt">référence complète</a>.</p></section>
+<section class="bande-texte"><p class="eyebrow">Langage · Typage statique</p><h2>Une clé pour retrouver chaque colis.</h2><p>Un code comme A17 peut servir de clé. Un poids peut changer, un numéro doit rester unique. Le compilateur vérifie que la clé est un texte ou un entier. À l’exécution, <code>series.indexer</code> signale le doublon avant de perdre la première entrée. Le moteur distingue aussi un poids et un prix déclarés séparément. Une variante permet de traiter tous les résultats possibles avant de lancer le programme. La vérification du type ne prouve ni l’identité du titulaire ni son droit de lecture.</p><a class="textlink" href="/types?etape=4">Essayer une clé en double ↗</a>
+<h3>Comment échanger un prix avec une application&nbsp;?</h3>
+<p>Dans le module port, 290 centimes s’écrivent <code>{"Tarif":{"port.Centimes":290}}</code>. Le nom de l’unité accompagne le nombre. Une réponse sans prix peut demander une autre pesée avec <code>{"AVerifier":null}</code>. Deux réponses dans le même objet sont refusées.</p>
+<p>Pour un service, consultez <code>GET /_contrat</code>. Le contrat OpenAPI indique chaque cas et les champs facultatifs. Sur la route <code>POST /envois/A17</code>, le chemin fournit le code A17 et le corps contient les colis. Une entrée invalide s’arrête avant l’action.</p>
+<div class="actions"><a class="textlink" href="/types?etape=6">Corriger un prix dans le module ↗</a><a class="textlink" href="/exemples/envois.sialors" download>Télécharger le service</a><a class="textlink" href="/exemples/envois-openapi.json" download>Lire le contrat OpenAPI</a></div></section>
+<section class="bande-texte"><p class="eyebrow">Contrôle · Aperçu 2.0</p><h2>Qui peut retrouver une demande ?</h2><p>Dans l’exemple de retour, la lecture exige le rôle de gestion et chaque compte ne voit que ses dossiers. Une demande répétée repasse par le contrôle du rôle avant que l’application restitue le reçu. Un changement du montant sous la même clé provoque un conflit.</p><a class="textlink" href="/retours">Voir la décision avant enregistrement</a></section>
+<section class="bande-texte" id="droits-projet"><p class="eyebrow">Avant de lancer un projet</p><h2>De quoi ce fichier a-t-il besoin ?</h2><p>La commande <code>permissions</code> compile et liste les droits. Elle n’ouvre aucun port et ne contacte aucun fournisseur. Pour une règle, elle indique les capacités demandées par les propositions.</p><pre><code>siac permissions meteo.sialors</code></pre><p>Le programme météo demande les arguments et deux connexions. Accorder la recherche d’une ville ne donne pas le droit de lire sa météo. Sur un serveur local, une même adresse peut aussi séparer la consultation par GET et la modification par POST. L’écriture exige toujours un rôle et une clé contre les doublons.</p>${action("/guide#json-type","Décoder la réponse d’un service","textlink")}</section>
+<section class="split" id="terminal"><div><p class="eyebrow">Terminal · ${version}</p><h2>Retrouver une décision.</h2><p>Avec <code>--trace</code>, inspectez le chemin parcouru. L’option <code>--journal</code> vise un dossier existant et crée un fichier JSON privé par évaluation. La commande <code>historique</code> restitue les cent traces les plus récentes.</p><p>L’empreinte SHA-256 identifie les sources. Elle ne garantit pas l’authenticité du journal. Prévoyez des droits d’accès et une politique de conservation adaptée.</p></div><div class="snippet"><div>Exemples en ligne de commande</div><pre><code>sialors --json --trace evaluer diffusion.sialors message.externe=vrai message.fichiers=1
+
+sialors --autoriser diffusion_externe simuler diffusion.sialors diffusion.csv</code></pre>${action("/cas/diffusion", "Voir la règle et ses données", "textlink")}</div></section>
+<section class="split"><div><p class="eyebrow">Intégration locale</p><h2>Une règle dans une application.</h2><p>Dans l’aperçu 2.0, <code>utiliser garantie</code> lie la règle au programme avant son lancement. <a class="textlink" href="/retours">Vérifier une demande de retour</a></p><p>Une application peut préparer les faits, demander une décision puis vérifier si elle a le droit de l’appliquer. Il faut garder la version de la règle, les faits et la proposition pour pouvoir expliquer le résultat.</p><p>Le client en ligne de commande présenté ici est disponible dans l’environnement de développement. Aucun paquet public n’est requis pour utiliser l’atelier.</p></div><div class="snippet"><div>Commande locale · Exemple du support</div><pre><code>sialors --json evaluer support.sialors \
+  réponse=automatique "attente=2 h"</code></pre><div>Réponse pour le fichier fourni</div><pre><code>{
+  "action": "proposer",
+  "proposition": "Prioritaire",
+  "ligne": 6
+}</code></pre><p>Le numéro de ligne se rapporte au fichier complet avec ses déclarations.</p></div></section>
+<section class="split" id="lots"><div><p class="eyebrow">Go · Données en mémoire</p><h2>Préparer le fichier une fois.</h2><p>Le lot retient les valeurs déjà lues. Les règles doivent déclarer les mêmes entrées dans le même ordre, avec les mêmes types. Le fichier original peut présenter ses colonnes autrement.</p><p>Utilisez la lecture directe pour les listes. Le mode préparé accepte jusqu’à 8 Mio, 100 000 dossiers et 400 000 valeurs scalaires. Libérez la référence au lot quand vous n’en avez plus besoin.</p>${action("/performances#rejouer", "Estimer le gain", "textlink")}</div>
+<div class="snippet"><div>Go · deux règles déjà compilées</div><pre><code>lot, err := avant.Preparer(csv)
+if err != nil {
+    return nil, err
+}
+return lot.Comparer(avant, apres)</code></pre><p>Chaque appel contrôle les préconditions et calcule les décisions sur les données du lot.</p></div></section>
+<section class="reading"><h2>Contrat du moteur.</h2>
+<h3>Commencer sans intégrer une bibliothèque</h3><p>Lancez la commande depuis votre application avec des arguments séparés. Avec <code>--json</code>, l’application reçoit une réponse structurée. Vérifiez le code de sortie avant de la réutiliser. Le fichier de règles reste lisible par l’équipe, même si votre logiciel utilise Python ou JavaScript.</p>
+<h3>Limiter un accord à un dossier</h3><p>Le paquet <code>sialors/hote</code> fournit <code>Approuver</code>, <code>Utiliser</code> et <code>Revoquer</code>. L’application vérifie l’identité et épingle une règle approuvée. Chaque accord porte sur une seule proposition et expire après quinze minutes au maximum. ${action("/securite#accord", "Tester un refus", "textlink")}</p>
+<h3>Préparer les règles</h3><p>La fonction <code>Compiler</code> lit une règle en UTF-8, vérifie sa grammaire et ses types, puis prépare les conditions. Une règle compilée peut être réutilisée pour plusieurs lots. Le calcul ne dépend ni du réseau ni de l’horloge. Il faut fournir explicitement le temps écoulé.</p>
+<h3>Décider et comparer</h3><p>Les préconditions sont vérifiées avant les variables locales. Les exemples peuvent attendre un refus avec <code>alors erreur CODE</code>. La première condition vraie rend sa décision. Les actions disponibles sont <code>proposer</code>, <code>conserver</code> et <code>vérifier</code>. Une comparaison porte sur l’action et son libellé. Déplacer une ligne ne crée pas, à lui seul, de changement.</p>
+<h3>Partager le calcul</h3><p>Une fonction reçoit exclusivement ses paramètres. Les fonctions déjà déclarées et les imports explicites sont disponibles. <code>CompilerProjet</code> reçoit les sources en mémoire. Le terminal charge uniquement les modules précisés avec <code>--module</code>. Le projet guidé de commande permet de les éditer séparément. <a href="/guide#version-03" class="textlink">Essayer le projet de réparation</a>.</p>
+<h3>Limiter le travail</h3><p>Le compilateur évalue le coût maximal des appels, y compris les fonctions appliquées à une liste. Les limites sont de 8 192 unités par dossier et par règle et de 67 108 864 unités cumulées par lot. Sans repli explicite, une division par zéro, un dépassement ou une perte de précision arrête le calcul. Un exemple concerné affiche le diagnostic et échoue.</p>
+<h3>Tester avant de diffuser</h3><p>Dans la commande locale, <code>tester</code> renvoie 0 quand tous les exemples sont respectés, 1 si un test échoue et 2 en cas d’erreur d’utilisation ou de données. Un fichier sans exemple ne passe pas la commande de test. Les simulations restent possibles pour diagnostiquer un écart.</p>
+<h3>Lire le bilan</h3><p>Les fichiers CSV utilisent la virgule, une colonne <code>id</code> unique et une colonne par entrée. Un lot invalide ne fournit aucun bilan partiel. Les totaux couvrent tous les dossiers. Le détail standard s’arrête à 200 lignes. La commande locale <code>sialors --jsonl comparer avant.sialors apres.sialors dossiers.csv</code> produit une ligne JSON par changement après validation du lot entier. En l’absence de changement, la sortie reste vide. Vérifiez le code de sortie avant de réutiliser un export.</p>
+<h3>Choisir l’outil</h3><p>Un moteur visuel comme ${ref("https://docs.gorules.io/learn/getting-started/what-is-gorules", "GoRules")} permet déjà de modéliser et tester des règles. SiAlors s’adresse aux équipes qui souhaitent garder la condition et ses exemples dans un fichier texte en français. Si le besoin central est de gérer des validations, des droits ou des processus graphiques dès aujourd’hui, il faut aussi un outil qui assure ces fonctions.</p>
+<div class="actions">${action("/langage.txt", "Spécification en texte", "textlink")}${action("/performances", "Mesures reproductibles", "textlink")}</div></section>
+${changelog}${fin("/cas-usage", "Explorer les programmes par domaine")}</article>`;

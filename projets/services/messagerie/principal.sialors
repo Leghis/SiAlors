@@ -1,0 +1,14 @@
+fonction traiter(message : texte) : texte = message
+file messages de texte
+  conserver sur disque
+  limite 10000 messages
+  traiter 4 en parallèle
+  réessayer 3 fois
+  sinon envoyer vers incidents
+  à chaque message appeler traiter(message)
+fin
+service messagerie
+  écouter tcp "127.0.0.1:9081" vers messages
+  limite 128 connexions
+  base sqlite "messages.db"
+fin

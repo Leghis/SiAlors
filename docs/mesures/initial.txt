@@ -1,0 +1,18 @@
+goos: darwin
+goarch: arm64
+pkg: sialors/moteur
+cpu: Apple M3
+BenchmarkCompiler-8           	   48148	     11625 ns/op	   12544 B/op	     200 allocs/op
+BenchmarkCompiler-8           	   53029	     11358 ns/op	   12544 B/op	     200 allocs/op
+BenchmarkCompiler-8           	   52776	     12773 ns/op	   12544 B/op	     200 allocs/op
+BenchmarkDecision-8           	 2832908	       228.6 ns/op	    1792 B/op	       1 allocs/op
+BenchmarkDecision-8           	 2842594	       216.0 ns/op	    1792 B/op	       1 allocs/op
+BenchmarkDecision-8           	 2864961	       209.3 ns/op	    1792 B/op	       1 allocs/op
+BenchmarkSimulation10000-8    	     204	   2925683 ns/op	 1317536 B/op	   25068 allocs/op
+BenchmarkSimulation10000-8    	     202	   2971867 ns/op	 1317535 B/op	   25068 allocs/op
+BenchmarkSimulation10000-8    	     164	   3395168 ns/op	 1317536 B/op	   25068 allocs/op
+BenchmarkComparaison10000-8   	     144	   4147689 ns/op	 1327160 B/op	   25270 allocs/op
+BenchmarkComparaison10000-8   	     144	   4172159 ns/op	 1327161 B/op	   25270 allocs/op
+BenchmarkComparaison10000-8   	     147	   4103637 ns/op	 1327163 B/op	   25270 allocs/op
+PASS
+ok  	sialors/moteur	7.456s

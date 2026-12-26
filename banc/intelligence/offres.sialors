@@ -1,0 +1,8 @@
+utiliser ia
+programme offres
+  pour chaque i dans intervalle(0, 10000)
+    soit offres = [ia.Offre("A", 85, 9, 50), ia.Offre("B", 100 + i % 31, 4, 35), ia.Offre("C", 118, 6, 45)]
+    soit plan = ia.choisir(1 + i % 50, 4900, 7, offres, 3)
+    afficher plan.montant
+  fin
+fin

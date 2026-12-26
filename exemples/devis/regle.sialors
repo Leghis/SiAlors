@@ -1,0 +1,22 @@
+règle devis
+  entrée remise : décimal
+  entrée sur_mesure : booléen
+  si non (remise entre 0 et 100) alors vérifier
+  si sur_mesure ou remise >= 15 alors proposer "Relecture commerciale"
+  sinon conserver
+fin
+
+exemple "Standard"
+  avec remise = 14.99, sur_mesure = faux
+  alors conserver
+fin
+
+exemple "Sur mesure"
+  avec remise = 14.99, sur_mesure = vrai
+  alors proposer "Relecture commerciale"
+fin
+
+exemple "Quinze pour cent"
+  avec remise = 15.00, sur_mesure = faux
+  alors proposer "Relecture commerciale"
+fin

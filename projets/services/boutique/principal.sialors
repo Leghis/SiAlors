@@ -1,0 +1,81 @@
+structure Article
+  champ reference : texte
+  champ libelle : texte
+  champ disponible : entier
+  champ prix_centimes : entier
+fin
+structure Achat
+  champ reference : texte
+  champ quantite : entier
+fin
+structure Reservation
+  champ numero : texte
+  champ reference : texte
+  champ quantite : entier
+  champ montant : entier
+fin
+
+table stock de Article
+  clé reference
+  index libelle
+  initial "A", "Lampe en chêne", 1, 4500
+  initial "B", "Carnet vert", 6, 1200
+fin
+table commandes de Reservation privée
+  clé numero
+  index reference
+fin
+fonction preparer(r : Reservation) : texte = "Préparer " + r.reference + " × " + texte(r.quantite)
+
+file expeditions de Reservation
+  conserver sur disque
+  limite 10000 messages
+  traiter 4 en parallèle
+  ordre par reference
+  réessayer 3 fois
+  sinon envoyer vers incidents
+  à chaque colis appeler preparer(colis)
+fin
+
+action catalogue() : liste(Article) requiert public
+  route GET "/articles"
+  retourner stock.lister(20, 0)
+fin
+action historique() : liste(Reservation) requiert vente
+  route GET "/commandes"
+  retourner commandes.lister(50, 0)
+fin
+action reserver(achat : Achat) : Reservation requiert vente
+  route POST "/reservations" en transaction
+  vérifier achat.quantite > 0 sinon "Choisissez une quantité positive."
+  soit article = stock.lire(achat.reference)
+  vérifier article.disponible >= achat.quantite sinon "Stock insuffisant pour cette quantité."
+  soit reste = article.disponible - achat.quantite
+  vérifier stock.modifier(Article(article.reference, article.libelle, reste, article.prix_centimes))
+  soit total = achat.quantite * article.prix_centimes
+  soit demande = Reservation(identifiant(), achat.reference, achat.quantite, total)
+  vérifier commandes.creer(demande)
+  vérifier expeditions.envoyer(demande)
+  retourner demande
+fin
+
+écran boutique "/"
+  titre "La réserve"
+  libellé reference "Référence"
+  libellé quantite "Quantité"
+  libellé libelle "Article"
+  libellé prix_centimes "Prix unitaire"
+  libellé disponible "En stock"
+  libellé numero "N° de réservation"
+  libellé montant "Total"
+  monnaie prix_centimes "EUR"
+  monnaie montant "EUR"
+  tableau "Catalogue" depuis catalogue
+  formulaire "Réserver" appelle reserver
+  graphique "Stock disponible" depuis catalogue valeur disponible
+  tableau "Mes réservations" depuis historique
+fin
+service boutique
+  écouter http "127.0.0.1:9080"
+  base sqlite "boutique.db"
+fin

@@ -1,0 +1,22 @@
+règle reservation
+  entrée invités : entier
+  entrée capacité : entier
+  si invités <= 0 ou capacité <= 0 alors vérifier
+  si invités > $capacité alors proposer "Chercher une autre salle"
+  sinon conserver
+fin
+
+exemple "Salle pleine"
+  avec invités = 12, capacité = 12
+  alors conserver
+fin
+
+exemple "Un invité en plus"
+  avec invités = 13, capacité = 12
+  alors proposer "Chercher une autre salle"
+fin
+
+exemple "Effectif absent"
+  avec invités = 0, capacité = 12
+  alors vérifier
+fin

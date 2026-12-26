@@ -1,0 +1,24 @@
+règle langue
+  entrée préférence : choix(français, anglais, absente)
+  entrée compte : choix(français, anglais, inconnu)
+  si préférence = français alors proposer "File francophone"
+  si préférence = anglais alors proposer "File anglophone"
+  si compte = français alors proposer "File francophone"
+  si compte = anglais alors proposer "File anglophone"
+  sinon vérifier
+fin
+
+exemple "Choix explicite"
+  avec préférence = français, compte = anglais
+  alors proposer "File francophone"
+fin
+
+exemple "Compte connu"
+  avec préférence = absente, compte = anglais
+  alors proposer "File anglophone"
+fin
+
+exemple "Aucun indice"
+  avec préférence = absente, compte = inconnu
+  alors vérifier
+fin

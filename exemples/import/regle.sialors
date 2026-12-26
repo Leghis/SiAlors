@@ -1,0 +1,22 @@
+règle import
+  entrée référence : booléen
+  entrée nom : booléen
+  si non référence alors proposer "Retour au fournisseur"
+  si non nom alors proposer "Compléter la fiche"
+  sinon conserver
+fin
+
+exemple "Sans code"
+  avec référence = faux, nom = vrai
+  alors proposer "Retour au fournisseur"
+fin
+
+exemple "Sans nom"
+  avec référence = vrai, nom = faux
+  alors proposer "Compléter la fiche"
+fin
+
+exemple "Fiche prête"
+  avec référence = vrai, nom = vrai
+  alors conserver
+fin

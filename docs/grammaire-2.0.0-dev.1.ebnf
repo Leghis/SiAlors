@@ -1,0 +1,47 @@
+(* SiAlors 2.0.0-dev.1. Sous-ensemble des premiers programmes.
+   Une instruction par ligne. Les commentaires commencent par # hors des
+   chaînes. Les fins de ligne et l'indentation sont omises dans ce schéma.
+   La grammaire complète exécutable est compilateur/independant.sialors. *)
+unite = { import }, { structure | fonction }, programme, { test } ;
+import = "utiliser", nom ;
+structure = "structure", nom, champ, { champ }, "fin" ;
+champ = "champ", nom, ":", type ;
+type = "entier" | "texte" | "booléen" | "décimal" | "flottant" | "octets" | nom
+     | ("liste" | "option" | "ensemble"), "(", type, ")"
+     | ("dictionnaire" | "résultat"), "(", type, ",", type, ")" ;
+fonction = "fonction", nom, "(", [param, {",", param}], ")", ":", type,
+           ("=", expr | bloc, "fin") ;
+param = nom, ":", type ;
+programme = "programme", nom, { permission }, bloc, "fin" ;
+permission = "requiert", ("arguments" | "horloge" | "hasard"
+           | ("lecture" | "écriture" | "connexion" | "environnement"), chaine) ;
+test = "test", chaine, bloc, "fin" ;
+bloc = { instruction } ;
+instruction = ("soit" | "variable"), nom, "=", expr
+    | nom, ["[", expr, "]"], "devient", expr
+    | ("afficher" | "retourner"), expr
+    | "vérifier", expr, ["sinon", chaine]
+    | "ajouter", expr, "à", nom
+    | "si", expr, "alors", bloc, ["sinon", bloc], "fin"
+    | "pour", "chaque", nom, "dans", expr, bloc, "fin"
+    | "tant", "que", expr, bloc, "fin"
+    | "selon", expr, branche, {branche}, "sinon", bloc, "fin" ;
+branche = "cas", expr, "alors", bloc ;
+expr = conjonction, {"ou", conjonction} ;
+conjonction = comparaison, {"et", comparaison} ;
+comparaison = somme, [("=" | "!=" | "<" | ">" | "<=" | ">="), somme] ;
+somme = produit, {("+" | "-"), produit} ;
+produit = valeur, {("*" | "/" | "%"), valeur} ;
+valeur = ["-" | "non"], atome, {"[", expr, "]" | ".", nom} ;
+atome = chaine | nombre | "vrai" | "faux" | "(", expr, ")"
+     | "[", expr, {",", expr}, "]"
+     | nom, [".", nom], ["(", [arguments], ")"]
+     | "dictionnaire", "(", type, ",", type, ")" ;
+nom = ? lettre latine ou _, puis lettres latines, chiffres ASCII ou _ hors mots réservés ? ;
+chaine = ? texte entre guillemets doubles, échappements vérifiés par le lecteur ? ;
+nombre = chiffre, {chiffre}, [".", chiffre, {chiffre}] ;
+chiffre = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+
+(* Les noms sont réservés aux structures. Ni doublon ni mélange. *)
+arguments = expr, {",", expr} | champ_nomme, {",", champ_nomme} ;
+champ_nomme = nom, ":", expr ;

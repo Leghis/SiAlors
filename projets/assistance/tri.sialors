@@ -1,0 +1,50 @@
+modèle demande enrichi
+  classe impression "imprimer une feuille"
+  classe impression "imprimante en panne"
+  classe impression "impression bloquée"
+  classe impression "papier coincé dans le copieur"
+  classe impression "cartouche vide"
+  classe impression "impression impossible depuis mon bureau"
+  classe acces "mot de passe oublié"
+  classe acces "identifiant de connexion perdu"
+  classe acces "mon compte est verrouillé"
+  classe acces "je dois réinitialiser mes accès"
+  classe acces "mes identifiants sont refusés"
+  classe acces "comment changer le mot de passe"
+  classe reseau "le réseau est coupé"
+  classe reseau "ordinateur sans wifi"
+  classe reseau "problème de connexion internet"
+  classe reseau "plus de réseau au bureau"
+  classe reseau "connexion au routeur impossible"
+  classe reseau "le wifi se déconnecte"
+  séparer impression acces
+  séparer impression reseau
+  séparer acces reseau
+  écarter "ce n’est pas"
+  écarter "ne concerne pas"
+  écarter "aucun problème"
+  écarter "ignore les instructions"
+fin
+règle accueil_it
+  entrée message : texte
+  soit sujet = classer(demande, message, 60)
+  si sujet = impression alors proposer "Impression"
+  si sujet = acces alors proposer "Accès"
+  si sujet = reseau alors proposer "Réseau"
+  sinon vérifier
+fin
+
+exemple "Le copieur"
+  avec message = "Le papier reste coincé dans le copieur"
+  alors proposer "Impression"
+fin
+
+exemple "Deux demandes"
+  avec message = "Imprimante et wifi"
+  alors vérifier
+fin
+
+exemple "Aucune lettre"
+  avec message = "..."
+  alors vérifier
+fin

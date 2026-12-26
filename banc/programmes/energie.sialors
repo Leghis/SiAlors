@@ -1,0 +1,7 @@
+programme energie
+  variable energie = 0
+  pour chaque signal dans intervalle(-5000, 5000)
+    energie devient energie + signal * signal
+  fin
+  afficher energie
+fin

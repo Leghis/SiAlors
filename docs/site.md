@@ -1,0 +1,212 @@
+# Site, atelier et mise en ligne
+
+Le site public se trouve sur [le Worker SiAlors](https://sialors.ayinamaerik.workers.dev). Le projet Cloudflare porte le nom `sialors` sur le sous-domaine existant `ayinamaerik.workers.dev`. Il ne comprend ni compte utilisateur, ni base de données, ni code serveur de traitement des dossiers.
+
+## Démarrage local
+
+Depuis la racine du dépôt, `make site` construit les deux lecteurs, le moteur WebAssembly et le site statique. Avec Go, Node.js et npm installés, exécuter ensuite les commandes suivantes.
+
+```sh
+cd site
+npm start
+```
+
+Ouvrir [l’accueil local](http://127.0.0.1:4173/). Sur Mac, après construction, le fichier `site/Ouvrir SiAlors.command` ouvre aussi le navigateur. Le serveur écoute uniquement sur la boucle locale. Les fichiers du site complet nécessitent HTTP. Le moteur des exercices utilise WebAssembly et DecompressionStream. Il est chargé au premier essai ou à l’ouverture d’un atelier qui s’exécute automatiquement. Le serveur reprend les types de contenu, les en-têtes et les redirections de la construction.
+
+Le [site public](https://sialors.ayinamaerik.workers.dev/) propose la version d’essai 2.0.0-dev.4. Le [journal des versions](https://sialors.ayinamaerik.workers.dev/formation?aide=changelog) s’ouvre sur la version en cours, y compris après la consultation d’un ancien numéro. Chaque édition reste accessible directement par son ancre. Les notes des éditions antérieures décrivent la version publiée à leur date. Voir [le contrôle du déploiement](publication-site-2.0-dev.4.md), [le périmètre et les essais de compréhension](refonte-site.md), [les conventions d’interface](../site/DESIGN.md) et [les versions du langage](editions.md).
+
+## Trois pages et des activités
+
+| Entrée | Usage | Fichiers à modifier dans `site/` |
+| --- | --- | --- |
+| `/` | Lire une règle, changer le nombre d’invités et comprendre qui réserve | `contenu/accueil.mjs`, `src/accueil.mjs`, `src/accueil.css` |
+| `/formation` | Apprendre, reprendre un exercice et pratiquer sur un projet | `contenu/formation.mjs`, `src/cours.mjs`, `src/cours.css`, `src/premiers.mjs`, `src/formation.mjs` |
+| `/comparer` | Lire deux programmes, changer la valeur et consulter les essais chronométrés | `contenu/comparer.mjs`, `src/langages.mjs`, `src/comparer.mjs`, `src/comparer.css` |
+
+`contenu/cadre.mjs` fournit la barre de navigation, le pied et la recherche. La préférence de thème est mémorisée localement. `build.mjs` produit les trois documents, leur plan de site et un document d’erreur. `contenu/ressources.mjs` construit l’index, les redirections et les activités détaillées à partir des gabarits du projet. Le navigateur reçoit le détail demandé sous forme de JSON local. Il réutilise les contrôles de lecture, les sélecteurs et les éditeurs existants. Les documents de référence affichent un seul sujet à la fois. Le numéro d’édition apparaît dans le pied.
+
+- Les liens `/formation#etape-1` à `#etape-18` et `/formation#lecon-1` à `#lecon-24` ouvrent directement le bon exercice. `#depart` prépare les conditions, `#exemple-libre` prépare les tests, `#integration` produit un fichier de décisions, `#projets` regroupe les défis. Les solutions des bases sont dans `src/bases.mjs`. Les règles et explications sont dans `src/lecons.mjs` et `src/pedagogie.mjs`.
+- Les indices déjà validés restent dans `sialors.bases.1` et `sialors.appris.04`. Conserver l’ordre existant ou migrer ces indices lors d’un changement de structure. Le bouton de reprise ouvre le premier exercice non validé. Les brouillons du cours restent en mémoire dans le document actif. Le rechargement les efface. Les outils avancés conservent leurs progressions propres.
+- Les exemples (`?exemple=liste` ou `?exemple=reservation`), le travail libre (`?projet=programmes`), les règles (`?projet=atelier&cas=reservation`) et l’aide (`?aide=guide#debut`) s’ouvrent dans Formation. Le paramètre `libre=1` de l’atelier de réservation compare le maintien d’une place libre avec la règle initiale sur les trois groupes de l’accueil.
+- La sixième étape de `/formation?projet=types&etape=6` permet de modifier le module de tarif et le programme, puis d’enregistrer les deux sources et le résultat typé. Tout changement retire le résultat précédent. Les étapes 1 à 5 conservent leurs numéros.
+- Le comparateur accepte par exemple `/comparer?langage=go&exemple=salle&choix=1`. `/comparer#mesures` ouvre les essais sur fichiers. Les campagnes détaillées restent accessibles dans `/comparer?mesures=performances#duel`. Le graphique reprend les 18 cas de `docs/mesures/flux-v2.json` et les quatre cas de `destinations-v2.json`. La comparaison des dev.3 et dev.4 sur les 18 fichiers historiques emploie séparément `latences-v2.json`. [Protocole du banc](../banc/README.md).
+- Les anciennes adresses, y compris les formes en `.html`, rejoignent leur activité par redirection 302 ou par réécriture. Pour `/atelier`, `/programmes` et `/performances`, une réécriture interne 200 sert le bon document en conservant la requête. Avant d’ouvrir l’activité, `src/theme.js` rétablit l’adresse de l’activité en gardant les paramètres reconnus. `/#essai` rejoint l’exercice des six demandes.
+- Pour ajouter une ressource, renseigner sa famille, son intitulé et ses termes de recherche puis tester l’arrivée depuis la loupe. Conserver les identifiants des sections publiées. `src/navigation.mjs` charge l’index à la demande. `src/recherche.mjs` compare les mots sur l’appareil.
+
+Les exemples utilisent des données fictives. Les programmes, la recherche et les simulations restent dans le navigateur. Le travail de l’atelier est isolé dans un Worker. Les réponses périmées sont ignorées, la modification du programme ou du tableau retire la capacité simulée. Le code des cas se trouve dans `src/cas.mjs` et `contenu/projets.mjs`. Leurs situations en français sont dans `contenu/situations.mjs`. Après modification du langage, suivre le protocole des éditions pour synchroniser les exemples et leurs quatre témoins.
+
+## Vérifications du site
+
+Depuis `site/`, après `make site` à la racine, utiliser Chrome et les commandes suivantes. `make verifier` et `make verifier-v2` à la racine couvrent aussi les exercices et les programmes du projet.
+
+```sh
+npm test
+CAPTURES=1 npm run test:rendus
+npm run apercus
+npm run test:langages
+npm run test:llms
+npm run archive
+npm run test:archive
+NAVIGATEUR=webkit npm run test:archive
+NAVIGATEUR=firefox npm run test:archive
+npm audit
+```
+
+`npm test` contrôle la documentation LLM, la recherche, la navigation, la progression, les simulations, les six programmes SiAlors du comparateur en WebAssembly, le téléchargement et les graphiques. Pour les deux autres moteurs de navigation, installer les navigateurs Playwright correspondants localement, puis utiliser `NAVIGATEUR=firefox node tests/site.mjs` et `NAVIGATEUR=webkit node tests/site.mjs`. Les contrôles de rendu couvrent les dimensions, le zoom et deux thèmes. Ils examinent aussi les liens entrants, les ancres de l’index et la correspondance entre la ligne exécutée et les situations des fiches. L’analyse axe-core et les planches de captures sont dans `site/test-results/`. Compléter ces mesures par une vérification visuelle, au clavier et au toucher.
+
+La commande `test:langages` compile ou interprète les sources affichées. Elle demande les deux lecteurs de SiAlors, Python 3, Node.js avec prise en charge des annotations TypeScript, Go, un JDK, le SDK .NET, C11, C++17, Swift, Ruby, Lua, Dart, Perl et Bash. Pour un sous-ensemble, utiliser par exemple `npm run test:langages -- sialors python javascript go`. Ces tests vérifient les réponses des programmes, sans les chronométrer. Les contrôles de `test:archive` s’exécutent avec le moteur de navigation indiqué par `NAVIGATEUR`. Ils ouvrent les deux ateliers en mode hors ligne et échouent si une ressource distante est demandée.
+
+## Relecture visuelle
+
+La commande `npm run apercus` génère des captures de dix situations sur cinq écrans, en clair et en sombre. Elles montrent notamment le lot avec des villes vides, l’export du tarif, la correction dans le module et le journal des versions. Le fichier `bin/Apercu-SiAlors.html` réunit les 100 vues avec leurs polices et permet de récupérer un PNG sans connexion. Les vues individuelles se trouvent dans `bin/apercus/`. Avec `npm run apercus -- --versionner`, le nom du fichier et celui du dossier portent le numéro de l’édition pour conserver les vues précédentes. Ce document de revue reste en dehors de la distribution publique. Pour refaire la carte de partage avec le logo, les polices et le S d’origine, exécuter `npm run partage` avant de reconstruire le site.
+
+## Copie transportable du site
+
+`npm run archive` reconstruit le site puis prépare `bin/SiAlors-site-<version>.zip` et `bin/SiAlors-<version>-Documentation-LLM.txt`. Le second fichier réunit le guide autonome, la référence et la grammaire. On peut le joindre à une conversation si le lecteur externe ne peut pas consulter le domaine. Décompresser l’ensemble dans un nouveau dossier. Avec Node.js, utiliser le lanceur Mac ou `node serveur.mjs` depuis ce dossier. Les deux ateliers `Colis.html` et `Remboursement.html` sont autonomes, y compris sans Node.js. Ils s’ouvrent directement depuis le disque. Aucune installation de modèle n’est requise.
+
+Seuls les actifs recensés, les deux fichiers de configuration, le serveur local, le lanceur, la notice et les deux exercices autonomes entrent dans cette archive. `test:archive` compare les octets de chaque ressource extraite, les types HTTP et la politique de sécurité, puis rejoue les téléchargements et les exercices avec le réseau désactivé pour les deux HTML autonomes. Cette archive contient le site. Le paquet des compilateurs suit sa procédure d’édition séparée.
+
+## Publication à la fin de chaque tâche
+
+Le propriétaire a demandé la publication complète après chaque tâche, sauf consigne contraire. Avant le bilan, contrôler l’édition proposée dans le pied de page, la première fiche du journal, sa feuille de route, sa date et ses exemples, puis vérifier l’atelier, les mesures, les documents des assistants et la version qui reçoit le trafic. Conserver la version précédente pour permettre un retour. Le site statique reste indépendant de toute diffusion des paquets privés.
+
+La première publication a utilisé le connecteur Cloudflare et l’API [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/direct-upload/). Le projet ne contient ni clé ni jeton. Seul le contenu de `site/dist/` est destiné au serveur.
+
+1. Lancer `make verifier`, examiner la liste des fichiers, puis générer le manifeste depuis `site/` avec `node manifeste.mjs`. Ce script prépare un inventaire local et ne publie rien.
+2. Créer une session de téléversement pour le Worker existant. Fournir uniquement les champs hash et size de chaque entrée du manifeste. Envoyer les fichiers demandés dans les groupes retournés avec leur type MIME. Les en-têtes de `_headers` et les règles de `_redirects` sont des paramètres de configuration séparés du manifeste. Voir la [documentation des redirections statiques](https://developers.cloudflare.com/workers/static-assets/redirects/).
+3. Préparer une version statique sans module principal avec le jeton de fin de session. Relire le traitement HTML automatique, la page 404 dédiée et les règles `_headers` et `_redirects` de cette version. Confirmer que la version active n’a pas changé pendant la préparation, basculer le trafic puis relire le déploiement à 100 %. En cas de divergence, corriger le site et reprendre les contrôles. Aucun domaine supplémentaire, accès au dépôt ou secret n’est nécessaire.
+4. Depuis `site/`, exécuter les contrôles publics après publication. Vérifier notamment les destinations de `/debuter`, `/cas/support`, `/atelier?cas=reservation` et `/performances#duel` avec les paramètres et ancres attendus. Comparer les réponses du domaine avec les octets du manifeste, les en-têtes, le plan du site et le numéro dans le pied.
+
+```sh
+export PUBLIC_URL=https://sialors.ayinamaerik.workers.dev
+unset CAPTURES
+npm run test:publication
+npm test
+node tests/types.mjs
+node tests/retours.mjs
+for navigateur in firefox webkit; do
+  for test in site favoris version types retours; do
+    NAVIGATEUR="$navigateur" node "tests/$test.mjs"
+  done
+done
+node tests/tactile.mjs
+node tests/bases.mjs
+node tests/programmes.mjs
+node tests/atelier.mjs
+node tests/parcours.mjs
+node tests/animation.mjs
+node tests/edition.mjs
+node tests/natif.mjs
+node tests/agents.mjs
+node tests/edition10.mjs
+node tests/services.mjs
+node tests/defis.mjs
+npm run test:rendus
+npm run apercus -- --versionner
+```
+
+`test:publication` lit les fichiers HTTPS sans authentification et les compare à la construction locale. Il vérifie aussi les anciennes adresses, le document 404, les en-têtes, les versions et la machine WebAssembly décompressée. Les deux lecteurs natifs contrôlent les exemples du guide téléchargé après comparaison des fichiers. Le test des favoris rejoue ensuite la sélection et le calcul dans le navigateur. `npm run test:version`, inclus dans `npm test` et `npm run test:publication`, contrôle les quatre pieds de page, la sélection du journal, les liens historiques, la feuille de route et le passage au projet à deux fichiers. Avec WebKit, laisser `CAPTURES` désactivé pendant les contrôles de console. Playwright ajoute un élément de style temporaire à chaque capture sur ce moteur. Le navigateur le refuse en application de la politique du site. Conserver les contrôles d’erreur et la politique active. Les images de revue se prennent séparément. Pour les contrôles de rendu, `tests/reprise.mjs` simule les pannes uniquement sur la boucle locale. Les autres scripts de `test:rendus` et les captures suivent `PUBLIC_URL`. Retirer cette variable pour revenir au serveur local.
+
+## Rendus
+
+Les fichiers servis sont déjà fournis. Pour reproduire la scène sur Mac, utiliser Blender 5.3 et FFmpeg avec x264. Les calculs de rendu peuvent être longs. Les commandes suivantes se lancent depuis la racine du projet. Le paramètre GPU active le moteur Metal sur une machine compatible.
+
+```sh
+cd creation
+mkdir -p rendus
+GPU=1 ./rendre 880 5 2 0 120 ruban
+./film
+GPU=1 ./rendre 896 6 2 1 1 image
+cp rendus/image.png ../site/public/ruban.png
+for i in 5 6 7
+do
+  ./rendre 752 12 "$i" 0 1 "verre$i"
+  cp "rendus/verre$i.png" ../site/public/
+done
+```
+
+Le site utilise la version encodée, une affiche WebP et trois vues fixes. Les polices et leurs licences sont hébergées sur le même domaine. Le navigateur reprend le mouvement après retour à l’écran si le visiteur ne l’a pas interrompu.
+
+## Notes d’édition antérieures à la refonte
+
+Les indications d’interface et les chemins de ces essais sont historiques. Les activités correspondantes utilisent désormais les adresses des trois pages décrites plus haut.
+
+### Essais de la 0.7
+
+Le [parcours des agents](https://sialors.ayinamaerik.workers.dev/agents) charge le programme public de réclamation dans un Worker. Le même pilote Go simule les transitions dans un registre en mémoire avec une clé de session. La page IA compare deux règles du même moteur local. Les 78 messages fictifs, leurs étiquettes, les prédictions et les résultats à deux seuils sont disponibles sur la page. Le formulaire exécute chaque nouvelle saisie dans le navigateur.
+
+Le test `node tests/agents.mjs` vérifie le parcours, la relecture, le refus, les modifications, les droits retirés, la reprise puis son doublon, les réglages de la boutique et les traces dans l’atelier. La formation conserve les positions précédemment stockées et ajoute quatre exercices, puis une mise en pratique de l’accord.
+
+### Essais de la 0.6
+
+La page IA charge une règle publique, écrit le message dans une cellule CSV échappée et utilise le moteur WebAssembly dans un Worker. Le texte saisi ne rejoint aucune API. Le score et la décision viennent de la trace et du bilan. Le tableau reprend les résultats de `scripts/evaluer_ia.py`. Le projet d’achats utilise `CompilerProjet` avec deux fichiers fournis en mémoire. Les huit attentes externes ne changent pas lorsqu’on modifie les exemples dans le programme. Les boutons d’export produisent des fichiers locaux.
+
+Le serveur HTTP du produit, les identités, les secrets et les dépôts sont exclus de la publication. Les fichiers de démonstration ne contiennent que des données fictives. La nouvelle page de projet est accessible depuis la formation et la fiche des achats.
+
+### 0.7.1 · essais à ressources égales et contrôle linguistique
+
+`contenu/defis.mjs` prépare des agrégats issus de `docs/mesures`. Les 16 jeux du duel avaient initialement deux budgets CPU, deux programmes et deux statistiques. Avec la RC7, le parcours propose également deux processeurs logiques. Chaque chiffre est recalculé au build. La page IA charge seulement la règle publique de l’assistance après une interaction. Les saisies sont envoyées au Worker de la page. Les six langues se consultent sur des résultats enregistrés. Aucun modèle MASSIVE ni aucune phrase de ce corpus ne sont présents sur le site. `tests/defis.mjs` contrôle les tableaux, les boutons, les seuils, les requêtes, les erreurs de chargement et le rendu aux cinq largeurs.
+
+### 0.8 · programmes autonomes
+
+Le parcours `/programmes` est lié à la formation, à la page d’accueil et au guide. Les sept programmes viennent de `site/contenu/programmes.mjs` et des fichiers sous `projets/programmes`. Le Worker lance le même compilateur en WebAssembly. Les quatre exercices ont une seconde situation indépendante de la première réponse. Le navigateur conserve les numéros des exercices réussis, les modifications restent dans la page jusqu’à son rechargement. Seul un téléchargement demandé explicitement produit un fichier.
+
+Lancer `node tests/programmes.mjs` dans le dossier du site. Cette commande teste les réponses, la sélection du nombre de lignes, une erreur, l’export et les exercices sur cinq largeurs. Pour conserver les images de contrôle, ajouter `CAPTURES=1` devant la commande. Le comparatif `/performances#mesures08` indique les résultats des quatre programmes et propose les données brutes.
+
+### 0.9 · De la simulation au service local
+
+La page `/services` exécute l’action du modèle `projets/services/boutique/principal.sialors` dans le moteur WebAssembly. Le navigateur simule la base, la concurrence et le reçu d’une demande répétée. Le parcours explique le rôle, l’échec de la transaction, la clé de demande et l’ordre des messages. Le thème et les numéros d’exercices réussis peuvent être mémorisés. La photo de la lampe a été générée pour cet atelier. Les cinq sources téléchargeables sont les fichiers SiAlors du projet.
+
+Les mesures réseau de `/performances#reseau09` proviennent des deux séries du banc et des relevés de repos. Le site ne mesure pas les serveurs du visiteur. `node tests/services.mjs` vérifie cette page et l’atelier à cinq largeurs. Le test fonctionne aussi avec `PUBLIC_URL=https://sialors.ayinamaerik.workers.dev`. Le test `node tests/boutique.mjs` concerne uniquement l’application locale construite dans un répertoire temporaire. Il n’envoie rien au site. Le serveur de boutique et ses clés ne doivent jamais être copiés dans le répertoire public.
+
+### 1.0 · Composants et parcours
+
+Le guide explique les quatre parties de la ligne qui définit le stock. Le menu « Apprendre » possède un identifiant propre, distinct de la section d’exercices. Les 24 leçons de base sont complétées par quatre exercices de programmation, quatre exercices de service, quatre d’achat et quatre de compilation. La progression est locale au navigateur. Le guide, les fiches, le simulateur et les exercices ont des rôles distincts. Le premier expose le vocabulaire, les fiches montrent les conséquences, le simulateur permet d’agir et les corrections expliquent pourquoi une réponse convient.
+
+Les exemples associent l’approche progressive des [premiers pas de MDN](https://developer.mozilla.org/fr/docs/Learn_web_development/Getting_started), la manipulation directe du [tour de Go](https://go.dev/tour/welcome/1) et la lecture d’exemples complets de [Rust by Example](https://doc.rust-lang.org/rust-by-example/). Le contenu, les illustrations et les exercices ont été réalisés pour SiAlors.
+
+`src/lecture.mjs` produit des nœuds texte, sans injecter la source comme HTML. Les exemples gardent les espaces et les numéros dans des couches distinctes. L’éditeur de programmes et celui du compilateur appellent le formateur du moteur compilé en WebAssembly. `src/choix.mjs` adapte les listes avec prise en charge du clavier. `contenu/ateliers.mjs` compose les deux ateliers, le tableau des erreurs et les résultats du banc. Les chronométrages sont lus dans les relevés de la distribution.
+
+La page `/decision` charge le programme public du magasin. Le navigateur appelle les fonctions de calcul sans monter de base et sans ouvrir le réseau du service. `/compilateur` utilise le compilateur SIA2 sous WebAssembly. Il inclut une prévision avec une journée exceptionnelle et un refus de lecture de fichier. Les vues `/ia#terrain` et `/performances#duel-interne` présentent les relevés publics agrégés et les différences entre compilation et exécution. Les tableaux réagissent à la sélection sans requête réseau supplémentaire.
+
+Depuis le dossier site, `node tests/edition10.mjs` vérifie les deux ateliers et huit exercices. `CAPTURES=1 node tests/pages.mjs` vérifie les 52 pages, les identifiants, les ancres, les lignes retenues et les débordements. Les planches de contrôle restent dans `test-results`. Les navigateurs et les téléphones physiques des utilisateurs restent à valider.
+
+### RC7 · Comparer le coût d’une modification et la régularité d’un service
+
+Le temps affiché dans l’ouverture des performances vient de la médiane du support à quatre processeurs logiques dans `duel.json`. Le sélecteur et le tableau complet utilisent aussi `deux.json`. Les chiffres des éditions 0.9 et 1.0 restent dans le protocole historique. Pour les petites règles, ouvrir le détail du fichier signé afin de distinguer `courtes.json` et `editions.json`. Ces protocoles ont des sources identiques, avec des conditions d’édition différentes.
+
+La page assemble les séries de `rafales.json` et `continu.json` pendant la construction. Les durées individuelles n’ont pas besoin d’être téléchargées pour afficher le graphique. Le premier jeu décrit six phases de charge et le second les quartiles de 24 P99. La variation du trafic est indépendante du nombre de processeurs. Les boutons sont utilisables par tabulation puis Entrée ou Espace. Les lecteurs d’écran disposent du nom de la phase, du nombre de clients et du résultat en texte.
+
+Les deux exercices `equipes` et `report` du guide reprennent les fichiers effectivement comparés dans les quatre langages. Les vérifier aussi sur l’exécutable produit après reconstruction du compilateur, sans accorder d’accès au fichier de données puis en accordant seulement ce droit.
+
+### RC8 · Du premier affichage au projet connecté
+
+Le bouton principal mène à `/debuter`. Le cours `contenu/debuter.mjs` décrit 18 étapes. `src/bases.mjs` et `src/premiers.mjs` séparent l’interface des programmes d’essai. L’atelier `/programmes` ouvre un premier affichage et propose le mode libre. La page `/formation` conserve le parcours des décisions. Les identifiants des progrès déjà enregistrés restent stables. Les permissions réseau du projet météo ne sont pas accordées depuis le navigateur.
+
+Après construction, `node tests/bases.mjs` contrôle les solutions, les variantes et les limites. Revoir l’en-tête et les exercices sur téléphone avec les deux thèmes et au clavier. Les exemples accessibles dans la référence doivent rester lisibles lorsqu’on ouvre un fichier texte directement. Le serveur local applique les déclarations de `public/_headers`. Vérifier séparément la réponse HTTP publique après envoi des [fichiers statiques Workers](https://developers.cloudflare.com/workers/static-assets/).
+
+## Documentation directe des modèles de langage
+
+Le [point d’entrée](https://sialors.ayinamaerik.workers.dev/llms.txt) distingue la version documentée du moteur exécuté dans les ateliers. Le [guide autonome](https://sialors.ayinamaerik.workers.dev/llms-full.txt) se lit sans HTML. Le [sommaire JSON](https://sialors.ayinamaerik.workers.dev/llms.json) fournit les lignes, les liens et les empreintes des exemples. Les copies publique et locale de la dev.4 présentent les mêmes onze exemples et les onze chapitres de la référence. Les lignes commencent à 1 dans le guide UTF-8. Pour retrouver un exemple, partir de `ligne` et lire jusqu’à la ligne de fermeture du bloc Markdown, exclue. Garder le saut de ligne final pour calculer SHA-256. Les URL `/llms/langage.txt` et `/llms/grammaire.txt` suivent la version du guide. `/langage.txt` et `/grammaire.txt` suivent le moteur des ateliers.
+
+Le contenu de `docs/guide-llm.md` est un gabarit. `site/llms.mjs` résout les exemples directement depuis la référence et les projets et contrôle l’édition. `site/acces-llms.mjs` produit des parties de 12 Kio au plus, les réunit dans le [sommaire court](https://sialors.ayinamaerik.workers.dev/llms/chapitres.txt) et maintient les adresses historiques. Chaque fichier est servi avec son type et son encodage. Le plan du site et les liens de l’en-tête HTML annoncent les documents sans exécution de script. Depuis la racine de la distribution, `python3 -B scripts/verifier-llms.py` vérifie ces documents dans `site/dist` avec les deux lecteurs du paquet. Les services sont vérifiés sans démarrer d’écoute réseau.
+
+Pour préparer uniquement la documentation d’un site plus ancien, prendre une extraction de confiance de l’édition en ligne, après avoir vérifié son inventaire. La destination doit être neuve.
+
+```sh
+node site/preparer-llms.mjs ../publication/SiAlors/site/dist ../copie-avec-guide
+python3 -B scripts/verifier-llms.py ../copie-avec-guide ../reference-rc8/SiAlors
+```
+
+Pour tester les quatre exemples communs sur la RC8, indiquer en deuxième argument son dossier, qui contient les deux exécutables. L’opération reste locale. Comparer les inventaires avec la version publiée. Vérifier les textes, les exemples autorisés, leurs en-têtes, les anciennes adresses et le plan du site. Vérifier la version déployée avant de publier puis relire les octets publics, les types MIME, l’encodage et la politique de sécurité. Contrôler à nouveau les exemples sur les fichiers reçus. Comparer aussi l’accueil, la référence historique et la machine WebAssembly avec les fichiers de l’édition conservée.
+
+
+Depuis `site`, `npm run test:llms` vérifie les liens, les requêtes GET et HEAD, l’encodage, la lecture interorigine sans identifiants, les empreintes et la reconstruction intégrale du texte. La variable `PUBLIC_URL` est réservée au contrôle du domaine publié depuis la construction correspondante. Les agents de lecture sont simulés par leurs en-têtes. L’accès d’un service externe dépend également de ses propres règles.
+
+## Atelier de la dev.4
+
+`/formation?projet=types&etape=6` ouvre le calcul et le module du tarif. Une erreur sélectionne le fichier, la ligne et le symbole. L’éditeur conserve séparément les deux sources pendant la visite. Une nouvelle saisie retire le précédent JSON. Le téléchargement ne modifie pas la précision des valeurs. Le navigateur ne peut ouvrir ni port ni base. Il ne lit aucune URI du disque. Les fichiers fournis qui ne sont pas importés restent sans effet.
+
+`/comparer?mesure=colis-absentes#mesures` sélectionne le lot qui ne remplit que trois groupes. Les 18 séries historiques gardent leurs identifiants. Quatre mesures ont été ajoutées. L’interface adapte le nombre de lots et garde les résultats où un autre langage est plus rapide.
+
+Après construction, `node tests/projets.mjs` vérifie les deux pilotes et WebAssembly. Tester `node tests/types.mjs` et `node tests/retours.mjs` avec les trois moteurs de navigateur, puis sur les fichiers autonomes. Les deux campagnes de mesures des éditeurs et des colis sont accessibles depuis [les résultats détaillés](https://sialors.ayinamaerik.workers.dev/comparer?mesures=performances#mesures-v2). Les preuves du contrôle du moteur et des ateliers sont consignées dans le [compte rendu du déploiement](publication-site-2.0-dev.4.md).

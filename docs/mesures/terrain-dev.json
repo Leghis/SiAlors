@@ -1,0 +1,142 @@
+{
+  "empreinte": "3afaf343719a0d06548a896250056f958fe2558aabb40daac54940cf7ba78b2b",
+  "partition": "dev",
+  "provenance": {
+    "sms": {
+      "bruts": 5574,
+      "train": 3590,
+      "dev": 781,
+      "test": 756
+    },
+    "ventes": {
+      "brutes": 541909,
+      "admissibles": 502665,
+      "eligibles": 1729,
+      "produits": 100
+    }
+  },
+  "sms": {
+    "apprendre": {
+      "cout": 55,
+      "faussesAlertes": 4,
+      "manques": 5,
+      "relectures": 0,
+      "justes": 772,
+      "cas": 781,
+      "indesirables": 94,
+      "seuils": [
+        0,
+        0
+      ]
+    },
+    "apprendreRegle": {
+      "cout": 25,
+      "faussesAlertes": 0,
+      "manques": 4,
+      "relectures": 13,
+      "justes": 764,
+      "cas": 781,
+      "indesirables": 94,
+      "seuils": [
+        10,
+        60
+      ]
+    },
+    "renforcer": {
+      "cout": 45,
+      "faussesAlertes": 3,
+      "manques": 5,
+      "relectures": 0,
+      "justes": 773,
+      "cas": 781,
+      "indesirables": 94,
+      "seuils": [
+        0,
+        0
+      ]
+    },
+    "renforcerRegle": {
+      "cout": 25,
+      "faussesAlertes": 0,
+      "manques": 3,
+      "relectures": 16,
+      "justes": 762,
+      "cas": 781,
+      "indesirables": 94,
+      "seuils": [
+        35,
+        60
+      ]
+    },
+    "apprendreFormes": {
+      "cout": 25,
+      "faussesAlertes": 1,
+      "manques": 5,
+      "relectures": 0,
+      "justes": 775,
+      "cas": 781,
+      "indesirables": 94,
+      "seuils": [
+        0,
+        0
+      ]
+    },
+    "apprendreFormesRegle": {
+      "cout": 16,
+      "faussesAlertes": 0,
+      "manques": 1,
+      "relectures": 13,
+      "justes": 767,
+      "cas": 781,
+      "indesirables": 94,
+      "seuils": [
+        70,
+        70
+      ]
+    },
+    "politique": {
+      "cout": 16,
+      "faussesAlertes": 0,
+      "manques": 1,
+      "relectures": 13,
+      "justes": 767,
+      "cas": 781,
+      "indesirables": 94,
+      "seuils": [
+        70,
+        70
+      ]
+    }
+  },
+  "choix": {
+    "methode": "apprendreFormes",
+    "seuils": [
+      70,
+      70
+    ]
+  },
+  "ventes": {
+    "derniere": {
+      "erreurAbsolue": 261203,
+      "mae": 163.251875,
+      "cas": 1600
+    },
+    "moyenne4": {
+      "erreurAbsolue": 222860,
+      "mae": 139.2875,
+      "cas": 1600
+    },
+    "prevoir": {
+      "erreurAbsolue": 245173,
+      "mae": 153.233125,
+      "cas": 1600,
+      "incertains": 1580
+    },
+    "prevoirStable": {
+      "erreurAbsolue": 196300,
+      "mae": 122.6875,
+      "cas": 1600,
+      "incertains": 1586
+    }
+  }
+}

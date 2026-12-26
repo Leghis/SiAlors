@@ -1,0 +1,23 @@
+règle priorité
+  entrée réponse : choix(aucune, automatique, humaine, inconnue)
+  entrée attente : durée
+  si réponse = inconnue alors vérifier
+  si réponse = humaine alors conserver
+  si attente >= 2 h alors proposer "Prioritaire"
+  sinon conserver
+fin
+
+exemple "1 h"
+  avec réponse = automatique, attente = 1 h
+  alors conserver
+fin
+
+exemple "2 h"
+  avec réponse = automatique, attente = 2 h
+  alors proposer "Prioritaire"
+fin
+
+exemple "4 h"
+  avec réponse = automatique, attente = 4 h
+  alors proposer "Prioritaire"
+fin

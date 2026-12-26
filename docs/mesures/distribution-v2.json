@@ -1,0 +1,1204 @@
+{
+  "version": "2.0.0-dev.4",
+  "amorceSIA2": "db297f08ce95c79ac351f955193e27277b51522a943a8c26c5e96909d9f5f04c",
+  "sourceCompilateur": "2c6c50aecf2ff6b4ba5cd86c43f8d15d0c880490527dfb83b91f784db9811a16",
+  "wasm": "020b6d1cf6179ee53d95c7914ef43bafc1895a133a36c61f279a97d23a56df96",
+  "inventaireOutilsDuSite": [
+    {
+      "nom": "@emnapi/runtime",
+      "version": "1.11.3",
+      "somme": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA=="
+    },
+    {
+      "nom": "@img/colour",
+      "version": "1.1.0",
+      "somme": "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="
+    },
+    {
+      "nom": "@img/sharp-darwin-arm64",
+      "version": "0.35.6",
+      "somme": "sha512-KYADSb7k/uEBsH4qROTt7d3Kyw/6EhJ7U3cfAnS3lNLahelMWpLkCNkkYQEcC0fvo2B5v4zbRS+iNvcARKS57A=="
+    },
+    {
+      "nom": "@img/sharp-darwin-x64",
+      "version": "0.35.6",
+      "somme": "sha512-JmPryNzWaIMVgJp0wtGH9Cnzg2y9iZBCh0ZpydpjX81GrrJ6TV5fdZ2iqY/41dzXZNi7zUfNCrOEO/gyxb9WzA=="
+    },
+    {
+      "nom": "@img/sharp-freebsd-wasm32",
+      "version": "0.35.6",
+      "somme": "sha512-LJKJXPzEEodPm/sxojGM3Hyw+ZRLEyiGWb7kbFSKp45Myu5z6Nz8AtXvPxRPYLqrovf57fVx2vMJjp8QpyK1kw=="
+    },
+    {
+      "nom": "@img/sharp-libvips-darwin-arm64",
+      "version": "1.3.5",
+      "somme": "sha512-MJiGpG6czDeMzK6UdnrrCLYJEouGtLtsqiZZK8MOk0i+GPuKQ+lcpt7Hdi28h5Q0PLGpgTSm1AdWtAxSn6CD+A=="
+    },
+    {
+      "nom": "@img/sharp-libvips-darwin-x64",
+      "version": "1.3.5",
+      "somme": "sha512-jFJxbGYWkY2heVwjNBMGq0C3p/iXO185mnTXXHmMsSU++/gUJRKRaeyEkNXAMq4/G5S+0wgI9cgJi6uPI+N1xw=="
+    },
+    {
+      "nom": "@img/sharp-libvips-linux-arm",
+      "version": "1.3.5",
+      "somme": "sha512-rxz62CIW3nu8nVQtjNzLsxU3I590vF3KyD5WIlGAxkFRAF8SRgCxuwJDxMUDFoRXDohHFuBO9l3KNOBY4FfPzQ=="
+    },
+    {
+      "nom": "@img/sharp-libvips-linux-arm64",
+      "version": "1.3.5",
+      "somme": "sha512-uobFASVW42cKPBb+Vzk/ISzq9POzJ2BurZFvZqamTctzBxcAHc8mOBg3m+kxywHoDaOFziZeTg6uCcMv3s3vkA=="
+    },
+    {
+      "nom": "@img/sharp-libvips-linux-ppc64",
+      "version": "1.3.5",
+      "somme": "sha512-GGNQrxW1GlzSrAYU1s0e6Uf8w24xefGnqxdeC5nebMq/3vG5zhn1nejvUOEmCP97K2W8OnE3jkz+mJiYZonR9g=="
+    },
+    {
+      "nom": "@img/sharp-libvips-linux-riscv64",
+      "version": "1.3.5",
+      "somme": "sha512-GPkVkpYZ0SUIntq4rVW5rdw9MDYCMHnRk4rk7jUb9kyBHaK4hZIyzaco5c4scbcOrihrx00ju2moYIVwaQb76g=="
+    },
+    {
+      "nom": "@img/sharp-libvips-linux-s390x",
+      "version": "1.3.5",
+      "somme": "sha512-euEyiYAiYzQsQaMiD2ozdHIhv6z7zpQAQ/+DF4U+rK+WX5O/HOtoUG4gzE9RDG3SnH14fjmb0doIETOmSXIXnQ=="
+    },
+    {
+      "nom": "@img/sharp-libvips-linux-x64",
+      "version": "1.3.5",
+      "somme": "sha512-3VGDsRGFGVidz6AIeLWYxNlo6yZizVkEr0O3dgex6rsNHtCm6jgIj6bseSfOamn8Nq/Hcw6JZ9TxTT5ASjy+Sg=="
+    },
+    {
+      "nom": "@img/sharp-libvips-linuxmusl-arm64",
+      "version": "1.3.5",
+      "somme": "sha512-9HL8D3phclHet2O7tYDc2iCvXWwK53K2Aq8vAhyRP0sGlaaPkNrjPSIHB0Zv70OV/k2XEOfM/R/TOQZf5YqTuA=="
+    },
+    {
+      "nom": "@img/sharp-libvips-linuxmusl-x64",
+      "version": "1.3.5",
+      "somme": "sha512-jqKulDPZucLJvnGhItA8h48eIiV8NbN5pPhYfv2KOYAA7JhuKSLIyrkhXcSoOpeTGpp6M9ALEPWR3WSD1lWTFg=="
+    },
+    {
+      "nom": "@img/sharp-linux-arm",
+      "version": "0.35.6",
+      "somme": "sha512-Bt+upJ9wz8U77LRFAX+Js8m4YV77rSJzQaproiujWp+iuGixrb5K7fiB45r4z6Ggr2bNKtwOTAAYz/QwfLtGjw=="
+    },
+    {
+      "nom": "@img/sharp-linux-arm64",
+      "version": "0.35.6",
+      "somme": "sha512-XcdFuf3VFqBnbe6GzK2HJVrm4qxZFjvVt7MUO3+kIY2vVVt92/6RgnFlyYPr2jIMMYh2L0u3y6Cu51W+vlDeXg=="
+    },
+    {
+      "nom": "@img/sharp-linux-ppc64",
+      "version": "0.35.6",
+      "somme": "sha512-kjOL3DyNNtMZp/yMMNjak5F0LrAB0tdkI23mq5vLBqKBbT/z4+Xm3BIt588j/1OIuj2/zT37B6HuuL65KLDUJQ=="
+    },
+    {
+      "nom": "@img/sharp-linux-riscv64",
+      "version": "0.35.6",
+      "somme": "sha512-Py3xmzx9Kdfon125Y8mhUxty+8HT002EZvXpO/5ChlBUssL7/wTsdioqe90ssgcKUacBIY6XPWDCNy3ga3vO7g=="
+    },
+    {
+      "nom": "@img/sharp-linux-s390x",
+      "version": "0.35.6",
+      "somme": "sha512-zaUowlVkx7BNhLh4FwTiR3rPK24BzgdS31V2FBdYZPVPqCjevlWj+UyoEvAjUEsaVAIBBWvJ3ykExLgMAIz/rQ=="
+    },
+    {
+      "nom": "@img/sharp-linux-x64",
+      "version": "0.35.6",
+      "somme": "sha512-z3/TzV7HWy04uyYKJwZPoUIbiKeFhDZCfDbnSs8QidcXNT+EIWm5TqveYCRqcpN3prdZsG4rp58ImdPZXmeKQQ=="
+    },
+    {
+      "nom": "@img/sharp-linuxmusl-arm64",
+      "version": "0.35.6",
+      "somme": "sha512-1Zm1Fls7MArY5PYUDb9NXjm12oKCmhMoT0gd2u+gIzzXURtEe00Z7iBOYmgHmeSOk2vnQt1mQ73wvnRoWLT5Ag=="
+    },
+    {
+      "nom": "@img/sharp-linuxmusl-x64",
+      "version": "0.35.6",
+      "somme": "sha512-PW4giS1EckJ9xRssMaqByoapbipIlHqeisneFxzyMfe6DzWm7l0n7P/6pYXisNKVG0YCLpGi2O7SHlap0qn7Fg=="
+    },
+    {
+      "nom": "@img/sharp-wasm32",
+      "version": "0.35.6",
+      "somme": "sha512-rHnklXQRJbyqcbSXK6mKSep9M9XM70xtiYQfwmlgzlWDgXutzvDXRL8Si2lYleuypW1VENqZoupsiKJEaS0kjg=="
+    },
+    {
+      "nom": "@img/sharp-webcontainers-wasm32",
+      "version": "0.35.6",
+      "somme": "sha512-N7Bw58M1wpNGLdW7i0PQ79Mrp9btFePJEee68kD1ucxBcMbEwbQHGrzClqDZ1S7eNDK5LuSqs661VwW9LilAlA=="
+    },
+    {
+      "nom": "@img/sharp-win32-arm64",
+      "version": "0.35.6",
+      "somme": "sha512-KpzGhqW+gri4DQI2qWNSWFluXyX6Ads+9I+zAvfTzBJGPV77M8fx7pNSrt/U9LiYpgQwLFxINl0QpKckYD5h3A=="
+    },
+    {
+      "nom": "@img/sharp-win32-ia32",
+      "version": "0.35.6",
+      "somme": "sha512-c/6yly6sQDY0C4f95WJ798K6pkzVETMrxCoWeaZAS7G/GKdQAgJXZZ410KhTle0xsmVYn1APJgiuSERRIgX4FQ=="
+    },
+    {
+      "nom": "@img/sharp-win32-x64",
+      "version": "0.35.6",
+      "somme": "sha512-EUgDbmorr4LYwGXHxhioVad3HkCu3kFVuuDzIQqEKrk6XwOCxXEIgqQchMdZpzfb1rnWLa/jDlC2ZLU5hz6zNQ=="
+    },
+    {
+      "nom": "@jridgewell/gen-mapping",
+      "version": "0.3.13",
+      "somme": "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="
+    },
+    {
+      "nom": "@jridgewell/remapping",
+      "version": "2.3.5",
+      "somme": "sha512-LI9u/+laYG4Ds1TDKSJW2YPrIlcVYOwi2fUC6xB43lueCjgxV4lffOCZCtYFiH6TNOX+tQKXx97T4IKHbhyHEQ=="
+    },
+    {
+      "nom": "@jridgewell/resolve-uri",
+      "version": "3.1.3",
+      "somme": "sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g=="
+    },
+    {
+      "nom": "@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "somme": "sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw=="
+    },
+    {
+      "nom": "@jridgewell/trace-mapping",
+      "version": "0.3.31",
+      "somme": "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="
+    },
+    {
+      "nom": "@parcel/watcher",
+      "version": "2.6.0",
+      "somme": "sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w=="
+    },
+    {
+      "nom": "@parcel/watcher-android-arm64",
+      "version": "2.6.0",
+      "somme": "sha512-trgpLSCKRC/huFjXX/Smh+0sWe4+YtKfktIToiMl59ghz7z+qkH6kMvNnUbLyRs9N11t8l4svSCs1+5B3rOAhA=="
+    },
+    {
+      "nom": "@parcel/watcher-darwin-arm64",
+      "version": "2.6.0",
+      "somme": "sha512-Y3QV0gl7Q1zbfueunkWIERICbEojQFCgpyG7YqOGNFLsckXyI1xu9mAIUpKY9QBYzBtSkN8dBPwd3yiAO9ovMw=="
+    },
+    {
+      "nom": "@parcel/watcher-darwin-x64",
+      "version": "2.6.0",
+      "somme": "sha512-Ohv6OpzhUfKYD7Beb8kDvG0jbIxORCYY1JRdZnaBtnjjkJxgD7ZVL0nw2sCYd0yTMKTvz3nnTnOF3cDifK+kvw=="
+    },
+    {
+      "nom": "@parcel/watcher-freebsd-x64",
+      "version": "2.6.0",
+      "somme": "sha512-5HmXvDgs8VK+74jF9y9/2FE3/OnlcKmc56tjmSrEuZjpSZOGL+fvAu+HKJBdPs9uwoP2hE6TlSUpXZ/C5jUFmQ=="
+    },
+    {
+      "nom": "@parcel/watcher-linux-arm-glibc",
+      "version": "2.6.0",
+      "somme": "sha512-Ps/hui3A+vMbjdqlqAowK2ZL8+BO8dBjxeWXj6npTBs3jx4wWmbPpaLuqwrQrSqIVMCnpWo238bJ1U37GhQOYg=="
+    },
+    {
+      "nom": "@parcel/watcher-linux-arm-musl",
+      "version": "2.6.0",
+      "somme": "sha512-9c6AUHgHoG+IY88MRIHupztQiQnrbqHYQjkM2btA+Bf/wQnQMuiD0Wfk1EVv3TlNT3x41uU71rn6E4xh/+zvkw=="
+    },
+    {
+      "nom": "@parcel/watcher-linux-arm64-glibc",
+      "version": "2.6.0",
+      "somme": "sha512-yHRqS2owEXe6Hic9z6Mh1ECsCd+ODVOGvZDyciqRd21+v+o+DnXMOrw50DSpIG2sb8GPEaPPmfeCAWKPJdq46g=="
+    },
+    {
+      "nom": "@parcel/watcher-linux-arm64-musl",
+      "version": "2.6.0",
+      "somme": "sha512-WhB2e/V7rqdHHWZusBSPuy5Ei8S6lSz6FE5TKKQz5h3a0O+C+mhY7vxU9b/stqvMb8beLnPY82ZrFTLKs+SrKA=="
+    },
+    {
+      "nom": "@parcel/watcher-linux-x64-glibc",
+      "version": "2.6.0",
+      "somme": "sha512-ulGE6x6Oz6iAwg75T8YQSoguBWasniIbX+QWpaYPcCnDOpdWX3k+4xbEYPZVLxOuoJI+svJJPD3sEj8G7lrQ3A=="
+    },
+    {
+      "nom": "@parcel/watcher-linux-x64-musl",
+      "version": "2.6.0",
+      "somme": "sha512-tkBYKt7YQrjIJWYDnto2YgO8MRkjlMTSNoRHzsXinBqbLdeOM3L32wPZJvIZxqaLMfSlS/4sUjH/6STVP/XDLw=="
+    },
+    {
+      "nom": "@parcel/watcher-win32-arm64",
+      "version": "2.6.0",
+      "somme": "sha512-gIZAP23jaHjGWasY/TY6yL7NHFClf0Ga7FN+iINvk+KN94rhm94lYZhFsbYFNcA04/onvGD9kKmiJLJB2HbNwQ=="
+    },
+    {
+      "nom": "@parcel/watcher-win32-x64",
+      "version": "2.6.0",
+      "somme": "sha512-cA+/pXV2YkfxlIcXOQ5fSWqAzzPyD78/x5qbK/I0vUkrlYHA8TIz+MXjAbGouguKVSI4bOmkTSJ1/poVSsgt+A=="
+    },
+    {
+      "nom": "@tailwindcss/cli",
+      "version": "4.3.5",
+      "somme": "sha512-+evrrLZEgNPDXgdIxD6Zfc23WhSYZQeGwniO5u9M4zC92kbEtIjKd8l2QWeO7du8kl4gF8z7YArnUGHG4y2Jzg=="
+    },
+    {
+      "nom": "@tailwindcss/node",
+      "version": "4.3.5",
+      "somme": "sha512-yT53FzV4ke0cr/BguDxhWMpm5MJu1O2muzk+tKw6lKHjODAsYArBbWwFbJiaksfzFv1tpkO9QHGzmfs1hJT66g=="
+    },
+    {
+      "nom": "@tailwindcss/oxide",
+      "version": "4.3.5",
+      "somme": "sha512-PynqGLZsZvwM9tqD/CUxkOIfyd6K5elZ2MooauzJryP/UqXYgi3yYbtt3N0Xe+MHV/eFKPFQCEfIKAqlAS1CBg=="
+    },
+    {
+      "nom": "@tailwindcss/oxide-android-arm64",
+      "version": "4.3.5",
+      "somme": "sha512-Se0z5xMqcSQanJD1IYmO0cGpK3iv0fp3ZsIT7xRJZ1Da5PghvNoc46zz4jIQn+aan3dV9T8AermFNN9QPmsh0Q=="
+    },
+    {
+      "nom": "@tailwindcss/oxide-darwin-arm64",
+      "version": "4.3.5",
+      "somme": "sha512-UPrgTDuUbvmqGMZuCnmI3FKee/tYKzKdp00/kuB4oSGB213VYg8QTdF7lVhnPoBXq/mIfJ+ILoBFqNOboWcMwQ=="
+    },
+    {
+      "nom": "@tailwindcss/oxide-darwin-x64",
+      "version": "4.3.5",
+      "somme": "sha512-E+p7HEtjI0b8D7kbbWxH067cGui6d4c79COGko9fAPVE3rwc1E7ld2HFCbaG86AOGWS5VKQYqZOaf38ya4uxTQ=="
+    },
+    {
+      "nom": "@tailwindcss/oxide-freebsd-x64",
+      "version": "4.3.5",
+      "somme": "sha512-yWEWcWyAG7rWOcTpJTjdhQ3pcaFY2h+0bqTRfgU3G2fz87ZU3AKdvdZKhslD+kyHnjBUWKvNdRYwIYC5dI1tIg=="
+    },
+    {
+      "nom": "@tailwindcss/oxide-linux-arm-gnueabihf",
+      "version": "4.3.5",
+      "somme": "sha512-WmeVjtJhZlr+smpqcdR2kQkkn6arHIJnUIBxTO2EJcTLGY1ecVXNo2hbSn8xc0IH2aEtys936iMWKGyj0GaKnA=="
+    },
+    {
+      "nom": "@tailwindcss/oxide-linux-arm64-gnu",
+      "version": "4.3.5",
+      "somme": "sha512-DTCSyucc6ShMp1QMqV5R94Z7xlgNgUzkGmFF1rL5HH2Qjy4eSmEqy+YLGkqqYvWa4sILtgrBt1JjRKbneQtiFQ=="
+    },
+    {
+      "nom": "@tailwindcss/oxide-linux-arm64-musl",
+      "version": "4.3.5",
+      "somme": "sha512-H9lsvO4x9E4nE4Hi8h7NHHw0O/kcVSu+iOyFHNGdYzazGgDjFHZbE6S3hQ8kMcbNXSBlMdNi67LV5EVqtpaJtw=="
+    },
+    {
+      "nom": "@tailwindcss/oxide-linux-x64-gnu",
+      "version": "4.3.5",
+      "somme": "sha512-4uxQvtBvPuIdl13WfUBj9xMZHH14PtHZ8OZdtLmdyDtG66sCa1t599NZT+jagkUzRtWhuul1qRZQ1nAJscXN5g=="
+    },
+    {
+      "nom": "@tailwindcss/oxide-linux-x64-musl",
+      "version": "4.3.5",
+      "somme": "sha512-0JQAzs7jwbA7O6+z/adU+Jk3AXwsu3npAhtr5escXS7TqEqWcaDV7qHuI+0Vy/KQRuVGnLQREcSJWYauyV3oqg=="
+    },
+    {
+      "nom": "@tailwindcss/oxide-wasm32-wasi",
+      "version": "4.3.5",
+      "somme": "sha512-OJhFmlEfdzMr+avACdi40RPtnkW0B6hXyxL/8r+tnEHBWZji36CYRjEXrrvgBmaYsD3oEOBqwYFRKsYvzFe7Bw=="
+    },
+    {
+      "nom": "@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core",
+      "version": "1.11.3",
+      "somme": null
+    },
+    {
+      "nom": "@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime",
+      "version": "1.11.3",
+      "somme": null
+    },
+    {
+      "nom": "@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/wasi-threads",
+      "version": "1.2.3",
+      "somme": null
+    },
+    {
+      "nom": "@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime",
+      "version": "1.2.2",
+      "somme": null
+    },
+    {
+      "nom": "@tailwindcss/oxide-wasm32-wasi/node_modules/@tybys/wasm-util",
+      "version": "0.10.3",
+      "somme": null
+    },
+    {
+      "nom": "@tailwindcss/oxide-wasm32-wasi/node_modules/tslib",
+      "version": "2.8.1",
+      "somme": null
+    },
+    {
+      "nom": "@tailwindcss/oxide-win32-arm64-msvc",
+      "version": "4.3.5",
+      "somme": "sha512-9o8jgthi+QE5eandnboiJT64VQfnIArfZzSTdgbhEK5aafdiu2jTW9Honi/mwYHxBZuH1vAC57IFyrh+0iK5Gg=="
+    },
+    {
+      "nom": "@tailwindcss/oxide-win32-x64-msvc",
+      "version": "4.3.5",
+      "somme": "sha512-XiKFfIy1RWe7qK4WqByxNW7Oz1/nkOy8o/BWhHminyV1PmpUd8Eedj5v2A8h2kpqeVlz6xRnwk9Fr/ZXNLcZfg=="
+    },
+    {
+      "nom": "axe-core",
+      "version": "4.14.1",
+      "somme": "sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ=="
+    },
+    {
+      "nom": "detect-libc",
+      "version": "2.1.2",
+      "somme": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ=="
+    },
+    {
+      "nom": "enhanced-resolve",
+      "version": "5.27.3",
+      "somme": "sha512-2NjfiEb9rnQdwYRribMsOKy+XV7pCs4tMw3Irqmdfw6re4dHxGdTkrbdXH54kdkOy2SOPN191ORPDpWN4K9zQQ=="
+    },
+    {
+      "nom": "entities",
+      "version": "9.0.0",
+      "somme": "sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg=="
+    },
+    {
+      "nom": "graceful-fs",
+      "version": "4.2.12",
+      "somme": "sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw=="
+    },
+    {
+      "nom": "is-extglob",
+      "version": "2.1.1",
+      "somme": "sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ=="
+    },
+    {
+      "nom": "is-glob",
+      "version": "4.0.3",
+      "somme": "sha512-xelSayHH36ZgE7ZWhli7pW34hNbNl8Ojv5KVmkJD4hBdD3th8Tfk9vYasLM+mXWOZhFkgZfxhLSnrwRr4elSSg=="
+    },
+    {
+      "nom": "jiti",
+      "version": "2.7.0",
+      "somme": "sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ=="
+    },
+    {
+      "nom": "lightningcss",
+      "version": "1.33.0",
+      "somme": "sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA=="
+    },
+    {
+      "nom": "lightningcss-android-arm64",
+      "version": "1.33.0",
+      "somme": "sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg=="
+    },
+    {
+      "nom": "lightningcss-darwin-arm64",
+      "version": "1.33.0",
+      "somme": "sha512-Sciaz8eenNTKn9b3t7+xr0ipTp9YxKQY4npwQ3mrRuL0BAVHBLyZxofhaKBAVtzmtRZ/zTyo0/to4B1uWG/Djg=="
+    },
+    {
+      "nom": "lightningcss-darwin-x64",
+      "version": "1.33.0",
+      "somme": "sha512-Z5UPAxzrjlWNNyGy6i65cJzzvgJ5D3T6wMvs+gWpY9d7qRhANrxqAp6LhxIgZhWEw18RfJTGcRxjuLIBr+m8XQ=="
+    },
+    {
+      "nom": "lightningcss-freebsd-x64",
+      "version": "1.33.0",
+      "somme": "sha512-QQM/Ti/hQajJwCY+RiWuCZ9sdtI/XQk7nDK5vC8kkdwixezOlDgvDx7+RT+QjK6FcFT4MpsuoBnHIo/O3StRRg=="
+    },
+    {
+      "nom": "lightningcss-linux-arm-gnueabihf",
+      "version": "1.33.0",
+      "somme": "sha512-N7FVBe6iS24MlM6R/4RBTxGhQheZGs7tiQ9U32UtF75NzP5Q7xWPRqLBCKxlRQRk3rY1jCIPLzx7WzOhuUIRLQ=="
+    },
+    {
+      "nom": "lightningcss-linux-arm64-gnu",
+      "version": "1.33.0",
+      "somme": "sha512-j2v/itmy4HlNxlc6voKXYgBqNi0Ng2LShg4z7GufpEgs05P+2suBVyi9I6YHq5uoVFx9ETin3eCEhLVyXGQnKg=="
+    },
+    {
+      "nom": "lightningcss-linux-arm64-musl",
+      "version": "1.33.0",
+      "somme": "sha512-yiO5ROMuYQgXbC60yjZU5CYSFZGKXL0HFATXt9mHJn1+zW55oCtMI9NfcVhYLMFDL7gV7oBPon/EmMMGg2OvtQ=="
+    },
+    {
+      "nom": "lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "somme": "sha512-ar+Ju7LmcN0Jo4FpL4hpFybwNG9/3A/Br5KW2n2jyODg3MEZXaDYADdemoNS+BDNfMgKvylJLj4S5tyRActuAg=="
+    },
+    {
+      "nom": "lightningcss-linux-x64-musl",
+      "version": "1.33.0",
+      "somme": "sha512-RYiYbkokw0trfKqqzfF55lginwEPrD3OJDfTuJzFs1MK6iFnDenaz1fqLLtX4ITG3OktJQXOeTaw1awrBAlZPw=="
+    },
+    {
+      "nom": "lightningcss-win32-arm64-msvc",
+      "version": "1.33.0",
+      "somme": "sha512-1K+MPfLSFVpphzpdbfkhlWk6wBrTObBzS2T6db10PNOZgR9GoVsAWzwNyuhUYYbTp23j+4RrncfujZ4uAzXvwA=="
+    },
+    {
+      "nom": "lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "somme": "sha512-OlEICDx/Xl0FqSp4bry8zFnCvGpig3Gl4gCquvYwHuqJKEC1+n9NgDniFvqHGmMv1ZkqDJrDqKKSykTDX+ehuA=="
+    },
+    {
+      "nom": "magic-string",
+      "version": "1.5.2",
+      "somme": "sha512-2qRBu+k3e4ZLm5+37y3SCuyZTKnb0wu+yl31AHzCOS18Ys4KU4KRhcVb07LEGwiU7biGuHR1Bc6bWlovOUByaA=="
+    },
+    {
+      "nom": "mri",
+      "version": "1.2.0",
+      "somme": "sha512-tzzskb3bG8LvYGFF/mDTpq3jpI6Q9wc3LEmBaghu+DdCssd1FakN7Bc0hVNmEyGq1bq3RgfkCb3cmQLpNPOroA=="
+    },
+    {
+      "nom": "node-addon-api",
+      "version": "7.1.1",
+      "somme": "sha512-5m3bsyrjFWE1xf7nz7YXdN4udnVtXK6/Yfgn5qnahL6bCkf2yKt4k3nuTKAtT4r3IG8JNR2ncsIMdZuAzJjHQQ=="
+    },
+    {
+      "nom": "parse5",
+      "version": "8.1.1",
+      "somme": "sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w=="
+    },
+    {
+      "nom": "picocolors",
+      "version": "1.1.1",
+      "somme": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA=="
+    },
+    {
+      "nom": "picomatch",
+      "version": "4.0.7",
+      "somme": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA=="
+    },
+    {
+      "nom": "playwright-core",
+      "version": "1.66.1",
+      "somme": "sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg=="
+    },
+    {
+      "nom": "prettier",
+      "version": "3.10.3",
+      "somme": "sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA=="
+    },
+    {
+      "nom": "semver",
+      "version": "7.8.6",
+      "somme": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="
+    },
+    {
+      "nom": "sharp",
+      "version": "0.35.6",
+      "somme": "sha512-6MTx2/BiKtKIqmYG49Rovjaw9pSk/CM8w4Dy6gMCPFKw+ZpK/icwIJQnEGlkIzCR+HS4arUBzxNM6sE9CgNyeA=="
+    },
+    {
+      "nom": "source-map-js",
+      "version": "1.3.0",
+      "somme": "sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q=="
+    },
+    {
+      "nom": "tailwindcss",
+      "version": "4.3.5",
+      "somme": "sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ=="
+    },
+    {
+      "nom": "tapable",
+      "version": "2.3.6",
+      "somme": "sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA=="
+    },
+    {
+      "nom": "tslib",
+      "version": "2.9.1",
+      "somme": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA=="
+    }
+  ],
+  "validations": {
+    "atelierHorsLigne": "2a0e529170563dcdd07618222d416394f0f47b7038923c71791d3e329daac022",
+    "atelierRetours": "aa998f7028365963cf5c339c55d8d3c3149a26df5550aedc77781cd9785d2bad",
+    "mesures": {
+      "allocations-v2.json": "36e790fa44df2c2a81455b48b176a2e3e29a10201636a332dcb936a176416d90",
+      "comparatif-v2.json": "d37e0464dcf2cf818f47cdc2f4bbbbf94b6ec79c079bb556efa9e245708c2a14",
+      "confirmation-v2.json": "f0d2facbae4f32edcf82c05f31e29ab6035fd6037e7ea9dc17c5c476ba8914d3",
+      "continu-v2.json": "39b74bb2aefbe8ee76d34f4f44e6b1b5a542c29c33be210e4bcd828010cc0a26",
+      "destinations-v2.json": "0a52d0fea040c5aaa137e389c67f3a231766aabebfaad573e6cdcca5d9821a64",
+      "deux-v2.json": "aaa70ea7ce6ed2235d2d5be28bb51c927d1702ef9e5235345f0ecb5212c2aa94",
+      "duel-v2.json": "92801177f24e97f765be0e28716899fcfd16a1b88b81379e0b891cd2f05c1358",
+      "editeurs-v2.json": "ecc0417fdfd8ba8dd6eb530e586549343ed9c03d726c694f605b37fe5364b0df",
+      "flux-v2.json": "6fcfca97ce2092b32b7cf249e643b23472f02f0dbe9bca8f24e82e9102c383ef",
+      "latences-v2.json": "c727811cab70b6825d06b4529c830d336779756e6ac392281f5a761e23f9cb83",
+      "mediane160-v2.json": "a6fedbe3d993c4ccb1f25527d18a031e88080cb35ccea40dc1933569ec39ce10",
+      "memoire-projets-v2.json": "db55fcfe39b70bd5c5f70b970007cba6b42d57c1a6a5d72948f8907a7634f152",
+      "previsions-v2.json": "0dc80312be37c156b4ef7206e957f38c37189887fba39e9b5d404c6a24675569",
+      "quais-v2.json": "9d9ae2f7f838c15f6dc7779cf81a5ec49e2ebd0c71097755294fc0da8f2170ea",
+      "rafales-v2.json": "7eeb740527b06b84481a5e0a73157dee478d4344e19c53122ddbb66fe398a184",
+      "repetitions-v2.json": "1a80bef31f64b851f8091c6d1493d97c5dedf77389af57ee9ba94937331c0beb",
+      "seconde-v2.json": "2298a56708c7c5f16c660409908f90c58f1cad0254beaf66542b61c67771864a",
+      "variations-v2.json": "8639ebbc8f8112977799d929c48bd71da72ed40d9216270809fec1b973db9ec4"
+    },
+    "confirmationProjets": {
+      "destinations-v2.json": "2ffdf5282db91ef4a2dd6317a6fd6850b0d1e52eb534bbab1641bff9d846c906",
+      "editeurs-v2.json": "1ae687c5e8460c3f2af40a296ce012597f52919edc50ef484f931b8f734e04bc"
+    },
+    "contrats": {
+      "envois-openapi.json": "f772c051edf26ff4cefa6f6b6d433b997d50dd09ab7ba2bb4c33b1c662a9fd8e",
+      "offres.json": "85ac98dac636297ba0f1c343cc887ae46485530a095589eb52e9dc8b114e9fe6"
+    },
+    "fichiersSite": 319,
+    "site": {
+      "404.html": "f516b5a054230d1c35ffdc101f8bce431ce7813310d35f65ad864756f9ccffe7",
+      "_headers": "4ea45882ffc359e95f1312dad527e9b0c2b361dfe022942408f0c851d99c575b",
+      "_redirects": "85482d39031a4466f0be12f03cdc8bcfd62c4bb6816ced3f7cec7e55b55e240b",
+      "accord.mjs": "33b149bed3ae589c839540cc8a73e4b2b60b366d7d56a1633b60a8bb545f2479",
+      "accueil.mjs": "616d57969dd321db21b825f34543f892313af58bd846338c440bffe264c53ddf",
+      "agents.css": "e18f0c787a30161e1d47255c5b656694446250a7117c7d5a21f4ffa271c73207",
+      "agents.mjs": "10a534a46db4101c6668399c35d486f3bf39d0b4dfe2a07b20239d1fd07b498d",
+      "alternance.json": "611021018e9e713ab6fa0c0fbbf7e89cb68dcd5cdde3f294cb3f3127198373c2",
+      "annexes.mjs": "446cd46779446d1af778fd99972eb931c9efc8024d07eaa3b2a0a78429caa517",
+      "assistance.json": "905b4be9081d6b46ea74d5565529680b0c04aaacafde156d873d40047d6ff995",
+      "assistance.sialors": "0d9c2fcad5614e8ef81739ce6b21da1ea2b5da0884f14513684935960a9b7be7",
+      "atelier.mjs": "3198d5116c35d18732b1c27fedda9bd7770aae19391d0dbe26aa5ccd9811420a",
+      "ateliers.mjs": "f69130b24b88bcb8f1d7170a1756b7e8ab93327def18ef08d61cc82d2ef98d25",
+      "automate-1140.webp": "682d918ec2ee1769fd275a9c5dcc551abfeb5d94b2467ace141be4a00dd0fed4",
+      "automate-560.webp": "44c81f1718f8d420df39ef199df6dc26c610e01fead716777f9350958b04ab92",
+      "autonomie.json": "0ca677551dff6374ee8ac03709b907545df6605268e4851a510f53f6507fe2a1",
+      "base-rc1.json": "f265ae2d098c49e0ece539254830e6c837f21ce5a0bb3c03344685cb8bfabf1a",
+      "base-rc2.json": "ec6aaf8cc66117af309f48cf06d3272eed9722a697fe3fd7237934fed1aaeb28",
+      "base-rc3.json": "04d8f4fe94e674731a7c673e561b86b5174edb6bc9e3ac7310aa7b023928a213",
+      "base-rc4.json": "200f86a3c7b5dcd0aa953c59982dbd278fd8e449d0473d182cd8fb2e7096cc83",
+      "base-rc5.json": "95bcbf16679ed73ffb89bb047934c710239b9861eebe2a4cf5b877bd32f95b3b",
+      "base-rc6.json": "cdc064cdf4303cbb1ca1b5ec13d69375817e0210a3ce53795e8a7a7a56e42346",
+      "base-rc7.json": "22e30cf5b573229d7c9876b3c49b258c38164cebe5098edcdc0a8792a3add54a",
+      "bases.mjs": "be920852c81f8347953147b24ce14a075879d03235ed6617dc3b9dbb499b371a",
+      "boutique-modele.sialors": "7b8970b6bc97c20af36443515638cd49569fe37102cfd8bcfb6c568399a05e6d",
+      "boutique.json": "e204829d2ec51cb097b4e65f091321e7ee79c0ee3a6ebcefa4ff64679684f22d",
+      "calcul.mjs": "5c8458b50844e9dc75902c2d9e81c07c3d7dae103d31a4b57d725d975dd5f5db",
+      "cas.mjs": "ff0f9defd547dab04627251422ee76b38ceaa1475f84b652914efbcf984bfe95",
+      "choix-1140.webp": "a9098ce980bb39e66b690eae849f2d762b5a5679b56387b0e4844313b73ea121",
+      "choix-560.webp": "8dea2200bb9cb16f1e7f9aa4f6fea4679f5f387cd2da1fad87af7fe8c6f6ed48",
+      "choix.mjs": "91bdf1d2f4c006845b0279219039d9d508f580c65ac922482814c1cfc3009c45",
+      "coloration.mjs": "b5818be2adbc7d790a49768976babf64ff0c15f7440b07d36f9ff76c87f49b7b",
+      "comparatif-v2.json": "d37e0464dcf2cf818f47cdc2f4bbbbf94b6ec79c079bb556efa9e245708c2a14",
+      "comparatif.json": "3464a740afbd010388b279b19d459a34e840b5ef6c198bb40d6cb0f60a2feed4",
+      "comparatif.txt": "54d416959a8fb089e3735183dce7ebfe6eafc60aca8e9d9a570cbf10799774fc",
+      "comparer.html": "ed2cca1cb32e6e4e70ba991b3aabe7262bbecc79fc9905013e77a3fd27a3b12f",
+      "comparer.mjs": "afc6dd46e3c849198d1a1678a37c374cea632e93c7b7922ff7d6968a3fcf34a7",
+      "compilateur.sialors": "2c6c50aecf2ff6b4ba5cd86c43f8d15d0c880490527dfb83b91f784db9811a16",
+      "continu-v2.json": "39b74bb2aefbe8ee76d34f4f44e6b1b5a542c29c33be210e4bcd828010cc0a26",
+      "continu.json": "e247eeee24bb4ccd38693664ea16157a02fa69545b5bfb0755eeaf6765ec9cde",
+      "controle-1140.webp": "e6650430636a5a6c90f0a9ace5135a19ebceaa1c966e06f17eec2242ffb120b2",
+      "controle-560.webp": "a5090c447d6e33ae357122b134efd0a6af63b5d0b58b23d152b2c84d4da0a03d",
+      "courrier-1140.webp": "9fbb851cf93b56a58044060d2fe25d185dd0149b0ccaa01b6bc730ce34a6e5f9",
+      "courrier-560.webp": "3ca3a1137751773e01495498694ca68ffc3edc72ed53f129677677c723c1a7fe",
+      "cours.mjs": "15ecb26b0cf7088bdd8667b1c7dbc33291d8a97008aa905e13af2a62b5de9b17",
+      "cours08.mjs": "163b84d8c04dbda1dffabbc342050571b6f6467b36f0dc9b5500fc8eeed8dcb6",
+      "courtes.json": "c379eb922e1b7849193c13d2f7e7e0b99975af364709c3a01f496357af62cba0",
+      "cycles.json": "37c890636de4699c2197a9e6a42aeb8f5e2708e77426c8918f81944fbd14d27d",
+      "decouverte.css": "8aac22d0b4e7ea9cef8d2eb476451160a99bfcc02e2aba2435f7b6e8fc33e353",
+      "defis.mjs": "499d2d34196362d9f4aff4d8d3c095ce4102d1e4e21a52c199945457c4e02c4a",
+      "destinations-confirmation-v2.json": "2ffdf5282db91ef4a2dd6317a6fd6850b0d1e52eb534bbab1641bff9d846c906",
+      "destinations-v2.json": "0a52d0fea040c5aaa137e389c67f3a231766aabebfaad573e6cdcca5d9821a64",
+      "deux-v2.json": "aaa70ea7ce6ed2235d2d5be28bb51c927d1702ef9e5235345f0ecb5212c2aa94",
+      "deux.json": "a7d2de4c8bed07c72bcc6b0772d66d66cba2eafd0c45b5f1acf81364fb2ef8a9",
+      "duel-v2.json": "92801177f24e97f765be0e28716899fcfd16a1b88b81379e0b891cd2f05c1358",
+      "duel.json": "d41c7b6ad1fe4c1d0c979aa50cf8078825f591197af003a4884217d40972a416",
+      "ecritures.json": "df1d9154824c21d4f2061667f5deb2d4b4aa7b8c713452bb6f35b45436c4b245",
+      "editeur.mjs": "393f68983d164cc3ad18f127ec0f2003d9ab626192d1b1fa4fcd4e14ccf5d8a5",
+      "editeurs-confirmation-v2.json": "1ae687c5e8460c3f2af40a296ce012597f52919edc50ef484f931b8f734e04bc",
+      "editeurs-v2.json": "ecc0417fdfd8ba8dd6eb530e586549343ed9c03d726c694f605b37fe5364b0df",
+      "edition-code.mjs": "590883d461aed2df9e2ccb181eb95a14003945f6d55006c093faded9ee908e83",
+      "edition.css": "80fc5e5e31937bed1b46232f7ad7e34b81263797686041ee7c03106a6f805804",
+      "editions.json": "69b45ed722e49c90ada5db767fe98eaea29e8cd4dd9a704871e26d653a5e24f6",
+      "endurance.json": "862c4c901508207c2d36631cfd04cd7530635dd646ec3f97e9a94b0300d51a3e",
+      "evaluation-ia.json": "e9225c8fc47d770ac253de0329a9be81f7005b2454a72f631945546522345509",
+      "exemples/achats.csv": "1b917b9c684efa31e8da931dbd48ad648b8fa695458a010d3c6421d74b02e6fb",
+      "exemples/achats.sialors": "ce9652bf96e2c03c577cf12155aab0adaad1fd426973d081ee17f40bb2f92c9d",
+      "exemples/affranchissement.sialors": "ab1dd21804090b813d9b6ed8b1199e83bdb8ee661837b37874cfc818e21edfbd",
+      "exemples/apprendre.csv": "0d68c56bd5d034553298011abbe0aeb0da8710794710ea2fb441e3752e78a81d",
+      "exemples/apprendre.sialors": "f7e125e65b8b771757b3313a02755483d4f5032a3a9b1e50e311bccaa1781fa4",
+      "exemples/assistant.csv": "a465c2a5a0237733f75fa8c24aba4c84238590ef1008362f6d93171a0fbcca71",
+      "exemples/assistant.sialors": "8299af6efd6e5de6db1e292fc0373c41fc29865dc6cfc535f1901e376a55814c",
+      "exemples/bonjour.sialors": "6439d4c9c32baf991274b3fadf99ab8ad2cbe1bcf118910b05f30265c2468489",
+      "exemples/boutique.csv": "0c8602e2b76b84ab178c52486003db42995fb01debcaa2cddb6d604bc0a2620a",
+      "exemples/boutique.sialors": "a32296d8091796e1edc26b662bb692f4e8697989dc66920228e1258a411a1245",
+      "exemples/colisage.csv": "7bc2560eb0b16c530d1816101760d3b7bb18288a679999497cdc081bc4e7d369",
+      "exemples/colisage.sialors": "3b9cab3485e55c1b04fa11a89fb80ccdc4a7e4b14027d0159b5252969e14c9ea",
+      "exemples/delai-1.sialors": "dedb4df726655a359c5a75bfa291625778edd2cee13489ef6e19f16ad68fc519",
+      "exemples/delai-2.sialors": "307f395f5470ba5a072fc7681da5f197aba352c898326f46f12783ad13f6ac37",
+      "exemples/delai-3.sialors": "bad0ce04ad5bfecbc90f43f7cd284a0055164578d76c2a93e69dc71402afc668",
+      "exemples/delai-4.sialors": "7ccc0cd8025fb0a2ea1b90bf05dd3ad6612df4e59c7fcb52aefa2461a56751d5",
+      "exemples/devis.csv": "2072a77930a8550e3a7d544bac3700fd9784eb7d1e8b3de2cc423894c291d5a0",
+      "exemples/devis.sialors": "d924d05b4380cf83669037bda7b35ee538bf9b37ab2c06c3399cbbd1771911cb",
+      "exemples/devops.csv": "cc41029955444fe7bc33b8115916d3993c558e325ef0b0d3771f868bf9cf81c5",
+      "exemples/devops.sialors": "2d53bb57fcb60eaf53bf6ef7b847a8d4b00c7a7dd97976af0b9b1e1ba7b3be89",
+      "exemples/diffusion.csv": "4a68490b5d13b4bd6f0bf19be59bb78b51d848aaa85f1be040cf41d9c40d1636",
+      "exemples/diffusion.sialors": "9bc8dbd457bf7c8d00ff2bf106026e0a3759ffa1f30b203bdbc4c506048027ac",
+      "exemples/donnees.csv": "4d274c9e906f74d680b9bd203afab35590b81abe73961fb09544831e9c022c20",
+      "exemples/donnees.sialors": "39660cd3cebc743670d38840246a8bc1fcf5606b5c2dbcfea0b3ce6dc42501d2",
+      "exemples/echeance.csv": "02f2963a930af9539c3613f8d67a90b6223972f2625d05b149ddc583eba96405",
+      "exemples/echeance.sialors": "b1c516a90b24d625940fe744c26460fcc0e38561cfe34ee3edf839440fe55281",
+      "exemples/entretien.csv": "c8d421b6e8c0088d811d96b1afe3c080a73fc23571061e9486b49de72472488b",
+      "exemples/entretien.sialors": "816ab8caa38d51586fc84d961c09ce424afa42a227bc5335872ba303e9cf97cf",
+      "exemples/envois-openapi.json": "f772c051edf26ff4cefa6f6b6d433b997d50dd09ab7ba2bb4c33b1c662a9fd8e",
+      "exemples/envois.sialors": "dd73af6625b625da41d3a54ab1afc55eb54748c355a65ff6e7ff78e337b5a40b",
+      "exemples/essai.sialors": "1acc3520d6f6b2b9c1297c3a0be33f628e33f1f8b1b31b8a2983902b50bd1d46",
+      "exemples/expedition.sialors": "6b6e03cb4057326e0ed8c7ba798e63e8f751c6bc52de070d1e1ae172eeba24ee",
+      "exemples/export.csv": "5c664aa96892cc57734c6a176d326a4139e6cfef8526f333249901dd922459fa",
+      "exemples/export.sialors": "c995b57f18d0be81b9b6b96251d65c1a49888409222511937779843527fa1c9f",
+      "exemples/formation.csv": "15a3ea57805087a1b4edb0be5ef9fdd480a11aedd2e6c80bbfb748dfc7575c71",
+      "exemples/formation.sialors": "9bde68f58f60141f2edafee84513af343aad6e8ff7e602ce431179ae41488735",
+      "exemples/garantie.sialors": "59449f811e95755dc3e5d195c247e251947b1d9302608df2edb47091310e6f77",
+      "exemples/ia.csv": "7151bf7b905090945c37e4eda3b5408239bb54208b517d72e56d4b10549357e8",
+      "exemples/ia.sialors": "9bae0161ebd1d5ea12947d533f9f71438ebca44e17cccca9b01e95bee0682639",
+      "exemples/import.csv": "97919aab697e1186acd3ed491b8713dba51f1604b5d3a77e47e4d5216bde4d6a",
+      "exemples/import.sialors": "07c5ba2f9829185545049015cec7e37b69b7ece5b6df109a2e7e6ce11a7b5b6a",
+      "exemples/incidents.csv": "e9e4bc9e70bb20974d410c5038333e148cc37c93d255b4c821cd1274e98b0a44",
+      "exemples/incidents.sialors": "8f6c5246da5882ec2fa426e7e67f9b381d3e8c41390f695b7d2be1fea7c2c2a0",
+      "exemples/intervention.csv": "5bc3162c974705fc6666332601bb63654b06a227cb2cdc25ee97c0e800a7a14d",
+      "exemples/intervention.sialors": "8bef941cdc4560d9d6832c2edec64d9385417668e2da89c81e3d27302f6bf26a",
+      "exemples/langue.csv": "1e487cf24a24412e9af3fca59e66c1e1097465f9f6ee51c5a4ad0e6115f693a3",
+      "exemples/langue.sialors": "390272f36a958f6634193164012b1d49e10f4d9c8e45236ad082365ab6539ea4",
+      "exemples/livraison.csv": "f5a6f54a4d9e9c4103a726d11643cd93a0a43b4f50cf182f2d8bf92a1448231a",
+      "exemples/livraison.sialors": "d1dbeda8ec55d6dd0825f6381f2dfc3858c37b4c250a7b90840d30a9ea39ede9",
+      "exemples/location.csv": "d9a01b881b555228fbcb7f298fbd8ecac4ea617e242594826d7b587afcd6d759",
+      "exemples/location.sialors": "c6d0e6d5adefeedefe684df1e0c4e8e2c3834f3bf99a91b54f794b3404b0ab85",
+      "exemples/meteo.sialors": "6106df5f117b826ace48dcdee0f170d3bfaf1d8e069e99f9cdfc72d9ea6d7769",
+      "exemples/offres.json": "85ac98dac636297ba0f1c343cc887ae46485530a095589eb52e9dc8b114e9fe6",
+      "exemples/plafond.sialors": "80682bdc0da03438b9c3628a30338ea9dbce86fb1987649b673fc7226bafb05b",
+      "exemples/publication.csv": "824b4b774e8b72c445772f49841133b6689b10ece8f82b96e415278a6d493185",
+      "exemples/publication.sialors": "44e4622194d34614482bb1a994eecfeafe1d1548d7d20de7e4c84d80e7354724",
+      "exemples/quais-direct.sialors": "c959665369a1a9244671682d9213a5f13aa9324821b35ffa9c0a2abcea1ee1b6",
+      "exemples/quais.sialors": "a4d326cdde2b9a82bd869315b8fbe664b651aeca9d41642090fc496c0ae39fda",
+      "exemples/qualite.csv": "ee7ca1f9d0baea87b73dcf8dbe1987a8d68fcdbbbed577329db670034669f42f",
+      "exemples/qualite.sialors": "345717dbec02eb2d54dcca53a46bfd78ddfdab1995dc3d061eb33c8801a9e5f9",
+      "exemples/recours.csv": "62fa5cc48ba339a57412f39846b994434583a9b881ce581cae3171286a265e13",
+      "exemples/recours.sialors": "c43d245243af0fc4232b6247c69012cbcde39c7f0b2a750bb9505a987742b2b1",
+      "exemples/relais.csv": "a471c38c2a0abeb2e599a93a4e35bb05f7f9509fcbff808ee59890ab05bd902b",
+      "exemples/relais.sialors": "99f86a4b9688a5222462461421c973fc2214d74a0d995138d17d73022e3f8ffb",
+      "exemples/rendement.csv": "b9e8688a78e1721726d60b145f1f5a596f7f59c8142ef45efda56eeb131b5e4b",
+      "exemples/rendement.sialors": "0dc00706592fbe80ab9e1c165fd522b5c4c08ac176906355c4c64b7ee6958bc0",
+      "exemples/reparation.csv": "d183ec3d091ff7b1f58990ea4a559067cbc65849a6973b20d9b6983689de8017",
+      "exemples/reparation.sialors": "008847920b3dac84ca3dbcbd6a04614db26c89749adf8fe15bd1aa1035255e28",
+      "exemples/reservation-marge.sialors": "ccf2e55443789a3f4ba24f903396472c5e501848c1a7516576d70e1ec1dc689e",
+      "exemples/reservation.csv": "cdb0a490a23dffe23ea35ef27dbbf3d237e2ad76e6e42d35bbca4649871a2f53",
+      "exemples/reservation.sialors": "b557ef2cdc84491365a4c6a31c890ae7e93f6ff003d928ce85bedaeeb5f715cf",
+      "exemples/reserve.csv": "18870d511d1653103659324d940c3e536eb26e5780fd9eac6b4e5017ba1dcdaf",
+      "exemples/reserve.sialors": "c98cef0f6e151907a0c224155d6f01432c69f6b9fe1c5943770998ab6e10c853",
+      "exemples/retours.sialors": "571fd21a95ba7f2ab328ffa429a0072382695eb90c59b1bc0afacf2ecb6bf39b",
+      "exemples/stock.csv": "8d213b0d0f7aea7457f791d1ee43dc0fb99153d7629f6f2127e6d6565cdca2d7",
+      "exemples/stock.sialors": "c6ca498eeb2aff4f13599d359d2c213ebe48cbf319aeecd229f5e964886ce105",
+      "exemples/suivi.sialors": "dba8453b90c4e02c78d6f7ed08826d32ae5b5129068a5f94c120d422e0ba258c",
+      "exemples/support-avant.sialors": "7ccc0cd8025fb0a2ea1b90bf05dd3ad6612df4e59c7fcb52aefa2461a56751d5",
+      "exemples/support.csv": "4bf20009f75e27a98bbbf3c625d825b63007c7f4b0e1fd9865b02584e89c0946",
+      "exemples/support.sialors": "307f395f5470ba5a072fc7681da5f197aba352c898326f46f12783ad13f6ac37",
+      "exemples/synthese.csv": "17d61d75d592be32caf865b070d5c5b7245cd00ec14faa03d52ea29ecf460881",
+      "exemples/synthese.sialors": "b3ef9d7566298cd911c6fdbee953fbf5068cf53a5c1c481cc4c826209fc98436",
+      "exemples/tarifs.sialors": "7c788fe4e4874caa09507b4f58c0a1c9492c87346aae89d38efa67ae3d907bc6",
+      "exemples/tri.csv": "2eb31c324e7e2f026efb544693d6ca20d300e6eedb60946e5e3a05103b97a777",
+      "exemples/tri.sialors": "6912babbacfdf5a2b13e47afd5b00f21c33b1afa45c49f8bd7b9d903032798a1",
+      "exemples.mjs": "a1803faca3b59f89dd937b16041c15579b3d54d7a191024151f22bc09d8eaae2",
+      "exemples09/achats.sialors": "1a28824be4f53b791d617a10a81f0ecababa3757970d1a681d190b427497c4dd",
+      "exemples09/boutique.sialors": "6c6deeb3aa81ba59070662fd5d5dfbb7b0c90208f3aa5920028d3189d880bff7",
+      "exemples09/client.sialors": "dc3c3a5aaae94cfd7b07a03e6365dd405705b2b283431ed3f829869eac0315be",
+      "exemples09/echo.sialors": "2beec244f05970a34ae2fd994d0996c507cf146d6fe0e10f2e75294e80d3ed41",
+      "exemples09/messagerie.sialors": "1efee2f492173da1fcb5cf6d434769dc8119f9aa9d2f1bbd515fc70d2fdd2592",
+      "exemples09/parallele.sialors": "3280c45f2073839fb472e7371374275f33e94c8e6063795bbf4f54570eed2b61",
+      "fiches.mjs": "bd05ef8681343d5b2f18cd03d153b146d9ac41c4d609a92a86b319348133def0",
+      "flux-v2.json": "6fcfca97ce2092b32b7cf249e643b23472f02f0dbe9bca8f24e82e9102c383ef",
+      "flux.json": "2be21b6a7421db89ab1833454e6a24c2db885e379642132bb2181daa2e09ed7f",
+      "formation.html": "9007b23576335cf13e1d63f21262aad37ff9945aa60d4e545127bf735a01615d",
+      "formation.mjs": "c69ad858d99c109acfdcb4d814cf5d651f699556b8bf33bbc6f52219f7a8bc1d",
+      "grammaire.txt": "f3fd7ad23e2104b95e3d8a22f7463df0e09ca326f1ab23147bd774a709c20a3b",
+      "index.html": "cbd6ecb468380e623d28b0da7e6f823ea6527d8af5b58880d94eadaef86ea336",
+      "intelligence.json": "b2cb442be855aec59e6a70c1717897833242734594e07ed3a70274c4c89b6820",
+      "intentions-test.json": "27943e4c41bfaa1f1295d44279d510de3e69b6f2b3fcbd52cbf53800e416b3c2",
+      "interface.mjs": "8996744d263926c257fe462d235c94d2bcd0b0a6c01e12d1397d02de30987d62",
+      "lampe-1140.webp": "120a1808ed9a020289203188d2646703eb10f6499a590995e49151946ccc345f",
+      "langage.txt": "d718867d29a000181a5e0268f5485184f69c4568e78b690735bb49bd2a1c785b",
+      "langages.mjs": "488d25f4fc345ab9c094ab687489f766bc0e79c4891e8708e2759de936750088",
+      "latences-v2.json": "c727811cab70b6825d06b4529c830d336779756e6ac392281f5a761e23f9cb83",
+      "latences.json": "48a7fbec97e0772cac9bb797c87bda6cbc0ab3c6e3f400c45ae0989709efbe98",
+      "lecons.mjs": "65a72b7ef991aa61f53a553ae664c663a19f8d364b0466df3383c0dbbfff7b0e",
+      "lecture.css": "36b6585aec2006f2f19eb96154ebc733205b6c581b303421ab3f36c995131515",
+      "lecture.mjs": "8973b3f65586ded55888d894ba970fd68cb820e51d6ad2612e2cb16dc49d0159",
+      "livraison.json": "fe63b0fcb1c759472abba99aa7b15de1d59357989900a48e01dee7e12ca1273f",
+      "llms/chapitres/01.txt": "92f310cb6c6231c1eed972d55089627137d8283c6e2225928f1cec2b0995bf0b",
+      "llms/chapitres/02.txt": "db550b803f7fe711517a055ed1cf3fb11c3de5076ac67b212e7f1091667f86f8",
+      "llms/chapitres/03.txt": "38dc25823253893a723086142e50c6d2a7a402fc3f7df6d14074355ce2f012ba",
+      "llms/chapitres/04.txt": "0ed015d17bc9d623d935b1cc609c3276fce5ed42ce4a567c9b37018ac018bfcd",
+      "llms/chapitres/05.txt": "267e51bb03a88a7133593b5703feee85f31d3755ee7cc6f1190ec6263d7b54f5",
+      "llms/chapitres/06.txt": "5d2e6be001b418c5e70266e15121df50951d8b230a7f7d5ab330cd1545527b35",
+      "llms/chapitres/07.txt": "1de494cdc89846be289025ade85f40da7899bcbbf1e4a692d713c906261beb91",
+      "llms/chapitres/08.txt": "43582ad90aa708488d0011e1af2c52de9338e0d493fff34f9b756c68269a1fb7",
+      "llms/chapitres/09.txt": "6a1f190d360551846a08ae31f56a4ac93e6fffa60eb4983e8229e33d8f983d2a",
+      "llms/chapitres/10.txt": "ab192d532f47e1c9eabe039e635efb517140a03518d951e2e06da2562a5069ab",
+      "llms/chapitres/11.txt": "edb64b3468a2d7cbb82d38910dc882c57d39b7235b284c60f25ab2f84cc4ef48",
+      "llms/chapitres.txt": "bd2624b1859357d558ab326c4affb45245d606bffad5f2b927c2593db3726e94",
+      "llms/exemples/affranchissement.sialors": "ab1dd21804090b813d9b6ed8b1199e83bdb8ee661837b37874cfc818e21edfbd",
+      "llms/exemples/bonjour.sialors": "6439d4c9c32baf991274b3fadf99ab8ad2cbe1bcf118910b05f30265c2468489",
+      "llms/exemples/envois.sialors": "dd73af6625b625da41d3a54ab1afc55eb54748c355a65ff6e7ff78e337b5a40b",
+      "llms/exemples/expedition.sialors": "6b6e03cb4057326e0ed8c7ba798e63e8f751c6bc52de070d1e1ae172eeba24ee",
+      "llms/exemples/messagerie.sialors": "1efee2f492173da1fcb5cf6d434769dc8119f9aa9d2f1bbd515fc70d2fdd2592",
+      "llms/exemples/plafond.sialors": "79a800d5d6756b0067cbd8ce3ec9dd940ce3bc360ad196074046f32edd8ff774",
+      "llms/exemples/quais.sialors": "a4d326cdde2b9a82bd869315b8fbe664b651aeca9d41642090fc496c0ae39fda",
+      "llms/exemples/relais.sialors": "99f86a4b9688a5222462461421c973fc2214d74a0d995138d17d73022e3f8ffb",
+      "llms/exemples/suivi.sialors": "dba8453b90c4e02c78d6f7ed08826d32ae5b5129068a5f94c120d422e0ba258c",
+      "llms/exemples/transmettre.sialors": "23e9c9e89b48166cf01d7edcc2098dceab81c6838239b871f8837194f0c070d6",
+      "llms/exemples/tri.sialors": "6912babbacfdf5a2b13e47afd5b00f21c33b1afa45c49f8bd7b9d903032798a1",
+      "llms/flux/attente.sialors": "69c4c45e60dceaafd9850f63ef4462fa7f8bbcb2b0cb6ea7d898c7123e745f8b",
+      "llms/flux/energie.sialors": "1facb08b0653642cb82ef68991936a2cf4463efb460b42d05ca2f952fba9a482",
+      "llms/flux/equipes.sialors": "03e51e176fa5fe1c54cfeb4938369875e7402a72f8623985ebde81fa17e35318",
+      "llms/flux/expeditions.sialors": "2f5979df12175d33189047224e2857f6fca1c53029fd7038addd3f5ad6aed8a7",
+      "llms/flux/report.sialors": "645bce3014ef5440caa66b0be1687917d1275ad86c98bc2b89b78b424101227d",
+      "llms/flux/retards.sialors": "77e0068681806cb80f07c3546df03d8af9d09123453028a6bbd4486f05e3c6d5",
+      "llms/flux/stock.sialors": "777555d8bf63454bf2e977e756508a935100dc336e74306ff452041ba71018ef",
+      "llms/grammaire.txt": "f3fd7ad23e2104b95e3d8a22f7463df0e09ca326f1ab23147bd774a709c20a3b",
+      "llms/langage.txt": "a8bacc5783438b5dca845c65af1286f0bfc4ef0bad2ba1cc788b2383cdd14732",
+      "llms/modeles.txt": "1985624d04df77b806c22ac62fdc7153412fdb1128b9039e1abcebfe79e931e2",
+      "llms/qualification.txt": "58114886208bb9bc6386dea3a81c477e5339da17ce9451d2f8fc348e10dc5c77",
+      "llms-full.txt": "b6f078a693fbe056c7f9a899aac3f3e020d7426b4445ea287d1c6c3703a46114",
+      "llms.json": "2427bbeb473e14333d6c0d3912b735ba17cc29f170737b714108143e31413c13",
+      "llms.txt": "b5847c1d9ccc05adae1a89f290ebbb742702915cbf3f0d45a2cc9e5e92478bcd",
+      "logo-inverse.svg": "a0c4cb448fa946e19a583969975c9019e9ceb19c6dd58274fe4151313e2e6b86",
+      "logo.svg": "02ffa897128b02b15f32f5cf60f320e821fb81411ce44d03432cef46cde4fb40",
+      "lots.mjs": "81f33f610c2038cb3963691f9cee9b14ba11ca9f41393c302d28cfeb66230445",
+      "massive.json": "0d33ad36b0115b856a6945f5da5d287ded898313fb3b647d80b806b31f67bce7",
+      "mediane160-v2.json": "a6fedbe3d993c4ccb1f25527d18a031e88080cb35ccea40dc1933569ec39ce10",
+      "mediane160.json": "de291662040e2456c4cfc6cb901f158bfae0f48ccfe5c8499b8931c0c6104c7e",
+      "memoire-duel.txt": "824d7422ce15ce7480ad90647388ba49081a3a45d10264730dd7af30f4783ec9",
+      "messages.jsonl": "2981956221715f35d783a6b372cab941bcba4392bfdbff825abaf996e5a2bdf7",
+      "mesurer.mjs": "053beada2552f157724204c80d1f7c77b673dc672542634fc85ccd20639f681e",
+      "mesures-agents.txt": "cfa7c5f3320a095f1e3e09d5f770e452ac3b0c9b1ebd674a1a1c37fe3b949c55",
+      "mesures-metier.txt": "929ba66e0044fe3185c672367afa47a58cf00fe00a94e6852658af6c14a5626c",
+      "mesures.txt": "c177b007906a24412fcf418dc2fe01aa91c1c19d61fa7f141553c6ec444bf336",
+      "moteur/LICENCE-Go.txt": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "moteur/langage.bin": "990588edb07e89ae8e330789786e695c7d54d5abf92cd61e5a49b35839cc3186",
+      "moteur/wasm_exec.js": "0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14",
+      "moteur-1140.webp": "7baed657a571a4df4fea4af1c97965cd08aa4106c9b09c1cadb458622ad002db",
+      "moteur-560.webp": "5d386e895f72e1baf085ea8a1537db1d15b5aa7020d7b71a9898aa63c5dcc247",
+      "navigation.mjs": "087c2a9a62e792eda714bacea258fab66e36fcf7d39a3929b948559de6f92152",
+      "outil.css": "e089759086f55fe98bb38345e5e1f73b21e49bf8486154999dd93405ed7ec8c0",
+      "partage.png": "4eeb448af12f633b06ce6c6c8e6038b6e49a3888a05459da23b5304ee4e9bcf5",
+      "pedagogie.mjs": "220e2d345d8a60ac38915b20de5f9f26c90ec03d08257d7dedf1af387c2ed231",
+      "phases-rc2.json": "35f9ef1275e13f1fd2cf452a0ccdccf11cbd614ca7abe803c592a4093f2db869",
+      "phases-rc3.json": "4c0e9283d06a81c8b99e47becf32f5bf84cbbf245e4137eed18c91444c9e1d3f",
+      "phases-rc4.json": "9752527896abe9eda60a62669e4f4c5013112f9bcfc3c713a1c5fe156f1cc10b",
+      "phases-rc5.json": "85c84387fe4791a7ca10978aebed97bda929e9e47076d8770212e18731921335",
+      "phases-rc6.json": "7d3c4b3f94d957090f15728cf8055bda4654bc925f93c3aee6e68142f26ae9c6",
+      "phases-rc7.json": "ad762b7f1d7bb6d8095690d408efc8dd32b031d6d593dbda8f069858dced270a",
+      "phases.json": "ef0af2edcc8ec15fafddc444d7476fb50cc882af54f2df0ecd6a99c02da6b82f",
+      "polices/dm-sans.txt": "6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7",
+      "polices/dm-sans.woff2": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+      "polices/newsreader.txt": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7",
+      "polices/newsreader.woff2": "48bc8861b9b2ca9300747cad4fd6a3b4ac3028d364df00bd1b72097baa75e509",
+      "polices/plex-mono.txt": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f",
+      "polices/plex-mono.woff2": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f",
+      "pratique.css": "43ca14c13c31917df61c69349a893ffac0ee9213f4bc7602181253ede0925004",
+      "pratique.mjs": "3a289dc1329695ae2fec648ebc4e537c1718dd0e463b4b849a0f14067acc71bf",
+      "premiers.mjs": "f0a07f816f517871d5dd230ca32b7474b527413a10eecf9f7dcb627663acde68",
+      "previsions-v2.json": "0dc80312be37c156b4ef7206e957f38c37189887fba39e9b5d404c6a24675569",
+      "prevoir-1140.webp": "92dc45ed3087099ab848a07a0e877899745234cf37baf37a3f172dd11dea43bf",
+      "prevoir-560.webp": "28ea442716dbb3afb222de0e03b65f30ff866eee66e1f28a4feecc6963daffc5",
+      "programmes.json": "28d6c055a634a0b4b8500aa1c894e53d3420fbee18fbe1090d77da4dcae08a90",
+      "programmes.mjs": "42eed8cba01dbed963157e84a8ee7939c741347732c4b8696899a5b0114832d7",
+      "projet/atelier.sialors": "62443e1b0de9075e36630e64b8b287e8ab3f72d47d3f80337d6dd6ea42f64e81",
+      "projet/commande.sialors": "dcd7cf85a23bd1fc653af989cfee3db27fcb9949985efd8997c74e0991bee13a",
+      "projet/devis.sialors": "c8f795695c249544dc81afe27fb1a461479ce9b444ac648426f2653b65935c35",
+      "projet/lot.csv": "d183ec3d091ff7b1f58990ea4a559067cbc65849a6973b20d9b6983689de8017",
+      "projet/suivi.sialors": "8ec3de68c43b9e48496ea27dc4197e9f775695df35ff46d8ed6aefa73b782be4",
+      "projet/tarif.sialors": "f8a3f485abb4de1d15bd2f1c600557d3a5ebe164f521b02d1fbbd3d8442cd47b",
+      "prudence.mjs": "b3ff45e3ffa65eec5616beb9215b3c505ba29183fb2fd0d7f7dccd5935412a9a",
+      "quais-v2.json": "9d9ae2f7f838c15f6dc7779cf81a5ec49e2ebd0c71097755294fc0da8f2170ea",
+      "rafales-v2.json": "7eeb740527b06b84481a5e0a73157dee478d4344e19c53122ddbb66fe398a184",
+      "rafales.json": "2ecb0f6adf90ce34ce0dec327f80a86ff9cdb6a193baaadbed29b1b814478989",
+      "recherche.json": "ca3b5aa1b5489564853407e4b91c93866cd102a5196eec67f908c7032c9e72fc",
+      "recherche.mjs": "7e6dc6d565869146b5eb9e1f2b4ef3adbd51d01af6edc3fe0c2cc9fcc64c7512",
+      "reclamation-1140.webp": "ea2e3b9fc2e6abffcf32a226d73ff2bb863a4c37fc9fa0207d8dfc596f4f0e10",
+      "reclamation-560.webp": "91f9948f6ffa888854abb74c68b0fe0a3b7e65c5f4ce5e1e62c19d79da9e9716",
+      "rejeux.json": "4faa7767323c073d824a985e47a7154b850ec475b8105bc613f3286f590e36df",
+      "repetitions.json": "8ed0597eeaf198cc1fac269168927bc7e3b7f59bce85a5164710cb9071790166",
+      "repos.json": "96e9dc316bff4587486eefc828e0256b864f3b8a0b760ea7237e229b5a0ef2fe",
+      "ressources/aide-automatisation.json": "4ec021a89dcbc50f92167f8e3428d89b0ec6cf47c511bb3ac9683e1cf9d1ed4b",
+      "ressources/aide-changelog.json": "5219cf9305c2798eb3a868ad32d408810406a436d53530dd2293c5f0896bc4c8",
+      "ressources/aide-guide.json": "334fdb8bf9360f280fc4d206a06eadb19f55f0751a27f61ffde039be6b9266fb",
+      "ressources/aide-ia.json": "5b171f25be16df123526deb30218fecf581bcd63f9332d56f4e610a575e0ab7b",
+      "ressources/aide-installer.json": "7a3233ebf8f9bcbd351415d2bf0e7093957b782cd0a94ec722612583a56fa860",
+      "ressources/aide-pourquoi.json": "661ce71285b03deaa6f01c21da8f832e2de89e9eabf96a7b17a2b8c47cbb065d",
+      "ressources/aide-securite.json": "e7d2f87ad724f5c1973b63c19502a80d210af1c98df573fdd87022df92eb42df",
+      "ressources/aide-technique.json": "23974468e4ca8f8bfc48da03372a35721a871bededb0f44671fb5543ffe925c7",
+      "ressources/exemple-liste.json": "fd972e52ea875d55d37a70838e66d0dc68eef3a3cd782c5a15e47a7a46286fbf",
+      "ressources/mesures-performances.json": "e79c0d4e86d555789f388c62330beee434488b33140e8c0276092b9259da0003",
+      "ressources/projet-agents.json": "efebc40f3095efaaaa6494d0bd8ff543daa0cbfcb97ee77409297161e4ad58af",
+      "ressources/projet-atelier.json": "d32b294a89035c0abe06a503198ef8bcc6ccb2aae936dacac1ecda6ad71fbbc1",
+      "ressources/projet-compilateur.json": "14257872a575a297e3534c654ced4056efedfd7c995f91d37d5cf3c4edbe9fc6",
+      "ressources/projet-decision.json": "29730664bc1b4e08b6ecaf8aec02efa76a330d30629af7d6acb1ca46e8be945e",
+      "ressources/projet-priorite.json": "adcc0818af64ee425975b0eb902f837d9a1d54f57fc51a05a323b961a2ae4b12",
+      "ressources/projet-programmes.json": "3ba3248d55bd82dbd2e81c1f5769acff369db3432d0509c4bcdf83e66da53792",
+      "ressources/projet-projet-achats.json": "39718ff4b83d9dbcb472c5a8c6eb3d07d4f7bea8ae60012c775ae3428eb60180",
+      "ressources/projet-retours.json": "ea2d200c5b8fc0922565ea2fd41dba009534fee3659bce9bb27c66c30215db5e",
+      "ressources/projet-services.json": "e7151f07aacc42438b69f1cd7dc2eb98799b91aca0095fffcbfc6cc847261773",
+      "ressources/projet-types.json": "851f54277691d555f8e8d396611facb8a5694a87cff05aa0fb3c7df2f1a4a2db",
+      "ressources/reservation-groupes.csv": "3748b722889b02cbbf1f587b865526f321f719847b20325f204297dd2d447164",
+      "retours.mjs": "1156847e779ffdd1bf51d2b4c36ac1d5a9144c488616092b7da7b9649db78802",
+      "robots.txt": "85251aba69f3741403b4d91dabee79e4edcf8fd0f6b53d584cea47417bef430c",
+      "ruban.mp4": "873667610d92e9b686814df57a463d7ffc75a2465b34f968137973f37392a880",
+      "ruban.webp": "35974d4d99a9e392ced669333492eebdb0941e67fd366f5b7d25952f7d42935a",
+      "seconde-v2.json": "2298a56708c7c5f16c660409908f90c58f1cad0254beaf66542b61c67771864a",
+      "services-avant.json": "612b80749448475c74c49cdb2e6a040f68b508218f9b4bf19a29615207cefdfd",
+      "services.json": "bb4a99f5842a2056ff523b68e9c04831bfdd5bcaecbb3d4e5e4b6cad04c1c169",
+      "services.mjs": "bab0738977ef1a62f5d3bf84da0ac010e898468ff9b48138a620f3a19534eb38",
+      "seuils.mjs": "4ab27d6c2d9dd29dd4607ce9efd221e71186655a266078f0c3a397ff4cb286d9",
+      "signe.svg": "ede1911d21dae74a0d04109a648e50ec12b3bf809333052de5de01a57b676c12",
+      "site.css": "c4a19dc352bd01a3f162ac40dfe4d5cac2f6f75ecb02d96129a4211e24191d73",
+      "sitemap.xml": "f5add0ccf95e83446707e82fb4fd9eb49cfcd41e6d5048b4501d54f2bddf4556",
+      "sources-retours.mjs": "7d7f9b7a1f438cf4741950c99e9252404b952bd17768d70c5091fe4f7ae1bead",
+      "sources-types.mjs": "7b2ffd0711e773993a3423bdc0dba55e4726fcfe7bea0d7d169c1f7eec00350e",
+      "sources.json": "1fd69cadf1073acfe14362715281680332235d7bf28dcbe11217038a7033b565",
+      "style.css": "86c7c2310a7b04c6035c6751d8177c8df352b03adb1c316c8b0f86feca5690d4",
+      "terrain-dev.json": "39d8df422a511f6bd34dc218dbae58a57aef67dabed25558865bb2546b1e8f3b",
+      "terrain-test.json": "f1e8be510f5d50045cd6a4f9d54d49e75f0144346e597250c0da0cb96c8a5095",
+      "theme.js": "e4d165685d43bb8aae3e630319d437f26ceddf543d15201b85497556c16c9dc2",
+      "trajet-1140.webp": "215cd13e8c6c4844a3a63613ba2bea71d13cacabf6c6d2718ff4e6f0e1d66344",
+      "trajet-560.webp": "bcca31ed76df0ae0ad8f569a6009c7eeba97aa813bde3112e2b954a9a3a18ece",
+      "tri-1140.webp": "ae4f9032c50dd416c2858f878ece25e9f7c77f08aa26192dada585fca0411894",
+      "tri-560.webp": "80dae80807616c2918ff1398ebd3fb3fe9e23fbecf7780dd875eee68223f9c71",
+      "types.mjs": "3e789785902c459713ac4fbd49f71495f1f5b67dd84b34ab0be509c179a954e4",
+      "variations-v2.json": "8639ebbc8f8112977799d929c48bd71da72ed40d9216270809fec1b973db9ec4",
+      "verre5.webp": "8c220a4734a55c03e9466e8c69f7b9ff3d3ec60ae1e779ae2e018b85cb2b2f6e",
+      "verre6.webp": "4e675ccf581d28aea975e5cb28dc7355d52f34692660aea1ff3c3f7a55a969c0",
+      "verre7.webp": "336bf0f6127bee6ce85701c45e75c10a14bcdba6fde8b6c28b47dd11051639ec"
+    },
+    "Linux": [
+      [
+        "arm64",
+        "6.12.115-0-virt",
+        "e89fa9b87e7a10522433b35b431e0945bbef475decb6e88d19e9f3567f54230a"
+      ],
+      [
+        "amd64",
+        "6.12.115-0-virt",
+        "806ab62ef55ce70393c8cf41838febac5189081ce9fa5f0a8d537439e1fcaccf"
+      ]
+    ],
+    "C0_C1_C2": "b171c5aa9edc60a9e68b1a8dd179b37626c994d6bf1a71c27ecd7a1943d18c47",
+    "fuzz": {
+      "FuzzAgents": 185186,
+      "FuzzArithmetique": 195219,
+      "FuzzCSV": 18926,
+      "FuzzCalendrier": 79436,
+      "FuzzClassement": 1007863,
+      "FuzzClesTexte": 57037,
+      "FuzzColonnes": 198777,
+      "FuzzComposition": 151886,
+      "FuzzDecalage": 287309,
+      "FuzzDecimal": 226428,
+      "FuzzDecodage": 202764,
+      "FuzzEtiquettesJSON": 16838,
+      "FuzzGuillemets": 6608,
+      "FuzzImage": 212420,
+      "FuzzJSONType": 12904,
+      "FuzzLecture": 30594,
+      "FuzzLiaison": 8638,
+      "FuzzListesNumeriques": 5904,
+      "FuzzModele": 5861,
+      "FuzzPetitsDomaines": 12555,
+      "FuzzPlanCourt": 55688,
+      "FuzzPreparation": 5378,
+      "FuzzProgramme": 63164,
+      "FuzzProjet": 290732,
+      "FuzzPrudence": 373511,
+      "FuzzRepartition": 62277,
+      "FuzzTraductionNative": 51088,
+      "FuzzTraduire": 6534,
+      "FuzzTrame": 114335,
+      "FuzzTypesGroupes": 173681,
+      "FuzzZonesAffines": 21307
+    },
+    "pariteProgrammes": 56,
+    "pariteDecisions": 51,
+    "pages": [
+      "1440-clair 60 parcours []",
+      "320-sombre 60 parcours []",
+      "768-clair 60 parcours []",
+      "768-sombre 60 parcours []",
+      "1440-sombre 60 parcours []",
+      "320-clair 60 parcours []"
+    ],
+    "llms": {
+      "atelierDuPaquet": "2.0.0-dev.4",
+      "atelierPublic": "2.0.0-dev.4",
+      "documentsGETetHEAD": {
+        "public": 106,
+        "paquet": 106
+      },
+      "ressources": {
+        "langage.txt": {
+          "paquet": {
+            "octets": 100155,
+            "sha256": "d718867d29a000181a5e0268f5485184f69c4568e78b690735bb49bd2a1c785b"
+          },
+          "public": {
+            "octets": 100155,
+            "sha256": "d718867d29a000181a5e0268f5485184f69c4568e78b690735bb49bd2a1c785b"
+          }
+        },
+        "grammaire.txt": {
+          "paquet": {
+            "octets": 4070,
+            "sha256": "f3fd7ad23e2104b95e3d8a22f7463df0e09ca326f1ab23147bd774a709c20a3b"
+          },
+          "public": {
+            "octets": 4070,
+            "sha256": "f3fd7ad23e2104b95e3d8a22f7463df0e09ca326f1ab23147bd774a709c20a3b"
+          }
+        },
+        "llms.txt": {
+          "paquet": {
+            "octets": 11571,
+            "sha256": "b5847c1d9ccc05adae1a89f290ebbb742702915cbf3f0d45a2cc9e5e92478bcd"
+          },
+          "public": {
+            "octets": 11571,
+            "sha256": "b5847c1d9ccc05adae1a89f290ebbb742702915cbf3f0d45a2cc9e5e92478bcd"
+          }
+        },
+        "llms-full.txt": {
+          "paquet": {
+            "octets": 20680,
+            "sha256": "b6f078a693fbe056c7f9a899aac3f3e020d7426b4445ea287d1c6c3703a46114"
+          },
+          "public": {
+            "octets": 20680,
+            "sha256": "b6f078a693fbe056c7f9a899aac3f3e020d7426b4445ea287d1c6c3703a46114"
+          }
+        },
+        "llms.json": {
+          "paquet": {
+            "octets": 15317,
+            "sha256": "2427bbeb473e14333d6c0d3912b735ba17cc29f170737b714108143e31413c13"
+          },
+          "public": {
+            "octets": 15317,
+            "sha256": "2427bbeb473e14333d6c0d3912b735ba17cc29f170737b714108143e31413c13"
+          }
+        },
+        "llms/langage.txt": {
+          "paquet": {
+            "octets": 100160,
+            "sha256": "a8bacc5783438b5dca845c65af1286f0bfc4ef0bad2ba1cc788b2383cdd14732"
+          },
+          "public": {
+            "octets": 100160,
+            "sha256": "a8bacc5783438b5dca845c65af1286f0bfc4ef0bad2ba1cc788b2383cdd14732"
+          }
+        },
+        "llms/grammaire.txt": {
+          "paquet": {
+            "octets": 4070,
+            "sha256": "f3fd7ad23e2104b95e3d8a22f7463df0e09ca326f1ab23147bd774a709c20a3b"
+          },
+          "public": {
+            "octets": 4070,
+            "sha256": "f3fd7ad23e2104b95e3d8a22f7463df0e09ca326f1ab23147bd774a709c20a3b"
+          }
+        },
+        "llms/chapitres.txt": {
+          "paquet": {
+            "octets": 1978,
+            "sha256": "bd2624b1859357d558ab326c4affb45245d606bffad5f2b927c2593db3726e94"
+          },
+          "public": {
+            "octets": 1978,
+            "sha256": "bd2624b1859357d558ab326c4affb45245d606bffad5f2b927c2593db3726e94"
+          }
+        }
+      },
+      "chapitres": 11,
+      "exemples": 11
+    },
+    "npmAudit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "govulncheck": {
+      "go": "No vulnerabilities found.",
+      "machine2": "No vulnerabilities found.",
+      "sia2": "No vulnerabilities found.",
+      "siac": "No vulnerabilities found.",
+      "siac1": "No vulnerabilities found.",
+      "sialors": "No vulnerabilities found.",
+      "wasm": "No vulnerabilities found."
+    },
+    "bases": "SQLite et PostgreSQL 16.16. Trois passages de Dernier et ApplicationV2 par lecteur sous -race, plus le contrat JSON sur SQLite.",
+    "migration": "Installation interrompue, reprise unique, restauration SQLite et retour sur des copies temporaires. Un dépassement de délai de l’activation RC7 a été rejoué avec succès.",
+    "compatibilite": {
+      "editions": [
+        "0.9.0",
+        "1.0.0",
+        "1.0.1-rc.1",
+        "1.0.1-rc.2",
+        "1.0.1-rc.3",
+        "1.0.1-rc.4",
+        "1.0.1-rc.5",
+        "1.0.1-rc.6",
+        "1.0.1-rc.7",
+        "1.0.1-rc.8",
+        "2.0.0-dev.1",
+        "2.0.0-dev.2",
+        "2.0.0-dev.3"
+      ],
+      "resultatsJSON": 101,
+      "lignesSimulation": 123
+    },
+    "editeurs": {
+      "projets": 21,
+      "ordres": [
+        "programme puis modules",
+        "modules puis programme"
+      ],
+      "outils": [
+        "siac",
+        "sialors"
+      ],
+      "changements": [
+        "devis",
+        "retours",
+        "offres"
+      ]
+    },
+    "projetsWeb": {
+      "projetsVerifies": 21,
+      "sorties": 10,
+      "diagnostics": 8,
+      "isolement": 7
+    },
+    "retours": "Règle verrouillée, service autonome, refus après révocation, reprise unique et précision au millionième vérifiés.",
+    "envois": "Trois modes. Chacun reçoit cinq demandes et leurs reprises, onze corps invalides, un accès refusé et un conflit. Le contrat OpenAPI est identique.",
+    "validationSchema": "OpenAPI 3.1 et JSON Schema, cinq couples et quatorze objets incompatibles.",
+    "affranchissement": "290 centimes\n490 centimes\nPlus de 2 kg\nPesée à vérifier",
+    "projetExpedition": "A17 pour Lyon\nC12\n1000",
+    "navigateurs": {
+      "parcours": [
+        "Chrome",
+        "Firefox",
+        "WebKit"
+      ],
+      "vuesAxe": 68,
+      "tailles": 990,
+      "profilsTactilesEmules": 6,
+      "recherche": "234 destinations sur trois écrans",
+      "comparateur": "90 réponses des 15 langages."
+    },
+    "archivesSite": {
+      "dev.3-LLM": {
+        "octets": 14048977,
+        "sha256": "ff98d434a162d561f4974933935bed15395f37e6cce472a8b616529824787fa0"
+      },
+      "dev.4": {
+        "octets": 14237537,
+        "sha256": "0267cfacaa85c92b4dc383cca4477d54b3253426bef2824348c7e348d774464d"
+      }
+    },
+    "publication": {
+      "version": "2.0.0-dev.4",
+      "url": "https://sialors.ayinamaerik.workers.dev/",
+      "date": "2026-12-26T04:42:09.955941Z",
+      "deploiement": 39,
+      "pourcentage": 100,
+      "fichiers": 319,
+      "octets": 17933771,
+      "entetes": 84,
+      "reglesAdresse": 117,
+      "ressourcesModifiees": 51,
+      "ajouts": 10,
+      "revalidationCache": 55,
+      "journal": "Formation, Comparer, accueil, 404, sélection, rechargement, retour et tarif JSON. Chrome, Firefox et WebKit en 320 et 1440 px.",
+      "pieceJointe": {
+        "octets": 125176,
+        "sha256": "e897807adfdb78afd3953a4d9999e0b306ee1ab23c1b9851cda0bd17c7cfa31f"
+      }
+    }
+  },
+  "date": "2026-12-26",
+  "plateforme": "macOS 26.6.2 · Apple M3 arm64",
+  "signature": "Signature ad hoc locale. Aucune identité Developer ID ou notarisation.",
+  "executables": [
+    {
+      "nom": "sialors",
+      "octets": 17317442,
+      "sha256": "ff1df320a6a19c4b8dc0b9149800769d0033b7aaf98b16676a27fe34bfc45a76",
+      "versionGo": "go1.27.5",
+      "modules": [
+        {
+          "module": "github.com/coder/websocket",
+          "version": "v1.8.17",
+          "somme": "h1:nA5x7JVYEZI8GU0EG97skw9fhLA7pmsODOSM8En1JdU="
+        },
+        {
+          "module": "github.com/lib/pq",
+          "version": "v1.12.3",
+          "somme": "h1:tTWxr2YLKwIvK90ZXEw8GP7UFHtcbTtty8zsI+YjrfQ="
+        },
+        {
+          "module": "github.com/mattn/go-sqlite3",
+          "version": "v1.14.55",
+          "somme": "h1:U2ipyCnQu8LPVzG8ukhA10DbSje3G/Dr9NOV4oGd31g="
+        }
+      ]
+    },
+    {
+      "nom": "siac",
+      "octets": 16873024,
+      "sha256": "b171c5aa9edc60a9e68b1a8dd179b37626c994d6bf1a71c27ecd7a1943d18c47",
+      "versionGo": "go1.27.5",
+      "modules": [
+        {
+          "module": "github.com/coder/websocket",
+          "version": "v1.8.17",
+          "somme": "h1:nA5x7JVYEZI8GU0EG97skw9fhLA7pmsODOSM8En1JdU="
+        },
+        {
+          "module": "github.com/lib/pq",
+          "version": "v1.12.3",
+          "somme": "h1:tTWxr2YLKwIvK90ZXEw8GP7UFHtcbTtty8zsI+YjrfQ="
+        },
+        {
+          "module": "github.com/mattn/go-sqlite3",
+          "version": "v1.14.55",
+          "somme": "h1:U2ipyCnQu8LPVzG8ukhA10DbSje3G/Dr9NOV4oGd31g="
+        }
+      ]
+    },
+    {
+      "nom": "siac1",
+      "octets": 3395504,
+      "sha256": "5cbe1d54efe819edae59437e0234829e68d98bcce540d89716a00e747ce33346",
+      "versionGo": "go1.27.5",
+      "modules": []
+    },
+    {
+      "nom": "machine2",
+      "octets": 16953458,
+      "sha256": "019c3c713e399965b95092db449ae22186cbff43a2d2b4871dc56d8864c6cfec",
+      "versionGo": "go1.27.5",
+      "modules": [
+        {
+          "module": "github.com/coder/websocket",
+          "version": "v1.8.17",
+          "somme": "h1:nA5x7JVYEZI8GU0EG97skw9fhLA7pmsODOSM8En1JdU="
+        },
+        {
+          "module": "github.com/lib/pq",
+          "version": "v1.12.3",
+          "somme": "h1:tTWxr2YLKwIvK90ZXEw8GP7UFHtcbTtty8zsI+YjrfQ="
+        },
+        {
+          "module": "github.com/mattn/go-sqlite3",
+          "version": "v1.14.55",
+          "somme": "h1:U2ipyCnQu8LPVzG8ukhA10DbSje3G/Dr9NOV4oGd31g="
+        }
+      ]
+    }
+  ]
+}

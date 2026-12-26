@@ -1,0 +1,5 @@
+module atelier
+  fonction facturable(montant : décimal) : booléen = montant > 0
+  fonction avec_frais(montant : décimal) : décimal = montant + 2.50
+  fonction total(lignes : liste(décimal)) : décimal = somme(transformer(filtrer(lignes, facturable), avec_frais))
+fin

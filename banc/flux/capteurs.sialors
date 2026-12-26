@@ -1,0 +1,15 @@
+utiliser fichiers
+utiliser ia
+
+programme capteurs
+  requiert lecture "mesures.txt"
+  pour chaque mesure dans fichiers.entiers("mesures.txt")
+    soit serie = ia.Serie("pression", [101, 104, 98, 100, 105, 96, 102])
+    soit alerte = ia.anomalie(serie, mesure, 10)
+    si alerte.anormale alors
+      afficher 1
+    sinon
+      afficher 0
+    fin
+  fin
+fin

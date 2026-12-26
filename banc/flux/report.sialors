@@ -1,0 +1,15 @@
+utiliser fichiers
+
+fonction reporter(colis : entier) : entier
+  si colis < 129 alors
+    retourner 0
+  fin
+  retourner colis - 128
+fin
+
+programme report
+  requiert lecture "mesures.txt"
+  pour chaque quantite dans fichiers.entiers("mesures.txt")
+    afficher reporter(quantite)
+  fin
+fin

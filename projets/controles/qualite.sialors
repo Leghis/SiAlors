@@ -1,0 +1,22 @@
+règle inspection
+  entrée controlees : entier
+  entrée defauts : entier
+  exiger controlees entre 1 et 1000000 et defauts >= 0 et defauts <= $controlees sinon erreur COMPTAGE "Comptage incohérent."
+  si defauts * 100 >= controlees * 2 alors proposer "Inspection"
+  sinon conserver
+fin
+
+exemple "Sous le seuil"
+  avec controlees = 200, defauts = 3
+  alors conserver
+fin
+
+exemple "Exactement deux pour cent"
+  avec controlees = 200, defauts = 4
+  alors proposer "Inspection"
+fin
+
+exemple "Plus de défauts que de pièces"
+  avec controlees = 200, defauts = 201
+  alors erreur COMPTAGE
+fin

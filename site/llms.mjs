@@ -1,0 +1,109 @@
+// Le même index peut servir un site publié plus ancien et le site du paquet.
+import { references, annoncer } from "./acces-llms.mjs";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { version } from "./contenu/edition.mjs";
+import { base } from "./contenu/cadre.mjs";
+const lire = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
+const sha = (s) => createHash("sha256").update(s).digest("hex");
+const source = lire("docs/langage.md");
+const titre = source.split("## Commencer")[0];
+const blocsReference = [...source.matchAll(/^```sialors\n([\s\S]*?)\n```$/gm)].map(m => m[1]);
+function programme(nom) {
+  const blocs = blocsReference.filter(code => code.split("\n").includes("programme " + nom));
+  if (blocs.length !== 1) throw Error("Exemple manquant ou ambigu dans la référence · " + nom);
+  return blocs[0];
+}
+const exemples = {
+  bonjour: programme("accueil"),
+  expedition: lire("projets/programmes/expedition/principal.sialors"),
+  affranchissement: lire("projets/programmes/affranchissement/principal.sialors"),
+  plafond: programme("plafond"),
+  transmettre: programme("transmettre"),
+  envois: lire("projets/services/envois/principal.sialors"),
+  quais: lire("banc/v2/quais.sialors"),
+  tri: lire("exemples/tri/regle.sialors"),
+  relais: lire("projets/controles/relais.sialors"),
+  suivi: lire("projets/intelligence/suivi/principal.sialors"),
+  messagerie: lire("projets/services/messagerie/principal.sialors"),
+};
+const grammaire = lire("docs/grammaire-" + version + ".ebnf");
+if (!titre.includes(" · " + version + " ·") || !grammaire.startsWith("(* SiAlors " + version + ".") ||
+    programme("affranchissement") !== exemples.affranchissement.trim() ||
+    !exemples.plafond.includes("T: ordonné"))
+  throw Error("Référence ou exemples SiAlors désynchronisés");
+
+export function documenter(dist, moteur, catalogue) {
+  if (!catalogue.startsWith("# SiAlors " + moteur + "\n") ||
+      !catalogue.includes("## Exemples exécutables\n") ||
+      !readFileSync(join(dist, "langage.txt"), "utf8").slice(0,180).includes(" · " + moteur + " ·"))
+    throw Error("Mauvaise cible pour la documentation SiAlors");
+  const annexes = {};
+  const ecrire = (url, contenu) => {
+    writeFileSync(join(dist, url), contenu);
+    annexes[url] = { url: base + url, octets: Buffer.byteLength(contenu), sha256: sha(contenu) };
+  };
+  mkdirSync(join(dist, "llms"), { recursive: true });
+  const sections = [];
+  const guide = (lire("docs/guide-llm.md").trimEnd() + "\n\n")
+    .replaceAll("{{version}}", version)
+    .replaceAll("{{moteur}}", moteur)
+    .replace(/\{\{exemple:(\w+)\}\}/g, (_, id) => {
+      if (!exemples[id]) throw Error(id);
+      return "```sialors\n" + exemples[id].trim() + "\n```";
+    });
+  if (guide.includes("{{")) throw Error("Contenu machine incomplet");
+  for (const m of guide.matchAll(/^## (.+)$/gm)) {
+    sections.push({ titre: m[1], ligne: guide.slice(0, m.index).split("\n").length });
+  }
+  const blocs = [...guide.matchAll(/^```sialors\n([\s\S]*?)\n```$/gm)];
+  if (blocs.length !== Object.keys(exemples).length) throw Error("Exemples incomplets");
+  const index = blocs.map((m) => {
+    const nom = Object.keys(exemples).find((n) => exemples[n].trim() === m[1]);
+    if (!nom) throw Error("Contenu inconnu");
+    return { fichier: nom + ".sialors", ligne: guide.slice(0, m.index).split("\n").length + 1,
+      sha256: sha(m[1] + "\n"), communRC8: ["bonjour", "tri", "relais", "messagerie"].includes(nom) };
+  });
+  ecrire("/llms-full.txt", guide);
+  ecrire("/llms/grammaire.txt", grammaire);
+  const chapitres = references({dist,base,source,lire,ecrire,moteur,version});
+  for (const [i, entree] of index.entries()) {
+    const chemin = "/llms/exemples/" + entree.fichier;
+    ecrire(chemin, blocs[i][1] + "\n");
+    entree.url = base + chemin;
+  }
+  ecrire("/llms.txt", `# SiAlors ${version} · Documentation pour les modèles de langage
+
+> Langage en français pour les programmes, les règles métier, les services et l’IA locale. Documentation de développement ${version}. Moteur des ateliers de cette distribution ou de ce site · ${moteur}. Commencer par vérifier la version réellement installée avec « siac version » ou « sialors --version ».
+
+## Accès direct sans HTML
+- [Référence par chapitres de 12 Kio au plus](${base}/llms/chapitres.txt)
+- [Guide autonome, commandes, limites et onze sources complètes](${base}/llms-full.txt)
+- [Sommaire JSON, versions, lignes et empreintes SHA-256](${base}/llms.json)
+- [Grammaire des premiers programmes · ${version}](${base}/llms/grammaire.txt)
+- [Référence détaillée · ${version}](${base}/llms/langage.txt)
+- [Référence du moteur des ateliers · ${moteur}](${base}/langage.txt)
+- [Grammaire du moteur des ateliers · ${moteur}](${base}/grammaire.txt)
+
+## Exemples du guide à lire séparément
+${index.map((entree) => `- [${entree.fichier}](${entree.url})`).join("\n")}
+
+## Compatibilité
+- RC8 et développement · programmes de base, règles, agents, workflows et files locales.
+- 2.0 dev.1 · champs nommés et intégration d’une règle dans une application.
+- 2.0 dev.2 · plusieurs paramètres de type, index, groupes, réductions et transformations.
+- 2.0 dev.3 · unités nominales, variantes avec cas vérifiés, contraintes nombre et ordonné.
+- 2.0 dev.4 · projets avec modules, fonctions génériques en argument, JSON typé et contrats de service imbriqués.
+- Dans un doute sur la cible, utiliser le socle commun. Une demande de permission ne vaut jamais un accord. Ne pas copier de jetons ou de données privées dans le code.
+
+## Cas pratiques du site · ${moteur}
+${catalogue.split("## Exemples exécutables\n").at(-1).trim()}
+`);
+  ecrire("/llms.json", JSON.stringify({
+    schema: 1, langage: "SiAlors", version, moteurAteliers: moteur, statut: "développement",
+    encodage: "UTF-8", premiereLigne: 1, guide: "/llms-full.txt",
+    sections, chapitres, exemples: index, ressources: { ...annexes },
+  }, null, 2) + "\n");
+  annoncer(dist, base, annexes);
+}

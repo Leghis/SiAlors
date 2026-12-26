@@ -1,0 +1,21 @@
+utiliser fichiers
+
+fonction cout(x : entier) : entier
+  si x <= 50 alors
+    retourner 290
+  fin
+  si x <= 500 alors
+    retourner 240 + x
+  fin
+  si x <= 3000 alors
+    retourner 740 + (x - 500) * 2
+  fin
+  retourner 5740 + (x - 3000) * 3
+fin
+
+programme expeditions
+  requiert lecture "mesures.txt"
+  pour chaque valeur_lue dans fichiers.entiers("mesures.txt")
+    afficher cout(valeur_lue)
+  fin
+fin

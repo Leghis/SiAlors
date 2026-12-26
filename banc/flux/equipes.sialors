@@ -1,0 +1,21 @@
+utiliser fichiers
+
+fonction postes(commandes : entier) : entier
+  si commandes < 1 alors
+    retourner 0
+  fin
+  si commandes < 21 alors
+    retourner 1
+  fin
+  si commandes < 61 alors
+    retourner 2
+  fin
+  retourner 4
+fin
+
+programme equipes
+  requiert lecture "mesures.txt"
+  pour chaque quantite dans fichiers.entiers("mesures.txt")
+    afficher postes(quantite)
+  fin
+fin

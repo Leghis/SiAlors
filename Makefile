@@ -1,0 +1,103 @@
+.PHONY: all executable test mesure site atelier verifier comparer
+all: executable site
+
+executable: coeur
+	mkdir -p bin
+	go build -buildvcs=false -trimpath -ldflags="-s -w" -o bin/sialors ./cmd/sialors
+
+test:
+	go vet ./...
+	go test -race -cover ./...
+
+mesure:
+	go test ./moteur -run='^$$' -bench=. -benchmem -benchtime=500ms -count=10
+
+comparer: executable
+	go build -trimpath -o bin/mesurer ./banc
+	cd banc && python3 experience.py
+
+atelier:
+	./scripts/wasm.sh
+
+site: executable
+	cd site && npm ci && npm run build
+
+verifier: all test
+	./scripts/verifier.sh
+	python3 scripts/flux.py
+	python3 scripts/workflow.py
+	python3 scripts/evaluer_boutique.py
+	python3 scripts/evaluer_ia.py
+	python3 scripts/assistance.py
+	python3 scripts/preuves.py
+	python3 scripts/programmes.py
+	python3 scripts/services.py
+	python3 -B scripts/achats.py
+	python3 -B scripts/amorce.py
+	python3 -B scripts/autonomie.py
+	python3 -B scripts/parite_editeurs.py
+	cd site && node tests/projets.mjs
+	cd site && npm test && node tests/animation.mjs && node tests/atelier.mjs && node tests/parcours.mjs && node tests/edition.mjs && node tests/natif.mjs && node tests/agents.mjs && node tests/defis.mjs && node tests/programmes.mjs && node tests/bases.mjs && node tests/retours.mjs && node tests/types.mjs && node tests/services.mjs && node tests/boutique.mjs && node tests/achats.mjs && node tests/edition10.mjs && node tests/pages.mjs
+
+.PHONY: duel
+duel: executable
+	go build -trimpath -o bin/mesurer ./banc
+	cd banc && python3 -B duel.py
+	SIALORS_DUEL=1 go test -count=1 ./banc -run '^TestDuel$$'
+
+.PHONY: programmes
+programmes: executable
+	go build -trimpath -o bin/programmes ./banc/programmes
+	cd banc/programmes && python3 mesurer.py
+
+.PHONY: services
+services: executable
+	go build -trimpath -o bin/mesurer-services ./banc/services
+	python3 -B banc/services/mesurer.py
+
+.PHONY: coeur
+coeur: atelier
+	mkdir -p bin
+	go build -buildvcs=false -trimpath -ldflags="-s -w" -o bin/machine ./cmd/siac
+	@d=$$(mktemp -d bin/amorce.XXXXXXXX) && trap 'rm -rf "$$d"' EXIT && bin/machine amorcer compilateur/amorce.sio "$$d/siac" && mv -f "$$d/siac" bin/siac1
+	go build -buildvcs=false -tags sia2 -trimpath -ldflags="-s -w" -o bin/machine2 ./cmd/sialors
+	@d=$$(mktemp -d bin/amorce.XXXXXXXX) && trap 'rm -rf "$$d"' EXIT && bin/machine2 amorcer compilateur/independant.sia "$$d/siac" && mv -f "$$d/siac" bin/siac
+
+.PHONY: intelligence
+intelligence: executable
+	go build -trimpath -o bin/mesurer-ia ./banc/intelligence
+	cd banc/intelligence && python3 -B mesurer.py
+
+.PHONY: qualifier comparer-compilateurs
+qualifier: verifier
+	SIALORS_TEST_SIA2=1 go test -race -count=1 ./services
+	SIALORS_TEST_SIA2=1 python3 -B scripts/services.py
+	SIALORS_TEST_SIA2=1 python3 -B scripts/achats.py
+	./scripts/verification-mac.sh
+	./scripts/independance.sh
+
+comparer-compilateurs: comparer
+	@d=$$(mktemp -d bin/mesure.XXXXXXXX) && trap 'rm -rf "$$d"' EXIT && go run ./banc/autonomie > "$$d/interne.json" && mv -f "$$d/interne.json" docs/mesures/autonomie.json && go run ./banc/autonomie phases > "$$d/phases.json" && mv -f "$$d/phases.json" docs/mesures/phases.json
+
+.PHONY: flux
+flux: executable
+	go build -trimpath -o bin/mesurer-flux ./banc/flux
+	cd banc/flux && python3 -B mesurer.py
+
+.PHONY: traduction-native
+traduction-native:
+	@# Première passe pour la grammaire, seconde pour ses profils vérifiés.
+	SIALORS_GENERER_SOCLE=1 go test ./programme -count=1 -run '^TestImageNative$$'
+	SIALORS_GENERER_SOCLE=1 go test ./programme -count=1 -run '^TestImageNative$$'
+	go test ./programme -count=1 -run '^Test(ImageNative|TraductionNative)'
+
+.PHONY: verifier-v2
+verifier-v2: executable
+	python3 -B scripts/retours.py
+	python3 -B scripts/envois.py
+	python3 -B scripts/preuves-v2.py
+	python3 -B banc/destinations/confirmer.py
+	python3 -B scripts/parite_editeurs.py
+	cd site && npm run build && node tests/projets.mjs
+	SIALORS_TEST_SIA2=1 go test -race -count=1 -run V2 ./services
+	cd site && python3 -B ../scripts/verifier-llms.py && node tests/retours.mjs && node hors-ligne.mjs ../bin/atelier.html && node tests/retours.mjs ../bin/atelier.html && node tests/types.mjs && node hors-ligne.mjs ../bin/types.html --types && node tests/types.mjs ../bin/types.html

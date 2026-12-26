@@ -1,0 +1,20 @@
+utiliser port
+utiliser json
+utiliser series
+
+fonction copier[A](x : A) : A = x
+
+programme offres
+  soit colis = [port.Grammes(400), port.Grammes(0)]
+  soit tarifs = series.appliquer(colis, port.calculer)
+  soit copie = series.appliquer(tarifs, copier)
+  soit document = json.encoderType(copie)
+  soit resultat = json.decoderType(document, "liste(port.Offre)")
+  vérifier valide(resultat)
+  afficher json.encoderType(valeur(resultat))
+fin
+
+test "Un tarif porte un prix"
+  soit prix = port.calculer(port.Grammes(500))
+  vérifier json.encoderType(prix) = "{\"Tarif\":{\"port.Centimes\":290}}"
+fin

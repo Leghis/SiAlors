@@ -1,0 +1,877 @@
+# SIA2. Le compilateur traite un seul fichier par passage. Les noms à lier
+# restent symboliques. La machine contrôle l'interface de chaque primitive.
+utiliser fichiers
+utiliser textes
+
+structure Fragment
+  champ pos : entier
+  champ code : texte
+fin
+
+fonction nom(s : texte) : booléen
+  soit mots = " si alors sinon fin pour chaque dans tant que variable soit retourner devient fonction structure utiliser programme test afficher requiert module vrai faux et ou non ajouter selon cas vérifier à lecture écriture environnement arguments horloge hasard T "
+  retourner (textes.initialeDans(s,"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_") ou textes.initiale(s) > "~") et taille(textes.encoder(s)) <= 80 et textes.groupe(s,mots) = 0
+fin
+# La grammaire choisit les séparateurs et les opérateurs à deux caractères.
+fonction lire(ligne : texte) : liste(texte)
+  retourner textes.fragments(ligne,":,=()[]$+-*/%.<>!","<= >= !=","#")
+fin
+
+fonction echec(s : texte) : Fragment
+  retourner Fragment(-1, "!" + s)
+fin
+fonction type_lu(v : liste(texte), p : entier) : Fragment
+  variable t = textes.element(v,p)
+  variable i = p + 1
+  si textes.groupe(t,"liste dictionnaire ensemble option résultat fonction") = 0 alors
+    si t != "T" et non nom(t) alors
+      retourner echec("nom de type attendu")
+    fin
+    si textes.element(v,i) = "." alors
+      si non nom(textes.element(v,i+1)) alors
+        retourner echec("type du module attendu")
+      fin
+      t devient t+"."+v[i+1]
+      i devient i+2
+    fin
+    si textes.element(v,i) != "(" alors
+      retourner Fragment(i,t)
+    fin
+  fin
+  si textes.element(v,i) = "(" alors
+    t devient t + "("
+    tant que i < taille(v)
+      soit membre = type_lu(v,i+1)
+      si membre.pos < 0 alors
+        retourner membre
+      fin
+      i devient membre.pos
+      t devient t + membre.code
+      si textes.element(v,i) = ")" alors
+        retourner Fragment(i+1,t+")")
+      fin
+      si textes.element(v,i) != "," alors
+        retourner echec("virgule ou parenthèse de type attendue")
+      fin
+      t devient t + ","
+    fin
+    retourner echec("type incomplet")
+  fin
+  retourner echec("parenthèse de type attendue")
+fin
+
+# Le flux postfixe contient le nombre d'opérandes et les embranchements
+# courts. Il ne conserve ni parenthèses de calcul ni texte source à relire.
+fonction expression(v : liste(texte), debut : entier, minimum : entier) : Fragment
+  soit x = textes.element(v,debut)
+  variable i = debut + 1
+  variable code = ""
+  si x = "" alors
+    retourner echec("expression manquante")
+  fin
+  soit forme = textes.groupe(x,"( - non|vrai faux|liste dictionnaire ensemble option|[")
+  si forme = 1 alors
+    variable niveau = 6
+    si x = "(" alors
+      niveau devient 1
+    fin
+    soit interieur = expression(v,i,niveau)
+    si interieur.pos < 0 alors
+      retourner interieur
+    fin
+    i devient interieur.pos
+    code devient interieur.code
+    si x = "(" alors
+      si textes.element(v,i) != ")" alors
+        retourner echec("parenthèse fermante attendue")
+      fin
+      i devient i + 1
+    sinon
+      code devient code + textes.cadre("U" + x)
+    fin
+  sinon
+    si textes.initialeDans(x,"\"0123456789") ou forme = 2 alors
+      code devient textes.cadre("K" + x)
+    sinon
+      si forme = 3 alors
+        soit genre = type_lu(v,debut)
+        si genre.pos < 0 alors
+          retourner genre
+        fin
+        code devient textes.cadre("Z" + genre.code)
+        i devient genre.pos
+      sinon
+        variable cible = x
+        variable fermer = ")"
+        si x = "[" alors
+          fermer devient "]"
+        sinon
+          si non nom(x) et textes.groupe(x,"arguments horloge hasard environnement") = 0 alors
+            retourner echec("nom ou valeur attendu")
+          fin
+          si textes.element(v,i) = "." et textes.element(v,i+2) = "(" alors
+            si non nom(textes.element(v,i+1)) alors
+              retourner echec("fonction de module attendue")
+            fin
+            cible devient x + "." + v[i+1]
+            i devient i + 2
+          fin
+        fin
+        si x = "[" ou textes.element(v,i) = "(" alors
+          si x != "[" alors
+            i devient i + 1
+          fin
+          variable n = 0
+          variable champs = ""
+          si textes.element(v,i) != fermer alors
+            variable encore = vrai
+            tant que encore
+              si textes.element(v,i+1) = ":" alors
+                si cible = "[" ou (n > 0 et champs = "") ou non nom(textes.element(v,i)) alors
+                  retourner echec("tous les champs doivent être nommés")
+                fin
+                champs devient champs + ":" + v[i]
+                i devient i + 2
+              sinon
+                si champs != "" alors
+                  retourner echec("nom de champ attendu")
+                fin
+              fin
+              si cible = "fichiers.lire_csv" et n = 1 alors
+                soit genre = type_lu(v,i)
+                si genre.pos < 0 alors
+                  retourner genre
+                fin
+                code devient code + textes.cadre("Y" + genre.code)
+                i devient genre.pos
+              sinon
+                soit valeur_lue = expression(v,i,1)
+                si valeur_lue.pos < 0 alors
+                  retourner valeur_lue
+                fin
+                code devient code + valeur_lue.code
+                i devient valeur_lue.pos
+              fin
+              n devient n + 1
+              encore devient textes.element(v,i) = ","
+              si encore alors
+                i devient i + 1
+              fin
+            fin
+          fin
+          si textes.element(v,i) != fermer alors
+            retourner echec("fermeture attendue pour " + cible)
+          fin
+          i devient i + 1
+          code devient code + textes.cadre("C" + texte(n) + ":" + cible + champs)
+        sinon
+          code devient textes.cadre("V" + x)
+        fin
+      fin
+    fin
+  fin
+  variable prochain = textes.element(v,i)
+  tant que prochain = "[" ou prochain = "."
+    si v[i] = "[" alors
+      soit indice = expression(v,i+1,1)
+      si indice.pos < 0 alors
+        retourner indice
+      fin
+      si textes.element(v,indice.pos) != "]" alors
+        retourner echec("crochet fermant attendu")
+      fin
+      code devient code + indice.code + textes.cadre("X")
+      i devient indice.pos + 1
+    sinon
+      si non nom(textes.element(v,i+1)) alors
+        retourner echec("champ attendu")
+      fin
+      code devient code + textes.cadre("F" + v[i+1])
+      i devient i + 2
+    fin
+    prochain devient textes.element(v,i)
+  fin
+  soit groupes = "ou|et|= != < > <= >=|+ -|* / %"
+  si prochain = "" alors
+    retourner Fragment(i,code)
+  fin
+  variable force = textes.groupe(prochain, groupes)
+  tant que force >= minimum
+    soit op = v[i]
+    soit droite = expression(v,i+1,force+1)
+    si droite.pos < 0 alors
+      retourner droite
+    fin
+    si op = "et" ou op = "ou" alors
+      code devient code + textes.cadre("?" + op) + droite.code + textes.cadre(",")
+    sinon
+      code devient code + droite.code + textes.cadre("B" + op)
+    fin
+    i devient droite.pos
+    force devient textes.groupe(textes.element(v,i), groupes)
+  fin
+  retourner Fragment(i,code)
+fin
+
+fonction corps(v : liste(texte), pos : entier, fin_attendue : texte, suite_code : texte) : texte
+  soit x = expression(v,pos,1)
+  si x.pos < 0 alors
+    retourner x.code
+  fin
+  si fin_attendue = "" alors
+    si x.pos != taille(v) alors
+      retourner "!fin de ligne attendue"
+    fin
+  sinon
+    si x.pos+1 != taille(v) ou textes.element(v,x.pos) != fin_attendue alors
+      retourner "!mot attendu " + fin_attendue
+    fin
+  fin
+  retourner x.code + suite_code
+fin
+
+fonction entete(v : liste(texte), debut : entier) : texte
+  variable i = debut + 2
+  variable code = textes.cadre("H" + v[debut]) + textes.cadre(v[debut+1]) + textes.cadre(texte(debut))
+  si textes.element(v,i) = "[" alors
+    soit variables = parametres_type(v,i)
+    si variables.pos < 0 alors
+      retourner variables.code
+    fin
+    code devient code + textes.cadre(variables.code)
+    i devient variables.pos
+  sinon
+    code devient code + textes.cadre("-")
+  fin
+  si textes.element(v,i) != "(" alors
+    retourner "!paramètres attendus"
+  fin
+  i devient i + 1
+  si textes.element(v,i) != ")" alors
+    variable suite = vrai
+    tant que suite
+      si non nom(textes.element(v,i)) ou textes.element(v,i+1) != ":" alors
+        retourner "!nom et type de paramètre attendus"
+      fin
+      soit t = type_lu(v,i+2)
+      si t.pos < 0 alors
+        retourner t.code
+      fin
+      code devient code + textes.cadre(v[i]) + textes.cadre(t.code)
+      i devient t.pos
+      suite devient textes.element(v,i) = ","
+      si suite alors
+        i devient i + 1
+      fin
+    fin
+  fin
+  si textes.element(v,i) != ")" ou textes.element(v,i+1) != ":" alors
+    retourner "!type de retour manquant"
+  fin
+  soit t = type_lu(v,i+2)
+  si t.pos < 0 alors
+    retourner t.code
+  fin
+  code devient code + textes.cadre("->") + textes.cadre(t.code)
+  i devient t.pos
+  si v[debut] = "action" alors
+    si i+2 != taille(v) ou textes.element(v,i) != "requiert" ou non nom(textes.element(v,i+1)) alors
+      retourner "!rôle attendu"
+    fin
+    retourner code + textes.cadre(v[i+1])
+  fin
+  si textes.element(v,i) = "=" alors
+    soit bref = corps(v,i+1,"",textes.cadre("R"))
+    si textes.initiale(bref) = "!" alors
+      retourner bref
+    fin
+    retourner code + textes.cadre("court") + bref
+  fin
+  si i != taille(v) alors
+    retourner "!fin de signature attendue"
+  fin
+  retourner code
+fin
+
+fonction instruction(v : liste(texte)) : texte
+  soit x = v[0]
+  soit n = taille(v)
+  soit y = textes.element(v,1)
+  si x = "fin" et n = 1 alors
+    retourner textes.cadre("}")
+  fin
+  si x = "sinon" et n = 1 alors
+    retourner textes.cadre(":")
+  fin
+  si x = "si" ou x = "cas" alors
+    retourner corps(v,1,"alors",textes.cadre("?" + x))
+  fin
+  si x = "selon" alors
+    retourner corps(v,1,"",textes.cadre("M"))
+  fin
+  si x = "tant" et y = "que" alors
+    retourner corps(v,2,"",textes.cadre("W"))
+  fin
+  si x = "pour" et y = "chaque" et nom(textes.element(v,2)) et textes.element(v,3) = "dans" alors
+    retourner corps(v,4,"",textes.cadre("P"+v[2]))
+  fin
+  si x = "afficher" alors
+    retourner corps(v,1,"",textes.cadre("A"))
+  fin
+  si x = "retourner" alors
+    retourner corps(v,1,"",textes.cadre("R"))
+  fin
+  si x = "vérifier" alors
+    soit test_lu = expression(v,1,1)
+    si test_lu.pos < 0 alors
+      retourner test_lu.code
+    fin
+    si test_lu.pos = n alors
+      retourner test_lu.code + textes.cadre("!")
+    fin
+    si test_lu.pos + 2 = n et textes.element(v,test_lu.pos) = "sinon" et textes.initiale(v[n-1]) = "\"" alors
+      retourner test_lu.code + textes.cadre("!" + v[n-1])
+    fin
+    retourner "!fin de vérification attendue"
+  fin
+  si x = "soit" ou x = "variable" alors
+    si non nom(y) alors
+      retourner "!nom de variable attendu"
+    fin
+    variable i = 2
+    variable t = ""
+    si textes.element(v,i) = ":" alors
+      soit typ = type_lu(v,i+1)
+      si typ.pos < 0 alors
+        retourner typ.code
+      fin
+      t devient typ.code
+      i devient typ.pos
+    fin
+    si textes.element(v,i) != "=" alors
+      retourner "!signe égal attendu"
+    fin
+    variable mode = "S"
+    si x = "variable" alors
+      mode devient "D"
+    fin
+    retourner corps(v,i+1,"",textes.cadre(mode + y + ":" + t))
+  fin
+  si x = "ajouter" alors
+    soit ajout = expression(v,1,1)
+    soit pos = ajout.pos
+    si pos < 0 ou textes.element(v,pos) != "à" ou non nom(textes.element(v,pos+1)) alors
+      retourner "!élément à ajouter attendu"
+    fin
+    si pos+2 = n alors
+      retourner ajout.code + textes.cadre("+" + v[pos+1])
+    fin
+    si textes.element(v,pos+2) = "[" alors
+      soit cle_groupe = expression(v,pos+3,1)
+      si cle_groupe.pos = n-1 et v[n-1] = "]" alors
+        retourner ajout.code + cle_groupe.code + textes.cadre("G" + v[pos+1])
+      fin
+    fin
+    retourner "!clé du groupe attendue entre crochets"
+  fin
+  si y = "devient" et nom(x) alors
+    retourner corps(v,2,"",textes.cadre("=" + x))
+  fin
+  si y = "[" et nom(x) alors
+    soit indice = expression(v,2,1)
+    si indice.pos < 0 ou textes.element(v,indice.pos) != "]" ou textes.element(v,indice.pos+1) != "devient" alors
+      retourner "!affectation indexée attendue"
+    fin
+    soit valeur_lue = corps(v,indice.pos+2,"",textes.cadre("[" + x))
+    si textes.initiale(valeur_lue) = "!" alors
+      retourner valeur_lue
+    fin
+    retourner indice.code + valeur_lue
+  fin
+  retourner "!instruction inconnue " + x
+fin
+fonction regrouper(v : liste(texte), p : entier) : texte
+  retourner textes.encadrer(v,p,taille(v))
+fin
+fonction declaration(v : liste(texte)) : texte
+  variable d = 0
+  si v[0] = "privé" alors
+    d devient 1
+  fin
+  soit k = textes.element(v,d)
+  soit x = textes.element(v,d+1)
+  soit n = taille(v)
+  si k = "test" et n = 2 et textes.initiale(x) = "\"" alors
+    retourner textes.cadre("Ht") + textes.cadre(x)
+  fin
+  si non nom(x) alors
+    retourner "!nom de déclaration attendu"
+  fin
+  si k = "type" ou k = "variante" alors
+    retourner declarationMetier(v,d)
+  fin
+  si k = "structure" alors
+    soit corps_type = textes.cadre("Hs") + textes.cadre(x) + textes.cadre(texte(d))
+    si n = d+2 alors
+      retourner corps_type
+    fin
+    soit param = parametres_type(v,d+2)
+    si param.pos != n alors
+      retourner "!paramètres de la structure invalides"
+    fin
+    retourner corps_type + textes.cadre(param.code)
+  fin
+  si k = "fonction" ou (k = "action" et d = 0) alors
+    retourner entete(v,d)
+  fin
+  si d = 0 alors
+    si k = "module" et n = 2 alors
+      retourner textes.cadre("Hm") + textes.cadre(x)
+    fin
+    si k = "utiliser" et n = 2 alors
+      retourner textes.cadre("Hi") + textes.cadre(x)
+    fin
+    si k = "programme" et n = 2 alors
+      retourner textes.cadre("Hp") + textes.cadre(x)
+    fin
+    si k = "service" et n = 2 alors
+      retourner textes.cadre("Hr") + textes.cadre(x)
+    fin
+    si k = "écran" et n = 3 alors
+      retourner textes.cadre("He") + textes.cadre(x) + textes.cadre(v[2])
+    fin
+    si (k = "table" ou k = "file") et textes.element(v,2) = "de" alors
+      soit t = type_lu(v,3)
+      si t.pos < 0 alors
+        retourner t.code
+      fin
+      si k = "file" et t.pos = n alors
+        retourner textes.cadre("Hq") + textes.cadre(x) + textes.cadre(t.code)
+      fin
+      si k = "table" alors
+        si t.pos = n alors
+          retourner textes.cadre("Hb") + textes.cadre(x) + textes.cadre(t.code) + textes.cadre("publique")
+        fin
+        si t.pos+1 = n et v[t.pos] = "privée" alors
+          retourner textes.cadre("Hb") + textes.cadre(x) + textes.cadre(t.code) + textes.cadre("privée")
+        fin
+      fin
+    fin
+  fin
+  retourner "!déclaration invalide " + k
+fin
+fonction propriete(v : liste(texte)) : texte
+  soit x = v[0]
+  soit n = taille(v)
+  soit y = textes.element(v,1)
+  si x = "champ" et nom(y) et textes.element(v,2) = ":" alors
+    soit type_champ = type_lu(v,3)
+    si type_champ.pos = n alors
+      retourner textes.cadre("@champ") + textes.cadre(y) + textes.cadre(type_champ.code)
+    fin
+  fin
+  si x = "route" alors
+    si (n = 3 et y = "GET") ou (n = 5 et textes.groupe(y,"POST PUT PATCH DELETE") = 1 et v[3] = "en" et v[4] = "transaction") alors
+      retourner textes.cadre("@route") + textes.cadre(y) + textes.cadre(v[2])
+    fin
+    retourner "!route GET ou écriture en transaction attendue"
+  fin
+  si x = "initial" et n >= 2 et n % 2 = 0 alors
+    variable r = textes.cadre("@initial")
+    variable i = 1
+    tant que i < n
+      si i > 1 et v[i-1] != "," alors
+        retourner "!virgule attendue"
+      fin
+      r devient r + textes.cadre(v[i])
+      i devient i + 2
+    fin
+    retourner r
+  fin
+  si x = "conserver" et n = 3 et y = "sur" et v[2] = "disque" alors
+    retourner textes.cadre("@durable")
+  fin
+  si x = "limite" et n = 3 et (v[2] = "connexions" ou v[2] = "messages") alors
+    retourner textes.cadre("@" + v[2]) + textes.cadre(y)
+  fin
+  si x = "traiter" et n = 4 et v[2] = "en" et v[3] = "parallèle" alors
+    retourner textes.cadre("@taches") + textes.cadre(y)
+  fin
+  si x = "réessayer" et n = 3 et v[2] = "fois" alors
+    retourner textes.cadre("@essais") + textes.cadre(y)
+  fin
+  si x = "ordre" et y = "par" et n = 3 alors
+    retourner textes.cadre("@ordre") + textes.cadre(v[2])
+  fin
+  si x = "sinon" et y = "envoyer" et n = 4 et v[2] = "vers" alors
+    retourner textes.cadre("@incidents") + textes.cadre(v[3])
+  fin
+  si x = "à" et n = 8 et y = "chaque" et nom(v[2]) et v[3] = "appeler" et v[5] = "(" et v[6] = v[2] et v[7] = ")" alors
+    retourner textes.cadre("@consommateur") + textes.cadre(v[4])
+  fin
+  si x = "toutes" et n = 6 et y = "les" et v[3] = "s" et v[4] = "appeler" alors
+    retourner textes.cadre("@minuterie") + textes.cadre(v[2]) + textes.cadre(v[5])
+  fin
+  si (x = "tableau" et textes.element(v,2) = "depuis") ou ((x = "formulaire" ou x = "bouton") et textes.element(v,2) = "appelle") alors
+    si n = 4 alors
+      retourner textes.cadre("@" + x) + textes.cadre(y) + textes.cadre(v[3])
+    fin
+  fin
+  si x = "graphique" et n = 6 et v[2] = "depuis" et v[4] = "valeur" alors
+    retourner textes.cadre("@graphique") + textes.cadre(y) + textes.cadre(v[3]) + textes.cadre(v[5])
+  fin
+  si textes.contient(" clé index livrer titre libellé monnaie base écouter ", " " + x + " ") alors
+    retourner textes.cadre("@"+x) + regrouper(v,1)
+  fin
+  retourner "!propriété incorrecte " + x
+fin
+
+fonction traduire(v : liste(texte), bloc : texte) : texte
+  soit x = v[0]
+  si x = "!" alors
+    retourner "!" + v[1]
+  fin
+  si x = "fin" et taille(v) = 1 alors
+    retourner textes.cadre("}")
+  fin
+  si bloc = "" alors
+    retourner declaration(v)
+  fin
+  si bloc = "instructions" alors
+    si x = "requiert" alors
+      retourner textes.cadre("@droit") + regrouper(v,1)
+    fin
+    si x = "route" alors
+      retourner propriete(v)
+    fin
+    retourner instruction(v)
+  fin
+  retourner propriete(v)
+fin
+
+# Les règles sont des plans à évaluation conditionnelle. L'ordre préfixe
+# permet de typer le second opérande à partir du premier sans le calculer.
+fonction borne(v : liste(texte), debut : entier) : entier
+  variable i = debut
+  si textes.element(v,i) = "-" alors
+    i devient i + 1
+  fin
+  soit unite = textes.element(v,i+1)
+  si textes.initialeDans(textes.element(v,i),"0123456789") et (unite = "s" ou unite = "min" ou unite = "j" ou unite = "h") alors
+    retourner i + 2
+  fin
+  retourner i + 1
+fin
+fonction condition(v : liste(texte), debut : entier, minimum : entier) : Fragment
+  soit x = textes.element(v,debut)
+  si x = "" alors
+    retourner echec("condition incomplète")
+  fin
+  variable i = debut + 1
+  variable code = ""
+  si x = "(" ou x = "non" ou (x = "-" et non textes.initialeDans(textes.element(v,i),"0123456789")) alors
+    variable niveau = 7
+    si x = "(" alors
+      niveau devient 1
+    fin
+    si x = "non" alors
+      niveau devient 3
+    fin
+    soit enfant = condition(v,i,niveau)
+    si enfant.pos < 0 alors
+      retourner enfant
+    fin
+    i devient enfant.pos
+    si x = "(" alors
+      si textes.element(v,i) != ")" alors
+        retourner echec("parenthèse fermante attendue")
+      fin
+      i devient i + 1
+      code devient enfant.code
+    sinon
+      code devient textes.cadre("~U"+x) + enfant.code
+    fin
+  sinon
+    si x = "[" alors
+      tant que i < taille(v) et v[i] != "]"
+        i devient i + 1
+      fin
+      i devient i + 1
+    sinon
+      si x = "$" alors
+        i devient i + 1
+      sinon
+        i devient borne(v,debut)
+      fin
+      si textes.element(v,i) = "." alors
+        i devient i + 2
+      fin
+    fin
+    si i > taille(v) alors
+      retourner echec("valeur incomplète")
+    fin
+    code devient textes.encadrer(v,debut,i)
+    si textes.element(v,i) = "(" alors
+      code devient code + textes.cadre("(")
+      i devient i + 1
+      si textes.element(v,i) != ")" alors
+        variable suite = vrai
+        tant que suite
+          soit arg = condition(v,i,1)
+          si arg.pos < 0 alors
+            retourner arg
+          fin
+          i devient arg.pos
+          code devient code + arg.code
+          suite devient textes.element(v,i) = ","
+          si suite alors
+            code devient code + textes.cadre(",")
+            i devient i + 1
+          fin
+        fin
+      fin
+      si textes.element(v,i) != ")" alors
+        retourner echec("fin d’appel attendue")
+      fin
+      code devient code + textes.cadre(")")
+      i devient i + 1
+    fin
+  fin
+  variable compare = faux
+  soit groupes = "ou|et||entre dans = != < > <= >=|+ -|* / %"
+  variable force = textes.groupe(textes.element(v,i), groupes)
+  tant que force >= minimum
+    soit op = v[i]
+    soit p = force
+    si p = 4 alors
+      si compare alors
+        retourner echec("comparaisons en chaîne interdites")
+      fin
+      compare devient vrai
+    fin
+    i devient i + 1
+    code devient textes.cadre("~B"+op) + code
+    si op = "entre" ou op = "dans" alors
+      soit depart = i
+      si op = "entre" alors
+        i devient borne(v,i)
+        si textes.element(v,i) != "et" alors
+          retourner echec("deux bornes attendues")
+        fin
+        i devient borne(v,i+1)
+      sinon
+        si textes.element(v,i) != "(" alors
+          retourner echec("ensemble attendu")
+        fin
+        tant que i < taille(v) et v[i] != ")"
+          i devient i + 1
+        fin
+        i devient i + 1
+      fin
+      si i > taille(v) alors
+        retourner echec("ensemble incomplet")
+      fin
+      code devient code + textes.cadre("~M") + textes.encadrer(v,depart,i)
+    sinon
+      soit droite = condition(v,i,p+1)
+      si droite.pos < 0 alors
+        retourner droite
+      fin
+      i devient droite.pos
+      code devient code + droite.code
+    fin
+    force devient textes.groupe(textes.element(v,i), groupes)
+  fin
+  retourner Fragment(i,code)
+fin
+fonction plan(v : liste(texte)) : texte
+  soit x = v[0]
+  si x = "!" alors
+    retourner "!" + v[1]
+  fin
+  soit k = textes.groupe(x,"règle|workflow|entrée|si|sinon|soit|étape|exiger|fonction|utiliser|module|modèle|classe|séparer|écarter|agent|outil|structure|champ|exemple|avec|alors|fin") - 1
+  si k < 0 alors
+    retourner "!instruction de décision inconnue"
+  fin
+  soit op = textes.cadre("D"+texte(k))
+  si k < 3 ou k = 4 ou k > 8 alors
+    retourner op + regrouper(v,1)
+  fin
+  variable i = 1
+  si x = "soit" ou x = "étape" ou x = "fonction" alors
+    tant que i < taille(v) et v[i] != "="
+      i devient i + 1
+    fin
+    i devient i + 1
+  fin
+  soit expr = condition(v,i,1)
+  si expr.pos < 0 alors
+    retourner expr.code
+  fin
+  si x = "si" ou x = "exiger" alors
+    si (x = "si" et textes.element(v,expr.pos) != "alors") ou (x = "exiger" et textes.element(v,expr.pos) != "sinon") alors
+      retourner "!conséquence attendue"
+    fin
+    retourner op + textes.encadrer(v,1,i) + expr.code + regrouper(v,expr.pos+1)
+  fin
+  si expr.pos != taille(v) alors
+    retourner "!expression de décision trop longue"
+  fin
+  retourner op + textes.encadrer(v,1,i) + expr.code
+fin
+
+
+# Tout ce qui peut modifier le sens de la ligne est un paramètre explicite.
+# Le numéro de ligne et les entrées-sorties restent dans le programme.
+structure Emission
+  champ code : texte
+  champ bloc : texte
+  champ niveau : entier
+fin
+
+fonction analyserLigne(brut : texte, contexte : texte, profondeur : entier, regles : booléen) : Emission
+  soit v = lire(brut)
+  si taille(v) = 0 alors
+    retourner Emission("", contexte, profondeur)
+  fin
+  si regles alors
+    retourner Emission(plan(v), contexte, profondeur)
+  fin
+  soit x = v[0]
+  soit ir = traduire(v,contexte)
+  si x = "fin" alors
+    si profondeur > 0 alors
+      retourner Emission(ir,contexte,profondeur-1)
+    fin
+    retourner Emission(ir,"",0)
+  fin
+  si contexte = "" alors
+    variable k = x
+    si k = "privé" alors
+      k devient textes.element(v,1)
+    fin
+    si textes.groupe(k,"fonction action programme test") = 1 alors
+      si k != "fonction" ou textes.position(v,"=") < 0 alors
+        retourner Emission(ir,"instructions",profondeur)
+      fin
+    sinon
+      si textes.groupe(k,"utiliser module type variante") = 0 alors
+        retourner Emission(ir,"proprietes",profondeur)
+      fin
+    fin
+  sinon
+    si contexte = "instructions" et textes.groupe(x,"si tant pour selon") = 1 alors
+      retourner Emission(ir,contexte,profondeur+1)
+    fin
+  fin
+  retourner Emission(ir,contexte,profondeur)
+fin
+
+# Les lettres restent symboliques. Le lieur vérifie aussi les images importées.
+fonction parametres_type(v : liste(texte), debut : entier) : Fragment
+  si textes.element(v,debut) != "[" alors
+    retourner echec("crochet de type attendu")
+  fin
+  variable i = debut+1
+  variable liste_types = ""
+  variable nombre = 0
+  tant que i < taille(v)
+    soit lettre = v[i]
+    si taille(textes.encoder(lettre)) != 1 ou non textes.initialeDans(lettre,"ABCDEFGHIJKLMNOPQRSTUVWXYZ") alors
+      retourner echec("choisissez une lettre de A à Z pour le type")
+    fin
+    nombre devient nombre+1
+    si nombre > 8 alors
+      retourner echec("huit paramètres de type au maximum")
+    fin
+    liste_types devient liste_types + lettre
+    i devient i+1
+    si textes.element(v,i) = ":" alors
+      soit borne_type = textes.element(v,i+1)
+      si textes.groupe(borne_type,"clé nombre ordonné") = 0 alors
+        retourner echec("contrainte clé, nombre ou ordonné attendue")
+      fin
+      liste_types devient liste_types + ":" + borne_type
+      i devient i+2
+    fin
+    si textes.element(v,i) = "]" alors
+      retourner Fragment(i+1,liste_types)
+    fin
+    si textes.element(v,i) != "," alors
+      retourner echec("virgule ou crochet de type attendu")
+    fin
+    liste_types devient liste_types+","
+    i devient i+1
+  fin
+  retourner echec("paramètres de type incomplets")
+fin
+
+fonction declarationMetier(v : liste(texte), d : entier) : texte
+  si textes.element(v,d+2) != "=" alors
+    retourner "!signe = attendu"
+  fin
+  variable resultat = textes.cadre("H" + v[d]) + textes.cadre(v[d+1]) + textes.cadre(texte(d))
+  variable i = d + 3
+  si v[d] = "type" alors
+    soit cible = type_lu(v,i)
+    si cible.pos != taille(v) alors
+      retourner "!type distinct invalide"
+    fin
+    retourner resultat + textes.cadre(cible.code)
+  fin
+  variable nombre = 0
+  tant que i < taille(v)
+    si non nom(v[i]) ou nombre >= 64 alors
+      retourner "!nom de cas attendu, 64 au maximum"
+    fin
+    resultat devient resultat + textes.cadre(v[i])
+    nombre devient nombre + 1
+    i devient i + 1
+    si textes.element(v,i) = "(" alors
+      soit contenu = type_lu(v,i+1)
+      si contenu.pos < 0 ou textes.element(v,contenu.pos) != ")" alors
+        retourner "!type de la valeur du cas attendu"
+      fin
+      resultat devient resultat + textes.cadre(contenu.code)
+      i devient contenu.pos + 1
+    sinon
+      resultat devient resultat + textes.cadre("-")
+    fin
+    si i = taille(v) et nombre >= 2 alors
+      retourner resultat
+    fin
+    si textes.element(v,i) != "ou" alors
+      retourner "!séparez les cas avec ou"
+    fin
+    i devient i + 1
+  fin
+  retourner "!variante incomplète"
+fin
+
+programme assembleur
+  requiert lecture "source.sialors"
+  variable regles = faux
+  variable ligne = 0
+  variable niveau = 0
+  variable bloc = ""
+  variable ok = vrai
+  afficher "SIA2"
+  pour chaque brut dans fichiers.lignes("source.sialors")
+    si ligne = 0 et non regles et brut = "@SIA2-DECISION" alors
+      regles devient vrai
+    sinon
+      ligne devient ligne + 1
+      si ok alors
+        soit resultat = analyserLigne(brut,bloc,niveau,regles)
+        bloc devient resultat.bloc
+        niveau devient resultat.niveau
+        si resultat.code != "" alors
+          si textes.initiale(resultat.code) = "!" alors
+            ok devient faux
+          fin
+          afficher texte(ligne) + " " + resultat.code
+        fin
+      fin
+    fin
+  fin
+fin

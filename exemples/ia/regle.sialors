@@ -1,0 +1,22 @@
+règle relecture
+  entrée inventaire : choix(connu, inconnu)
+  entrée pièces_jointes : entier
+  si inventaire = inconnu ou pièces_jointes < 0 alors vérifier
+  si pièces_jointes > 0 alors proposer "Responsable"
+  sinon proposer "Auteur"
+fin
+
+exemple "Texte seul"
+  avec inventaire = connu, pièces_jointes = 0
+  alors proposer "Auteur"
+fin
+
+exemple "Avec un PDF"
+  avec inventaire = connu, pièces_jointes = 1
+  alors proposer "Responsable"
+fin
+
+exemple "Inconnu"
+  avec inventaire = inconnu, pièces_jointes = 0
+  alors vérifier
+fin

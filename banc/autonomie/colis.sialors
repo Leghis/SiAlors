@@ -1,0 +1,19 @@
+fonction instruction(pieces : entier, limite : entier) : entier
+  si pieces <= 0 ou limite <= 0 alors
+    retourner -1
+  fin
+  soit reste = pieces % limite
+  si (pieces - reste) / limite >= 4 alors
+    retourner 2
+  fin
+  si reste > 0 alors
+    retourner 1
+  fin
+  retourner 0
+fin
+
+programme colis
+  pour chaque i dans intervalle(0, 10000)
+    afficher instruction((i * 17) % 130, (i * 11) % 31)
+  fin
+fin

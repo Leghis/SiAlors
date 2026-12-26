@@ -1,0 +1,30 @@
+modèle accueil
+  classe livraison "colis livraison retard"
+  classe livraison "commande colis suivi"
+  classe facture "facture paiement montant"
+  classe facture "facture paiement reçu"
+fin
+règle routage
+  entrée message : texte
+  entrée urgent : booléen
+  soit motif = classer(accueil, message, 80)
+  si motif = inconnu alors vérifier
+  si urgent alors proposer "Priorité"
+  si motif = livraison alors proposer "Logistique"
+  sinon proposer "Facturation"
+fin
+
+exemple "Demande de suivi"
+  avec message = "Où est mon colis en retard", urgent = faux
+  alors proposer "Logistique"
+fin
+
+exemple "Question sur un paiement"
+  avec message = "Montant du paiement", urgent = faux
+  alors proposer "Facturation"
+fin
+
+exemple "Message ambigu"
+  avec message = "colis facture", urgent = vrai
+  alors vérifier
+fin

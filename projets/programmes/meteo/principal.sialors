@@ -1,0 +1,49 @@
+utiliser json
+utiliser réseau
+
+structure Ville
+  champ name : texte
+  champ latitude : décimal
+  champ longitude : décimal
+fin
+structure Recherche
+  champ results : option(liste(Ville))
+fin
+structure Mesure
+  champ temperature_2m : décimal
+fin
+structure Bulletin
+  champ current : Mesure
+fin
+
+programme meteo
+  requiert arguments
+  requiert connexion "https://geocoding-api.open-meteo.com/v1/search?name={valeur}&count=1&language=fr"
+  requiert connexion "https://api.open-meteo.com/v1/forecast?latitude={valeur}&longitude={valeur}&current=temperature_2m"
+  soit noms = arguments()
+  vérifier taille(noms) = 1 sinon "Indiquez une ville."
+  soit recherche = réseau.interroger("https://geocoding-api.open-meteo.com/v1/search?name={valeur}&count=1&language=fr", noms)
+  vérifier valide(recherche) sinon "Recherche indisponible."
+  soit lieux = json.projeter(valeur(recherche), "Recherche")
+  vérifier valide(lieux) sinon "Réponse de recherche illisible."
+  soit villes = valeur(lieux).results
+  vérifier valide(villes) sinon "Ville inconnue."
+  vérifier taille(valeur(villes)) > 0 sinon "Ville inconnue."
+  soit ville = valeur(villes)[0]
+  soit coordonnees = [texte(ville.latitude), texte(ville.longitude)]
+  soit mesures = réseau.interroger("https://api.open-meteo.com/v1/forecast?latitude={valeur}&longitude={valeur}&current=temperature_2m", coordonnees)
+  vérifier valide(mesures) sinon "Prévision indisponible."
+  soit bulletin = json.projeter(valeur(mesures), "Bulletin")
+  vérifier valide(bulletin) sinon "Température illisible."
+  afficher ville.name + " · " + texte(valeur(bulletin).current.temperature_2m) + " °C"
+fin
+
+test "Le thermomètre indique une température négative"
+  soit exemple = json.projeter("{\"current\":{\"time\":\"07:00\",\"temperature_2m\":-6.3}}", "Bulletin")
+  vérifier valide(exemple)
+  vérifier valeur(exemple).current.temperature_2m = 0.0 - 6.3
+fin
+
+test "La station ne fournit aucune température"
+  vérifier non valide(json.projeter("{\"current\":{}}", "Bulletin"))
+fin

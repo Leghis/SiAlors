@@ -1,0 +1,15 @@
+programme remises
+  variable total = 0
+  variable promotions = 0
+  pour chaque numero dans intervalle(0, 10000)
+    soit prix = (numero * 37) % 9700 + 300
+    si prix >= 5000 alors
+      total devient total + prix - 200
+      promotions devient promotions + 1
+    sinon
+      total devient total + prix
+    fin
+  fin
+  afficher total
+  afficher promotions
+fin

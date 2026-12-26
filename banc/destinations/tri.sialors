@@ -1,0 +1,31 @@
+utiliser fichiers
+utiliser series
+
+structure Colis
+  champ code : texte
+  champ ville : texte
+  champ grammes : entier
+fin
+
+fonction identifiant(c : Colis) : texte = c.code
+fonction destination(c : Colis) : texte = c.ville
+fonction peser(total : entier, c : Colis) : entier = total + c.grammes
+
+programme destinations
+  requiert lecture "colis.csv"
+  soit colis = fichiers.lire_csv("colis.csv", Colis)
+  soit index = series.indexer(colis, identifiant)
+  soit groupes = series.regrouper(colis, destination)
+  pour chaque ville dans ["Lyon", "Québec", "Liège", "Dakar", "Brest", "Sion", "Évry", ""]
+    soit lot = ou_sinon(chercher(groupes, ville), liste(Colis))
+    afficher ville + "|" + texte(taille(lot)) + "|" + texte(series.reduire(lot, 0, peser))
+    pour chaque ligne dans lot
+      soit c = index[ligne.code]
+      si c.grammes <= 0 ou c.grammes > 2000 ou ville = "" alors
+        afficher c.code + "|vérifier"
+      sinon
+        afficher c.code + "|conserver"
+      fin
+    fin
+  fin
+fin

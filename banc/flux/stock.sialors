@@ -1,0 +1,18 @@
+utiliser fichiers
+
+fonction commander(stock : entier) : entier
+  si stock < 12 alors
+    retourner 48 - stock
+  fin
+  si stock < 36 alors
+    retourner 36 - stock
+  fin
+  retourner 0
+fin
+
+programme stock
+  requiert lecture "mesures.txt"
+  pour chaque quantite dans fichiers.entiers("mesures.txt")
+    afficher commander(quantite)
+  fin
+fin

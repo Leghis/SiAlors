@@ -1,0 +1,30 @@
+utiliser fichiers
+
+type Grammes = entier
+variante Offre = HorsLimite ou Tarif(entier)
+
+fonction choisir(poids : Grammes) : Offre
+  si poids.valeur > 2000 alors
+    retourner HorsLimite()
+  fin
+  si poids.valeur <= 500 alors
+    retourner Tarif(290)
+  fin
+  retourner Tarif(490)
+fin
+
+fonction frais(g : entier) : entier
+  selon choisir(Grammes(g))
+    cas HorsLimite() alors
+      retourner -1
+    cas Tarif(centimes) alors
+      retourner centimes
+  fin
+fin
+
+programme tarifs
+  requiert lecture "mesures.txt"
+  pour chaque valeur_lue dans fichiers.entiers("mesures.txt")
+    afficher frais(valeur_lue)
+  fin
+fin

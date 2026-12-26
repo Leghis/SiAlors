@@ -1,0 +1,58 @@
+{
+  "classement": {
+    "apprentissageUS": 269013,
+    "demandes": 1000000,
+    "distinctesDansLot": 2974,
+    "ecarts": 0,
+    "octetsAlloues": 215091352,
+    "p50Lot1000Ns": 5311250,
+    "p95Lot1000Ns": 9473833,
+    "tempsNs": 5964628621
+  },
+  "series": {
+    "alternance": {
+      "Semaines": 15000,
+      "Erreur": 117259,
+      "Reference": 1153148,
+      "Couverts": 13695,
+      "Relectures": 0,
+      "Ruptures": 1154,
+      "Alertes": 249,
+      "Fausses": 0,
+      "Normaux": 13846
+    },
+    "rupture": {
+      "Semaines": 15000,
+      "Erreur": 145424,
+      "Reference": 149630,
+      "Couverts": 13751,
+      "Relectures": 318,
+      "Ruptures": 1154,
+      "Alertes": 993,
+      "Fausses": 358,
+      "Normaux": 13846
+    },
+    "stable": {
+      "Semaines": 15000,
+      "Erreur": 97992,
+      "Reference": 115472,
+      "Couverts": 13784,
+      "Relectures": 0,
+      "Ruptures": 1154,
+      "Alertes": 1019,
+      "Fausses": 95,
+      "Normaux": 13846
+    },
+    "tendance": {
+      "Semaines": 15000,
+      "Erreur": 114117,
+      "Reference": 143977,
+      "Couverts": 13723,
+      "Relectures": 0,
+      "Ruptures": 1154,
+      "Alertes": 1088,
+      "Fausses": 2,
+      "Normaux": 13846
+    }
+  }
+}

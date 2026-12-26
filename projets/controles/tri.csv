@@ -1,0 +1,6 @@
+id,message,urgent
+M1,Où est mon colis en retard,faux
+M2,Montant du paiement,faux
+M3,colis facture,vrai
+M4,paiement facture,vrai
+M5,colis,faux

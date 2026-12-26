@@ -1,0 +1,21 @@
+règle borne
+  entrée trajet : durée
+  si trajet > 1 h alors proposer "Plus d’une heure"
+  si trajet = 1 h alors proposer "Une heure pile"
+  sinon proposer "Moins d’une heure"
+fin
+
+exemple "59 min"
+  avec trajet = 59 min
+  alors proposer "Moins d’une heure"
+fin
+
+exemple "60 min"
+  avec trajet = 60 min
+  alors proposer "Une heure pile"
+fin
+
+exemple "61 min"
+  avec trajet = 61 min
+  alors proposer "Plus d’une heure"
+fin

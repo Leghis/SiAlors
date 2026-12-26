@@ -1,0 +1,394 @@
+.code08 {
+  padding: clamp(2rem, 5vw, 5.4rem) 0 6rem;
+}
+.titre08,
+.plan08,
+.local08 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  gap: clamp(1.4rem, 3vw, 3.6rem);
+}
+.titre08 {
+  align-items: end;
+}
+.interieur .titre08 h1 {
+  font-size: clamp(2.6rem, 5.6vw, 6.75rem);
+  max-width: none;
+  margin: 0.7rem 0 0;
+  line-height: 1.01;
+}
+.titre08 > p,
+.fiche08 > p:not(.eyebrow),
+.local08 p:not(.eyebrow),
+.fiche08 details p,
+.ticket08 #etat08 {
+  color: var(--mute);
+  font-size: clamp(1.02rem, 1.28vw, 1.32rem);
+  line-height: 1.52;
+}
+.choix08 {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+  margin: 2rem 0 1.5rem;
+  padding: 0.7rem 0;
+}
+.code08 button {
+  font-size: 0.95rem;
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 44px;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.18s;
+}
+.code08 button:active {
+  transform: translateY(1px);
+}
+.choix08 button {
+  color: var(--mute);
+  padding: 0.6rem 0.85rem;
+  border-radius: 6px;
+}
+.choix08 button:hover {
+  background: var(--pale);
+}
+.choix08 button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.choix08 .fait08:after {
+  content: " ✓";
+}
+.source08,
+.marge08 {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.source08 {
+  background: #0a3028;
+  color: #fbf8ef;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #325c50;
+}
+.fichier08,
+.barre08,
+.bas08 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 1.4rem;
+}
+.fichier08 {
+  border-bottom: 1px solid #416355;
+  color: #c1edd7;
+}
+.fichier08 label,
+.bas08 span {
+  font: 0.92rem var(--mono);
+}
+.fichier08 label::before {
+  content: "";
+  display: inline-block;
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  margin-right: 0.6rem;
+  background: var(--orange);
+}
+.fichier08 button,
+.barre08 #export08 {
+  font-size: 0.9rem;
+  color: #c1edd7;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #679986;
+}
+.source08 textarea {
+  flex: 1;
+  min-height: 310px;
+  width: 100%;
+  padding: 1.2rem 1.4rem;
+  background: transparent;
+  resize: vertical;
+  color: inherit;
+  caret-color: #ffa989;
+  font: clamp(0.93rem, 1.12vw, 1.18rem)/1.65 var(--mono);
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  border: 0;
+  border-radius: 0;
+}
+.source08 textarea:focus-visible {
+  outline: 2px solid #b9f1d4;
+  outline-offset: -4px;
+}
+.barre08 {
+  padding-block: 1rem;
+  border-top: 1px solid #416355;
+}
+#lancer08 {
+  padding: 0.75rem 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #ff784e;
+  color: #0b241b;
+  border-radius: 99px;
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+#lancer08:hover {
+  background: #ff926e;
+}
+#lancer08:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+.marge08 {
+  justify-content: space-between;
+  gap: 1.6rem;
+}
+.fiche08 {
+  padding-block: 1rem;
+}
+.interieur .fiche08 h2 {
+  font-size: clamp(1.7rem, 2.65vw, 3.2rem);
+  line-height: 1.06;
+  margin: 0.7rem 0 1rem;
+  max-width: 19ch;
+}
+.fiche08 details {
+  margin-top: 1rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+}
+.fiche08 summary,
+.fiche08 button,
+.ticket08 button,
+.bas08 a,
+.lien08 a {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.fiche08 summary {
+  padding: 0.5rem 0;
+  min-height: 44px;
+}
+.fiche08 details p {
+  font-size: 1rem;
+}
+.ticket08 {
+  background: var(--pale);
+  position: relative;
+  border-radius: 14px 14px 0 0;
+  padding: 1.4rem clamp(1rem, 2vw, 2rem) 1.9rem;
+  margin-bottom: 0.5rem;
+}
+.ticket08::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background:
+    linear-gradient(135deg, var(--pale) 50%, transparent 50%) 0 0/18px 10px,
+    linear-gradient(225deg, var(--pale) 50%, transparent 50%) 0 0/18px 10px;
+}
+.ticket08 output {
+  display: block;
+  white-space: pre-wrap;
+  max-height: 12rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.7rem, 3.1vw, 3.4rem);
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 0.6rem 0 1rem;
+}
+.ticket08.long08 output {
+  font: 1.1rem/1.4 var(--mono);
+  letter-spacing: 0;
+}
+.ticket08[data-etat="ok"] output {
+  animation: receipt08 0.18s ease-out;
+}
+@keyframes receipt08 {
+  from {
+    transform: translateY(0.35rem);
+    opacity: 0.4;
+  }
+}
+.ticket08 #etat08 {
+  border-top: 1px dashed var(--mute);
+  padding-top: 0.9rem;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.ticket08[data-etat="erreur"] output {
+  color: var(--rust);
+}
+.bas08 {
+  padding: 1.4rem 0;
+  color: var(--mute);
+}
+.local08 {
+  margin-top: clamp(2rem, 6vw, 6rem);
+  border-top: 1px solid var(--line);
+  padding-top: 3rem;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+.local08 > * {
+  min-width: 0;
+}
+.local08 h2,
+.local08 p {
+  margin-bottom: 1.2rem;
+}
+.console08 {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.6rem;
+}
+.console08 pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-block: 1px solid var(--line);
+  padding: 1.4rem 0;
+  margin-block: 1rem;
+  font: 0.97rem/1.75 var(--mono);
+}
+.local08 .console08 p {
+  font-size: 1rem;
+  margin: 0;
+}
+.lien08 {
+  padding: 1.3rem 0;
+  border-block: 1px solid var(--line);
+  margin: 1.5rem auto;
+  line-height: 1.6;
+}
+.mesure08 {
+  overflow-x: auto;
+}
+.mesure08 table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.mesure08 :is(th, td) {
+  padding: 0.85rem 0.5rem;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+.mesure08 tr :first-child {
+  text-align: left;
+}
+.mesure08 tr :nth-child(2) {
+  font-weight: 750;
+  color: var(--rust);
+}
+@media (max-width: 900px) {
+  .titre08,
+  .plan08,
+  .local08 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .marge08 {
+    display: contents;
+  }
+  .plan08 {
+    grid-template-areas: "fiche" "source" "ticket";
+  }
+  .fiche08 {
+    grid-area: fiche;
+    padding: 0;
+  }
+  .source08 {
+    grid-area: source;
+  }
+  .ticket08 {
+    grid-area: ticket;
+  }
+  .interieur .fiche08 h2 {
+    max-width: none;
+  }
+  .choix08 {
+    margin: 1.5rem 0 1rem;
+    gap: 0.15rem;
+  }
+  .choix08 button {
+    font-size: 0.88rem;
+    padding: 0.45rem 0.55rem;
+  }
+  .source08 textarea {
+    padding: 0.85rem;
+    font-size: 1rem;
+    min-height: 13rem;
+    height: 16rem;
+    flex: auto;
+  }
+  .fichier08,
+  .barre08 {
+    padding: 0.6rem 0.9rem;
+  }
+  .bas08 {
+    align-items: flex-start;
+    flex-direction: column;
+    font-size: 0.9rem;
+  }
+  .barre08 #lancer08 {
+    flex: 1;
+    justify-content: center;
+  }
+  .barre08 #export08 {
+    flex: auto;
+  }
+  .ticket08 output {
+    font-size: 2.1rem;
+  }
+  .code08 .titre08 h1 {
+    font-size: clamp(2.3rem, 9.25vw, 4.85rem);
+  }
+}
+@media (max-width: 540px) {
+  .choix08 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .choix08 button:first-child {
+    grid-column: 1/-1;
+  }
+  .choix08 button {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.12rem;
+  }
+  .console08 {
+    padding: 1rem;
+  }
+  .barre08 button {
+    width: 100%;
+  }
+  .fichier08 label {
+    font-size: 0.8rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticket08[data-etat="ok"] output {
+    animation: none;
+  }
+  .code08 button {
+    transition: none;
+  }
+}

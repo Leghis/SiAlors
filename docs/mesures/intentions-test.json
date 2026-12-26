@@ -1,0 +1,7687 @@
+{
+  "corpus": "MASSIVE 1.0",
+  "empreinte": "7df623fd2d300a4d235d6ee5bd396c9a28258d3a0ccb29abdb054506eba153f8",
+  "partition": "test",
+  "langues": {
+    "fr-FR": {
+      "apprentissage": 11514,
+      "controle": 2974,
+      "modes": {
+        "apprendre": {
+          "totalMS": 297.328,
+          "0": {
+            "justes": 2518,
+            "erreurs": 452,
+            "relectures": 4,
+            "macroF1": 82.069,
+            "parClasse": {
+              "alarm_query": [
+                31,
+                3,
+                0
+              ],
+              "alarm_remove": [
+                20,
+                1,
+                0
+              ],
+              "alarm_set": [
+                37,
+                4,
+                0
+              ],
+              "audio_volume_down": [
+                10,
+                1,
+                0
+              ],
+              "audio_volume_mute": [
+                29,
+                3,
+                0
+              ],
+              "audio_volume_other": [
+                3,
+                3,
+                0
+              ],
+              "audio_volume_up": [
+                11,
+                2,
+                0
+              ],
+              "calendar_query": [
+                97,
+                29,
+                0
+              ],
+              "calendar_remove": [
+                60,
+                7,
+                0
+              ],
+              "calendar_set": [
+                198,
+                11,
+                0
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                64,
+                8,
+                0
+              ],
+              "datetime_convert": [
+                10,
+                5,
+                0
+              ],
+              "datetime_query": [
+                83,
+                5,
+                0
+              ],
+              "email_addcontact": [
+                7,
+                5,
+                0
+              ],
+              "email_query": [
+                109,
+                10,
+                0
+              ],
+              "email_querycontact": [
+                20,
+                6,
+                0
+              ],
+              "email_sendemail": [
+                106,
+                8,
+                0
+              ],
+              "general_greet": [
+                1,
+                0,
+                0
+              ],
+              "general_joke": [
+                17,
+                2,
+                0
+              ],
+              "general_quirky": [
+                89,
+                78,
+                2
+              ],
+              "iot_cleaning": [
+                25,
+                1,
+                0
+              ],
+              "iot_coffee": [
+                34,
+                2,
+                0
+              ],
+              "iot_hue_lightchange": [
+                30,
+                6,
+                0
+              ],
+              "iot_hue_lightdim": [
+                17,
+                4,
+                0
+              ],
+              "iot_hue_lightoff": [
+                37,
+                6,
+                0
+              ],
+              "iot_hue_lighton": [
+                0,
+                3,
+                0
+              ],
+              "iot_hue_lightup": [
+                23,
+                4,
+                0
+              ],
+              "iot_wemo_off": [
+                14,
+                3,
+                1
+              ],
+              "iot_wemo_on": [
+                9,
+                1,
+                0
+              ],
+              "lists_createoradd": [
+                36,
+                3,
+                0
+              ],
+              "lists_query": [
+                43,
+                8,
+                0
+              ],
+              "lists_remove": [
+                36,
+                16,
+                0
+              ],
+              "music_dislikeness": [
+                3,
+                1,
+                0
+              ],
+              "music_likeness": [
+                26,
+                10,
+                0
+              ],
+              "music_query": [
+                27,
+                8,
+                0
+              ],
+              "music_settings": [
+                1,
+                5,
+                0
+              ],
+              "news_query": [
+                106,
+                18,
+                0
+              ],
+              "play_audiobook": [
+                35,
+                6,
+                0
+              ],
+              "play_game": [
+                27,
+                8,
+                0
+              ],
+              "play_music": [
+                159,
+                17,
+                0
+              ],
+              "play_podcasts": [
+                58,
+                5,
+                0
+              ],
+              "play_radio": [
+                64,
+                8,
+                0
+              ],
+              "qa_currency": [
+                37,
+                2,
+                0
+              ],
+              "qa_definition": [
+                50,
+                7,
+                0
+              ],
+              "qa_factoid": [
+                110,
+                31,
+                0
+              ],
+              "qa_maths": [
+                24,
+                1,
+                0
+              ],
+              "qa_stock": [
+                24,
+                2,
+                0
+              ],
+              "recommendation_events": [
+                29,
+                14,
+                0
+              ],
+              "recommendation_locations": [
+                26,
+                5,
+                0
+              ],
+              "recommendation_movies": [
+                14,
+                6,
+                0
+              ],
+              "social_post": [
+                73,
+                8,
+                0
+              ],
+              "social_query": [
+                19,
+                6,
+                0
+              ],
+              "takeaway_order": [
+                19,
+                3,
+                0
+              ],
+              "takeaway_query": [
+                25,
+                9,
+                1
+              ],
+              "transport_query": [
+                35,
+                16,
+                0
+              ],
+              "transport_taxi": [
+                23,
+                0,
+                0
+              ],
+              "transport_ticket": [
+                33,
+                2,
+                0
+              ],
+              "transport_traffic": [
+                14,
+                1,
+                0
+              ],
+              "weather_query": [
+                151,
+                5,
+                0
+              ]
+            }
+          },
+          "40": {
+            "justes": 2348,
+            "erreurs": 256,
+            "relectures": 370,
+            "macroF1": 79.187
+          },
+          "60": {
+            "justes": 2205,
+            "erreurs": 163,
+            "relectures": 606,
+            "macroF1": 77.236,
+            "parClasse": {
+              "alarm_query": [
+                26,
+                1,
+                7
+              ],
+              "alarm_remove": [
+                17,
+                1,
+                3
+              ],
+              "alarm_set": [
+                32,
+                1,
+                8
+              ],
+              "audio_volume_down": [
+                7,
+                1,
+                3
+              ],
+              "audio_volume_mute": [
+                28,
+                1,
+                3
+              ],
+              "audio_volume_other": [
+                2,
+                0,
+                4
+              ],
+              "audio_volume_up": [
+                9,
+                2,
+                2
+              ],
+              "calendar_query": [
+                78,
+                16,
+                32
+              ],
+              "calendar_remove": [
+                56,
+                3,
+                8
+              ],
+              "calendar_set": [
+                179,
+                5,
+                25
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                55,
+                1,
+                16
+              ],
+              "datetime_convert": [
+                7,
+                2,
+                6
+              ],
+              "datetime_query": [
+                78,
+                1,
+                9
+              ],
+              "email_addcontact": [
+                4,
+                2,
+                6
+              ],
+              "email_query": [
+                104,
+                1,
+                14
+              ],
+              "email_querycontact": [
+                18,
+                3,
+                5
+              ],
+              "email_sendemail": [
+                95,
+                2,
+                17
+              ],
+              "general_greet": [
+                0,
+                0,
+                1
+              ],
+              "general_joke": [
+                17,
+                1,
+                1
+              ],
+              "general_quirky": [
+                57,
+                19,
+                93
+              ],
+              "iot_cleaning": [
+                25,
+                0,
+                1
+              ],
+              "iot_coffee": [
+                33,
+                0,
+                3
+              ],
+              "iot_hue_lightchange": [
+                25,
+                1,
+                10
+              ],
+              "iot_hue_lightdim": [
+                17,
+                3,
+                1
+              ],
+              "iot_hue_lightoff": [
+                37,
+                5,
+                1
+              ],
+              "iot_hue_lighton": [
+                0,
+                3,
+                0
+              ],
+              "iot_hue_lightup": [
+                16,
+                1,
+                10
+              ],
+              "iot_wemo_off": [
+                12,
+                2,
+                4
+              ],
+              "iot_wemo_on": [
+                8,
+                1,
+                1
+              ],
+              "lists_createoradd": [
+                28,
+                1,
+                10
+              ],
+              "lists_query": [
+                35,
+                2,
+                14
+              ],
+              "lists_remove": [
+                34,
+                9,
+                9
+              ],
+              "music_dislikeness": [
+                2,
+                1,
+                1
+              ],
+              "music_likeness": [
+                22,
+                4,
+                10
+              ],
+              "music_query": [
+                21,
+                3,
+                11
+              ],
+              "music_settings": [
+                1,
+                2,
+                3
+              ],
+              "news_query": [
+                94,
+                5,
+                25
+              ],
+              "play_audiobook": [
+                28,
+                2,
+                11
+              ],
+              "play_game": [
+                23,
+                3,
+                9
+              ],
+              "play_music": [
+                149,
+                4,
+                23
+              ],
+              "play_podcasts": [
+                57,
+                1,
+                5
+              ],
+              "play_radio": [
+                59,
+                6,
+                7
+              ],
+              "qa_currency": [
+                35,
+                1,
+                3
+              ],
+              "qa_definition": [
+                45,
+                4,
+                8
+              ],
+              "qa_factoid": [
+                82,
+                16,
+                43
+              ],
+              "qa_maths": [
+                20,
+                1,
+                4
+              ],
+              "qa_stock": [
+                24,
+                1,
+                1
+              ],
+              "recommendation_events": [
+                20,
+                3,
+                20
+              ],
+              "recommendation_locations": [
+                18,
+                1,
+                12
+              ],
+              "recommendation_movies": [
+                13,
+                4,
+                3
+              ],
+              "social_post": [
+                63,
+                1,
+                17
+              ],
+              "social_query": [
+                16,
+                1,
+                8
+              ],
+              "takeaway_order": [
+                16,
+                1,
+                5
+              ],
+              "takeaway_query": [
+                22,
+                0,
+                13
+              ],
+              "transport_query": [
+                30,
+                6,
+                15
+              ],
+              "transport_taxi": [
+                21,
+                0,
+                2
+              ],
+              "transport_ticket": [
+                29,
+                1,
+                5
+              ],
+              "transport_traffic": [
+                14,
+                0,
+                1
+              ],
+              "weather_query": [
+                142,
+                0,
+                14
+              ]
+            }
+          },
+          "80": {
+            "justes": 1952,
+            "erreurs": 82,
+            "relectures": 940,
+            "macroF1": 72.356
+          },
+          "hybride": {
+            "justes": 2203,
+            "erreurs": 169,
+            "relectures": 602,
+            "macroF1": 77.042
+          }
+        },
+        "renforcer": {
+          "totalMS": 744.817,
+          "0": {
+            "justes": 2516,
+            "erreurs": 453,
+            "relectures": 5,
+            "macroF1": 82.016,
+            "parClasse": {
+              "alarm_query": [
+                31,
+                3,
+                0
+              ],
+              "alarm_remove": [
+                20,
+                1,
+                0
+              ],
+              "alarm_set": [
+                38,
+                3,
+                0
+              ],
+              "audio_volume_down": [
+                10,
+                1,
+                0
+              ],
+              "audio_volume_mute": [
+                29,
+                3,
+                0
+              ],
+              "audio_volume_other": [
+                3,
+                3,
+                0
+              ],
+              "audio_volume_up": [
+                11,
+                2,
+                0
+              ],
+              "calendar_query": [
+                99,
+                27,
+                0
+              ],
+              "calendar_remove": [
+                60,
+                7,
+                0
+              ],
+              "calendar_set": [
+                197,
+                12,
+                0
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                63,
+                9,
+                0
+              ],
+              "datetime_convert": [
+                9,
+                6,
+                0
+              ],
+              "datetime_query": [
+                81,
+                7,
+                0
+              ],
+              "email_addcontact": [
+                7,
+                5,
+                0
+              ],
+              "email_query": [
+                110,
+                9,
+                0
+              ],
+              "email_querycontact": [
+                20,
+                6,
+                0
+              ],
+              "email_sendemail": [
+                105,
+                9,
+                0
+              ],
+              "general_greet": [
+                1,
+                0,
+                0
+              ],
+              "general_joke": [
+                17,
+                2,
+                0
+              ],
+              "general_quirky": [
+                90,
+                79,
+                0
+              ],
+              "iot_cleaning": [
+                25,
+                1,
+                0
+              ],
+              "iot_coffee": [
+                34,
+                2,
+                0
+              ],
+              "iot_hue_lightchange": [
+                30,
+                6,
+                0
+              ],
+              "iot_hue_lightdim": [
+                17,
+                4,
+                0
+              ],
+              "iot_hue_lightoff": [
+                37,
+                6,
+                0
+              ],
+              "iot_hue_lighton": [
+                0,
+                3,
+                0
+              ],
+              "iot_hue_lightup": [
+                22,
+                5,
+                0
+              ],
+              "iot_wemo_off": [
+                13,
+                4,
+                1
+              ],
+              "iot_wemo_on": [
+                9,
+                1,
+                0
+              ],
+              "lists_createoradd": [
+                36,
+                3,
+                0
+              ],
+              "lists_query": [
+                43,
+                7,
+                1
+              ],
+              "lists_remove": [
+                36,
+                16,
+                0
+              ],
+              "music_dislikeness": [
+                3,
+                1,
+                0
+              ],
+              "music_likeness": [
+                27,
+                9,
+                0
+              ],
+              "music_query": [
+                27,
+                8,
+                0
+              ],
+              "music_settings": [
+                1,
+                5,
+                0
+              ],
+              "news_query": [
+                108,
+                15,
+                1
+              ],
+              "play_audiobook": [
+                34,
+                7,
+                0
+              ],
+              "play_game": [
+                27,
+                8,
+                0
+              ],
+              "play_music": [
+                159,
+                17,
+                0
+              ],
+              "play_podcasts": [
+                58,
+                5,
+                0
+              ],
+              "play_radio": [
+                63,
+                9,
+                0
+              ],
+              "qa_currency": [
+                37,
+                2,
+                0
+              ],
+              "qa_definition": [
+                50,
+                7,
+                0
+              ],
+              "qa_factoid": [
+                111,
+                30,
+                0
+              ],
+              "qa_maths": [
+                24,
+                1,
+                0
+              ],
+              "qa_stock": [
+                24,
+                2,
+                0
+              ],
+              "recommendation_events": [
+                30,
+                13,
+                0
+              ],
+              "recommendation_locations": [
+                27,
+                4,
+                0
+              ],
+              "recommendation_movies": [
+                14,
+                5,
+                1
+              ],
+              "social_post": [
+                72,
+                9,
+                0
+              ],
+              "social_query": [
+                20,
+                5,
+                0
+              ],
+              "takeaway_order": [
+                18,
+                4,
+                0
+              ],
+              "takeaway_query": [
+                25,
+                9,
+                1
+              ],
+              "transport_query": [
+                34,
+                17,
+                0
+              ],
+              "transport_taxi": [
+                23,
+                0,
+                0
+              ],
+              "transport_ticket": [
+                32,
+                3,
+                0
+              ],
+              "transport_traffic": [
+                14,
+                1,
+                0
+              ],
+              "weather_query": [
+                151,
+                5,
+                0
+              ]
+            }
+          },
+          "40": {
+            "justes": 2351,
+            "erreurs": 248,
+            "relectures": 375,
+            "macroF1": 79.533
+          },
+          "60": {
+            "justes": 2211,
+            "erreurs": 158,
+            "relectures": 605,
+            "macroF1": 77.259,
+            "parClasse": {
+              "alarm_query": [
+                27,
+                1,
+                6
+              ],
+              "alarm_remove": [
+                17,
+                1,
+                3
+              ],
+              "alarm_set": [
+                32,
+                1,
+                8
+              ],
+              "audio_volume_down": [
+                7,
+                1,
+                3
+              ],
+              "audio_volume_mute": [
+                28,
+                1,
+                3
+              ],
+              "audio_volume_other": [
+                2,
+                0,
+                4
+              ],
+              "audio_volume_up": [
+                9,
+                2,
+                2
+              ],
+              "calendar_query": [
+                78,
+                17,
+                31
+              ],
+              "calendar_remove": [
+                57,
+                2,
+                8
+              ],
+              "calendar_set": [
+                177,
+                5,
+                27
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                56,
+                1,
+                15
+              ],
+              "datetime_convert": [
+                7,
+                2,
+                6
+              ],
+              "datetime_query": [
+                78,
+                1,
+                9
+              ],
+              "email_addcontact": [
+                5,
+                2,
+                5
+              ],
+              "email_query": [
+                104,
+                1,
+                14
+              ],
+              "email_querycontact": [
+                18,
+                3,
+                5
+              ],
+              "email_sendemail": [
+                97,
+                2,
+                15
+              ],
+              "general_greet": [
+                0,
+                0,
+                1
+              ],
+              "general_joke": [
+                17,
+                1,
+                1
+              ],
+              "general_quirky": [
+                55,
+                18,
+                96
+              ],
+              "iot_cleaning": [
+                25,
+                0,
+                1
+              ],
+              "iot_coffee": [
+                33,
+                0,
+                3
+              ],
+              "iot_hue_lightchange": [
+                27,
+                0,
+                9
+              ],
+              "iot_hue_lightdim": [
+                17,
+                3,
+                1
+              ],
+              "iot_hue_lightoff": [
+                37,
+                5,
+                1
+              ],
+              "iot_hue_lighton": [
+                0,
+                3,
+                0
+              ],
+              "iot_hue_lightup": [
+                17,
+                1,
+                9
+              ],
+              "iot_wemo_off": [
+                12,
+                2,
+                4
+              ],
+              "iot_wemo_on": [
+                8,
+                1,
+                1
+              ],
+              "lists_createoradd": [
+                28,
+                0,
+                11
+              ],
+              "lists_query": [
+                35,
+                2,
+                14
+              ],
+              "lists_remove": [
+                34,
+                8,
+                10
+              ],
+              "music_dislikeness": [
+                1,
+                1,
+                2
+              ],
+              "music_likeness": [
+                22,
+                4,
+                10
+              ],
+              "music_query": [
+                22,
+                4,
+                9
+              ],
+              "music_settings": [
+                1,
+                2,
+                3
+              ],
+              "news_query": [
+                93,
+                4,
+                27
+              ],
+              "play_audiobook": [
+                29,
+                2,
+                10
+              ],
+              "play_game": [
+                23,
+                2,
+                10
+              ],
+              "play_music": [
+                149,
+                4,
+                23
+              ],
+              "play_podcasts": [
+                57,
+                2,
+                4
+              ],
+              "play_radio": [
+                57,
+                5,
+                10
+              ],
+              "qa_currency": [
+                35,
+                1,
+                3
+              ],
+              "qa_definition": [
+                44,
+                4,
+                9
+              ],
+              "qa_factoid": [
+                82,
+                17,
+                42
+              ],
+              "qa_maths": [
+                19,
+                1,
+                5
+              ],
+              "qa_stock": [
+                23,
+                1,
+                2
+              ],
+              "recommendation_events": [
+                22,
+                3,
+                18
+              ],
+              "recommendation_locations": [
+                22,
+                1,
+                8
+              ],
+              "recommendation_movies": [
+                13,
+                3,
+                4
+              ],
+              "social_post": [
+                64,
+                1,
+                16
+              ],
+              "social_query": [
+                16,
+                1,
+                8
+              ],
+              "takeaway_order": [
+                16,
+                1,
+                5
+              ],
+              "takeaway_query": [
+                22,
+                0,
+                13
+              ],
+              "transport_query": [
+                28,
+                6,
+                17
+              ],
+              "transport_taxi": [
+                21,
+                0,
+                2
+              ],
+              "transport_ticket": [
+                29,
+                1,
+                5
+              ],
+              "transport_traffic": [
+                14,
+                0,
+                1
+              ],
+              "weather_query": [
+                143,
+                0,
+                13
+              ]
+            }
+          },
+          "80": {
+            "justes": 1964,
+            "erreurs": 81,
+            "relectures": 929,
+            "macroF1": 72.867
+          },
+          "hybride": {
+            "justes": 2208,
+            "erreurs": 164,
+            "relectures": 602,
+            "macroF1": 77.053
+          }
+        }
+      }
+    },
+    "en-US": {
+      "apprentissage": 11514,
+      "controle": 2974,
+      "modes": {
+        "apprendre": {
+          "totalMS": 267.601,
+          "0": {
+            "justes": 2522,
+            "erreurs": 447,
+            "relectures": 5,
+            "macroF1": 80.872,
+            "parClasse": {
+              "alarm_query": [
+                28,
+                6,
+                0
+              ],
+              "alarm_remove": [
+                19,
+                2,
+                0
+              ],
+              "alarm_set": [
+                37,
+                4,
+                0
+              ],
+              "audio_volume_down": [
+                10,
+                1,
+                0
+              ],
+              "audio_volume_mute": [
+                29,
+                3,
+                0
+              ],
+              "audio_volume_other": [
+                4,
+                2,
+                0
+              ],
+              "audio_volume_up": [
+                11,
+                2,
+                0
+              ],
+              "calendar_query": [
+                98,
+                28,
+                0
+              ],
+              "calendar_remove": [
+                64,
+                3,
+                0
+              ],
+              "calendar_set": [
+                194,
+                15,
+                0
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                65,
+                7,
+                0
+              ],
+              "datetime_convert": [
+                12,
+                3,
+                0
+              ],
+              "datetime_query": [
+                81,
+                7,
+                0
+              ],
+              "email_addcontact": [
+                7,
+                5,
+                0
+              ],
+              "email_query": [
+                112,
+                7,
+                0
+              ],
+              "email_querycontact": [
+                21,
+                5,
+                0
+              ],
+              "email_sendemail": [
+                108,
+                6,
+                0
+              ],
+              "general_greet": [
+                1,
+                0,
+                0
+              ],
+              "general_joke": [
+                17,
+                2,
+                0
+              ],
+              "general_quirky": [
+                91,
+                78,
+                0
+              ],
+              "iot_cleaning": [
+                24,
+                2,
+                0
+              ],
+              "iot_coffee": [
+                34,
+                2,
+                0
+              ],
+              "iot_hue_lightchange": [
+                32,
+                4,
+                0
+              ],
+              "iot_hue_lightdim": [
+                20,
+                1,
+                0
+              ],
+              "iot_hue_lightoff": [
+                37,
+                6,
+                0
+              ],
+              "iot_hue_lighton": [
+                1,
+                2,
+                0
+              ],
+              "iot_hue_lightup": [
+                24,
+                2,
+                1
+              ],
+              "iot_wemo_off": [
+                15,
+                3,
+                0
+              ],
+              "iot_wemo_on": [
+                5,
+                5,
+                0
+              ],
+              "lists_createoradd": [
+                35,
+                4,
+                0
+              ],
+              "lists_query": [
+                44,
+                7,
+                0
+              ],
+              "lists_remove": [
+                37,
+                14,
+                1
+              ],
+              "music_dislikeness": [
+                1,
+                3,
+                0
+              ],
+              "music_likeness": [
+                29,
+                7,
+                0
+              ],
+              "music_query": [
+                29,
+                6,
+                0
+              ],
+              "music_settings": [
+                1,
+                4,
+                1
+              ],
+              "news_query": [
+                104,
+                20,
+                0
+              ],
+              "play_audiobook": [
+                32,
+                9,
+                0
+              ],
+              "play_game": [
+                26,
+                9,
+                0
+              ],
+              "play_music": [
+                160,
+                15,
+                1
+              ],
+              "play_podcasts": [
+                57,
+                6,
+                0
+              ],
+              "play_radio": [
+                68,
+                4,
+                0
+              ],
+              "qa_currency": [
+                37,
+                2,
+                0
+              ],
+              "qa_definition": [
+                50,
+                7,
+                0
+              ],
+              "qa_factoid": [
+                107,
+                34,
+                0
+              ],
+              "qa_maths": [
+                23,
+                2,
+                0
+              ],
+              "qa_stock": [
+                26,
+                0,
+                0
+              ],
+              "recommendation_events": [
+                31,
+                12,
+                0
+              ],
+              "recommendation_locations": [
+                27,
+                4,
+                0
+              ],
+              "recommendation_movies": [
+                11,
+                9,
+                0
+              ],
+              "social_post": [
+                71,
+                10,
+                0
+              ],
+              "social_query": [
+                19,
+                5,
+                1
+              ],
+              "takeaway_order": [
+                19,
+                3,
+                0
+              ],
+              "takeaway_query": [
+                25,
+                10,
+                0
+              ],
+              "transport_query": [
+                33,
+                18,
+                0
+              ],
+              "transport_taxi": [
+                22,
+                1,
+                0
+              ],
+              "transport_ticket": [
+                32,
+                3,
+                0
+              ],
+              "transport_traffic": [
+                15,
+                0,
+                0
+              ],
+              "weather_query": [
+                150,
+                6,
+                0
+              ]
+            }
+          },
+          "40": {
+            "justes": 2409,
+            "erreurs": 237,
+            "relectures": 328,
+            "macroF1": 82.052
+          },
+          "60": {
+            "justes": 2275,
+            "erreurs": 156,
+            "relectures": 543,
+            "macroF1": 80.103,
+            "parClasse": {
+              "alarm_query": [
+                27,
+                2,
+                5
+              ],
+              "alarm_remove": [
+                16,
+                1,
+                4
+              ],
+              "alarm_set": [
+                35,
+                1,
+                5
+              ],
+              "audio_volume_down": [
+                9,
+                0,
+                2
+              ],
+              "audio_volume_mute": [
+                26,
+                1,
+                5
+              ],
+              "audio_volume_other": [
+                3,
+                0,
+                3
+              ],
+              "audio_volume_up": [
+                11,
+                1,
+                1
+              ],
+              "calendar_query": [
+                84,
+                11,
+                31
+              ],
+              "calendar_remove": [
+                60,
+                2,
+                5
+              ],
+              "calendar_set": [
+                185,
+                7,
+                17
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                54,
+                2,
+                16
+              ],
+              "datetime_convert": [
+                8,
+                1,
+                6
+              ],
+              "datetime_query": [
+                76,
+                2,
+                10
+              ],
+              "email_addcontact": [
+                7,
+                3,
+                2
+              ],
+              "email_query": [
+                110,
+                3,
+                6
+              ],
+              "email_querycontact": [
+                17,
+                1,
+                8
+              ],
+              "email_sendemail": [
+                101,
+                2,
+                11
+              ],
+              "general_greet": [
+                1,
+                0,
+                0
+              ],
+              "general_joke": [
+                17,
+                2,
+                0
+              ],
+              "general_quirky": [
+                61,
+                23,
+                85
+              ],
+              "iot_cleaning": [
+                22,
+                1,
+                3
+              ],
+              "iot_coffee": [
+                34,
+                0,
+                2
+              ],
+              "iot_hue_lightchange": [
+                30,
+                0,
+                6
+              ],
+              "iot_hue_lightdim": [
+                16,
+                0,
+                5
+              ],
+              "iot_hue_lightoff": [
+                35,
+                1,
+                7
+              ],
+              "iot_hue_lighton": [
+                1,
+                0,
+                2
+              ],
+              "iot_hue_lightup": [
+                22,
+                2,
+                3
+              ],
+              "iot_wemo_off": [
+                14,
+                2,
+                2
+              ],
+              "iot_wemo_on": [
+                5,
+                3,
+                2
+              ],
+              "lists_createoradd": [
+                30,
+                1,
+                8
+              ],
+              "lists_query": [
+                41,
+                2,
+                8
+              ],
+              "lists_remove": [
+                31,
+                6,
+                15
+              ],
+              "music_dislikeness": [
+                0,
+                2,
+                2
+              ],
+              "music_likeness": [
+                24,
+                2,
+                10
+              ],
+              "music_query": [
+                22,
+                2,
+                11
+              ],
+              "music_settings": [
+                1,
+                3,
+                2
+              ],
+              "news_query": [
+                98,
+                10,
+                16
+              ],
+              "play_audiobook": [
+                30,
+                6,
+                5
+              ],
+              "play_game": [
+                22,
+                4,
+                9
+              ],
+              "play_music": [
+                147,
+                4,
+                25
+              ],
+              "play_podcasts": [
+                54,
+                1,
+                8
+              ],
+              "play_radio": [
+                64,
+                4,
+                4
+              ],
+              "qa_currency": [
+                34,
+                0,
+                5
+              ],
+              "qa_definition": [
+                44,
+                3,
+                10
+              ],
+              "qa_factoid": [
+                91,
+                12,
+                38
+              ],
+              "qa_maths": [
+                18,
+                0,
+                7
+              ],
+              "qa_stock": [
+                22,
+                0,
+                4
+              ],
+              "recommendation_events": [
+                22,
+                4,
+                17
+              ],
+              "recommendation_locations": [
+                22,
+                1,
+                8
+              ],
+              "recommendation_movies": [
+                8,
+                0,
+                12
+              ],
+              "social_post": [
+                68,
+                2,
+                11
+              ],
+              "social_query": [
+                16,
+                1,
+                8
+              ],
+              "takeaway_order": [
+                17,
+                0,
+                5
+              ],
+              "takeaway_query": [
+                21,
+                0,
+                14
+              ],
+              "transport_query": [
+                28,
+                9,
+                14
+              ],
+              "transport_taxi": [
+                21,
+                0,
+                2
+              ],
+              "transport_ticket": [
+                31,
+                1,
+                3
+              ],
+              "transport_traffic": [
+                15,
+                0,
+                0
+              ],
+              "weather_query": [
+                146,
+                2,
+                8
+              ]
+            }
+          },
+          "80": {
+            "justes": 2028,
+            "erreurs": 77,
+            "relectures": 869,
+            "macroF1": 72.629
+          },
+          "hybride": {
+            "justes": 2275,
+            "erreurs": 158,
+            "relectures": 541,
+            "macroF1": 79.515
+          }
+        },
+        "renforcer": {
+          "totalMS": 723.109,
+          "0": {
+            "justes": 2527,
+            "erreurs": 438,
+            "relectures": 9,
+            "macroF1": 81.698,
+            "parClasse": {
+              "alarm_query": [
+                28,
+                5,
+                1
+              ],
+              "alarm_remove": [
+                19,
+                2,
+                0
+              ],
+              "alarm_set": [
+                38,
+                3,
+                0
+              ],
+              "audio_volume_down": [
+                10,
+                1,
+                0
+              ],
+              "audio_volume_mute": [
+                29,
+                3,
+                0
+              ],
+              "audio_volume_other": [
+                4,
+                2,
+                0
+              ],
+              "audio_volume_up": [
+                11,
+                2,
+                0
+              ],
+              "calendar_query": [
+                98,
+                28,
+                0
+              ],
+              "calendar_remove": [
+                64,
+                3,
+                0
+              ],
+              "calendar_set": [
+                194,
+                15,
+                0
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                66,
+                6,
+                0
+              ],
+              "datetime_convert": [
+                12,
+                3,
+                0
+              ],
+              "datetime_query": [
+                82,
+                6,
+                0
+              ],
+              "email_addcontact": [
+                7,
+                5,
+                0
+              ],
+              "email_query": [
+                111,
+                8,
+                0
+              ],
+              "email_querycontact": [
+                21,
+                5,
+                0
+              ],
+              "email_sendemail": [
+                108,
+                5,
+                1
+              ],
+              "general_greet": [
+                1,
+                0,
+                0
+              ],
+              "general_joke": [
+                17,
+                2,
+                0
+              ],
+              "general_quirky": [
+                89,
+                77,
+                3
+              ],
+              "iot_cleaning": [
+                23,
+                3,
+                0
+              ],
+              "iot_coffee": [
+                34,
+                2,
+                0
+              ],
+              "iot_hue_lightchange": [
+                32,
+                4,
+                0
+              ],
+              "iot_hue_lightdim": [
+                19,
+                2,
+                0
+              ],
+              "iot_hue_lightoff": [
+                37,
+                6,
+                0
+              ],
+              "iot_hue_lighton": [
+                1,
+                2,
+                0
+              ],
+              "iot_hue_lightup": [
+                24,
+                3,
+                0
+              ],
+              "iot_wemo_off": [
+                15,
+                3,
+                0
+              ],
+              "iot_wemo_on": [
+                6,
+                4,
+                0
+              ],
+              "lists_createoradd": [
+                34,
+                5,
+                0
+              ],
+              "lists_query": [
+                44,
+                7,
+                0
+              ],
+              "lists_remove": [
+                36,
+                15,
+                1
+              ],
+              "music_dislikeness": [
+                2,
+                2,
+                0
+              ],
+              "music_likeness": [
+                28,
+                8,
+                0
+              ],
+              "music_query": [
+                29,
+                6,
+                0
+              ],
+              "music_settings": [
+                1,
+                5,
+                0
+              ],
+              "news_query": [
+                103,
+                20,
+                1
+              ],
+              "play_audiobook": [
+                32,
+                9,
+                0
+              ],
+              "play_game": [
+                26,
+                8,
+                1
+              ],
+              "play_music": [
+                160,
+                16,
+                0
+              ],
+              "play_podcasts": [
+                57,
+                6,
+                0
+              ],
+              "play_radio": [
+                68,
+                4,
+                0
+              ],
+              "qa_currency": [
+                38,
+                1,
+                0
+              ],
+              "qa_definition": [
+                50,
+                7,
+                0
+              ],
+              "qa_factoid": [
+                106,
+                35,
+                0
+              ],
+              "qa_maths": [
+                23,
+                2,
+                0
+              ],
+              "qa_stock": [
+                26,
+                0,
+                0
+              ],
+              "recommendation_events": [
+                31,
+                12,
+                0
+              ],
+              "recommendation_locations": [
+                27,
+                4,
+                0
+              ],
+              "recommendation_movies": [
+                13,
+                6,
+                1
+              ],
+              "social_post": [
+                73,
+                8,
+                0
+              ],
+              "social_query": [
+                20,
+                5,
+                0
+              ],
+              "takeaway_order": [
+                20,
+                2,
+                0
+              ],
+              "takeaway_query": [
+                27,
+                8,
+                0
+              ],
+              "transport_query": [
+                33,
+                18,
+                0
+              ],
+              "transport_taxi": [
+                22,
+                1,
+                0
+              ],
+              "transport_ticket": [
+                32,
+                3,
+                0
+              ],
+              "transport_traffic": [
+                15,
+                0,
+                0
+              ],
+              "weather_query": [
+                151,
+                5,
+                0
+              ]
+            }
+          },
+          "40": {
+            "justes": 2406,
+            "erreurs": 237,
+            "relectures": 331,
+            "macroF1": 82.384
+          },
+          "60": {
+            "justes": 2281,
+            "erreurs": 154,
+            "relectures": 539,
+            "macroF1": 80.538,
+            "parClasse": {
+              "alarm_query": [
+                27,
+                2,
+                5
+              ],
+              "alarm_remove": [
+                16,
+                1,
+                4
+              ],
+              "alarm_set": [
+                36,
+                1,
+                4
+              ],
+              "audio_volume_down": [
+                9,
+                0,
+                2
+              ],
+              "audio_volume_mute": [
+                26,
+                1,
+                5
+              ],
+              "audio_volume_other": [
+                3,
+                0,
+                3
+              ],
+              "audio_volume_up": [
+                11,
+                1,
+                1
+              ],
+              "calendar_query": [
+                83,
+                9,
+                34
+              ],
+              "calendar_remove": [
+                61,
+                2,
+                4
+              ],
+              "calendar_set": [
+                185,
+                5,
+                19
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                56,
+                2,
+                14
+              ],
+              "datetime_convert": [
+                9,
+                1,
+                5
+              ],
+              "datetime_query": [
+                76,
+                2,
+                10
+              ],
+              "email_addcontact": [
+                7,
+                4,
+                1
+              ],
+              "email_query": [
+                110,
+                4,
+                5
+              ],
+              "email_querycontact": [
+                17,
+                0,
+                9
+              ],
+              "email_sendemail": [
+                100,
+                2,
+                12
+              ],
+              "general_greet": [
+                1,
+                0,
+                0
+              ],
+              "general_joke": [
+                17,
+                2,
+                0
+              ],
+              "general_quirky": [
+                60,
+                25,
+                84
+              ],
+              "iot_cleaning": [
+                22,
+                1,
+                3
+              ],
+              "iot_coffee": [
+                34,
+                0,
+                2
+              ],
+              "iot_hue_lightchange": [
+                30,
+                0,
+                6
+              ],
+              "iot_hue_lightdim": [
+                16,
+                0,
+                5
+              ],
+              "iot_hue_lightoff": [
+                35,
+                1,
+                7
+              ],
+              "iot_hue_lighton": [
+                1,
+                0,
+                2
+              ],
+              "iot_hue_lightup": [
+                22,
+                2,
+                3
+              ],
+              "iot_wemo_off": [
+                14,
+                2,
+                2
+              ],
+              "iot_wemo_on": [
+                5,
+                1,
+                4
+              ],
+              "lists_createoradd": [
+                29,
+                1,
+                9
+              ],
+              "lists_query": [
+                41,
+                2,
+                8
+              ],
+              "lists_remove": [
+                31,
+                4,
+                17
+              ],
+              "music_dislikeness": [
+                0,
+                1,
+                3
+              ],
+              "music_likeness": [
+                25,
+                3,
+                8
+              ],
+              "music_query": [
+                24,
+                2,
+                9
+              ],
+              "music_settings": [
+                1,
+                3,
+                2
+              ],
+              "news_query": [
+                98,
+                10,
+                16
+              ],
+              "play_audiobook": [
+                30,
+                5,
+                6
+              ],
+              "play_game": [
+                24,
+                4,
+                7
+              ],
+              "play_music": [
+                148,
+                5,
+                23
+              ],
+              "play_podcasts": [
+                54,
+                2,
+                7
+              ],
+              "play_radio": [
+                64,
+                4,
+                4
+              ],
+              "qa_currency": [
+                34,
+                0,
+                5
+              ],
+              "qa_definition": [
+                44,
+                3,
+                10
+              ],
+              "qa_factoid": [
+                88,
+                10,
+                43
+              ],
+              "qa_maths": [
+                19,
+                0,
+                6
+              ],
+              "qa_stock": [
+                22,
+                0,
+                4
+              ],
+              "recommendation_events": [
+                23,
+                5,
+                15
+              ],
+              "recommendation_locations": [
+                21,
+                1,
+                9
+              ],
+              "recommendation_movies": [
+                10,
+                1,
+                9
+              ],
+              "social_post": [
+                69,
+                2,
+                10
+              ],
+              "social_query": [
+                15,
+                2,
+                8
+              ],
+              "takeaway_order": [
+                18,
+                0,
+                4
+              ],
+              "takeaway_query": [
+                20,
+                1,
+                14
+              ],
+              "transport_query": [
+                28,
+                9,
+                14
+              ],
+              "transport_taxi": [
+                21,
+                0,
+                2
+              ],
+              "transport_ticket": [
+                31,
+                1,
+                3
+              ],
+              "transport_traffic": [
+                15,
+                0,
+                0
+              ],
+              "weather_query": [
+                145,
+                2,
+                9
+              ]
+            }
+          },
+          "80": {
+            "justes": 2032,
+            "erreurs": 75,
+            "relectures": 867,
+            "macroF1": 72.773
+          },
+          "hybride": {
+            "justes": 2281,
+            "erreurs": 156,
+            "relectures": 537,
+            "macroF1": 79.95
+          }
+        }
+      }
+    },
+    "es-ES": {
+      "apprentissage": 11514,
+      "controle": 2974,
+      "modes": {
+        "apprendre": {
+          "totalMS": 513.488,
+          "0": {
+            "justes": 2481,
+            "erreurs": 490,
+            "relectures": 3,
+            "macroF1": 79.859,
+            "parClasse": {
+              "alarm_query": [
+                30,
+                4,
+                0
+              ],
+              "alarm_remove": [
+                17,
+                4,
+                0
+              ],
+              "alarm_set": [
+                32,
+                9,
+                0
+              ],
+              "audio_volume_down": [
+                9,
+                2,
+                0
+              ],
+              "audio_volume_mute": [
+                28,
+                4,
+                0
+              ],
+              "audio_volume_other": [
+                4,
+                2,
+                0
+              ],
+              "audio_volume_up": [
+                9,
+                4,
+                0
+              ],
+              "calendar_query": [
+                93,
+                33,
+                0
+              ],
+              "calendar_remove": [
+                63,
+                4,
+                0
+              ],
+              "calendar_set": [
+                188,
+                21,
+                0
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                61,
+                11,
+                0
+              ],
+              "datetime_convert": [
+                10,
+                5,
+                0
+              ],
+              "datetime_query": [
+                84,
+                4,
+                0
+              ],
+              "email_addcontact": [
+                7,
+                5,
+                0
+              ],
+              "email_query": [
+                109,
+                8,
+                2
+              ],
+              "email_querycontact": [
+                20,
+                6,
+                0
+              ],
+              "email_sendemail": [
+                105,
+                8,
+                1
+              ],
+              "general_greet": [
+                0,
+                1,
+                0
+              ],
+              "general_joke": [
+                17,
+                2,
+                0
+              ],
+              "general_quirky": [
+                87,
+                82,
+                0
+              ],
+              "iot_cleaning": [
+                24,
+                2,
+                0
+              ],
+              "iot_coffee": [
+                34,
+                2,
+                0
+              ],
+              "iot_hue_lightchange": [
+                30,
+                6,
+                0
+              ],
+              "iot_hue_lightdim": [
+                15,
+                6,
+                0
+              ],
+              "iot_hue_lightoff": [
+                39,
+                4,
+                0
+              ],
+              "iot_hue_lighton": [
+                1,
+                2,
+                0
+              ],
+              "iot_hue_lightup": [
+                24,
+                3,
+                0
+              ],
+              "iot_wemo_off": [
+                13,
+                5,
+                0
+              ],
+              "iot_wemo_on": [
+                8,
+                2,
+                0
+              ],
+              "lists_createoradd": [
+                31,
+                8,
+                0
+              ],
+              "lists_query": [
+                40,
+                11,
+                0
+              ],
+              "lists_remove": [
+                40,
+                12,
+                0
+              ],
+              "music_dislikeness": [
+                2,
+                2,
+                0
+              ],
+              "music_likeness": [
+                26,
+                10,
+                0
+              ],
+              "music_query": [
+                29,
+                6,
+                0
+              ],
+              "music_settings": [
+                1,
+                5,
+                0
+              ],
+              "news_query": [
+                107,
+                17,
+                0
+              ],
+              "play_audiobook": [
+                30,
+                11,
+                0
+              ],
+              "play_game": [
+                29,
+                6,
+                0
+              ],
+              "play_music": [
+                156,
+                20,
+                0
+              ],
+              "play_podcasts": [
+                57,
+                6,
+                0
+              ],
+              "play_radio": [
+                62,
+                10,
+                0
+              ],
+              "qa_currency": [
+                39,
+                0,
+                0
+              ],
+              "qa_definition": [
+                50,
+                7,
+                0
+              ],
+              "qa_factoid": [
+                110,
+                31,
+                0
+              ],
+              "qa_maths": [
+                23,
+                2,
+                0
+              ],
+              "qa_stock": [
+                23,
+                3,
+                0
+              ],
+              "recommendation_events": [
+                35,
+                8,
+                0
+              ],
+              "recommendation_locations": [
+                27,
+                4,
+                0
+              ],
+              "recommendation_movies": [
+                14,
+                6,
+                0
+              ],
+              "social_post": [
+                70,
+                11,
+                0
+              ],
+              "social_query": [
+                19,
+                6,
+                0
+              ],
+              "takeaway_order": [
+                18,
+                4,
+                0
+              ],
+              "takeaway_query": [
+                28,
+                7,
+                0
+              ],
+              "transport_query": [
+                36,
+                15,
+                0
+              ],
+              "transport_taxi": [
+                22,
+                1,
+                0
+              ],
+              "transport_ticket": [
+                31,
+                4,
+                0
+              ],
+              "transport_traffic": [
+                15,
+                0,
+                0
+              ],
+              "weather_query": [
+                150,
+                6,
+                0
+              ]
+            }
+          },
+          "40": {
+            "justes": 2319,
+            "erreurs": 276,
+            "relectures": 379,
+            "macroF1": 78.395
+          },
+          "60": {
+            "justes": 2183,
+            "erreurs": 165,
+            "relectures": 626,
+            "macroF1": 76.521,
+            "parClasse": {
+              "alarm_query": [
+                26,
+                3,
+                5
+              ],
+              "alarm_remove": [
+                13,
+                0,
+                8
+              ],
+              "alarm_set": [
+                29,
+                1,
+                11
+              ],
+              "audio_volume_down": [
+                6,
+                1,
+                4
+              ],
+              "audio_volume_mute": [
+                24,
+                2,
+                6
+              ],
+              "audio_volume_other": [
+                2,
+                0,
+                4
+              ],
+              "audio_volume_up": [
+                8,
+                1,
+                4
+              ],
+              "calendar_query": [
+                76,
+                12,
+                38
+              ],
+              "calendar_remove": [
+                61,
+                0,
+                6
+              ],
+              "calendar_set": [
+                166,
+                14,
+                29
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                46,
+                1,
+                25
+              ],
+              "datetime_convert": [
+                9,
+                3,
+                3
+              ],
+              "datetime_query": [
+                75,
+                0,
+                13
+              ],
+              "email_addcontact": [
+                6,
+                2,
+                4
+              ],
+              "email_query": [
+                104,
+                4,
+                11
+              ],
+              "email_querycontact": [
+                15,
+                0,
+                11
+              ],
+              "email_sendemail": [
+                98,
+                6,
+                10
+              ],
+              "general_greet": [
+                0,
+                0,
+                1
+              ],
+              "general_joke": [
+                17,
+                0,
+                2
+              ],
+              "general_quirky": [
+                54,
+                27,
+                88
+              ],
+              "iot_cleaning": [
+                23,
+                1,
+                2
+              ],
+              "iot_coffee": [
+                34,
+                0,
+                2
+              ],
+              "iot_hue_lightchange": [
+                27,
+                3,
+                6
+              ],
+              "iot_hue_lightdim": [
+                14,
+                4,
+                3
+              ],
+              "iot_hue_lightoff": [
+                37,
+                2,
+                4
+              ],
+              "iot_hue_lighton": [
+                1,
+                0,
+                2
+              ],
+              "iot_hue_lightup": [
+                21,
+                2,
+                4
+              ],
+              "iot_wemo_off": [
+                12,
+                0,
+                6
+              ],
+              "iot_wemo_on": [
+                8,
+                0,
+                2
+              ],
+              "lists_createoradd": [
+                26,
+                1,
+                12
+              ],
+              "lists_query": [
+                37,
+                4,
+                10
+              ],
+              "lists_remove": [
+                37,
+                4,
+                11
+              ],
+              "music_dislikeness": [
+                0,
+                1,
+                3
+              ],
+              "music_likeness": [
+                22,
+                5,
+                9
+              ],
+              "music_query": [
+                22,
+                3,
+                10
+              ],
+              "music_settings": [
+                1,
+                3,
+                2
+              ],
+              "news_query": [
+                98,
+                6,
+                20
+              ],
+              "play_audiobook": [
+                28,
+                6,
+                7
+              ],
+              "play_game": [
+                23,
+                2,
+                10
+              ],
+              "play_music": [
+                141,
+                4,
+                31
+              ],
+              "play_podcasts": [
+                55,
+                2,
+                6
+              ],
+              "play_radio": [
+                57,
+                5,
+                10
+              ],
+              "qa_currency": [
+                36,
+                0,
+                3
+              ],
+              "qa_definition": [
+                48,
+                3,
+                6
+              ],
+              "qa_factoid": [
+                86,
+                7,
+                48
+              ],
+              "qa_maths": [
+                18,
+                0,
+                7
+              ],
+              "qa_stock": [
+                22,
+                0,
+                4
+              ],
+              "recommendation_events": [
+                26,
+                3,
+                14
+              ],
+              "recommendation_locations": [
+                24,
+                1,
+                6
+              ],
+              "recommendation_movies": [
+                9,
+                2,
+                9
+              ],
+              "social_post": [
+                62,
+                1,
+                18
+              ],
+              "social_query": [
+                18,
+                1,
+                6
+              ],
+              "takeaway_order": [
+                18,
+                0,
+                4
+              ],
+              "takeaway_query": [
+                22,
+                1,
+                12
+              ],
+              "transport_query": [
+                28,
+                9,
+                14
+              ],
+              "transport_taxi": [
+                22,
+                0,
+                1
+              ],
+              "transport_ticket": [
+                29,
+                2,
+                4
+              ],
+              "transport_traffic": [
+                14,
+                0,
+                1
+              ],
+              "weather_query": [
+                142,
+                0,
+                14
+              ]
+            }
+          },
+          "80": {
+            "justes": 1907,
+            "erreurs": 76,
+            "relectures": 991,
+            "macroF1": 69.835
+          },
+          "hybride": {
+            "justes": 2183,
+            "erreurs": 166,
+            "relectures": 625,
+            "macroF1": 77.336
+          }
+        },
+        "renforcer": {
+          "totalMS": 940.849,
+          "0": {
+            "justes": 2488,
+            "erreurs": 484,
+            "relectures": 2,
+            "macroF1": 79.632,
+            "parClasse": {
+              "alarm_query": [
+                30,
+                4,
+                0
+              ],
+              "alarm_remove": [
+                18,
+                3,
+                0
+              ],
+              "alarm_set": [
+                33,
+                8,
+                0
+              ],
+              "audio_volume_down": [
+                9,
+                2,
+                0
+              ],
+              "audio_volume_mute": [
+                27,
+                5,
+                0
+              ],
+              "audio_volume_other": [
+                4,
+                2,
+                0
+              ],
+              "audio_volume_up": [
+                9,
+                4,
+                0
+              ],
+              "calendar_query": [
+                92,
+                34,
+                0
+              ],
+              "calendar_remove": [
+                64,
+                3,
+                0
+              ],
+              "calendar_set": [
+                187,
+                22,
+                0
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                64,
+                8,
+                0
+              ],
+              "datetime_convert": [
+                10,
+                5,
+                0
+              ],
+              "datetime_query": [
+                85,
+                3,
+                0
+              ],
+              "email_addcontact": [
+                7,
+                5,
+                0
+              ],
+              "email_query": [
+                110,
+                9,
+                0
+              ],
+              "email_querycontact": [
+                19,
+                7,
+                0
+              ],
+              "email_sendemail": [
+                106,
+                8,
+                0
+              ],
+              "general_greet": [
+                0,
+                1,
+                0
+              ],
+              "general_joke": [
+                17,
+                2,
+                0
+              ],
+              "general_quirky": [
+                87,
+                81,
+                1
+              ],
+              "iot_cleaning": [
+                24,
+                2,
+                0
+              ],
+              "iot_coffee": [
+                34,
+                2,
+                0
+              ],
+              "iot_hue_lightchange": [
+                31,
+                5,
+                0
+              ],
+              "iot_hue_lightdim": [
+                15,
+                6,
+                0
+              ],
+              "iot_hue_lightoff": [
+                38,
+                5,
+                0
+              ],
+              "iot_hue_lighton": [
+                1,
+                2,
+                0
+              ],
+              "iot_hue_lightup": [
+                24,
+                3,
+                0
+              ],
+              "iot_wemo_off": [
+                13,
+                5,
+                0
+              ],
+              "iot_wemo_on": [
+                8,
+                2,
+                0
+              ],
+              "lists_createoradd": [
+                32,
+                7,
+                0
+              ],
+              "lists_query": [
+                40,
+                11,
+                0
+              ],
+              "lists_remove": [
+                40,
+                12,
+                0
+              ],
+              "music_dislikeness": [
+                1,
+                3,
+                0
+              ],
+              "music_likeness": [
+                26,
+                10,
+                0
+              ],
+              "music_query": [
+                30,
+                5,
+                0
+              ],
+              "music_settings": [
+                2,
+                4,
+                0
+              ],
+              "news_query": [
+                108,
+                16,
+                0
+              ],
+              "play_audiobook": [
+                30,
+                11,
+                0
+              ],
+              "play_game": [
+                29,
+                6,
+                0
+              ],
+              "play_music": [
+                156,
+                20,
+                0
+              ],
+              "play_podcasts": [
+                57,
+                6,
+                0
+              ],
+              "play_radio": [
+                64,
+                8,
+                0
+              ],
+              "qa_currency": [
+                39,
+                0,
+                0
+              ],
+              "qa_definition": [
+                50,
+                7,
+                0
+              ],
+              "qa_factoid": [
+                111,
+                30,
+                0
+              ],
+              "qa_maths": [
+                22,
+                3,
+                0
+              ],
+              "qa_stock": [
+                23,
+                3,
+                0
+              ],
+              "recommendation_events": [
+                34,
+                9,
+                0
+              ],
+              "recommendation_locations": [
+                27,
+                4,
+                0
+              ],
+              "recommendation_movies": [
+                14,
+                6,
+                0
+              ],
+              "social_post": [
+                69,
+                12,
+                0
+              ],
+              "social_query": [
+                19,
+                6,
+                0
+              ],
+              "takeaway_order": [
+                18,
+                4,
+                0
+              ],
+              "takeaway_query": [
+                28,
+                6,
+                1
+              ],
+              "transport_query": [
+                35,
+                16,
+                0
+              ],
+              "transport_taxi": [
+                22,
+                1,
+                0
+              ],
+              "transport_ticket": [
+                31,
+                4,
+                0
+              ],
+              "transport_traffic": [
+                15,
+                0,
+                0
+              ],
+              "weather_query": [
+                150,
+                6,
+                0
+              ]
+            }
+          },
+          "40": {
+            "justes": 2326,
+            "erreurs": 269,
+            "relectures": 379,
+            "macroF1": 78.657
+          },
+          "60": {
+            "justes": 2189,
+            "erreurs": 170,
+            "relectures": 615,
+            "macroF1": 76.754,
+            "parClasse": {
+              "alarm_query": [
+                25,
+                3,
+                6
+              ],
+              "alarm_remove": [
+                14,
+                0,
+                7
+              ],
+              "alarm_set": [
+                29,
+                0,
+                12
+              ],
+              "audio_volume_down": [
+                6,
+                1,
+                4
+              ],
+              "audio_volume_mute": [
+                24,
+                1,
+                7
+              ],
+              "audio_volume_other": [
+                3,
+                0,
+                3
+              ],
+              "audio_volume_up": [
+                8,
+                1,
+                4
+              ],
+              "calendar_query": [
+                76,
+                12,
+                38
+              ],
+              "calendar_remove": [
+                60,
+                0,
+                7
+              ],
+              "calendar_set": [
+                167,
+                14,
+                28
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                46,
+                1,
+                25
+              ],
+              "datetime_convert": [
+                9,
+                4,
+                2
+              ],
+              "datetime_query": [
+                74,
+                0,
+                14
+              ],
+              "email_addcontact": [
+                6,
+                3,
+                3
+              ],
+              "email_query": [
+                105,
+                4,
+                10
+              ],
+              "email_querycontact": [
+                15,
+                0,
+                11
+              ],
+              "email_sendemail": [
+                98,
+                5,
+                11
+              ],
+              "general_greet": [
+                0,
+                0,
+                1
+              ],
+              "general_joke": [
+                17,
+                0,
+                2
+              ],
+              "general_quirky": [
+                56,
+                26,
+                87
+              ],
+              "iot_cleaning": [
+                23,
+                1,
+                2
+              ],
+              "iot_coffee": [
+                34,
+                0,
+                2
+              ],
+              "iot_hue_lightchange": [
+                26,
+                2,
+                8
+              ],
+              "iot_hue_lightdim": [
+                14,
+                4,
+                3
+              ],
+              "iot_hue_lightoff": [
+                37,
+                2,
+                4
+              ],
+              "iot_hue_lighton": [
+                1,
+                0,
+                2
+              ],
+              "iot_hue_lightup": [
+                20,
+                2,
+                5
+              ],
+              "iot_wemo_off": [
+                12,
+                2,
+                4
+              ],
+              "iot_wemo_on": [
+                8,
+                0,
+                2
+              ],
+              "lists_createoradd": [
+                27,
+                1,
+                11
+              ],
+              "lists_query": [
+                38,
+                4,
+                9
+              ],
+              "lists_remove": [
+                37,
+                5,
+                10
+              ],
+              "music_dislikeness": [
+                0,
+                1,
+                3
+              ],
+              "music_likeness": [
+                22,
+                4,
+                10
+              ],
+              "music_query": [
+                24,
+                3,
+                8
+              ],
+              "music_settings": [
+                1,
+                3,
+                2
+              ],
+              "news_query": [
+                98,
+                8,
+                18
+              ],
+              "play_audiobook": [
+                28,
+                6,
+                7
+              ],
+              "play_game": [
+                23,
+                2,
+                10
+              ],
+              "play_music": [
+                144,
+                4,
+                28
+              ],
+              "play_podcasts": [
+                55,
+                3,
+                5
+              ],
+              "play_radio": [
+                57,
+                5,
+                10
+              ],
+              "qa_currency": [
+                35,
+                0,
+                4
+              ],
+              "qa_definition": [
+                48,
+                3,
+                6
+              ],
+              "qa_factoid": [
+                86,
+                8,
+                47
+              ],
+              "qa_maths": [
+                18,
+                0,
+                7
+              ],
+              "qa_stock": [
+                22,
+                0,
+                4
+              ],
+              "recommendation_events": [
+                25,
+                4,
+                14
+              ],
+              "recommendation_locations": [
+                24,
+                0,
+                7
+              ],
+              "recommendation_movies": [
+                9,
+                3,
+                8
+              ],
+              "social_post": [
+                62,
+                1,
+                18
+              ],
+              "social_query": [
+                18,
+                1,
+                6
+              ],
+              "takeaway_order": [
+                18,
+                0,
+                4
+              ],
+              "takeaway_query": [
+                23,
+                1,
+                11
+              ],
+              "transport_query": [
+                28,
+                10,
+                13
+              ],
+              "transport_taxi": [
+                22,
+                0,
+                1
+              ],
+              "transport_ticket": [
+                28,
+                2,
+                5
+              ],
+              "transport_traffic": [
+                14,
+                0,
+                1
+              ],
+              "weather_query": [
+                142,
+                0,
+                14
+              ]
+            }
+          },
+          "80": {
+            "justes": 1917,
+            "erreurs": 83,
+            "relectures": 974,
+            "macroF1": 70.016
+          },
+          "hybride": {
+            "justes": 2189,
+            "erreurs": 171,
+            "relectures": 614,
+            "macroF1": 77.567
+          }
+        }
+      }
+    },
+    "sw-KE": {
+      "apprentissage": 11514,
+      "controle": 2974,
+      "modes": {
+        "apprendre": {
+          "totalMS": 318.169,
+          "0": {
+            "justes": 2475,
+            "erreurs": 495,
+            "relectures": 4,
+            "macroF1": 80.788,
+            "parClasse": {
+              "alarm_query": [
+                31,
+                3,
+                0
+              ],
+              "alarm_remove": [
+                19,
+                2,
+                0
+              ],
+              "alarm_set": [
+                38,
+                3,
+                0
+              ],
+              "audio_volume_down": [
+                9,
+                2,
+                0
+              ],
+              "audio_volume_mute": [
+                25,
+                7,
+                0
+              ],
+              "audio_volume_other": [
+                4,
+                2,
+                0
+              ],
+              "audio_volume_up": [
+                10,
+                3,
+                0
+              ],
+              "calendar_query": [
+                101,
+                24,
+                1
+              ],
+              "calendar_remove": [
+                64,
+                3,
+                0
+              ],
+              "calendar_set": [
+                186,
+                23,
+                0
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                58,
+                14,
+                0
+              ],
+              "datetime_convert": [
+                11,
+                4,
+                0
+              ],
+              "datetime_query": [
+                81,
+                7,
+                0
+              ],
+              "email_addcontact": [
+                8,
+                4,
+                0
+              ],
+              "email_query": [
+                109,
+                10,
+                0
+              ],
+              "email_querycontact": [
+                20,
+                6,
+                0
+              ],
+              "email_sendemail": [
+                101,
+                12,
+                1
+              ],
+              "general_greet": [
+                0,
+                1,
+                0
+              ],
+              "general_joke": [
+                17,
+                2,
+                0
+              ],
+              "general_quirky": [
+                79,
+                89,
+                1
+              ],
+              "iot_cleaning": [
+                22,
+                4,
+                0
+              ],
+              "iot_coffee": [
+                33,
+                3,
+                0
+              ],
+              "iot_hue_lightchange": [
+                31,
+                5,
+                0
+              ],
+              "iot_hue_lightdim": [
+                17,
+                4,
+                0
+              ],
+              "iot_hue_lightoff": [
+                38,
+                5,
+                0
+              ],
+              "iot_hue_lighton": [
+                2,
+                1,
+                0
+              ],
+              "iot_hue_lightup": [
+                24,
+                3,
+                0
+              ],
+              "iot_wemo_off": [
+                14,
+                4,
+                0
+              ],
+              "iot_wemo_on": [
+                7,
+                3,
+                0
+              ],
+              "lists_createoradd": [
+                37,
+                2,
+                0
+              ],
+              "lists_query": [
+                44,
+                7,
+                0
+              ],
+              "lists_remove": [
+                40,
+                12,
+                0
+              ],
+              "music_dislikeness": [
+                3,
+                1,
+                0
+              ],
+              "music_likeness": [
+                25,
+                11,
+                0
+              ],
+              "music_query": [
+                25,
+                10,
+                0
+              ],
+              "music_settings": [
+                2,
+                4,
+                0
+              ],
+              "news_query": [
+                110,
+                14,
+                0
+              ],
+              "play_audiobook": [
+                30,
+                11,
+                0
+              ],
+              "play_game": [
+                27,
+                8,
+                0
+              ],
+              "play_music": [
+                157,
+                19,
+                0
+              ],
+              "play_podcasts": [
+                54,
+                9,
+                0
+              ],
+              "play_radio": [
+                65,
+                7,
+                0
+              ],
+              "qa_currency": [
+                38,
+                1,
+                0
+              ],
+              "qa_definition": [
+                45,
+                12,
+                0
+              ],
+              "qa_factoid": [
+                102,
+                39,
+                0
+              ],
+              "qa_maths": [
+                24,
+                1,
+                0
+              ],
+              "qa_stock": [
+                24,
+                2,
+                0
+              ],
+              "recommendation_events": [
+                30,
+                13,
+                0
+              ],
+              "recommendation_locations": [
+                26,
+                5,
+                0
+              ],
+              "recommendation_movies": [
+                18,
+                2,
+                0
+              ],
+              "social_post": [
+                70,
+                10,
+                1
+              ],
+              "social_query": [
+                17,
+                8,
+                0
+              ],
+              "takeaway_order": [
+                19,
+                3,
+                0
+              ],
+              "takeaway_query": [
+                26,
+                9,
+                0
+              ],
+              "transport_query": [
+                37,
+                14,
+                0
+              ],
+              "transport_taxi": [
+                23,
+                0,
+                0
+              ],
+              "transport_ticket": [
+                34,
+                1,
+                0
+              ],
+              "transport_traffic": [
+                15,
+                0,
+                0
+              ],
+              "weather_query": [
+                149,
+                7,
+                0
+              ]
+            }
+          },
+          "40": {
+            "justes": 2344,
+            "erreurs": 270,
+            "relectures": 360,
+            "macroF1": 80.52
+          },
+          "60": {
+            "justes": 2211,
+            "erreurs": 172,
+            "relectures": 591,
+            "macroF1": 78.828,
+            "parClasse": {
+              "alarm_query": [
+                28,
+                2,
+                4
+              ],
+              "alarm_remove": [
+                19,
+                2,
+                0
+              ],
+              "alarm_set": [
+                34,
+                1,
+                6
+              ],
+              "audio_volume_down": [
+                9,
+                0,
+                2
+              ],
+              "audio_volume_mute": [
+                23,
+                3,
+                6
+              ],
+              "audio_volume_other": [
+                3,
+                0,
+                3
+              ],
+              "audio_volume_up": [
+                10,
+                0,
+                3
+              ],
+              "calendar_query": [
+                84,
+                10,
+                32
+              ],
+              "calendar_remove": [
+                60,
+                3,
+                4
+              ],
+              "calendar_set": [
+                170,
+                8,
+                31
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                50,
+                0,
+                22
+              ],
+              "datetime_convert": [
+                8,
+                1,
+                6
+              ],
+              "datetime_query": [
+                71,
+                2,
+                15
+              ],
+              "email_addcontact": [
+                8,
+                2,
+                2
+              ],
+              "email_query": [
+                108,
+                5,
+                6
+              ],
+              "email_querycontact": [
+                17,
+                2,
+                7
+              ],
+              "email_sendemail": [
+                94,
+                6,
+                14
+              ],
+              "general_greet": [
+                0,
+                0,
+                1
+              ],
+              "general_joke": [
+                17,
+                0,
+                2
+              ],
+              "general_quirky": [
+                52,
+                24,
+                93
+              ],
+              "iot_cleaning": [
+                21,
+                2,
+                3
+              ],
+              "iot_coffee": [
+                32,
+                0,
+                4
+              ],
+              "iot_hue_lightchange": [
+                29,
+                0,
+                7
+              ],
+              "iot_hue_lightdim": [
+                15,
+                3,
+                3
+              ],
+              "iot_hue_lightoff": [
+                36,
+                1,
+                6
+              ],
+              "iot_hue_lighton": [
+                1,
+                0,
+                2
+              ],
+              "iot_hue_lightup": [
+                22,
+                0,
+                5
+              ],
+              "iot_wemo_off": [
+                10,
+                2,
+                6
+              ],
+              "iot_wemo_on": [
+                7,
+                1,
+                2
+              ],
+              "lists_createoradd": [
+                27,
+                0,
+                12
+              ],
+              "lists_query": [
+                43,
+                1,
+                7
+              ],
+              "lists_remove": [
+                36,
+                8,
+                8
+              ],
+              "music_dislikeness": [
+                2,
+                1,
+                1
+              ],
+              "music_likeness": [
+                20,
+                3,
+                13
+              ],
+              "music_query": [
+                16,
+                6,
+                13
+              ],
+              "music_settings": [
+                2,
+                1,
+                3
+              ],
+              "news_query": [
+                102,
+                3,
+                19
+              ],
+              "play_audiobook": [
+                30,
+                5,
+                6
+              ],
+              "play_game": [
+                24,
+                2,
+                9
+              ],
+              "play_music": [
+                147,
+                6,
+                23
+              ],
+              "play_podcasts": [
+                49,
+                3,
+                11
+              ],
+              "play_radio": [
+                59,
+                6,
+                7
+              ],
+              "qa_currency": [
+                35,
+                1,
+                3
+              ],
+              "qa_definition": [
+                42,
+                4,
+                11
+              ],
+              "qa_factoid": [
+                89,
+                17,
+                35
+              ],
+              "qa_maths": [
+                18,
+                0,
+                7
+              ],
+              "qa_stock": [
+                23,
+                0,
+                3
+              ],
+              "recommendation_events": [
+                24,
+                6,
+                13
+              ],
+              "recommendation_locations": [
+                23,
+                1,
+                7
+              ],
+              "recommendation_movies": [
+                11,
+                0,
+                9
+              ],
+              "social_post": [
+                63,
+                3,
+                15
+              ],
+              "social_query": [
+                11,
+                6,
+                8
+              ],
+              "takeaway_order": [
+                17,
+                1,
+                4
+              ],
+              "takeaway_query": [
+                21,
+                1,
+                13
+              ],
+              "transport_query": [
+                33,
+                6,
+                12
+              ],
+              "transport_taxi": [
+                20,
+                0,
+                3
+              ],
+              "transport_ticket": [
+                29,
+                0,
+                6
+              ],
+              "transport_traffic": [
+                15,
+                0,
+                0
+              ],
+              "weather_query": [
+                142,
+                1,
+                13
+              ]
+            }
+          },
+          "80": {
+            "justes": 1944,
+            "erreurs": 76,
+            "relectures": 954,
+            "macroF1": 72.223
+          },
+          "hybride": {
+            "justes": 2211,
+            "erreurs": 173,
+            "relectures": 590,
+            "macroF1": 78.823
+          }
+        },
+        "renforcer": {
+          "totalMS": 796.123,
+          "0": {
+            "justes": 2479,
+            "erreurs": 489,
+            "relectures": 6,
+            "macroF1": 80.733,
+            "parClasse": {
+              "alarm_query": [
+                31,
+                3,
+                0
+              ],
+              "alarm_remove": [
+                19,
+                2,
+                0
+              ],
+              "alarm_set": [
+                37,
+                4,
+                0
+              ],
+              "audio_volume_down": [
+                9,
+                2,
+                0
+              ],
+              "audio_volume_mute": [
+                25,
+                7,
+                0
+              ],
+              "audio_volume_other": [
+                4,
+                2,
+                0
+              ],
+              "audio_volume_up": [
+                10,
+                3,
+                0
+              ],
+              "calendar_query": [
+                102,
+                24,
+                0
+              ],
+              "calendar_remove": [
+                64,
+                3,
+                0
+              ],
+              "calendar_set": [
+                187,
+                22,
+                0
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                58,
+                14,
+                0
+              ],
+              "datetime_convert": [
+                11,
+                4,
+                0
+              ],
+              "datetime_query": [
+                80,
+                8,
+                0
+              ],
+              "email_addcontact": [
+                8,
+                4,
+                0
+              ],
+              "email_query": [
+                110,
+                9,
+                0
+              ],
+              "email_querycontact": [
+                20,
+                6,
+                0
+              ],
+              "email_sendemail": [
+                103,
+                11,
+                0
+              ],
+              "general_greet": [
+                0,
+                1,
+                0
+              ],
+              "general_joke": [
+                17,
+                2,
+                0
+              ],
+              "general_quirky": [
+                81,
+                86,
+                2
+              ],
+              "iot_cleaning": [
+                22,
+                4,
+                0
+              ],
+              "iot_coffee": [
+                33,
+                3,
+                0
+              ],
+              "iot_hue_lightchange": [
+                31,
+                5,
+                0
+              ],
+              "iot_hue_lightdim": [
+                17,
+                4,
+                0
+              ],
+              "iot_hue_lightoff": [
+                38,
+                5,
+                0
+              ],
+              "iot_hue_lighton": [
+                2,
+                1,
+                0
+              ],
+              "iot_hue_lightup": [
+                24,
+                3,
+                0
+              ],
+              "iot_wemo_off": [
+                14,
+                4,
+                0
+              ],
+              "iot_wemo_on": [
+                7,
+                3,
+                0
+              ],
+              "lists_createoradd": [
+                36,
+                3,
+                0
+              ],
+              "lists_query": [
+                44,
+                7,
+                0
+              ],
+              "lists_remove": [
+                40,
+                12,
+                0
+              ],
+              "music_dislikeness": [
+                3,
+                1,
+                0
+              ],
+              "music_likeness": [
+                25,
+                11,
+                0
+              ],
+              "music_query": [
+                24,
+                10,
+                1
+              ],
+              "music_settings": [
+                2,
+                3,
+                1
+              ],
+              "news_query": [
+                110,
+                14,
+                0
+              ],
+              "play_audiobook": [
+                30,
+                11,
+                0
+              ],
+              "play_game": [
+                26,
+                9,
+                0
+              ],
+              "play_music": [
+                158,
+                18,
+                0
+              ],
+              "play_podcasts": [
+                54,
+                9,
+                0
+              ],
+              "play_radio": [
+                65,
+                7,
+                0
+              ],
+              "qa_currency": [
+                38,
+                1,
+                0
+              ],
+              "qa_definition": [
+                45,
+                11,
+                1
+              ],
+              "qa_factoid": [
+                104,
+                37,
+                0
+              ],
+              "qa_maths": [
+                23,
+                2,
+                0
+              ],
+              "qa_stock": [
+                24,
+                2,
+                0
+              ],
+              "recommendation_events": [
+                31,
+                12,
+                0
+              ],
+              "recommendation_locations": [
+                26,
+                5,
+                0
+              ],
+              "recommendation_movies": [
+                17,
+                2,
+                1
+              ],
+              "social_post": [
+                70,
+                11,
+                0
+              ],
+              "social_query": [
+                17,
+                8,
+                0
+              ],
+              "takeaway_order": [
+                19,
+                3,
+                0
+              ],
+              "takeaway_query": [
+                26,
+                9,
+                0
+              ],
+              "transport_query": [
+                37,
+                14,
+                0
+              ],
+              "transport_taxi": [
+                23,
+                0,
+                0
+              ],
+              "transport_ticket": [
+                34,
+                1,
+                0
+              ],
+              "transport_traffic": [
+                15,
+                0,
+                0
+              ],
+              "weather_query": [
+                149,
+                7,
+                0
+              ]
+            }
+          },
+          "40": {
+            "justes": 2344,
+            "erreurs": 271,
+            "relectures": 359,
+            "macroF1": 80.468
+          },
+          "60": {
+            "justes": 2217,
+            "erreurs": 176,
+            "relectures": 581,
+            "macroF1": 78.631,
+            "parClasse": {
+              "alarm_query": [
+                28,
+                2,
+                4
+              ],
+              "alarm_remove": [
+                19,
+                2,
+                0
+              ],
+              "alarm_set": [
+                34,
+                1,
+                6
+              ],
+              "audio_volume_down": [
+                9,
+                0,
+                2
+              ],
+              "audio_volume_mute": [
+                23,
+                3,
+                6
+              ],
+              "audio_volume_other": [
+                3,
+                0,
+                3
+              ],
+              "audio_volume_up": [
+                10,
+                1,
+                2
+              ],
+              "calendar_query": [
+                82,
+                9,
+                35
+              ],
+              "calendar_remove": [
+                59,
+                3,
+                5
+              ],
+              "calendar_set": [
+                170,
+                10,
+                29
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                49,
+                1,
+                22
+              ],
+              "datetime_convert": [
+                9,
+                1,
+                5
+              ],
+              "datetime_query": [
+                72,
+                2,
+                14
+              ],
+              "email_addcontact": [
+                8,
+                1,
+                3
+              ],
+              "email_query": [
+                108,
+                6,
+                5
+              ],
+              "email_querycontact": [
+                16,
+                2,
+                8
+              ],
+              "email_sendemail": [
+                94,
+                6,
+                14
+              ],
+              "general_greet": [
+                0,
+                0,
+                1
+              ],
+              "general_joke": [
+                16,
+                1,
+                2
+              ],
+              "general_quirky": [
+                54,
+                23,
+                92
+              ],
+              "iot_cleaning": [
+                21,
+                2,
+                3
+              ],
+              "iot_coffee": [
+                32,
+                0,
+                4
+              ],
+              "iot_hue_lightchange": [
+                28,
+                0,
+                8
+              ],
+              "iot_hue_lightdim": [
+                15,
+                3,
+                3
+              ],
+              "iot_hue_lightoff": [
+                36,
+                1,
+                6
+              ],
+              "iot_hue_lighton": [
+                1,
+                0,
+                2
+              ],
+              "iot_hue_lightup": [
+                22,
+                0,
+                5
+              ],
+              "iot_wemo_off": [
+                12,
+                2,
+                4
+              ],
+              "iot_wemo_on": [
+                7,
+                1,
+                2
+              ],
+              "lists_createoradd": [
+                29,
+                1,
+                9
+              ],
+              "lists_query": [
+                43,
+                1,
+                7
+              ],
+              "lists_remove": [
+                36,
+                9,
+                7
+              ],
+              "music_dislikeness": [
+                1,
+                1,
+                2
+              ],
+              "music_likeness": [
+                20,
+                4,
+                12
+              ],
+              "music_query": [
+                16,
+                6,
+                13
+              ],
+              "music_settings": [
+                2,
+                2,
+                2
+              ],
+              "news_query": [
+                101,
+                3,
+                20
+              ],
+              "play_audiobook": [
+                30,
+                4,
+                7
+              ],
+              "play_game": [
+                24,
+                3,
+                8
+              ],
+              "play_music": [
+                149,
+                6,
+                21
+              ],
+              "play_podcasts": [
+                50,
+                3,
+                10
+              ],
+              "play_radio": [
+                61,
+                5,
+                6
+              ],
+              "qa_currency": [
+                35,
+                1,
+                3
+              ],
+              "qa_definition": [
+                42,
+                3,
+                12
+              ],
+              "qa_factoid": [
+                90,
+                16,
+                35
+              ],
+              "qa_maths": [
+                18,
+                0,
+                7
+              ],
+              "qa_stock": [
+                23,
+                0,
+                3
+              ],
+              "recommendation_events": [
+                25,
+                6,
+                12
+              ],
+              "recommendation_locations": [
+                23,
+                1,
+                7
+              ],
+              "recommendation_movies": [
+                12,
+                0,
+                8
+              ],
+              "social_post": [
+                64,
+                3,
+                14
+              ],
+              "social_query": [
+                11,
+                5,
+                9
+              ],
+              "takeaway_order": [
+                17,
+                1,
+                4
+              ],
+              "takeaway_query": [
+                20,
+                2,
+                13
+              ],
+              "transport_query": [
+                31,
+                5,
+                15
+              ],
+              "transport_taxi": [
+                20,
+                0,
+                3
+              ],
+              "transport_ticket": [
+                29,
+                0,
+                6
+              ],
+              "transport_traffic": [
+                15,
+                0,
+                0
+              ],
+              "weather_query": [
+                143,
+                2,
+                11
+              ]
+            }
+          },
+          "80": {
+            "justes": 1947,
+            "erreurs": 80,
+            "relectures": 947,
+            "macroF1": 72.409
+          },
+          "hybride": {
+            "justes": 2217,
+            "erreurs": 177,
+            "relectures": 580,
+            "macroF1": 78.626
+          }
+        }
+      }
+    },
+    "ar-SA": {
+      "apprentissage": 11514,
+      "controle": 2974,
+      "modes": {
+        "apprendre": {
+          "totalMS": 267.302,
+          "0": {
+            "justes": 2343,
+            "erreurs": 623,
+            "relectures": 8,
+            "macroF1": 75.527,
+            "parClasse": {
+              "alarm_query": [
+                28,
+                6,
+                0
+              ],
+              "alarm_remove": [
+                17,
+                4,
+                0
+              ],
+              "alarm_set": [
+                37,
+                4,
+                0
+              ],
+              "audio_volume_down": [
+                9,
+                2,
+                0
+              ],
+              "audio_volume_mute": [
+                29,
+                3,
+                0
+              ],
+              "audio_volume_other": [
+                4,
+                2,
+                0
+              ],
+              "audio_volume_up": [
+                9,
+                4,
+                0
+              ],
+              "calendar_query": [
+                84,
+                40,
+                2
+              ],
+              "calendar_remove": [
+                49,
+                18,
+                0
+              ],
+              "calendar_set": [
+                177,
+                32,
+                0
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                59,
+                13,
+                0
+              ],
+              "datetime_convert": [
+                9,
+                6,
+                0
+              ],
+              "datetime_query": [
+                81,
+                6,
+                1
+              ],
+              "email_addcontact": [
+                8,
+                4,
+                0
+              ],
+              "email_query": [
+                109,
+                10,
+                0
+              ],
+              "email_querycontact": [
+                22,
+                4,
+                0
+              ],
+              "email_sendemail": [
+                105,
+                9,
+                0
+              ],
+              "general_greet": [
+                1,
+                0,
+                0
+              ],
+              "general_joke": [
+                17,
+                2,
+                0
+              ],
+              "general_quirky": [
+                75,
+                93,
+                1
+              ],
+              "iot_cleaning": [
+                24,
+                2,
+                0
+              ],
+              "iot_coffee": [
+                33,
+                3,
+                0
+              ],
+              "iot_hue_lightchange": [
+                31,
+                5,
+                0
+              ],
+              "iot_hue_lightdim": [
+                19,
+                1,
+                1
+              ],
+              "iot_hue_lightoff": [
+                37,
+                6,
+                0
+              ],
+              "iot_hue_lighton": [
+                3,
+                0,
+                0
+              ],
+              "iot_hue_lightup": [
+                20,
+                7,
+                0
+              ],
+              "iot_wemo_off": [
+                10,
+                8,
+                0
+              ],
+              "iot_wemo_on": [
+                6,
+                4,
+                0
+              ],
+              "lists_createoradd": [
+                36,
+                3,
+                0
+              ],
+              "lists_query": [
+                39,
+                12,
+                0
+              ],
+              "lists_remove": [
+                44,
+                8,
+                0
+              ],
+              "music_dislikeness": [
+                1,
+                3,
+                0
+              ],
+              "music_likeness": [
+                14,
+                22,
+                0
+              ],
+              "music_query": [
+                25,
+                10,
+                0
+              ],
+              "music_settings": [
+                1,
+                5,
+                0
+              ],
+              "news_query": [
+                107,
+                17,
+                0
+              ],
+              "play_audiobook": [
+                25,
+                16,
+                0
+              ],
+              "play_game": [
+                25,
+                10,
+                0
+              ],
+              "play_music": [
+                145,
+                30,
+                1
+              ],
+              "play_podcasts": [
+                50,
+                13,
+                0
+              ],
+              "play_radio": [
+                63,
+                9,
+                0
+              ],
+              "qa_currency": [
+                36,
+                3,
+                0
+              ],
+              "qa_definition": [
+                44,
+                13,
+                0
+              ],
+              "qa_factoid": [
+                111,
+                30,
+                0
+              ],
+              "qa_maths": [
+                21,
+                4,
+                0
+              ],
+              "qa_stock": [
+                24,
+                2,
+                0
+              ],
+              "recommendation_events": [
+                32,
+                11,
+                0
+              ],
+              "recommendation_locations": [
+                28,
+                3,
+                0
+              ],
+              "recommendation_movies": [
+                15,
+                5,
+                0
+              ],
+              "social_post": [
+                72,
+                9,
+                0
+              ],
+              "social_query": [
+                18,
+                7,
+                0
+              ],
+              "takeaway_order": [
+                15,
+                7,
+                0
+              ],
+              "takeaway_query": [
+                24,
+                10,
+                1
+              ],
+              "transport_query": [
+                28,
+                23,
+                0
+              ],
+              "transport_taxi": [
+                21,
+                2,
+                0
+              ],
+              "transport_ticket": [
+                13,
+                22,
+                0
+              ],
+              "transport_traffic": [
+                8,
+                6,
+                1
+              ],
+              "weather_query": [
+                146,
+                10,
+                0
+              ]
+            }
+          },
+          "40": {
+            "justes": 2159,
+            "erreurs": 330,
+            "relectures": 485,
+            "macroF1": 73.998
+          },
+          "60": {
+            "justes": 2001,
+            "erreurs": 217,
+            "relectures": 756,
+            "macroF1": 70.085,
+            "parClasse": {
+              "alarm_query": [
+                21,
+                2,
+                11
+              ],
+              "alarm_remove": [
+                16,
+                1,
+                4
+              ],
+              "alarm_set": [
+                32,
+                1,
+                8
+              ],
+              "audio_volume_down": [
+                8,
+                1,
+                2
+              ],
+              "audio_volume_mute": [
+                25,
+                1,
+                6
+              ],
+              "audio_volume_other": [
+                3,
+                0,
+                3
+              ],
+              "audio_volume_up": [
+                9,
+                0,
+                4
+              ],
+              "calendar_query": [
+                63,
+                14,
+                49
+              ],
+              "calendar_remove": [
+                45,
+                8,
+                14
+              ],
+              "calendar_set": [
+                156,
+                15,
+                38
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                49,
+                1,
+                22
+              ],
+              "datetime_convert": [
+                9,
+                2,
+                4
+              ],
+              "datetime_query": [
+                73,
+                1,
+                14
+              ],
+              "email_addcontact": [
+                4,
+                2,
+                6
+              ],
+              "email_query": [
+                103,
+                2,
+                14
+              ],
+              "email_querycontact": [
+                16,
+                3,
+                7
+              ],
+              "email_sendemail": [
+                100,
+                7,
+                7
+              ],
+              "general_greet": [
+                0,
+                0,
+                1
+              ],
+              "general_joke": [
+                16,
+                1,
+                2
+              ],
+              "general_quirky": [
+                36,
+                31,
+                102
+              ],
+              "iot_cleaning": [
+                22,
+                1,
+                3
+              ],
+              "iot_coffee": [
+                33,
+                0,
+                3
+              ],
+              "iot_hue_lightchange": [
+                24,
+                1,
+                11
+              ],
+              "iot_hue_lightdim": [
+                13,
+                1,
+                7
+              ],
+              "iot_hue_lightoff": [
+                31,
+                2,
+                10
+              ],
+              "iot_hue_lighton": [
+                2,
+                0,
+                1
+              ],
+              "iot_hue_lightup": [
+                12,
+                2,
+                13
+              ],
+              "iot_wemo_off": [
+                7,
+                3,
+                8
+              ],
+              "iot_wemo_on": [
+                3,
+                0,
+                7
+              ],
+              "lists_createoradd": [
+                31,
+                1,
+                7
+              ],
+              "lists_query": [
+                35,
+                1,
+                15
+              ],
+              "lists_remove": [
+                41,
+                5,
+                6
+              ],
+              "music_dislikeness": [
+                0,
+                1,
+                3
+              ],
+              "music_likeness": [
+                7,
+                8,
+                21
+              ],
+              "music_query": [
+                19,
+                5,
+                11
+              ],
+              "music_settings": [
+                0,
+                1,
+                5
+              ],
+              "news_query": [
+                94,
+                5,
+                25
+              ],
+              "play_audiobook": [
+                24,
+                7,
+                10
+              ],
+              "play_game": [
+                20,
+                2,
+                13
+              ],
+              "play_music": [
+                121,
+                5,
+                50
+              ],
+              "play_podcasts": [
+                45,
+                7,
+                11
+              ],
+              "play_radio": [
+                57,
+                3,
+                12
+              ],
+              "qa_currency": [
+                34,
+                1,
+                4
+              ],
+              "qa_definition": [
+                39,
+                6,
+                12
+              ],
+              "qa_factoid": [
+                93,
+                9,
+                39
+              ],
+              "qa_maths": [
+                17,
+                0,
+                8
+              ],
+              "qa_stock": [
+                23,
+                1,
+                2
+              ],
+              "recommendation_events": [
+                29,
+                2,
+                12
+              ],
+              "recommendation_locations": [
+                22,
+                1,
+                8
+              ],
+              "recommendation_movies": [
+                11,
+                3,
+                6
+              ],
+              "social_post": [
+                65,
+                1,
+                15
+              ],
+              "social_query": [
+                15,
+                1,
+                9
+              ],
+              "takeaway_order": [
+                8,
+                3,
+                11
+              ],
+              "takeaway_query": [
+                20,
+                3,
+                12
+              ],
+              "transport_query": [
+                22,
+                9,
+                20
+              ],
+              "transport_taxi": [
+                20,
+                1,
+                2
+              ],
+              "transport_ticket": [
+                11,
+                17,
+                7
+              ],
+              "transport_traffic": [
+                7,
+                3,
+                5
+              ],
+              "weather_query": [
+                140,
+                2,
+                14
+              ]
+            }
+          },
+          "80": {
+            "justes": 1737,
+            "erreurs": 99,
+            "relectures": 1138,
+            "macroF1": 63.525
+          },
+          "hybride": {
+            "justes": 2004,
+            "erreurs": 222,
+            "relectures": 748,
+            "macroF1": 69.955
+          }
+        },
+        "renforcer": {
+          "totalMS": 601.726,
+          "0": {
+            "justes": 2344,
+            "erreurs": 626,
+            "relectures": 4,
+            "macroF1": 75.663,
+            "parClasse": {
+              "alarm_query": [
+                30,
+                4,
+                0
+              ],
+              "alarm_remove": [
+                16,
+                5,
+                0
+              ],
+              "alarm_set": [
+                37,
+                4,
+                0
+              ],
+              "audio_volume_down": [
+                10,
+                1,
+                0
+              ],
+              "audio_volume_mute": [
+                28,
+                4,
+                0
+              ],
+              "audio_volume_other": [
+                4,
+                2,
+                0
+              ],
+              "audio_volume_up": [
+                9,
+                4,
+                0
+              ],
+              "calendar_query": [
+                85,
+                41,
+                0
+              ],
+              "calendar_remove": [
+                49,
+                18,
+                0
+              ],
+              "calendar_set": [
+                180,
+                28,
+                1
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                59,
+                13,
+                0
+              ],
+              "datetime_convert": [
+                10,
+                5,
+                0
+              ],
+              "datetime_query": [
+                82,
+                6,
+                0
+              ],
+              "email_addcontact": [
+                8,
+                4,
+                0
+              ],
+              "email_query": [
+                110,
+                9,
+                0
+              ],
+              "email_querycontact": [
+                23,
+                3,
+                0
+              ],
+              "email_sendemail": [
+                105,
+                9,
+                0
+              ],
+              "general_greet": [
+                1,
+                0,
+                0
+              ],
+              "general_joke": [
+                17,
+                2,
+                0
+              ],
+              "general_quirky": [
+                75,
+                94,
+                0
+              ],
+              "iot_cleaning": [
+                24,
+                2,
+                0
+              ],
+              "iot_coffee": [
+                33,
+                3,
+                0
+              ],
+              "iot_hue_lightchange": [
+                31,
+                5,
+                0
+              ],
+              "iot_hue_lightdim": [
+                17,
+                4,
+                0
+              ],
+              "iot_hue_lightoff": [
+                36,
+                7,
+                0
+              ],
+              "iot_hue_lighton": [
+                3,
+                0,
+                0
+              ],
+              "iot_hue_lightup": [
+                21,
+                6,
+                0
+              ],
+              "iot_wemo_off": [
+                10,
+                8,
+                0
+              ],
+              "iot_wemo_on": [
+                6,
+                4,
+                0
+              ],
+              "lists_createoradd": [
+                36,
+                3,
+                0
+              ],
+              "lists_query": [
+                40,
+                11,
+                0
+              ],
+              "lists_remove": [
+                44,
+                8,
+                0
+              ],
+              "music_dislikeness": [
+                1,
+                3,
+                0
+              ],
+              "music_likeness": [
+                14,
+                22,
+                0
+              ],
+              "music_query": [
+                25,
+                10,
+                0
+              ],
+              "music_settings": [
+                1,
+                5,
+                0
+              ],
+              "news_query": [
+                105,
+                18,
+                1
+              ],
+              "play_audiobook": [
+                24,
+                17,
+                0
+              ],
+              "play_game": [
+                25,
+                10,
+                0
+              ],
+              "play_music": [
+                144,
+                31,
+                1
+              ],
+              "play_podcasts": [
+                50,
+                13,
+                0
+              ],
+              "play_radio": [
+                62,
+                10,
+                0
+              ],
+              "qa_currency": [
+                36,
+                3,
+                0
+              ],
+              "qa_definition": [
+                43,
+                14,
+                0
+              ],
+              "qa_factoid": [
+                111,
+                30,
+                0
+              ],
+              "qa_maths": [
+                21,
+                4,
+                0
+              ],
+              "qa_stock": [
+                24,
+                2,
+                0
+              ],
+              "recommendation_events": [
+                33,
+                10,
+                0
+              ],
+              "recommendation_locations": [
+                29,
+                2,
+                0
+              ],
+              "recommendation_movies": [
+                15,
+                5,
+                0
+              ],
+              "social_post": [
+                72,
+                9,
+                0
+              ],
+              "social_query": [
+                18,
+                7,
+                0
+              ],
+              "takeaway_order": [
+                14,
+                8,
+                0
+              ],
+              "takeaway_query": [
+                23,
+                11,
+                1
+              ],
+              "transport_query": [
+                27,
+                24,
+                0
+              ],
+              "transport_taxi": [
+                21,
+                2,
+                0
+              ],
+              "transport_ticket": [
+                13,
+                22,
+                0
+              ],
+              "transport_traffic": [
+                8,
+                7,
+                0
+              ],
+              "weather_query": [
+                146,
+                10,
+                0
+              ]
+            }
+          },
+          "40": {
+            "justes": 2162,
+            "erreurs": 320,
+            "relectures": 492,
+            "macroF1": 74.188
+          },
+          "60": {
+            "justes": 2003,
+            "erreurs": 220,
+            "relectures": 751,
+            "macroF1": 69.674,
+            "parClasse": {
+              "alarm_query": [
+                19,
+                0,
+                15
+              ],
+              "alarm_remove": [
+                16,
+                1,
+                4
+              ],
+              "alarm_set": [
+                32,
+                1,
+                8
+              ],
+              "audio_volume_down": [
+                9,
+                1,
+                1
+              ],
+              "audio_volume_mute": [
+                25,
+                1,
+                6
+              ],
+              "audio_volume_other": [
+                3,
+                0,
+                3
+              ],
+              "audio_volume_up": [
+                9,
+                1,
+                3
+              ],
+              "calendar_query": [
+                63,
+                15,
+                48
+              ],
+              "calendar_remove": [
+                44,
+                9,
+                14
+              ],
+              "calendar_set": [
+                155,
+                16,
+                38
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                49,
+                1,
+                22
+              ],
+              "datetime_convert": [
+                9,
+                2,
+                4
+              ],
+              "datetime_query": [
+                74,
+                1,
+                13
+              ],
+              "email_addcontact": [
+                3,
+                3,
+                6
+              ],
+              "email_query": [
+                104,
+                2,
+                13
+              ],
+              "email_querycontact": [
+                16,
+                3,
+                7
+              ],
+              "email_sendemail": [
+                99,
+                7,
+                8
+              ],
+              "general_greet": [
+                0,
+                0,
+                1
+              ],
+              "general_joke": [
+                16,
+                1,
+                2
+              ],
+              "general_quirky": [
+                36,
+                30,
+                103
+              ],
+              "iot_cleaning": [
+                22,
+                1,
+                3
+              ],
+              "iot_coffee": [
+                32,
+                0,
+                4
+              ],
+              "iot_hue_lightchange": [
+                25,
+                1,
+                10
+              ],
+              "iot_hue_lightdim": [
+                13,
+                1,
+                7
+              ],
+              "iot_hue_lightoff": [
+                31,
+                3,
+                9
+              ],
+              "iot_hue_lighton": [
+                1,
+                0,
+                2
+              ],
+              "iot_hue_lightup": [
+                13,
+                2,
+                12
+              ],
+              "iot_wemo_off": [
+                7,
+                3,
+                8
+              ],
+              "iot_wemo_on": [
+                4,
+                0,
+                6
+              ],
+              "lists_createoradd": [
+                32,
+                1,
+                6
+              ],
+              "lists_query": [
+                36,
+                1,
+                14
+              ],
+              "lists_remove": [
+                41,
+                4,
+                7
+              ],
+              "music_dislikeness": [
+                0,
+                1,
+                3
+              ],
+              "music_likeness": [
+                8,
+                8,
+                20
+              ],
+              "music_query": [
+                20,
+                6,
+                9
+              ],
+              "music_settings": [
+                0,
+                1,
+                5
+              ],
+              "news_query": [
+                96,
+                6,
+                22
+              ],
+              "play_audiobook": [
+                24,
+                8,
+                9
+              ],
+              "play_game": [
+                19,
+                2,
+                14
+              ],
+              "play_music": [
+                122,
+                6,
+                48
+              ],
+              "play_podcasts": [
+                45,
+                6,
+                12
+              ],
+              "play_radio": [
+                58,
+                3,
+                11
+              ],
+              "qa_currency": [
+                34,
+                1,
+                4
+              ],
+              "qa_definition": [
+                39,
+                6,
+                12
+              ],
+              "qa_factoid": [
+                94,
+                7,
+                40
+              ],
+              "qa_maths": [
+                17,
+                0,
+                8
+              ],
+              "qa_stock": [
+                23,
+                1,
+                2
+              ],
+              "recommendation_events": [
+                27,
+                1,
+                15
+              ],
+              "recommendation_locations": [
+                23,
+                1,
+                7
+              ],
+              "recommendation_movies": [
+                11,
+                3,
+                6
+              ],
+              "social_post": [
+                64,
+                1,
+                16
+              ],
+              "social_query": [
+                15,
+                2,
+                8
+              ],
+              "takeaway_order": [
+                7,
+                3,
+                12
+              ],
+              "takeaway_query": [
+                19,
+                3,
+                13
+              ],
+              "transport_query": [
+                22,
+                9,
+                20
+              ],
+              "transport_taxi": [
+                20,
+                1,
+                2
+              ],
+              "transport_ticket": [
+                11,
+                18,
+                6
+              ],
+              "transport_traffic": [
+                7,
+                3,
+                5
+              ],
+              "weather_query": [
+                140,
+                1,
+                15
+              ]
+            }
+          },
+          "80": {
+            "justes": 1737,
+            "erreurs": 99,
+            "relectures": 1138,
+            "macroF1": 63.177
+          },
+          "hybride": {
+            "justes": 2006,
+            "erreurs": 223,
+            "relectures": 745,
+            "macroF1": 69.713
+          }
+        }
+      }
+    },
+    "hi-IN": {
+      "apprentissage": 11514,
+      "controle": 2974,
+      "modes": {
+        "apprendre": {
+          "totalMS": 314.939,
+          "0": {
+            "justes": 2483,
+            "erreurs": 485,
+            "relectures": 6,
+            "macroF1": 79.302,
+            "parClasse": {
+              "alarm_query": [
+                30,
+                4,
+                0
+              ],
+              "alarm_remove": [
+                19,
+                2,
+                0
+              ],
+              "alarm_set": [
+                38,
+                3,
+                0
+              ],
+              "audio_volume_down": [
+                10,
+                1,
+                0
+              ],
+              "audio_volume_mute": [
+                25,
+                7,
+                0
+              ],
+              "audio_volume_other": [
+                4,
+                2,
+                0
+              ],
+              "audio_volume_up": [
+                9,
+                4,
+                0
+              ],
+              "calendar_query": [
+                103,
+                23,
+                0
+              ],
+              "calendar_remove": [
+                66,
+                1,
+                0
+              ],
+              "calendar_set": [
+                190,
+                18,
+                1
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                60,
+                12,
+                0
+              ],
+              "datetime_convert": [
+                11,
+                4,
+                0
+              ],
+              "datetime_query": [
+                78,
+                10,
+                0
+              ],
+              "email_addcontact": [
+                8,
+                4,
+                0
+              ],
+              "email_query": [
+                109,
+                10,
+                0
+              ],
+              "email_querycontact": [
+                19,
+                7,
+                0
+              ],
+              "email_sendemail": [
+                105,
+                9,
+                0
+              ],
+              "general_greet": [
+                1,
+                0,
+                0
+              ],
+              "general_joke": [
+                17,
+                1,
+                1
+              ],
+              "general_quirky": [
+                88,
+                80,
+                1
+              ],
+              "iot_cleaning": [
+                23,
+                3,
+                0
+              ],
+              "iot_coffee": [
+                34,
+                2,
+                0
+              ],
+              "iot_hue_lightchange": [
+                32,
+                4,
+                0
+              ],
+              "iot_hue_lightdim": [
+                19,
+                2,
+                0
+              ],
+              "iot_hue_lightoff": [
+                37,
+                6,
+                0
+              ],
+              "iot_hue_lighton": [
+                1,
+                2,
+                0
+              ],
+              "iot_hue_lightup": [
+                22,
+                5,
+                0
+              ],
+              "iot_wemo_off": [
+                15,
+                3,
+                0
+              ],
+              "iot_wemo_on": [
+                6,
+                4,
+                0
+              ],
+              "lists_createoradd": [
+                35,
+                4,
+                0
+              ],
+              "lists_query": [
+                35,
+                16,
+                0
+              ],
+              "lists_remove": [
+                37,
+                15,
+                0
+              ],
+              "music_dislikeness": [
+                1,
+                3,
+                0
+              ],
+              "music_likeness": [
+                24,
+                12,
+                0
+              ],
+              "music_query": [
+                26,
+                9,
+                0
+              ],
+              "music_settings": [
+                1,
+                5,
+                0
+              ],
+              "news_query": [
+                105,
+                19,
+                0
+              ],
+              "play_audiobook": [
+                32,
+                9,
+                0
+              ],
+              "play_game": [
+                33,
+                2,
+                0
+              ],
+              "play_music": [
+                164,
+                12,
+                0
+              ],
+              "play_podcasts": [
+                59,
+                4,
+                0
+              ],
+              "play_radio": [
+                62,
+                10,
+                0
+              ],
+              "qa_currency": [
+                36,
+                3,
+                0
+              ],
+              "qa_definition": [
+                44,
+                13,
+                0
+              ],
+              "qa_factoid": [
+                108,
+                33,
+                0
+              ],
+              "qa_maths": [
+                21,
+                3,
+                1
+              ],
+              "qa_stock": [
+                24,
+                2,
+                0
+              ],
+              "recommendation_events": [
+                30,
+                12,
+                1
+              ],
+              "recommendation_locations": [
+                28,
+                3,
+                0
+              ],
+              "recommendation_movies": [
+                12,
+                8,
+                0
+              ],
+              "social_post": [
+                75,
+                6,
+                0
+              ],
+              "social_query": [
+                21,
+                4,
+                0
+              ],
+              "takeaway_order": [
+                17,
+                5,
+                0
+              ],
+              "takeaway_query": [
+                24,
+                11,
+                0
+              ],
+              "transport_query": [
+                32,
+                19,
+                0
+              ],
+              "transport_taxi": [
+                22,
+                1,
+                0
+              ],
+              "transport_ticket": [
+                33,
+                2,
+                0
+              ],
+              "transport_traffic": [
+                15,
+                0,
+                0
+              ],
+              "weather_query": [
+                148,
+                7,
+                1
+              ]
+            }
+          },
+          "40": {
+            "justes": 2314,
+            "erreurs": 249,
+            "relectures": 411,
+            "macroF1": 78.2
+          },
+          "60": {
+            "justes": 2146,
+            "erreurs": 149,
+            "relectures": 679,
+            "macroF1": 74.55,
+            "parClasse": {
+              "alarm_query": [
+                29,
+                3,
+                2
+              ],
+              "alarm_remove": [
+                18,
+                0,
+                3
+              ],
+              "alarm_set": [
+                32,
+                1,
+                8
+              ],
+              "audio_volume_down": [
+                9,
+                0,
+                2
+              ],
+              "audio_volume_mute": [
+                21,
+                2,
+                9
+              ],
+              "audio_volume_other": [
+                3,
+                1,
+                2
+              ],
+              "audio_volume_up": [
+                6,
+                1,
+                6
+              ],
+              "calendar_query": [
+                81,
+                9,
+                36
+              ],
+              "calendar_remove": [
+                60,
+                0,
+                7
+              ],
+              "calendar_set": [
+                170,
+                6,
+                33
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                52,
+                2,
+                18
+              ],
+              "datetime_convert": [
+                9,
+                3,
+                3
+              ],
+              "datetime_query": [
+                72,
+                3,
+                13
+              ],
+              "email_addcontact": [
+                6,
+                2,
+                4
+              ],
+              "email_query": [
+                105,
+                4,
+                10
+              ],
+              "email_querycontact": [
+                17,
+                2,
+                7
+              ],
+              "email_sendemail": [
+                96,
+                4,
+                14
+              ],
+              "general_greet": [
+                0,
+                0,
+                1
+              ],
+              "general_joke": [
+                16,
+                1,
+                2
+              ],
+              "general_quirky": [
+                54,
+                19,
+                96
+              ],
+              "iot_cleaning": [
+                22,
+                1,
+                3
+              ],
+              "iot_coffee": [
+                31,
+                0,
+                5
+              ],
+              "iot_hue_lightchange": [
+                26,
+                0,
+                10
+              ],
+              "iot_hue_lightdim": [
+                17,
+                1,
+                3
+              ],
+              "iot_hue_lightoff": [
+                37,
+                2,
+                4
+              ],
+              "iot_hue_lighton": [
+                0,
+                1,
+                2
+              ],
+              "iot_hue_lightup": [
+                18,
+                2,
+                7
+              ],
+              "iot_wemo_off": [
+                13,
+                1,
+                4
+              ],
+              "iot_wemo_on": [
+                5,
+                1,
+                4
+              ],
+              "lists_createoradd": [
+                25,
+                1,
+                13
+              ],
+              "lists_query": [
+                24,
+                3,
+                24
+              ],
+              "lists_remove": [
+                33,
+                9,
+                10
+              ],
+              "music_dislikeness": [
+                0,
+                3,
+                1
+              ],
+              "music_likeness": [
+                14,
+                2,
+                20
+              ],
+              "music_query": [
+                21,
+                5,
+                9
+              ],
+              "music_settings": [
+                1,
+                3,
+                2
+              ],
+              "news_query": [
+                97,
+                7,
+                20
+              ],
+              "play_audiobook": [
+                29,
+                2,
+                10
+              ],
+              "play_game": [
+                29,
+                2,
+                4
+              ],
+              "play_music": [
+                145,
+                5,
+                26
+              ],
+              "play_podcasts": [
+                57,
+                1,
+                5
+              ],
+              "play_radio": [
+                57,
+                4,
+                11
+              ],
+              "qa_currency": [
+                36,
+                2,
+                1
+              ],
+              "qa_definition": [
+                40,
+                1,
+                16
+              ],
+              "qa_factoid": [
+                87,
+                11,
+                43
+              ],
+              "qa_maths": [
+                19,
+                0,
+                6
+              ],
+              "qa_stock": [
+                24,
+                0,
+                2
+              ],
+              "recommendation_events": [
+                20,
+                3,
+                20
+              ],
+              "recommendation_locations": [
+                22,
+                0,
+                9
+              ],
+              "recommendation_movies": [
+                11,
+                0,
+                9
+              ],
+              "social_post": [
+                66,
+                2,
+                13
+              ],
+              "social_query": [
+                13,
+                2,
+                10
+              ],
+              "takeaway_order": [
+                13,
+                3,
+                6
+              ],
+              "takeaway_query": [
+                16,
+                0,
+                19
+              ],
+              "transport_query": [
+                23,
+                4,
+                24
+              ],
+              "transport_taxi": [
+                20,
+                0,
+                3
+              ],
+              "transport_ticket": [
+                25,
+                0,
+                10
+              ],
+              "transport_traffic": [
+                14,
+                0,
+                1
+              ],
+              "weather_query": [
+                140,
+                2,
+                14
+              ]
+            }
+          },
+          "80": {
+            "justes": 1875,
+            "erreurs": 66,
+            "relectures": 1033,
+            "macroF1": 68.625
+          },
+          "hybride": {
+            "justes": 2146,
+            "erreurs": 149,
+            "relectures": 679,
+            "macroF1": 74.55
+          }
+        },
+        "renforcer": {
+          "totalMS": 771.997,
+          "0": {
+            "justes": 2486,
+            "erreurs": 480,
+            "relectures": 8,
+            "macroF1": 79.812,
+            "parClasse": {
+              "alarm_query": [
+                30,
+                4,
+                0
+              ],
+              "alarm_remove": [
+                19,
+                2,
+                0
+              ],
+              "alarm_set": [
+                38,
+                3,
+                0
+              ],
+              "audio_volume_down": [
+                10,
+                1,
+                0
+              ],
+              "audio_volume_mute": [
+                25,
+                7,
+                0
+              ],
+              "audio_volume_other": [
+                4,
+                2,
+                0
+              ],
+              "audio_volume_up": [
+                9,
+                4,
+                0
+              ],
+              "calendar_query": [
+                105,
+                21,
+                0
+              ],
+              "calendar_remove": [
+                66,
+                1,
+                0
+              ],
+              "calendar_set": [
+                190,
+                19,
+                0
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                59,
+                12,
+                1
+              ],
+              "datetime_convert": [
+                11,
+                4,
+                0
+              ],
+              "datetime_query": [
+                78,
+                10,
+                0
+              ],
+              "email_addcontact": [
+                7,
+                4,
+                1
+              ],
+              "email_query": [
+                109,
+                10,
+                0
+              ],
+              "email_querycontact": [
+                19,
+                7,
+                0
+              ],
+              "email_sendemail": [
+                104,
+                10,
+                0
+              ],
+              "general_greet": [
+                1,
+                0,
+                0
+              ],
+              "general_joke": [
+                17,
+                1,
+                1
+              ],
+              "general_quirky": [
+                89,
+                77,
+                3
+              ],
+              "iot_cleaning": [
+                23,
+                3,
+                0
+              ],
+              "iot_coffee": [
+                34,
+                2,
+                0
+              ],
+              "iot_hue_lightchange": [
+                33,
+                3,
+                0
+              ],
+              "iot_hue_lightdim": [
+                18,
+                3,
+                0
+              ],
+              "iot_hue_lightoff": [
+                38,
+                5,
+                0
+              ],
+              "iot_hue_lighton": [
+                1,
+                2,
+                0
+              ],
+              "iot_hue_lightup": [
+                22,
+                5,
+                0
+              ],
+              "iot_wemo_off": [
+                15,
+                3,
+                0
+              ],
+              "iot_wemo_on": [
+                6,
+                4,
+                0
+              ],
+              "lists_createoradd": [
+                36,
+                3,
+                0
+              ],
+              "lists_query": [
+                36,
+                15,
+                0
+              ],
+              "lists_remove": [
+                36,
+                16,
+                0
+              ],
+              "music_dislikeness": [
+                1,
+                3,
+                0
+              ],
+              "music_likeness": [
+                24,
+                12,
+                0
+              ],
+              "music_query": [
+                28,
+                7,
+                0
+              ],
+              "music_settings": [
+                1,
+                5,
+                0
+              ],
+              "news_query": [
+                104,
+                20,
+                0
+              ],
+              "play_audiobook": [
+                32,
+                9,
+                0
+              ],
+              "play_game": [
+                33,
+                2,
+                0
+              ],
+              "play_music": [
+                163,
+                13,
+                0
+              ],
+              "play_podcasts": [
+                59,
+                4,
+                0
+              ],
+              "play_radio": [
+                62,
+                10,
+                0
+              ],
+              "qa_currency": [
+                36,
+                3,
+                0
+              ],
+              "qa_definition": [
+                44,
+                13,
+                0
+              ],
+              "qa_factoid": [
+                108,
+                33,
+                0
+              ],
+              "qa_maths": [
+                22,
+                3,
+                0
+              ],
+              "qa_stock": [
+                24,
+                2,
+                0
+              ],
+              "recommendation_events": [
+                29,
+                13,
+                1
+              ],
+              "recommendation_locations": [
+                28,
+                3,
+                0
+              ],
+              "recommendation_movies": [
+                13,
+                7,
+                0
+              ],
+              "social_post": [
+                77,
+                4,
+                0
+              ],
+              "social_query": [
+                20,
+                5,
+                0
+              ],
+              "takeaway_order": [
+                17,
+                5,
+                0
+              ],
+              "takeaway_query": [
+                24,
+                11,
+                0
+              ],
+              "transport_query": [
+                31,
+                20,
+                0
+              ],
+              "transport_taxi": [
+                22,
+                1,
+                0
+              ],
+              "transport_ticket": [
+                33,
+                2,
+                0
+              ],
+              "transport_traffic": [
+                15,
+                0,
+                0
+              ],
+              "weather_query": [
+                148,
+                7,
+                1
+              ]
+            }
+          },
+          "40": {
+            "justes": 2315,
+            "erreurs": 253,
+            "relectures": 406,
+            "macroF1": 78.977
+          },
+          "60": {
+            "justes": 2154,
+            "erreurs": 151,
+            "relectures": 669,
+            "macroF1": 74.702,
+            "parClasse": {
+              "alarm_query": [
+                28,
+                3,
+                3
+              ],
+              "alarm_remove": [
+                18,
+                0,
+                3
+              ],
+              "alarm_set": [
+                33,
+                1,
+                7
+              ],
+              "audio_volume_down": [
+                9,
+                0,
+                2
+              ],
+              "audio_volume_mute": [
+                21,
+                2,
+                9
+              ],
+              "audio_volume_other": [
+                3,
+                1,
+                2
+              ],
+              "audio_volume_up": [
+                6,
+                1,
+                6
+              ],
+              "calendar_query": [
+                81,
+                9,
+                36
+              ],
+              "calendar_remove": [
+                60,
+                0,
+                7
+              ],
+              "calendar_set": [
+                170,
+                7,
+                32
+              ],
+              "cooking_query": [
+                0,
+                0,
+                0
+              ],
+              "cooking_recipe": [
+                52,
+                3,
+                17
+              ],
+              "datetime_convert": [
+                9,
+                3,
+                3
+              ],
+              "datetime_query": [
+                72,
+                3,
+                13
+              ],
+              "email_addcontact": [
+                6,
+                2,
+                4
+              ],
+              "email_query": [
+                106,
+                4,
+                9
+              ],
+              "email_querycontact": [
+                17,
+                2,
+                7
+              ],
+              "email_sendemail": [
+                96,
+                4,
+                14
+              ],
+              "general_greet": [
+                0,
+                0,
+                1
+              ],
+              "general_joke": [
+                16,
+                1,
+                2
+              ],
+              "general_quirky": [
+                54,
+                18,
+                97
+              ],
+              "iot_cleaning": [
+                22,
+                1,
+                3
+              ],
+              "iot_coffee": [
+                31,
+                0,
+                5
+              ],
+              "iot_hue_lightchange": [
+                26,
+                0,
+                10
+              ],
+              "iot_hue_lightdim": [
+                17,
+                1,
+                3
+              ],
+              "iot_hue_lightoff": [
+                36,
+                2,
+                5
+              ],
+              "iot_hue_lighton": [
+                0,
+                1,
+                2
+              ],
+              "iot_hue_lightup": [
+                18,
+                2,
+                7
+              ],
+              "iot_wemo_off": [
+                13,
+                2,
+                3
+              ],
+              "iot_wemo_on": [
+                5,
+                1,
+                4
+              ],
+              "lists_createoradd": [
+                25,
+                1,
+                13
+              ],
+              "lists_query": [
+                25,
+                3,
+                23
+              ],
+              "lists_remove": [
+                33,
+                7,
+                12
+              ],
+              "music_dislikeness": [
+                0,
+                3,
+                1
+              ],
+              "music_likeness": [
+                15,
+                2,
+                19
+              ],
+              "music_query": [
+                21,
+                5,
+                9
+              ],
+              "music_settings": [
+                1,
+                2,
+                3
+              ],
+              "news_query": [
+                96,
+                7,
+                21
+              ],
+              "play_audiobook": [
+                29,
+                3,
+                9
+              ],
+              "play_game": [
+                29,
+                2,
+                4
+              ],
+              "play_music": [
+                144,
+                6,
+                26
+              ],
+              "play_podcasts": [
+                58,
+                1,
+                4
+              ],
+              "play_radio": [
+                57,
+                5,
+                10
+              ],
+              "qa_currency": [
+                36,
+                2,
+                1
+              ],
+              "qa_definition": [
+                41,
+                2,
+                14
+              ],
+              "qa_factoid": [
+                89,
+                12,
+                40
+              ],
+              "qa_maths": [
+                19,
+                0,
+                6
+              ],
+              "qa_stock": [
+                24,
+                0,
+                2
+              ],
+              "recommendation_events": [
+                21,
+                2,
+                20
+              ],
+              "recommendation_locations": [
+                23,
+                0,
+                8
+              ],
+              "recommendation_movies": [
+                12,
+                0,
+                8
+              ],
+              "social_post": [
+                67,
+                1,
+                13
+              ],
+              "social_query": [
+                13,
+                2,
+                10
+              ],
+              "takeaway_order": [
+                13,
+                3,
+                6
+              ],
+              "takeaway_query": [
+                14,
+                0,
+                21
+              ],
+              "transport_query": [
+                25,
+                4,
+                22
+              ],
+              "transport_taxi": [
+                20,
+                0,
+                3
+              ],
+              "transport_ticket": [
+                25,
+                0,
+                10
+              ],
+              "transport_traffic": [
+                14,
+                0,
+                1
+              ],
+              "weather_query": [
+                140,
+                2,
+                14
+              ]
+            }
+          },
+          "80": {
+            "justes": 1877,
+            "erreurs": 68,
+            "relectures": 1029,
+            "macroF1": 68.749
+          },
+          "hybride": {
+            "justes": 2154,
+            "erreurs": 151,
+            "relectures": 669,
+            "macroF1": 74.702
+          }
+        }
+      }
+    }
+  }
+}

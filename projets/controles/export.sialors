@@ -1,0 +1,23 @@
+règle extraction
+  entrée masque : booléen
+  entrée lignes : entier
+  exiger lignes > 0 sinon erreur VIDE "Nombre de lignes positif attendu."
+  si non masque alors vérifier
+  si lignes >= 100 alors proposer "Relecture du fichier" requiert partage
+  sinon conserver
+fin
+
+exemple "Données non masquées"
+  avec masque = faux, lignes = 20
+  alors vérifier
+fin
+
+exemple "Relecture sans droit"
+  avec masque = vrai, lignes = 120
+  alors vérifier
+fin
+
+exemple "Petit export masqué"
+  avec masque = vrai, lignes = 99
+  alors conserver
+fin

@@ -1,0 +1,32 @@
+structure Lien
+  champ depart : texte
+  champ arrivee : texte
+fin
+fonction accessible(liens : liste(Lien), depart : texte, destination : texte) : booléen
+  variable vus = ensemble(texte)
+  variable file = [depart]
+  variable prochain = 0
+  ajouter depart à vus
+  tant que prochain < taille(file)
+    soit point = file[prochain]
+    si point = destination alors
+      retourner vrai
+    fin
+    prochain devient prochain + 1
+    pour chaque lien dans liens
+      si lien.depart = point et non contient(vus, lien.arrivee) alors
+        ajouter lien.arrivee à vus
+        ajouter lien.arrivee à file
+      fin
+    fin
+  fin
+  retourner faux
+fin
+programme trajet
+  soit carte = [Lien("A", "B"), Lien("B", "A"), Lien("B", "C")]
+  afficher accessible(carte, "A", "C")
+  afficher accessible(carte, "A", "D")
+fin
+test "Cycle sans issue"
+  vérifier non accessible([Lien("A", "B"), Lien("B", "A")], "A", "C")
+fin

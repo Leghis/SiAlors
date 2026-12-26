@@ -1,0 +1,15 @@
+utiliser fichiers
+
+fonction calculer(jours : entier) : entier
+  si jours > 30 alors
+    retourner 0
+  fin
+  retourner 30 - jours
+fin
+
+programme garantie
+  requiert lecture "mesures.txt"
+  pour chaque n dans fichiers.entiers("mesures.txt")
+    afficher calculer(n)
+  fin
+fin

@@ -1,0 +1,22 @@
+règle retour
+  entrée complète : booléen
+  entrée canal : choix(boutique, partenaire)
+  si non complète alors proposer "Demander la référence"
+  si canal = partenaire alors proposer "Équipe partenaires"
+  sinon proposer "Service retours"
+fin
+
+exemple "Incomplète"
+  avec complète = faux, canal = boutique
+  alors proposer "Demander la référence"
+fin
+
+exemple "En boutique"
+  avec complète = vrai, canal = boutique
+  alors proposer "Service retours"
+fin
+
+exemple "Partenaire"
+  avec complète = vrai, canal = partenaire
+  alors proposer "Équipe partenaires"
+fin

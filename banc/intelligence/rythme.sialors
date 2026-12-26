@@ -1,0 +1,13 @@
+utiliser ia
+programme rythme
+  pour chaque i dans intervalle(0, 10000)
+    soit base = i % 47
+    soit historique = ia.Serie("flux-1", [base+3, base+25, base+7, base+26, base+6, base+26, base+8, base+22, base+12, base+28, base+5, base+23, base+4, base+24, base+9, base+27+i%21])
+    soit a = ia.rythme(historique, base + i * 11 % 37, 2, 2)
+    si a.anormale alors
+      afficher 1
+    sinon
+      afficher 0
+    fin
+  fin
+fin

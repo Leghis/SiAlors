@@ -1,0 +1,703 @@
+.formation {
+  display: grid;
+  grid-template-columns: clamp(17.7rem, 22.4vw, 19.7rem) minmax(0, 1fr);
+  gap: clamp(2.6rem, 5vw, 5rem);
+  padding-top: clamp(2rem, 3vw, 3.2rem);
+  align-items: start;
+}
+.chemin {
+  min-width: 0;
+  align-self: start;
+}
+.titre-plan h1 {
+  font-size: clamp(1.9rem, 2.4vw, 2.35rem);
+  letter-spacing: -0.055em;
+  font-weight: 660;
+}
+#plan-mobile {
+  display: none;
+}
+.progression-cours {
+  padding: 1.14rem 0 0.35rem;
+}
+.progression-cours > div,
+.etiquette-plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+.progression-cours > div {
+  font-size: 0.93rem;
+  color: var(--mute);
+}
+.progression-cours strong {
+  color: var(--ink);
+  font-size: 0.93rem;
+  font-weight: 640;
+}
+.progression-cours progress {
+  width: 100%;
+  display: block;
+  appearance: none;
+  overflow: hidden;
+  background: var(--line);
+  border: 0;
+  border-radius: 1rem;
+  height: 6px;
+  margin: 0.55rem 0;
+}
+.progression-cours progress::-webkit-progress-bar {
+  background: transparent;
+}
+.progression-cours progress::-webkit-progress-value {
+  background: var(--orange);
+}
+.progression-cours progress::-moz-progress-bar {
+  background: var(--orange);
+}
+#continuer:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.5rem;
+  font-size: 0.94rem;
+  color: var(--rust);
+  font-weight: 600;
+}
+.etiquette-plan {
+  font: 500 0.75rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+  color: var(--mute);
+  margin: 1.55rem 0 0.6rem;
+}
+.etiquette-plan span {
+  letter-spacing: 0;
+}
+#plan-cours .chapitre summary,
+#plan-cours a,
+.memoire-cours summary,
+.memoire-cours button,
+.indices-cours summary,
+.indices-cours button,
+.aide-longue summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.78rem;
+  list-style: none;
+  line-height: 1.3;
+  font-size: 0.97rem;
+  font-weight: 570;
+}
+#plan-cours .chapitre summary,
+.passage {
+  padding: 0.6rem 0.65rem 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+.chapitre summary > span {
+  font: 400 0.81rem var(--mono);
+  color: var(--mute);
+}
+.chapitre summary svg {
+  margin-left: auto;
+  transition: rotate 0.15s;
+}
+.chapitre[open] summary svg {
+  rotate: 180deg;
+}
+.formation summary::-webkit-details-marker {
+  display: none;
+}
+.chapitre > div {
+  margin: 0 0 0.65rem;
+}
+#plan-cours .chapitre a {
+  font-size: 0.932rem;
+  position: relative;
+  justify-content: space-between;
+  padding: 0.58rem 0.85rem 0.58rem 1.83rem;
+  color: var(--mute);
+  font-weight: 460;
+  border-radius: 0.5rem;
+  letter-spacing: -0.013em;
+}
+#plan-cours a[aria-current] {
+  color: var(--ink);
+  font-weight: 665;
+  background: var(--pale);
+  border-radius: 0.55rem;
+}
+#plan-cours .passage[aria-current] {
+  padding-left: 0.6rem;
+}
+#plan-cours .chapitre a[aria-current]::before {
+  content: "";
+  position: absolute;
+  left: 0.54rem;
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: var(--orange);
+}
+#plan-cours .acquis-cours {
+  font-weight: 740;
+  color: var(--vert);
+}
+#plan-cours a:hover,
+#plan-cours summary:hover,
+.indices-cours :is(summary, button):hover,
+.memoire-cours button:hover,
+.aide-longue summary:hover {
+  color: var(--rust);
+}
+.memoire-cours {
+  border-top: 1px solid var(--line);
+  margin-top: 1rem;
+  padding-top: 0.55rem;
+  font-size: 0.87rem;
+  color: var(--mute);
+}
+.memoire-cours summary {
+  font-size: 0.865rem;
+}
+.memoire-cours summary::before,
+.aide-longue summary::before {
+  content: "+";
+  font-size: 1.15rem;
+}
+.memoire-cours[open] summary::before,
+.aide-longue[open] summary::before {
+  content: "−";
+}
+.memoire-cours button {
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.lecon {
+  max-width: 53rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lecon h2 {
+  font-size: clamp(2.2rem, 4vw, 3.85rem);
+  letter-spacing: -0.065em;
+  line-height: 1.04;
+  margin: 0.29em 0 0.32em;
+}
+.explication,
+.lecon .aide-longue p,
+.lecon #export-integration p {
+  color: var(--mute);
+  max-width: 43em;
+}
+.consigne-cours {
+  margin: 1.65rem 0 1.3rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+  font-size: clamp(1.03rem, 1.25vw, 1.14rem);
+}
+.consigne-cours h3 {
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  white-space: nowrap;
+  font-size: 1em;
+  line-height: 1.3;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--orange);
+}
+.carnet {
+  background: #092921;
+  border-radius: 1rem 1rem 0 0;
+  color: #f8f9f4;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  --rust: var(--tendre);
+}
+.commandes-cours,
+.lancer-cours {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  background: #0e352b;
+  padding: 0.33rem 1.25rem;
+}
+.commandes-cours {
+  border-bottom: 1px solid #315349;
+  font-size: 0.91rem;
+}
+.commandes-cours :is(label, button) {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.commandes-cours label {
+  font: 400 0.88rem var(--mono);
+}
+.commandes-cours label .picto {
+  color: #ffae80;
+}
+.commandes-cours button {
+  font-weight: 520;
+  color: #cef1df;
+  min-height: 2.75rem;
+}
+.commandes-cours button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lancer-cours {
+  border-top: 1px solid #315349;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  padding: 0.8rem 1.3rem;
+}
+.lancer-cours .bouton.soleil {
+  font-size: 1rem;
+  min-height: 2.85rem;
+  padding: 0.63rem 1.25rem 0.63rem 1rem;
+  gap: 0.42rem;
+}
+.raccourci {
+  font-size: 0.85rem;
+  color: #c3dfd1;
+  order: 1;
+  margin-left: auto;
+}
+body .lecon .carnet .outils-sa {
+  padding: 0;
+  position: absolute;
+  z-index: 1;
+  bottom: 0.84rem;
+  left: 1.15rem;
+  width: auto;
+  background: transparent;
+  border: none;
+  min-height: 44px;
+}
+body .lecon .carnet .outils-sa button {
+  min-height: 44px;
+}
+.lecon .editeur pre.lecture-sa {
+  padding: 0.9rem 1.3rem;
+  color: #e8fff7;
+}
+.lecon .editeur .courte-sa {
+  margin: 0 1rem;
+  background: #154839;
+  border-color: #ffae80;
+}
+.lecon .retour-base,
+.bilan-lecon {
+  border-radius: 0 0 1rem 1rem;
+  border: 1px solid var(--line);
+  border-top: none;
+  background: var(--white);
+  padding: 1.13rem 1.4rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.retour-base > div:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  flex-wrap: wrap;
+}
+.libelle-sortie {
+  font-size: 0.8rem;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  color: var(--mute);
+  letter-spacing: 0.055em;
+}
+.retour-base output {
+  font-weight: 635;
+  font-size: 1.2rem;
+  white-space: pre-wrap;
+  line-height: 1.35;
+}
+#detail-base,
+#acquis-explication {
+  margin-top: 0.33rem;
+  color: var(--mute);
+}
+.lecon .retour-base[data-etat="ok"],
+.bilan-lecon:has([data-etat="ok"]) {
+  background: var(--pale);
+  border-color: var(--vert);
+}
+.retour-base[data-etat="ok"] .libelle-sortie::after {
+  content: " ✓";
+}
+.retour-base[data-etat="erreur"] output,
+#retour[data-etat="erreur"],
+.mauvais span,
+.lecon #ligne-base {
+  color: var(--rust);
+}
+.lecon .retour-base[data-etat="erreur"],
+.bilan-lecon:has([data-etat="erreur"]) {
+  border-color: var(--rust);
+}
+.lecon .indices-cours,
+.suite-lecon,
+.liste-projets a {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem 1.2rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.lecon .indices-cours {
+  padding: 0.42rem 0 0.78rem;
+}
+.indices-cours details {
+  flex: 1;
+  min-width: 7.5rem;
+}
+.indices-cours details[open] {
+  min-width: min(22rem, 100%);
+}
+.indices-cours details p {
+  font-size: 1rem;
+  color: var(--mute);
+  padding: 0 0.5rem 0.4rem 1.9rem;
+}
+.indices-cours button,
+.indices-cours summary {
+  min-height: 2.8rem;
+  font-weight: 550;
+  font-size: 0.97rem;
+  gap: 0.5rem;
+}
+.suite-lecon {
+  border-top: 1px solid var(--line);
+  align-items: center;
+  padding-top: 1.35rem;
+  gap: 0.5rem;
+}
+.suite-lecon button:last-child,
+.suite-lecon a:last-child {
+  margin-left: auto;
+}
+.suite-lecon .bouton:disabled {
+  cursor: not-allowed;
+}
+.suite-lecon .bouton:disabled:hover {
+  color: var(--paper);
+}
+.prediction {
+  display: flex;
+  gap: 0.75rem;
+  margin-block: 1.3rem;
+}
+.prediction button {
+  min-width: 6rem;
+}
+.prediction button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--ink);
+}
+.premier-pas img {
+  width: 100%;
+  border-radius: var(--rayon);
+  margin-top: 1.4rem;
+  max-height: 21rem;
+  object-fit: cover;
+}
+.lecon .retour-base#raison-trajet {
+  border-radius: 0.78rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1rem;
+}
+#situations > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: baseline;
+  gap: 0.4rem 1.25rem;
+  border-top: 1px solid var(--line);
+  margin-top: 0.68rem;
+  padding-top: 0.68rem;
+}
+#situations code {
+  font-size: 0.88rem;
+}
+#situations span {
+  font-weight: 550;
+}
+#situations .bon span,
+#retour[data-etat="ok"] {
+  color: var(--vert);
+}
+.lecon .aide-longue {
+  margin-block: 1.2rem;
+  padding: 0.25rem 0;
+  border-block: 1px solid var(--line);
+}
+.aide-longue p {
+  padding: 0.3rem 0 0.85rem;
+}
+.mini-etapes {
+  list-style: decimal inside;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.7rem;
+  margin-block: 1.2rem;
+  font-weight: 590;
+  font-size: 0.99rem;
+}
+.mini-etapes li::marker {
+  color: var(--rust);
+}
+.decision-csv {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.76rem;
+  margin-top: 0.76rem;
+}
+.decision-csv small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+#export-integration {
+  margin: 1.5rem 0;
+}
+.liste-projets {
+  margin-block: 1.8rem;
+}
+.liste-projets summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 0.75rem;
+  min-height: 3.75rem;
+  font-weight: 620;
+  line-height: 1.25;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+}
+.liste-projets summary small {
+  margin-inline-start: auto;
+  font-size: 0.87rem;
+  color: var(--mute);
+  font-weight: 470;
+  white-space: nowrap;
+}
+.liste-projets summary:hover {
+  color: var(--rust);
+}
+.liste-projets details[open] summary .picto {
+  transform: rotate(180deg);
+}
+.liste-projets a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--line);
+}
+.liste-projets a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.liste-projets span {
+  font: 0.9rem var(--mono);
+  color: var(--rust);
+}
+.liste-projets strong {
+  font-weight: 630;
+  letter-spacing: -0.028em;
+  font-size: 1.23rem;
+}
+.liste-projets p {
+  color: var(--mute);
+  font-size: 1rem;
+}
+.liste-projets b {
+  font: 0.88rem var(--mono);
+  color: var(--vert);
+}
+@media (max-width: 58rem) {
+  .formation {
+    display: block;
+    padding-top: 1.5rem;
+  }
+  .titre-plan {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+  #plan-mobile {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    justify-content: center;
+    gap: 0.55rem;
+    border: 1px solid var(--edge);
+    border-radius: 2rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.94rem;
+    font-weight: 540;
+  }
+  #plan-mobile[aria-expanded="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .progression-cours {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.7rem;
+    align-items: center;
+    padding: 0.85rem 0 0.1rem;
+  }
+  .progression-cours > div {
+    font-size: 0.91rem;
+  }
+  .progression-cours progress {
+    height: 5px;
+    margin: 0;
+  }
+  .chemin {
+    margin-bottom: 1.75rem;
+  }
+  #plan-cours:not([hidden]) {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .lecon {
+    max-width: none;
+  }
+  .lecon h2 {
+    font-size: clamp(2.25rem, 6.4vw, 3.1rem);
+  }
+}
+@media (max-width: 42rem) {
+  .formation {
+    padding-top: 1rem;
+  }
+  .progression-cours {
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 0.9rem;
+    padding-top: 0.55rem;
+  }
+  #continuer {
+    grid-column: 1/-1;
+  }
+  .chemin {
+    margin-bottom: 1.35rem;
+  }
+  .lecon h2 {
+    font-size: clamp(1.93rem, 8vw, 2.35rem);
+    margin: 0.44em 0;
+  }
+  .consigne-cours {
+    margin: 1.2rem 0;
+    display: block;
+    border-left: 3px solid var(--orange);
+    padding-left: 0.95rem;
+  }
+  .consigne-cours h3 {
+    border: 0;
+    padding: 0;
+    margin-bottom: 0.27rem;
+  }
+  .commandes-cours {
+    padding: 0.3rem 0.85rem;
+    font-size: 0.85rem;
+    gap: 0 0.4rem;
+  }
+  .commandes-cours label {
+    font-size: 0.8rem;
+  }
+  .commandes-cours label svg,
+  .raccourci {
+    display: none;
+  }
+  .lancer-cours {
+    padding: 0.72rem 0.85rem;
+  }
+  body .lecon .carnet .outils-sa {
+    left: 0.3rem;
+    bottom: 0.75rem;
+  }
+  .lecon .retour-base,
+  .bilan-lecon {
+    padding: 0.95rem 1rem;
+  }
+  .indices-cours summary,
+  .indices-cours button {
+    font-size: 0.92rem;
+  }
+  .suite-lecon {
+    padding-top: 1rem;
+  }
+  .suite-lecon .bouton,
+  .lancer-cours .bouton.soleil {
+    padding: 0.77rem 1rem;
+    font-size: 0.94rem;
+  }
+  .suite-lecon .texte-action {
+    font-size: 0.94rem;
+  }
+  #situations > div {
+    display: block;
+  }
+  #situations span {
+    display: block;
+  }
+  .liste-projets a {
+    gap: 0.75rem;
+  }
+  .mini-etapes {
+    display: grid;
+    gap: 0.35rem;
+  }
+}
+@media (max-width: 24rem) {
+  .titre-plan h1 {
+    font-size: 1.56rem;
+  }
+  #plan-mobile {
+    font-size: 0.84rem;
+    gap: 0.38rem;
+    padding: 0.46rem 0.7rem;
+  }
+  .suite-lecon .bouton,
+  .suite-lecon .texte-action {
+    font-size: 0.89rem;
+    gap: 0.3rem;
+  }
+  .suite-lecon .bouton {
+    padding-inline: 0.85rem;
+  }
+  .indices-cours details {
+    min-width: 6.5rem;
+  }
+  .carnet.editeur .raccourci {
+    display: none;
+  }
+  .lecon #tester-libre {
+    font-size: 0.85rem;
+  }
+}
+#modifier-message {
+  color: var(--vert);
+}
+@media (max-width: 58rem) {
+  #plan-cours:not([hidden]) {
+    max-height: 60dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding: 0.45rem;
+    padding-inline: 0.4rem;
+  }
+}

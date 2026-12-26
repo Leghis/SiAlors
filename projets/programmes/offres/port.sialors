@@ -1,0 +1,18 @@
+module port
+  type Grammes = entier
+  type Centimes = entier
+  variante Offre = Tarif(Centimes) ou Refus(texte) ou AVerifier
+
+  fonction calculer(poids : Grammes) : Offre
+    si poids.valeur <= 0 alors
+      retourner AVerifier()
+    fin
+    si poids.valeur > 2000 alors
+      retourner Refus("Plus de 2 kg")
+    fin
+    si poids.valeur <= 500 alors
+      retourner Tarif(Centimes(290))
+    fin
+    retourner Tarif(Centimes(490))
+  fin
+fin

@@ -1,0 +1,6 @@
+utiliser taches
+fonction carre(n : entier) : entier = n * n
+programme calcul
+  soit valeurs = taches.appliquer([1, 2, 3, 4], carre, 2)
+  afficher somme(valeurs)
+fin

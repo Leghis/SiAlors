@@ -1,0 +1,110 @@
+{
+  "lotsParSerie": 20,
+  "colis": 10000,
+  "mesures": {
+    "Go": [
+      {
+        "octets": 707200,
+        "allocations": 42
+      },
+      {
+        "octets": 707200,
+        "allocations": 42
+      },
+      {
+        "octets": 707200,
+        "allocations": 42
+      },
+      {
+        "octets": 707200,
+        "allocations": 42
+      },
+      {
+        "octets": 707200,
+        "allocations": 42
+      }
+    ],
+    "quais": [
+      {
+        "operations": 486352,
+        "memoireLogique": 5623470,
+        "octets": 8862698,
+        "allocations": 30275
+      },
+      {
+        "operations": 486352,
+        "memoireLogique": 5623470,
+        "octets": 8862697,
+        "allocations": 30275
+      },
+      {
+        "operations": 486352,
+        "memoireLogique": 5623470,
+        "octets": 8862696,
+        "allocations": 30275
+      },
+      {
+        "operations": 486352,
+        "memoireLogique": 5623470,
+        "octets": 8862696,
+        "allocations": 30275
+      },
+      {
+        "operations": 486352,
+        "memoireLogique": 5623470,
+        "octets": 8862698,
+        "allocations": 30275
+      }
+    ],
+    "quais-direct": [
+      {
+        "operations": 276286,
+        "memoireLogique": 3144110,
+        "octets": 4017080,
+        "allocations": 10257
+      },
+      {
+        "operations": 276286,
+        "memoireLogique": 3144110,
+        "octets": 4017080,
+        "allocations": 10257
+      },
+      {
+        "operations": 276286,
+        "memoireLogique": 3144110,
+        "octets": 4017080,
+        "allocations": 10257
+      },
+      {
+        "operations": 276286,
+        "memoireLogique": 3144110,
+        "octets": 4017085,
+        "allocations": 10257
+      },
+      {
+        "operations": 276286,
+        "memoireLogique": 3144110,
+        "octets": 4017080,
+        "allocations": 10257
+      }
+    ]
+  },
+  "stats": {
+    "Go": {
+      "allocations": 42,
+      "octets": 707200
+    },
+    "quais": {
+      "allocations": 30275,
+      "memoireLogique": 5623470,
+      "octets": 8862697,
+      "operations": 486352
+    },
+    "quais-direct": {
+      "allocations": 10257,
+      "memoireLogique": 3144110,
+      "octets": 4017080,
+      "operations": 276286
+    }
+  }
+}

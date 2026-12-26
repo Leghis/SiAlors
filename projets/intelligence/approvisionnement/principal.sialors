@@ -1,0 +1,27 @@
+utiliser ia
+
+fonction conseiller(stock : entier, reserve : entier, jours : entier) : ia.Plan
+  vérifier stock >= 0 et reserve >= 0
+  soit besoin = 20 + reserve - stock
+  variable quantite = 0
+  si besoin > 0 alors
+    quantite devient besoin
+  fin
+  soit offres = [ia.Offre("Pin", 17000, 9, 50), ia.Offre("Chêne", 20000, jours, 30)]
+  retourner ia.choisir(quantite, 300000, 7, offres, 32)
+fin
+programme achat
+  pour chaque reserve dans [0, 5]
+    soit avis = conseiller(12, reserve, 3)
+    afficher avis.fournisseur
+    afficher avis.quantite
+    afficher monnaie(avis.montant, "EUR")
+  fin
+fin
+test "Une offre tardive ne peut pas gagner"
+  vérifier conseiller(12, 0, 3).montant = 160000
+  vérifier conseiller(12, 5, 3).montant = 260000
+  vérifier conseiller(12, 0, 8).incertain
+  vérifier conseiller(0, 5, 3).incertain
+  vérifier conseiller(25, 0, 3).quantite = 0
+fin

@@ -1,0 +1,695 @@
+# Le compilateur du cœur est lui-même un programme SiAlors.
+# Le seul fichier lu est celui que l’auteur lui confie.
+utiliser fichiers
+utiliser textes
+
+fonction nombre(s : texte) : entier
+  retourner valeur(textes.entier(s))
+fin
+
+fonction lettre(c : texte) : booléen
+  retourner taille(c) = 1 et textes.contient("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_àâäçéèêëîïôöùûüÿœÀÂÇÉÈÊËÎÏÔÙÛÜŒ", c)
+fin
+
+fonction chiffre(c : texte) : booléen
+  retourner taille(c) = 1 et textes.contient("0123456789", c)
+fin
+
+fonction nom_valide(mot : texte) : booléen
+  si mot = "" ou taille(mot) > 80 alors
+    retourner faux
+  fin
+  soit premier = textes.decouper(mot, "")[0]
+  soit reserves = " si alors sinon fin pour chaque dans tant que variable soit retourner devient fonction structure utiliser programme test afficher requiert module vrai faux et ou non ajouter selon cas vérifier à lecture écriture environnement arguments horloge hasard T "
+  retourner lettre(premier) et non textes.contient(reserves, " " + mot + " ")
+fin
+
+# Chaque chaîne est un seul jeton, avec un guillemet initial.
+fonction lire(ligne : texte) : liste(texte)
+  soit caracteres = textes.decouper(ligne, "")
+  variable mots = liste(texte)
+  variable i = 0
+  tant que i < taille(caracteres)
+    variable c = caracteres[i]
+    si c = "#" alors
+      retourner mots
+    fin
+    i devient i + 1
+    si c = "\"" alors
+      tant que i < taille(caracteres) et caracteres[i] != "\""
+        si caracteres[i] = "\\" alors
+          i devient i + 1
+          si i >= taille(caracteres) ou (caracteres[i] != "\"" et caracteres[i] != "\\") alors
+            retourner ["!", "échappement invalide"]
+          fin
+        fin
+        c devient c + caracteres[i]
+        i devient i + 1
+      fin
+      si i >= taille(caracteres) alors
+        retourner ["!", "guillemet fermant manquant"]
+      fin
+      i devient i + 1
+    sinon
+      si lettre(c) ou chiffre(c) alors
+        soit ident = lettre(c)
+        tant que i < taille(caracteres) et (chiffre(caracteres[i]) ou (ident et lettre(caracteres[i])))
+          c devient c + caracteres[i]
+          i devient i + 1
+        fin
+      sinon
+        si (c = ">" ou c = "<" ou c = "!") et i < taille(caracteres) et caracteres[i] = "=" alors
+          c devient c + "="
+          i devient i + 1
+        sinon
+          si c < " " alors
+            c devient " "
+          fin
+          si non textes.contient(" :,=()[]+-*%.<>", c) alors
+            retourner ["!", "caractère inattendu"]
+          fin
+        fin
+      fin
+    fin
+    si c != " " alors
+      ajouter c à mots
+    fin
+    si taille(mots) > 192 alors
+      retourner ["!", "ligne trop complexe"]
+    fin
+  fin
+  retourner mots
+fin
+
+fonction priorite(op : texte) : entier
+  si op = "ou" alors
+    retourner 1
+  fin
+  si op = "et" alors
+    retourner 2
+  fin
+  si op = "=" ou op = "!=" ou op = "<" ou op = ">" ou op = "<=" ou op = ">=" alors
+    retourner 3
+  fin
+  si op = "+" ou op = "-" alors
+    retourner 4
+  fin
+  si op = "*" ou op = "%" alors
+    retourner 5
+  fin
+  retourner 0
+fin
+
+fonction trouver(noms : liste(texte), haut : entier, mot : texte) : entier
+  variable i = haut
+  tant que i > 0
+    i devient i - 1
+    si noms[i] = mot alors
+      retourner i
+    fin
+  fin
+  retourner -1
+fin
+
+fonction type_lu(m : liste(texte), debut : entier) : liste(texte)
+  si m[debut] = "liste" et m[debut+1] = "(" et m[debut+2] = "texte" et m[debut+3] = ")" alors
+    retourner ["L", texte(debut + 4)]
+  fin
+  si m[debut] = "dictionnaire" et m[debut+1] = "(" et m[debut+2] = "texte" et m[debut+3] = "," et m[debut+4] = "texte" et m[debut+5] = ")" alors
+    retourner ["D", texte(debut + 6)]
+  fin
+  si m[debut] = "entier" alors
+    retourner ["E", texte(debut + 1)]
+  fin
+  si m[debut] = "texte" alors
+    retourner ["T", texte(debut + 1)]
+  fin
+  si m[debut] = "booléen" alors
+    retourner ["B", texte(debut + 1)]
+  fin
+  retourner ["?", texte(debut)]
+fin
+
+fonction texte_brut(mot : texte) : texte
+  soit lettres = textes.decouper(mot, "")
+  variable contenu = ""
+  variable i = 1
+  tant que i < taille(lettres)
+    contenu devient contenu + lettres[i]
+    i devient i + 1
+  fin
+  retourner contenu
+fin
+
+fonction signature(nom : texte, args : texte, fonctions : dictionnaire(texte,texte)) : texte
+  si nom = "taille" et (args = "L" ou args = "T" ou args = "D") alors
+    retourner "E"
+  fin
+  si nom = "texte" et (args = "E" ou args = "B" ou args = "T") alors
+    retourner "T"
+  fin
+  si nom = "textes.entier" et args = "T" alors
+    retourner "O"
+  fin
+  si nom = "valeur" et args = "O" alors
+    retourner "E"
+  fin
+  si nom = "valide" et args = "O" alors
+    retourner "B"
+  fin
+  si nom = "textes.contient" et args = "TT" alors
+    retourner "B"
+  fin
+  si nom = "textes.decouper" et args = "TT" alors
+    retourner "L"
+  fin
+  si nom = "textes.joindre" et args = "LT" alors
+    retourner "T"
+  fin
+  si nom = "contient" et args = "DT" alors
+    retourner "B"
+  fin
+  si contient(fonctions, nom) alors
+    soit el = textes.decouper(fonctions[nom], ":")
+    si el[0] = args alors
+      retourner el[1]
+    fin
+  fin
+  retourner "?"
+fin
+
+fonction erreur(detail : texte) : liste(texte)
+  retourner ["?", "0", detail]
+fin
+
+# Le type, la position suivante et les instructions forment le résultat.
+fonction expression(m : liste(texte), pos : entier, seuil : entier, noms : liste(texte), genres : liste(texte), haut : entier, fonctions : dictionnaire(texte,texte), permis : texte) : liste(texte)
+  variable i = pos
+  variable mot = m[i]
+  i devient i + 1
+  variable genre = ""
+  variable code = ""
+  si mot = "" alors
+    retourner erreur("expression attendue")
+  fin
+  si mot = "(" ou mot = "-" ou mot = "non" alors
+    variable prec = 6
+    si mot = "(" alors
+      prec devient 1
+    fin
+    soit v = expression(m, i, prec, noms, genres, haut, fonctions, permis)
+    si v[0] = "?" alors
+      retourner v
+    fin
+    i devient nombre(v[1])
+    genre devient v[0]
+    code devient v[2]
+    si mot = "(" alors
+      si m[i] != ")" alors
+        retourner erreur("parenthèse attendue")
+      fin
+      i devient i + 1
+    sinon
+      si (mot = "non" et genre != "B") ou (mot = "-" et genre != "E") alors
+        retourner erreur("type unaire incorrect")
+      fin
+      code devient code + "u" + mot + "|"
+    fin
+  fin
+  si mot = "vrai" ou mot = "faux" alors
+    genre devient "B"
+    code devient mot + "|"
+  fin
+  si textes.decouper(mot, "")[0] = "\"" alors
+    genre devient "T"
+    soit chaine = texte_brut(mot)
+    code devient "t" + texte(taille(chaine)) + ":" + chaine + "|"
+  fin
+  si chiffre(textes.decouper(mot, "")[0]) alors
+    si non valide(textes.entier(mot)) alors
+      retourner erreur("entier hors limites")
+    fin
+    genre devient "E"
+    code devient "n" + mot + "|"
+  fin
+  si mot = "liste" ou mot = "dictionnaire" alors
+    soit ty = type_lu(m, pos)
+    si ty[0] != "L" et ty[0] != "D" alors
+      retourner erreur("collection inconnue")
+    fin
+    genre devient ty[0]
+    i devient nombre(ty[1])
+    code devient genre + "|"
+  fin
+  si genre = "" alors
+    si m[i] = "." alors
+      mot devient mot + "." + m[i+1]
+      i devient i + 2
+    fin
+    si mot = "fichiers.lignes" ou mot = "fichiers.lire" alors
+      si m[i] != "(" ou m[i+1] = "" ou textes.decouper(m[i+1], "")[0] != "\"" ou m[i+2] != ")" alors
+        retourner erreur("lecture littérale attendue")
+      fin
+      soit fichier = texte_brut(m[i+1])
+      si fichier = "" ou fichier != permis alors
+        retourner erreur("permission manquante · requiert lecture \"" + fichier + "\"")
+      fin
+      genre devient "T"
+      si mot = "fichiers.lignes" alors
+        genre devient "L"
+      fin
+      code devient "lire" + genre + "|"
+      i devient i + 3
+    sinon
+      si mot = "[" ou m[i] = "(" alors
+        variable fermeture = ")"
+        si mot = "[" alors
+          fermeture devient "]"
+        sinon
+          i devient i + 1
+        fin
+        variable args = ""
+        si m[i] != fermeture alors
+          variable suite = vrai
+          tant que suite
+            soit arg = expression(m, i, 1, noms, genres, haut, fonctions, permis)
+            si arg[0] = "?" alors
+              retourner arg
+            fin
+            i devient nombre(arg[1])
+            args devient args + arg[0]
+            code devient code + arg[2]
+            si m[i] = "," alors
+              i devient i + 1
+            sinon
+              suite devient faux
+            fin
+          fin
+        fin
+        si m[i] != fermeture alors
+          retourner erreur("fin des arguments attendue")
+        fin
+        i devient i + 1
+        si mot = "[" alors
+          si args = "" ou textes.joindre(textes.decouper(args, "T"), "") != "" alors
+            retourner erreur("liste de textes attendue")
+          fin
+          genre devient "L"
+          code devient code + "liste" + texte(taille(args)) + "|"
+        sinon
+          genre devient signature(mot, args, fonctions)
+          si genre = "?" alors
+            retourner erreur("appel inconnu ou incompatible · " + mot)
+          fin
+          code devient code + "a" + mot + ":" + texte(taille(args)) + "|"
+        fin
+      sinon
+        soit place = trouver(noms, haut, mot)
+        si place < 0 alors
+          retourner erreur("nom inconnu · " + mot)
+        fin
+        genre devient genres[place]
+        code devient "v" + texte(place) + "|"
+      fin
+    fin
+  fin
+  tant que m[i] = "["
+    soit cle = expression(m, i + 1, 1, noms, genres, haut, fonctions, permis)
+    si cle[0] = "?" alors
+      retourner cle
+    fin
+    i devient nombre(cle[1])
+    si m[i] != "]" ou non ((genre = "L" et cle[0] = "E") ou (genre = "D" et cle[0] = "T")) alors
+      retourner erreur("index incompatible")
+    fin
+    genre devient "T"
+    code devient code + cle[2] + "index|"
+    i devient i + 1
+  fin
+  tant que priorite(m[i]) >= seuil
+    soit op = m[i]
+    soit niveau = priorite(op)
+    soit droite = expression(m, i + 1, niveau + 1, noms, genres, haut, fonctions, permis)
+    si droite[0] = "?" alors
+      retourner droite
+    fin
+    si genre != droite[0] alors
+      retourner erreur("types différents autour de " + op)
+    fin
+    si niveau < 3 alors
+      si genre != "B" alors
+        retourner erreur("booléen attendu")
+      fin
+      code devient code + op + texte(i) + "|" + droite[2] + ":e" + texte(i) + "|"
+    sinon
+      si niveau = 3 alors
+        si genre != "T" et genre != "E" et non (genre = "B" et (op = "=" ou op = "!=")) alors
+          retourner erreur("comparaison impossible")
+        fin
+        genre devient "B"
+        code devient code + droite[2] + op + "|"
+      sinon
+        si genre != "E" et non (genre = "T" et op = "+") alors
+          retourner erreur("calcul incompatible")
+        fin
+        # Simplification neutre, sans réordonner les opérations.
+        si non (genre = "E" et ((droite[2] = "n0|" et op = "+") ou (droite[2] = "n1|" et op = "*"))) alors
+          code devient code + droite[2] + op + "|"
+        fin
+      fin
+    fin
+    i devient nombre(droite[1])
+  fin
+  retourner [genre, texte(i), code]
+fin
+
+fonction diagnostic(ligne : entier, message : texte) : texte
+  retourner "!" + texte(ligne) + ":" + message
+fin
+
+fonction entete(m : liste(texte)) : liste(texte)
+  si non nom_valide(m[1]) ou m[2] != "(" alors
+    retourner erreur("signature de fonction attendue")
+  fin
+  variable i = 3
+  variable noms = liste(texte)
+  variable genres = ""
+  tant que m[i] != ")"
+    si non nom_valide(m[i]) ou m[i+1] != ":" ou trouver(noms, taille(noms), m[i]) >= 0 alors
+      retourner erreur("paramètre invalide")
+    fin
+    ajouter m[i] à noms
+    soit ty = type_lu(m, i + 2)
+    si ty[0] = "?" alors
+      retourner erreur("type de paramètre inconnu")
+    fin
+    genres devient genres + ty[0]
+    i devient nombre(ty[1])
+    si m[i] = "," et m[i+1] != ")" alors
+      i devient i + 1
+    sinon
+      si m[i] != ")" alors
+        retourner erreur("fin de signature attendue")
+      fin
+    fin
+  fin
+  si m[i+1] != ":" alors
+    retourner erreur("type de retour absent")
+  fin
+  soit retour = type_lu(m, i + 2)
+  si retour[0] = "?" ou m[nombre(retour[1])] != "" alors
+    retourner erreur("type de retour invalide")
+  fin
+  retourner [genres, retour[0], textes.joindre(noms, ",")]
+fin
+
+# Un bloc rend un fragment, son éventuelle variable et son type.
+fonction instruction(m : liste(texte), noms : liste(texte), genres : liste(texte), fixes : liste(texte), haut : entier, fonctions : dictionnaire(texte,texte), permis : texte, sortie : texte) : liste(texte)
+  soit op = m[0]
+  variable i = 1
+  variable place = -1
+  variable prefixe = ""
+  variable fin_code = ""
+  variable cible = ""
+  variable ty = ""
+  si op = "variable" ou op = "soit" alors
+    si non nom_valide(m[1]) ou trouver(noms, haut, m[1]) >= 0 ou m[2] != "=" alors
+      retourner erreur("déclaration invalide ou répétée")
+    fin
+    i devient 3
+    cible devient m[1]
+    fin_code devient "w" + texte(haut) + "|"
+  sinon
+    si op = "retourner" alors
+      si sortie = "" alors
+        retourner erreur("retourner exige une fonction")
+      fin
+      ty devient sortie
+      fin_code devient "r|"
+    sinon
+      si op = "afficher" alors
+        si sortie != "" alors
+          retourner erreur("affichage dans une fonction")
+        fin
+        fin_code devient "aff|"
+      sinon
+        si op = "vérifier" alors
+          ty devient "B"
+          fin_code devient "test|"
+        sinon
+          si op != "ajouter" alors
+            place devient trouver(noms, haut, op)
+            si place < 0 ou fixes[place] = "oui" alors
+              retourner erreur("variable modifiable attendue · " + op)
+            fin
+            ty devient genres[place]
+            fin_code devient "w" + texte(place) + "|"
+            si m[i] = "[" alors
+              soit cle = expression(m, i+1, 1, noms, genres, haut, fonctions, permis)
+              si cle[0] = "?" alors
+                retourner cle
+              fin
+              i devient nombre(cle[1])
+              si m[i] != "]" ou non ((ty = "L" et cle[0] = "E") ou (ty = "D" et cle[0] = "T")) alors
+                retourner erreur("indexation interdite")
+              fin
+              prefixe devient cle[2]
+              fin_code devient "m" + texte(place) + "|"
+              ty devient "T"
+              i devient i + 1
+            fin
+            si m[i] != "devient" alors
+              retourner erreur("devient attendu")
+            fin
+            i devient i + 1
+          fin
+        fin
+      fin
+    fin
+  fin
+  soit v = expression(m, i, 1, noms, genres, haut, fonctions, permis)
+  si v[0] = "?" alors
+    retourner v
+  fin
+  i devient nombre(v[1])
+  si op = "ajouter" alors
+    place devient trouver(noms, haut, m[i+1])
+    si m[i] != "à" ou place < 0 ou fixes[place] = "oui" ou genres[place] != "L" alors
+      retourner erreur("liste modifiable attendue")
+    fin
+    i devient i + 2
+    ty devient "T"
+    fin_code devient "p" + texte(place) + "|"
+  fin
+  si ty != "" et ty != v[0] alors
+    retourner erreur("type incompatible pour " + op)
+  fin
+  si m[i] != "" alors
+    retourner erreur("fin de ligne attendue avant " + m[i])
+  fin
+  retourner [v[0], cible, prefixe + v[2] + fin_code]
+fin
+
+fonction compiler(lignes : liste(texte)) : texte
+  variable fonctions = dictionnaire(texte,texte)
+  variable noms = liste(texte)
+  variable genres = liste(texte)
+  variable fixes = liste(texte)
+  variable blocs = liste(texte)
+  variable positions = liste(texte)
+  variable bases = liste(texte)
+  variable branches = liste(texte)
+  variable retour = faux
+  variable haut = 0
+  variable niveau = 0
+  variable numero = 0
+  variable sortie = ""
+  variable principal = faux
+  variable permis = ""
+  variable debut = faux
+  variable code = liste(texte)
+  ajouter "SIA1|" à code
+  tant que numero < taille(lignes)
+    variable m = lire(lignes[numero])
+    numero devient numero + 1
+    soit id = texte(numero)
+    si taille(m) > 0 alors
+      soit op = m[0]
+      si op = "!" alors
+        retourner diagnostic(numero, m[1])
+      fin
+      variable garde = 0
+      tant que garde < 8
+        ajouter "" à m
+        garde devient garde + 1
+      fin
+      ajouter "#" + id + "|" à code
+      variable fait = faux
+      si niveau = 0 alors
+        si principal alors
+          retourner diagnostic(numero, "le programme doit terminer le fichier")
+        fin
+        si op = "utiliser" alors
+          si (m[1] != "textes" et m[1] != "fichiers") ou m[2] != "" alors
+            retourner diagnostic(numero, "module hors du cœur")
+          fin
+        sinon
+          si non nom_valide(m[1]) ou contient(fonctions, m[1]) alors
+            retourner diagnostic(numero, "nom de fonction invalide ou répété")
+          fin
+          noms devient liste(texte)
+          genres devient liste(texte)
+          fixes devient liste(texte)
+          haut devient 0
+          sortie devient ""
+          retour devient faux
+          si op = "fonction" alors
+            soit f = entete(m)
+            si f[0] = "?" alors
+              retourner diagnostic(numero, f[2])
+            fin
+            fonctions[m[1]] devient f[0] + ":" + f[1]
+            sortie devient f[1]
+            si f[0] != "" alors
+              noms devient textes.decouper(f[2], ",")
+              genres devient textes.decouper(f[0], "")
+              haut devient taille(noms)
+              tant que taille(fixes) < haut
+                ajouter "oui" à fixes
+              fin
+            fin
+            ajouter "F" + m[1] + ":" + texte(haut) + "|" à code
+          sinon
+            si op != "programme" ou m[2] != "" alors
+              retourner diagnostic(numero, "programme ou fonction attendu")
+            fin
+            principal devient vrai
+            debut devient vrai
+            ajouter "P" + m[1] + "|" à code
+          fin
+          niveau devient 1
+        fin
+        fait devient vrai
+      fin
+      si non fait et op = "requiert" alors
+        si non debut ou permis != "" ou m[1] != "lecture" ou taille(m[2]) < 2 ou textes.decouper(m[2], "")[0] != "\"" ou m[3] != "" alors
+          retourner diagnostic(numero, "une seule lecture explicite au début du programme")
+        fin
+        permis devient texte_brut(m[2])
+        si textes.contient(permis, "/") ou textes.contient(permis, "|") ou textes.contient(permis, "\\") ou permis = "." ou permis = ".." alors
+          retourner diagnostic(numero, "nom de fichier local attendu")
+        fin
+        ajouter "R" + permis + "|" à code
+        fait devient vrai
+      fin
+      si non fait alors
+        debut devient faux
+      fin
+      si non fait et (op = "sinon" ou op = "fin") alors
+        si m[1] != "" alors
+          retourner diagnostic(numero, "fin de ligne attendue")
+        fin
+        si niveau = 1 alors
+          si op = "sinon" alors
+            retourner diagnostic(numero, "sinon isolé")
+          fin
+          si non principal et non retour alors
+            retourner diagnostic(numero, "retour manquant")
+          fin
+          ajouter "fin|" à code
+          niveau devient 0
+        sinon
+          soit p = niveau - 2
+          soit ancien = blocs[p]
+          soit label = positions[p]
+          haut devient nombre(bases[p])
+          si op = "sinon" alors
+            si ancien != "si" alors
+              retourner diagnostic(numero, "sinon inattendu")
+            fin
+            ajouter "jz" + label + "|:f" + label + "|" à code
+            branches[p] devient texte(retour)
+            blocs[p] devient "sinon"
+            retour devient faux
+          sinon
+            si ancien = "tant" alors
+              ajouter "jd" + label + "|" à code
+            fin
+            si ancien = "sinon" alors
+              ajouter ":z" + label + "|" à code
+            sinon
+              ajouter ":f" + label + "|" à code
+            fin
+            retour devient ancien = "sinon" et retour et branches[p] = "vrai"
+            niveau devient niveau - 1
+          fin
+        fin
+        fait devient vrai
+      fin
+      si non fait et retour alors
+        retourner diagnostic(numero, "après retourner")
+      fin
+      si non fait et (op = "si" ou op = "tant") alors
+        variable depart = 1
+        si op = "tant" alors
+          si m[1] != "que" alors
+            retourner diagnostic(numero, "tant que attendu")
+          fin
+          depart devient 2
+          ajouter ":d" + id + "|" à code
+        fin
+        soit condition = expression(m, depart, 1, noms, genres, haut, fonctions, permis)
+        si condition[0] = "?" alors
+          retourner diagnostic(numero, condition[2])
+        fin
+        soit suivant = nombre(condition[1])
+        si condition[0] != "B" ou (op = "si" et (m[suivant] != "alors" ou m[suivant+1] != "")) ou (op = "tant" et m[suivant] != "") alors
+          retourner diagnostic(numero, "condition incorrecte")
+        fin
+        ajouter condition[2] + "bf" + id + "|" à code
+        si taille(blocs) < niveau alors
+          ajouter "" à blocs
+          ajouter "" à positions
+          ajouter "" à bases
+          ajouter "" à branches
+        fin
+        blocs[niveau-1] devient op
+        positions[niveau-1] devient id
+        bases[niveau-1] devient texte(haut)
+        niveau devient niveau + 1
+        fait devient vrai
+      fin
+      si non fait alors
+        soit etape = instruction(m, noms, genres, fixes, haut, fonctions, permis, sortie)
+        si etape[0] = "?" alors
+          retourner diagnostic(numero, etape[2])
+        fin
+        si etape[1] != "" alors
+          si taille(noms) = haut alors
+            ajouter "" à noms
+            ajouter "" à genres
+            ajouter "" à fixes
+          fin
+          noms[haut] devient etape[1]
+          genres[haut] devient etape[0]
+          fixes[haut] devient "non"
+          si op = "soit" alors
+            fixes[haut] devient "oui"
+          fin
+          haut devient haut + 1
+        fin
+        ajouter etape[2] à code
+        retour devient op = "retourner"
+      fin
+    fin
+  fin
+  si niveau != 0 ou non principal alors
+    retourner diagnostic(numero + 1, "programme ou fin absent")
+  fin
+  retourner textes.joindre(code, "")
+fin
+
+programme compilateur
+  requiert lecture "source.sialors"
+  afficher compiler(fichiers.lignes("source.sialors"))
+fin

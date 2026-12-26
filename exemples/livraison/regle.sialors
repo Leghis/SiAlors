@@ -1,0 +1,23 @@
+règle livraison
+  entrée état : choix(livré, transit, inconnu)
+  entrée retard : durée
+  si état = inconnu alors vérifier
+  si état = livré alors conserver
+  si retard >= 30 min alors proposer "Préparer un message"
+  sinon conserver
+fin
+
+exemple "Déjà livré"
+  avec état = livré, retard = 50 min
+  alors conserver
+fin
+
+exemple "En transit"
+  avec état = transit, retard = 30 min
+  alors proposer "Préparer un message"
+fin
+
+exemple "Statut absent"
+  avec état = inconnu, retard = 45 min
+  alors vérifier
+fin
