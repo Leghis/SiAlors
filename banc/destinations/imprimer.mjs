@@ -61,7 +61,9 @@ try {
     "Espace libre avant le pied en pixels",
     pages.map((p) => p.marge),
   );
-  assert.equal(pages.length, (await page.title()).includes("tâche 2") ? 18 : 15);
+  const tache = (await page.title()).match(/tâche (\d+)/);
+  assert.ok(tache, "Numéro de tâche absent");
+  assert.equal(pages.length, { 1: 15, 2: 18, 3: 20 }[tache[1]]);
   assert.deepEqual(
     pages.filter((p) => p.marge < 0 || p.bas < 40 || p.tropLarge),
     [],

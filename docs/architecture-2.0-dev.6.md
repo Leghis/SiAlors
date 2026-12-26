@@ -39,3 +39,26 @@ Le site et le bilan doivent donner l’erreur sur l’ensemble, sur les cas non 
 Le premier lot de 100 demandes contient 24 livraisons, 20 factures, 8 incidents rares et quatre groupes de 12 demandes à suspendre. Le modèle enrichi seul laisse passer trois questions hors sujet. La concordance de deux modèles les arrête, avec 94 relectures. L’expression « cours de batterie » montre pourquoi un mot unique ne suffit pas à connaître l’intention.
 
 Pour l’essai complémentaire, conserver le modèle enrichi, le seuil de 60 et les mêmes exclusions et incompatibilités. Le [second modèle équilibré](../projets/intelligence/reclamation/equilibre.sialors) compte quatre exemples et douze occurrences par classe. Un mot isolé employé une seule fois dans une catégorie obtient une marge classique insuffisante. Le lot déjà lu donne 81 relectures et devient un jeu de développement pour cette variante. Évaluer les deux configurations sur 100 autres demandes de même répartition, sans modification après lecture. Signaler les erreurs graves et comparer le nombre de relectures. Le visa reste obligatoire dans les deux configurations.
+
+## Après vérification
+
+### Du point isolé au planning
+
+La voie historique `ia.tendance` garde sa signature. Le nouveau type `ia.Diagnostic` de `ia.surveiller` apporte aussi le dernier point, la médiane, la suite observée, la version de politique et la cause de la relecture. Le [programme des retours](../projets/intelligence/retours/principal.sialors) et la [règle de vigilance](../projets/controles/vigilance.sialors) permettent de modifier le calcul et la décision séparément. L’atelier vérifie l’accord de la règle et du diagnostic. Le test aléatoire du moteur conserve notamment le cas d’un volume impair. Le pire écart récent reste visible dans la fourchette après un changement de niveau.
+
+Sur les 1 000 ruptures du [lot réservé](mesures/vigilance-v2.json), le taux de relecture passe de 86,1 à 44,3 %. L’erreur moyenne des ruptures sans alerte passe de 79,799 à 1,811. Une seule rupture appartient aux deux groupes sans alerte. Sur les 139 dossiers qui passaient auparavant, l’erreur baisse de 41,2 % et 138 sont maintenant signalés. La baisse de 97,73 % est celle des deux groupes propres à chaque version. Elle ne décrit pas l’amélioration d’une prévision individuelle. Toutes ruptures confondues, le dernier point demeure meilleur. Une première rupture est particulièrement mal estimée et doit être relue.
+
+Sur les 6 000 nouvelles séries, les alertes passent de 1 307 à 890. Une pointe isolée supplémentaire demande une vérification et l’erreur moyenne des cycles reste à 0,910. Les 1 000 paires supplémentaires montrent le coût du premier doute. Si le même historique précède deux futurs différents, la relecture demandée sur la rupture est aussi demandée sur la pointe qui disparaît.
+
+### Jusqu’où laisser avancer l’agent ?
+
+Les deux avis proviennent d’implémentations locales qui partagent des exemples. Un accord ne constitue pas deux confirmations indépendantes. Le [second réglage](../projets/intelligence/reclamation/equilibre.sialors) n’avait pas commis d’erreur grave sur le premier lot. Les trois erreurs graves C062, C067 et C074 du second lot justifient de conserver le réglage prudent dans la démonstration. Ses six destinations recevables sur cent coïncident avec celles du classifieur classique seul. Les 94 relectures et les six visas éventuels doivent apparaître dans le budget humain. Aucun temps humain n’a été relevé.
+
+La [fonction typée de confrontation](../projets/intelligence/validation/principal.sialors) vérifie l’avis, sa référence, les versions et la date. Le [pilote](../conduite/supervision.go) exécute séparément la politique de l’hôte. Il retire les capacités pour la première lecture et suspend la délégation avant ses arguments. Un accord valide ne confère aucune permission. Le reçu inclut la date, les deux versions, le seuil et la politique. Le registre lie en plus la révision, les données, l’auteur et les sources. Le relecteur doit être distinct, encore habilité à la reprise et dans le délai. Le changement d’un module invalide la reprise. Les droits et l’échéance sont revérifiés avant de publier le résultat.
+
+Le registre autorise une seule consommation. Plusieurs appels concurrents peuvent calculer une fonction locale pure avant que le premier résultat soit enregistré. Aucun appel externe n’est fait par cet outil. L’application doit réserver et dédupliquer séparément ses effets externes. Le terminal simule les rôles. Le navigateur conserve le registre en mémoire et peut avancer son horloge d’exercice de cinq minutes.
+
+### Vérifications conservées
+
+- [Décisions et délais par classe](mesures/classement-v2.json), [seconde campagne](mesures/dev.6-confirmation/classement-v2.json), [quatre langages](mesures/vigilance-temps-v2.json) et [confirmation](mesures/dev.6-confirmation/vigilance-temps-v2.json).
+- [Bilan et régressions](bilan-2.0-dev.6.md), [publication](publication-site-2.0-dev.6.md) et [inventaire](mesures/distribution-v2.json). Les protocoles des éditions précédentes et les contrôles des reçus demeurent accessibles.

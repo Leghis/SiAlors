@@ -13,7 +13,7 @@ npm start
 
 Ouvrir [l’accueil local](http://127.0.0.1:4173/). Sur Mac, après construction, le fichier `site/Ouvrir SiAlors.command` ouvre aussi le navigateur. Le serveur écoute uniquement sur la boucle locale. Les fichiers du site complet nécessitent HTTP. Le moteur des exercices utilise WebAssembly et DecompressionStream. Il est chargé au premier essai ou à l’ouverture d’un atelier qui s’exécute automatiquement. Le serveur reprend les types de contenu, les en-têtes et les redirections de la construction.
 
-Le [site public](https://sialors.ayinamaerik.workers.dev/) propose la version d’essai 2.0.0-dev.6. Le [journal des versions](https://sialors.ayinamaerik.workers.dev/formation?aide=changelog) s’ouvre sur la version en cours, y compris après la consultation d’un ancien numéro. Chaque édition reste accessible directement par son ancre. Les notes des éditions antérieures décrivent la version publiée à leur date. Voir [le contrôle du déploiement](publication-site-2.0-dev.5.md), [le périmètre et les essais de compréhension](refonte-site.md), [les conventions d’interface](../site/DESIGN.md) et [les versions du langage](editions.md).
+Le [site public](https://sialors.ayinamaerik.workers.dev/) propose la version d’essai 2.0.0-dev.6. Le [journal des versions](https://sialors.ayinamaerik.workers.dev/formation?aide=changelog) s’ouvre sur la version en cours, y compris après la consultation d’un ancien numéro. Chaque édition reste accessible directement par son ancre. Les notes des éditions antérieures décrivent la version publiée à leur date. Voir [le contrôle du déploiement](publication-site-2.0-dev.6.md), [le périmètre et les essais de compréhension](refonte-site.md), [les conventions d’interface](../site/DESIGN.md) et [les versions du langage](editions.md).
 
 ## Trois pages et des activités
 
@@ -243,6 +243,10 @@ npm run test:archive
 ```
 
 Pour Firefox et WebKit, utiliser `NAVIGATEUR=firefox` puis `NAVIGATEUR=webkit`. Le test d’archive vérifie également les ateliers des colis et du remboursement, et la concordance exacte des textes pour les assistants.
+
+### Vérifier le retour depuis une ancienne version
+
+Après publication, depuis `site`, indiquer à `ANCIEN_SITE` le répertoire `site/dist` extrait de la distribution précédente. La commande `PUBLIC_URL=https://sialors.ayinamaerik.workers.dev ANCIEN_SITE=/chemin/precedent/site/dist node tests/cache-version.mjs` contrôle les empreintes HTTP de chaque fichier modifié et des dix parcours avec paramètres. L’ancien identifiant doit obtenir le nouveau contenu intégral. Le nouvel identifiant doit obtenir une réponse 304 vide.
 
 ## Atelier de la dev.6
 

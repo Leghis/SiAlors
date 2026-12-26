@@ -6,7 +6,7 @@ Dans le dossier extrait, `Bilan.pdf` présente les essais et `Comparatif.html` e
 
 Pour essayer les deux scénarios d’IA locale, ouvrez `Vigilance.html`, modifiez le dernier relevé ou retirez le droit après avoir donné le visa. Le registre en mémoire disparaît quand la page est fermée. Le fichier JSON exporté décrit une simulation.
 
-Pour suivre le cours sans lancer d’exécutable, ouvrez `Atelier.html` dans un navigateur récent. Choisissez la sixième étape pour modifier le calcul du tarif et télécharger les deux fichiers et le JSON. `Retours.html` conserve l’exercice à deux fichiers. Ouvrez `Avis.html` pour revoir le dossier à 100 €, simuler un nouveau seuil et exporter le rapport. Les trois ateliers embarquent le moteur WebAssembly et fonctionnent hors ligne.
+Pour suivre le cours sans lancer d’exécutable, ouvrez `Atelier.html` dans un navigateur récent. Choisissez la sixième étape pour modifier le calcul du tarif et télécharger les deux fichiers et le JSON. `Retours.html` conserve l’exercice à deux fichiers. Ouvrez `Avis.html` pour revoir le dossier à 100 €, simuler un nouveau seuil et exporter le rapport. Les quatre ateliers embarquent le moteur WebAssembly et fonctionnent hors ligne.
 
 ## Premier essai
 

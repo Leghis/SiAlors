@@ -11,11 +11,12 @@ La [dev.1](bilan-2.0-dev.1.md) a relié une application et une règle. La [dev.2
 La [dev.4](architecture-2.0-dev.4.md) relie les fichiers ouverts, localise les erreurs, déduit des signatures de fonctions génériques et préserve les variantes et les unités en JSON. Elle mesure les petites règles, les regroupements par clé textuelle, les groupes vides et le coût de l’échange JSON. Le site d’essai propose six exercices sur les types et 22 comparaisons chronométrées. Les 42 exercices du parcours principal conservent leurs identifiants.
 
 La [dev.4 publiée](publication-site-2.0-dev.4.md) réunit le moteur WebAssembly, les ateliers, les comparatifs et l’accès direct aux documents des assistants. Le [journal](https://sialors.ayinamaerik.workers.dev/formation?aide=changelog) reprend les fonctions et les mesures de cette édition.
+
 ### Tâche 2 · Expliquer ce que change une nouvelle règle
 
 La [dev.5](architecture-2.0-dev.5.md) associe la preuve à une écriture protégée. Le reçu indique la règle, le moteur, le schéma et le chemin suivi. On peut relire ce reçu, recalculer la décision historique et essayer une nouvelle règle sur les mêmes faits. Les contrôles portent sur l’expiration, les pièces manquantes, les droits, la révocation et l’absence d’effet lors de la simulation.
 
-L’[atelier des avis](https://sialors.ayinamaerik.workers.dev/formation?projet=avis) met en regard les retours, les tickets et les achats. Le comparateur distingue le calcul des avis et l’écriture du rapport. Le [bilan](bilan-2.0-dev.5.md) et le [contrôle du site](publication-site-2.0-dev.5.md) précisent le périmètre vérifié. Aucun temps d’explication par une personne n’a été recueilli. La troisième tâche sur les avis de l’IA reste à engager. La régularité du stockage et la qualification des autres chantiers restent ouvertes.
+L’[atelier des avis](https://sialors.ayinamaerik.workers.dev/formation?projet=avis) met en regard les retours, les tickets et les achats. Le comparateur distingue le calcul des avis et l’écriture du rapport. Le [bilan](bilan-2.0-dev.5.md) et le [contrôle du site](publication-site-2.0-dev.5.md) précisent le périmètre vérifié. Aucun temps d’explication par une personne n’a été recueilli. La régularité du stockage et la qualification des autres chantiers restent ouvertes.
 
 ### Tâche 3 · Réduire les erreurs que l’IA laisse passer
 

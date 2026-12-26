@@ -891,8 +891,8 @@
     },
     "/formation?aide=installer": {
       "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/installation.md",
-      "octets": 9373,
-      "sha256": "805970bff8f0fa34a7cb5d8cea9bc2c143fabcd0d4d2c247bb033c7a845373fe"
+      "octets": 9374,
+      "sha256": "a61dbac715969501786ff53daed5200da8fc81ce6dee0a05d374ac38211f99c3"
     },
     "/formation?projet=programmes": {
       "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/offres/README.md",
