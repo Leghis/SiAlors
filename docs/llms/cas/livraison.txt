@@ -10,7 +10,7 @@ Le statut du colis passe avant le retard estimé. L’équipe peut essayer un se
 
 Un colis déjà remis avec 50 minutes de retard reste clos. Un colis en transit avec 30 minutes de retard mérite un message.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/livraison/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/livraison/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/livraison/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/livraison/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

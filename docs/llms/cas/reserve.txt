@@ -10,7 +10,7 @@ La structure Article associe stock et quantité. Une précondition écarte une d
 
 Sur douze livres, huit sont demandés. Les quatre restants passent sous le seuil de cinq. Une demande de treize exige d’abord une vérification.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reserve/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reserve/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reserve/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reserve/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

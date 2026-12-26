@@ -6,7 +6,7 @@
   "statut": "développement",
   "encodage": "UTF-8",
   "premiereLigne": 1,
-  "guide": "https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt",
+  "guide": "https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt?v=2.0.0-dev.6",
   "sections": [
     {
       "titre": "01 · Choisir la version et la commande",
@@ -85,62 +85,62 @@
     {
       "titre": "Commencer · Des unités et des réponses précises · Dev.3",
       "ligne": 1,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/01.txt"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/01.txt?v=2.0.0-dev.6"
     },
     {
       "titre": "Prévision, avis datés et supervision · Dev.6 · Faut-il changer le planning ?",
       "ligne": 149,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/02.txt"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/02.txt?v=2.0.0-dev.6"
     },
     {
       "titre": "Relire, recalculer et simuler · Relier un programme et une règle · Aperçu 2.0",
       "ligne": 214,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/03.txt"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/03.txt?v=2.0.0-dev.6"
     },
     {
       "titre": "Outils de la RC8 et extensions de la dev.4 · Programmes autonomes de la 0.8",
       "ligne": 302,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/04.txt"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/04.txt?v=2.0.0-dev.6"
     },
     {
       "titre": "Limites et diagnostics · Une règle",
       "ligne": 423,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/05.txt"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/05.txt?v=2.0.0-dev.6"
     },
     {
       "titre": "Nouveautés de la 0.6 · Apprendre sur des exemples de texte",
       "ligne": 558,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/06.txt"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/06.txt?v=2.0.0-dev.6"
     },
     {
       "titre": "Types et expressions · Version 0.4 · Dossiers, contrôles et capacités",
       "ligne": 696,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/07.txt"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/07.txt?v=2.0.0-dev.6"
     },
     {
       "titre": "Fonctions, modules, calculs et collections en 0.3 · Fonctions et visibilité",
       "ligne": 795,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/08.txt"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/08.txt?v=2.0.0-dev.6"
     },
     {
       "titre": "Dossiers CSV · Récupérer tous les changements",
       "ligne": 939,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/09.txt"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/09.txt?v=2.0.0-dev.6"
     },
     {
       "titre": "Tables, index et sauvegarde · Réseau et files de travail",
       "ligne": 1038,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/10.txt"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/10.txt?v=2.0.0-dev.6"
     },
     {
       "titre": "Décider avec des données locales · 1.0 · Prévoir les ventes",
       "ligne": 1124,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/11.txt"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/11.txt?v=2.0.0-dev.6"
     },
     {
       "titre": "Notes historiques de compilation · Petites règles et gros fichiers · 1.0.1-rc.7",
       "ligne": 1234,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/12.txt"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/12.txt?v=2.0.0-dev.6"
     }
   ],
   "exemples": [
@@ -149,935 +149,935 @@
       "ligne": 23,
       "sha256": "6439d4c9c32baf991274b3fadf99ab8ad2cbe1bcf118910b05f30265c2468489",
       "communRC8": true,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/exemples/bonjour.sialors"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/exemples/bonjour.sialors?v=2.0.0-dev.6"
     },
     {
       "fichier": "affranchissement.sialors",
       "ligne": 50,
       "sha256": "ab1dd21804090b813d9b6ed8b1199e83bdb8ee661837b37874cfc818e21edfbd",
       "communRC8": false,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/affranchissement/principal.sialors"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/affranchissement/principal.sialors?v=2.0.0-dev.6"
     },
     {
       "fichier": "plafond.sialors",
       "ligne": 104,
       "sha256": "79a800d5d6756b0067cbd8ce3ec9dd940ce3bc360ad196074046f32edd8ff774",
       "communRC8": false,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/exemples/plafond.sialors"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/exemples/plafond.sialors?v=2.0.0-dev.6"
     },
     {
       "fichier": "expedition.sialors",
       "ligne": 125,
       "sha256": "6b6e03cb4057326e0ed8c7ba798e63e8f751c6bc52de070d1e1ae172eeba24ee",
       "communRC8": false,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/expedition/principal.sialors"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/expedition/principal.sialors?v=2.0.0-dev.6"
     },
     {
       "fichier": "quais.sialors",
       "ligne": 172,
       "sha256": "a4d326cdde2b9a82bd869315b8fbe664b651aeca9d41642090fc496c0ae39fda",
       "communRC8": false,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/v2/quais.sialors"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/v2/quais.sialors?v=2.0.0-dev.6"
     },
     {
       "fichier": "tri.sialors",
       "ligne": 215,
       "sha256": "6912babbacfdf5a2b13e47afd5b00f21c33b1afa45c49f8bd7b9d903032798a1",
       "communRC8": true,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/tri/regle.sialors"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/tri/regle.sialors?v=2.0.0-dev.6"
     },
     {
       "fichier": "relais.sialors",
       "ligne": 258,
       "sha256": "99f86a4b9688a5222462461421c973fc2214d74a0d995138d17d73022e3f8ffb",
       "communRC8": true,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/regle.sialors"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/regle.sialors?v=2.0.0-dev.6"
     },
     {
       "fichier": "suivi.sialors",
       "ligne": 312,
       "sha256": "dba8453b90c4e02c78d6f7ed08826d32ae5b5129068a5f94c120d422e0ba258c",
       "communRC8": false,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/suivi/principal.sialors"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/suivi/principal.sialors?v=2.0.0-dev.6"
     },
     {
       "fichier": "messagerie.sialors",
       "ligne": 352,
       "sha256": "1efee2f492173da1fcb5cf6d434769dc8119f9aa9d2f1bbd515fc70d2fdd2592",
       "communRC8": true,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/messagerie/principal.sialors"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/messagerie/principal.sialors?v=2.0.0-dev.6"
     },
     {
       "fichier": "transmettre.sialors",
       "ligne": 373,
       "sha256": "23e9c9e89b48166cf01d7edcc2098dceab81c6838239b871f8837194f0c070d6",
       "communRC8": false,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/exemples/transmettre.sialors"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/exemples/transmettre.sialors?v=2.0.0-dev.6"
     },
     {
       "fichier": "envois.sialors",
       "ligne": 393,
       "sha256": "dd73af6625b625da41d3a54ab1afc55eb54748c355a65ff6e7ff78e337b5a40b",
       "communRC8": false,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/envois/principal.sialors"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/envois/principal.sialors?v=2.0.0-dev.6"
     },
     {
       "fichier": "garantie.sialors",
       "ligne": 459,
       "sha256": "59449f811e95755dc3e5d195c247e251947b1d9302608df2edb47091310e6f77",
       "communRC8": false,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/regle.sialors"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/regle.sialors?v=2.0.0-dev.6"
     },
     {
       "fichier": "inclusive.sialors",
       "ligne": 486,
       "sha256": "b83be414c2b91b6eac8db3bc8b877ea18ed9392ed1dda922ccccff9075bd4b7b",
       "communRC8": false,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/inclusive.sialors"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/inclusive.sialors?v=2.0.0-dev.6"
     },
     {
       "fichier": "retours.sialors",
       "ligne": 515,
       "sha256": "dbfeaf3c7474a040b22e0125b14df6b6e360645c4f92b33d1243d5d4ddc5b3cf",
       "communRC8": false,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/retours/principal.sialors"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/retours/principal.sialors?v=2.0.0-dev.6"
     },
     {
       "fichier": "validation.sialors",
       "ligne": 559,
       "sha256": "e14c7c13543d82fca14cf3c6d53620f0d2aeab509479cf4a8e7ab7085a377040",
       "communRC8": false,
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/validation/principal.sialors"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/validation/principal.sialors?v=2.0.0-dev.6"
     }
   ],
   "ressources": {
     "/exemples/reclamation-local.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/reclamation/local.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/reclamation/local.sialors?v=2.0.0-dev.6",
       "octets": 1715,
       "sha256": "f360b9d70d058d97336f7b735ca2d31173e8851fbf7ac51593068dfa49c8c4e9"
     },
     "/exemples/reclamation-second.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/reclamation/second.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/reclamation/second.sialors?v=2.0.0-dev.6",
       "octets": 1707,
       "sha256": "762247beb0585699b43d13c96cc598577c139618ebad46a8f9f6fa160a1d2fac"
     },
     "/exemples/reclamation-equilibre.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/reclamation/equilibre.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/reclamation/equilibre.sialors?v=2.0.0-dev.6",
       "octets": 1858,
       "sha256": "1e984ecfd5f3d43a3500b8422083d06da12f16dbe992c7188baf405ce2cb68cc"
     },
     "/exemples/retours.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/retours.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/retours.csv?v=2.0.0-dev.6",
       "octets": 89,
       "sha256": "bc3d11320a2c4554ad2d3585ec2205240006f4b928215e05ab3cb450c790da72"
     },
     "/exemples/controle.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/controle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/controle.sialors?v=2.0.0-dev.6",
       "octets": 328,
       "sha256": "0b0755f9c7d4d771eaf78d62374c41130a8f9cdf3a62dbd3dad6eaa748b331c6"
     },
     "/exemples09/approbation.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/achats/approbation.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/achats/approbation.sialors?v=2.0.0-dev.6",
       "octets": 337,
       "sha256": "e8fa07e896a3efe84776f732f841f348a632e33bcd1069ac333b32415a6b5ac3"
     },
     "/exemples/support-avant.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/avant.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/avant.sialors?v=2.0.0-dev.6",
       "octets": 522,
       "sha256": "7ccc0cd8025fb0a2ea1b90bf05dd3ad6612df4e59c7fcb52aefa2461a56751d5"
     },
     "/exemples/meteo.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/meteo/principal.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/meteo/principal.sialors?v=2.0.0-dev.6",
       "octets": 2025,
       "sha256": "6106df5f117b826ace48dcdee0f170d3bfaf1d8e069e99f9cdfc72d9ea6d7769"
     },
     "/exemples09/messagerie.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/messagerie/principal.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/messagerie/principal.sialors?v=2.0.0-dev.6",
       "octets": 369,
       "sha256": "1efee2f492173da1fcb5cf6d434769dc8119f9aa9d2f1bbd515fc70d2fdd2592"
     },
     "/boutique-modele.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/tri/boutique.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/tri/boutique.sialors?v=2.0.0-dev.6",
       "octets": 2395,
       "sha256": "7b8970b6bc97c20af36443515638cd49569fe37102cfd8bcfb6c568399a05e6d"
     },
     "/exemples/retours-openapi.json": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/retours-openapi.json",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/retours-openapi.json?v=2.0.0-dev.6",
       "octets": 24392,
       "sha256": "9d1bc1b26a330280d464e194b1a3004c84bc485374e40c20101f00b7b3329541"
     },
     "/exemples/achats-openapi.json": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/achats-openapi.json",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/achats-openapi.json?v=2.0.0-dev.6",
       "octets": 31251,
       "sha256": "c18911adeb5c98bc3b83fbb36fe182a90d440dab06a8841253a0da7c3a78a65f"
     },
     "/exemples/envois-openapi.json": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/envois-openapi.json",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/envois-openapi.json?v=2.0.0-dev.6",
       "octets": 5722,
       "sha256": "6ae10bb016dd11c5aa418e5b8717a3b4becf93f2f1475ce11d254b43ba8f1cda"
     },
     "/grammaire.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.6.ebnf",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.6.ebnf?v=2.0.0-dev.6",
       "octets": 4472,
       "sha256": "f622049e6aa6628ba2804edc3a4ba24c0127113d6d6ef2a82495bbae9a5cf78b"
     },
     "/llms/grammaire.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.6.ebnf",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.6.ebnf?v=2.0.0-dev.6",
       "octets": 4472,
       "sha256": "f622049e6aa6628ba2804edc3a4ba24c0127113d6d6ef2a82495bbae9a5cf78b"
     },
     "/llms/flux/equipes.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/equipes.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/equipes.sialors?v=2.0.0-dev.6",
       "octets": 377,
       "sha256": "03e51e176fa5fe1c54cfeb4938369875e7402a72f8623985ebde81fa17e35318"
     },
     "/llms/flux/report.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/report.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/report.sialors?v=2.0.0-dev.6",
       "octets": 288,
       "sha256": "645bce3014ef5440caa66b0be1687917d1275ad86c98bc2b89b78b424101227d"
     },
     "/llms/flux/stock.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/stock.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/stock.sialors?v=2.0.0-dev.6",
       "octets": 340,
       "sha256": "777555d8bf63454bf2e977e756508a935100dc336e74306ff452041ba71018ef"
     },
     "/llms/flux/attente.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/attente.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/attente.sialors?v=2.0.0-dev.6",
       "octets": 371,
       "sha256": "69c4c45e60dceaafd9850f63ef4462fa7f8bbcb2b0cb6ea7d898c7123e745f8b"
     },
     "/llms/flux/energie.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/energie.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/energie.sialors?v=2.0.0-dev.6",
       "octets": 368,
       "sha256": "1facb08b0653642cb82ef68991936a2cf4463efb460b42d05ca2f952fba9a482"
     },
     "/llms/flux/retards.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/retards.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/retards.sialors?v=2.0.0-dev.6",
       "octets": 351,
       "sha256": "77e0068681806cb80f07c3546df03d8af9d09123453028a6bbd4486f05e3c6d5"
     },
     "/llms/flux/expeditions.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/expeditions.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/expeditions.sialors?v=2.0.0-dev.6",
       "octets": 402,
       "sha256": "2f5979df12175d33189047224e2857f6fca1c53029fd7038addd3f5ad6aed8a7"
     },
     "/llms/exemples/bonjour.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/exemples/bonjour.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/exemples/bonjour.sialors?v=2.0.0-dev.6",
       "octets": 43,
       "sha256": "6439d4c9c32baf991274b3fadf99ab8ad2cbe1bcf118910b05f30265c2468489"
     },
     "/llms/exemples/affranchissement.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/affranchissement/principal.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/affranchissement/principal.sialors?v=2.0.0-dev.6",
       "octets": 1238,
       "sha256": "ab1dd21804090b813d9b6ed8b1199e83bdb8ee661837b37874cfc818e21edfbd"
     },
     "/llms/exemples/plafond.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/exemples/plafond.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/exemples/plafond.sialors?v=2.0.0-dev.6",
       "octets": 273,
       "sha256": "79a800d5d6756b0067cbd8ce3ec9dd940ce3bc360ad196074046f32edd8ff774"
     },
     "/llms/exemples/expedition.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/expedition/principal.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/expedition/principal.sialors?v=2.0.0-dev.6",
       "octets": 1202,
       "sha256": "6b6e03cb4057326e0ed8c7ba798e63e8f751c6bc52de070d1e1ae172eeba24ee"
     },
     "/llms/exemples/quais.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/v2/quais.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/v2/quais.sialors?v=2.0.0-dev.6",
       "octets": 893,
       "sha256": "a4d326cdde2b9a82bd869315b8fbe664b651aeca9d41642090fc496c0ae39fda"
     },
     "/llms/exemples/tri.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/tri/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/tri/regle.sialors?v=2.0.0-dev.6",
       "octets": 813,
       "sha256": "6912babbacfdf5a2b13e47afd5b00f21c33b1afa45c49f8bd7b9d903032798a1"
     },
     "/llms/exemples/relais.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/regle.sialors?v=2.0.0-dev.6",
       "octets": 1217,
       "sha256": "99f86a4b9688a5222462461421c973fc2214d74a0d995138d17d73022e3f8ffb"
     },
     "/llms/exemples/suivi.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/suivi/principal.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/suivi/principal.sialors?v=2.0.0-dev.6",
       "octets": 1480,
       "sha256": "dba8453b90c4e02c78d6f7ed08826d32ae5b5129068a5f94c120d422e0ba258c"
     },
     "/llms/exemples/messagerie.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/messagerie/principal.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/messagerie/principal.sialors?v=2.0.0-dev.6",
       "octets": 369,
       "sha256": "1efee2f492173da1fcb5cf6d434769dc8119f9aa9d2f1bbd515fc70d2fdd2592"
     },
     "/llms/exemples/transmettre.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/exemples/transmettre.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/exemples/transmettre.sialors?v=2.0.0-dev.6",
       "octets": 415,
       "sha256": "23e9c9e89b48166cf01d7edcc2098dceab81c6838239b871f8837194f0c070d6"
     },
     "/llms/exemples/envois.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/envois/principal.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/envois/principal.sialors?v=2.0.0-dev.6",
       "octets": 1507,
       "sha256": "dd73af6625b625da41d3a54ab1afc55eb54748c355a65ff6e7ff78e337b5a40b"
     },
     "/llms/exemples/garantie.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/regle.sialors?v=2.0.0-dev.6",
       "octets": 528,
       "sha256": "59449f811e95755dc3e5d195c247e251947b1d9302608df2edb47091310e6f77"
     },
     "/llms/exemples/inclusive.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/inclusive.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/inclusive.sialors?v=2.0.0-dev.6",
       "octets": 515,
       "sha256": "b83be414c2b91b6eac8db3bc8b877ea18ed9392ed1dda922ccccff9075bd4b7b"
     },
     "/llms/exemples/retours.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/retours/principal.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/retours/principal.sialors?v=2.0.0-dev.6",
       "octets": 1427,
       "sha256": "dbfeaf3c7474a040b22e0125b14df6b6e360645c4f92b33d1243d5d4ddc5b3cf"
     },
     "/llms/exemples/validation.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/validation/principal.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/validation/principal.sialors?v=2.0.0-dev.6",
       "octets": 1127,
       "sha256": "e14c7c13543d82fca14cf3c6d53620f0d2aeab509479cf4a8e7ab7085a377040"
     },
     "/exemples/support.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/apres.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/apres.sialors?v=2.0.0-dev.6",
       "octets": 535,
       "sha256": "307f395f5470ba5a072fc7681da5f197aba352c898326f46f12783ad13f6ac37"
     },
     "/exemples/support.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/tickets.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/support/tickets.csv?v=2.0.0-dev.6",
       "octets": 127,
       "sha256": "4bf20009f75e27a98bbbf3c625d825b63007c7f4b0e1fd9865b02584e89c0946"
     },
     "/exemples/ia.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/regle.sialors?v=2.0.0-dev.6",
       "octets": 540,
       "sha256": "9bae0161ebd1d5ea12947d533f9f71438ebca44e17cccca9b01e95bee0682639"
     },
     "/exemples/ia.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/lot.csv?v=2.0.0-dev.6",
       "octets": 82,
       "sha256": "7151bf7b905090945c37e4eda3b5408239bb54208b517d72e56d4b10549357e8"
     },
     "/exemples/donnees.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/donnees/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/donnees/regle.sialors?v=2.0.0-dev.6",
       "octets": 483,
       "sha256": "39660cd3cebc743670d38840246a8bc1fcf5606b5c2dbcfea0b3ce6dc42501d2"
     },
     "/exemples/donnees.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/donnees/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/donnees/lot.csv?v=2.0.0-dev.6",
       "octets": 81,
       "sha256": "4d274c9e906f74d680b9bd203afab35590b81abe73961fb09544831e9c022c20"
     },
     "/exemples/boutique.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/boutique/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/boutique/regle.sialors?v=2.0.0-dev.6",
       "octets": 576,
       "sha256": "a32296d8091796e1edc26b662bb692f4e8697989dc66920228e1258a411a1245"
     },
     "/exemples/boutique.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/boutique/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/boutique/lot.csv?v=2.0.0-dev.6",
       "octets": 95,
       "sha256": "0c8602e2b76b84ab178c52486003db42995fb01debcaa2cddb6d604bc0a2620a"
     },
     "/exemples/devops.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devops/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devops/regle.sialors?v=2.0.0-dev.6",
       "octets": 536,
       "sha256": "2d53bb57fcb60eaf53bf6ef7b847a8d4b00c7a7dd97976af0b9b1e1ba7b3be89"
     },
     "/exemples/devops.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devops/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devops/lot.csv?v=2.0.0-dev.6",
       "octets": 86,
       "sha256": "cc41029955444fe7bc33b8115916d3993c558e325ef0b0d3771f868bf9cf81c5"
     },
     "/exemples/apprendre.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/apprendre/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/apprendre/regle.sialors?v=2.0.0-dev.6",
       "octets": 432,
       "sha256": "f7e125e65b8b771757b3313a02755483d4f5032a3a9b1e50e311bccaa1781fa4"
     },
     "/exemples/apprendre.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/apprendre/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/apprendre/lot.csv?v=2.0.0-dev.6",
       "octets": 51,
       "sha256": "0d68c56bd5d034553298011abbe0aeb0da8710794710ea2fb441e3752e78a81d"
     },
     "/exemples/livraison.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/livraison/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/livraison/regle.sialors?v=2.0.0-dev.6",
       "octets": 527,
       "sha256": "d1dbeda8ec55d6dd0825f6381f2dfc3858c37b4c250a7b90840d30a9ea39ede9"
     },
     "/exemples/livraison.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/livraison/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/livraison/lot.csv?v=2.0.0-dev.6",
       "octets": 69,
       "sha256": "f5a6f54a4d9e9c4103a726d11643cd93a0a43b4f50cf182f2d8bf92a1448231a"
     },
     "/exemples/stock.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/stock/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/stock/regle.sialors?v=2.0.0-dev.6",
       "octets": 461,
       "sha256": "c6ca498eeb2aff4f13599d359d2c213ebe48cbf319aeecd229f5e964886ce105"
     },
     "/exemples/stock.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/stock/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/stock/lot.csv?v=2.0.0-dev.6",
       "octets": 49,
       "sha256": "8d213b0d0f7aea7457f791d1ee43dc0fb99153d7629f6f2127e6d6565cdca2d7"
     },
     "/exemples/devis.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devis/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devis/regle.sialors?v=2.0.0-dev.6",
       "octets": 520,
       "sha256": "d924d05b4380cf83669037bda7b35ee538bf9b37ab2c06c3399cbbd1771911cb"
     },
     "/exemples/devis.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devis/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devis/lot.csv?v=2.0.0-dev.6",
       "octets": 63,
       "sha256": "2072a77930a8550e3a7d544bac3700fd9784eb7d1e8b3de2cc423894c291d5a0"
     },
     "/exemples/intervention.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/intervention/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/intervention/regle.sialors?v=2.0.0-dev.6",
       "octets": 569,
       "sha256": "8bef941cdc4560d9d6832c2edec64d9385417668e2da89c81e3d27302f6bf26a"
     },
     "/exemples/intervention.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/intervention/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/intervention/lot.csv?v=2.0.0-dev.6",
       "octets": 69,
       "sha256": "5bc3162c974705fc6666332601bb63654b06a227cb2cdc25ee97c0e800a7a14d"
     },
     "/exemples/synthese.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/synthese/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/synthese/regle.sialors?v=2.0.0-dev.6",
       "octets": 553,
       "sha256": "b3ef9d7566298cd911c6fdbee953fbf5068cf53a5c1c481cc4c826209fc98436"
     },
     "/exemples/synthese.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/synthese/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/synthese/lot.csv?v=2.0.0-dev.6",
       "octets": 53,
       "sha256": "17d61d75d592be32caf865b070d5c5b7245cd00ec14faa03d52ea29ecf460881"
     },
     "/exemples/publication.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/publication/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/publication/regle.sialors?v=2.0.0-dev.6",
       "octets": 519,
       "sha256": "44e4622194d34614482bb1a994eecfeafe1d1548d7d20de7e4c84d80e7354724"
     },
     "/exemples/publication.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/publication/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/publication/lot.csv?v=2.0.0-dev.6",
       "octets": 61,
       "sha256": "824b4b774e8b72c445772f49841133b6689b10ece8f82b96e415278a6d493185"
     },
     "/exemples/assistant.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/assistant/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/assistant/regle.sialors?v=2.0.0-dev.6",
       "octets": 537,
       "sha256": "8299af6efd6e5de6db1e292fc0373c41fc29865dc6cfc535f1901e376a55814c"
     },
     "/exemples/assistant.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/assistant/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/assistant/lot.csv?v=2.0.0-dev.6",
       "octets": 53,
       "sha256": "a465c2a5a0237733f75fa8c24aba4c84238590ef1008362f6d93171a0fbcca71"
     },
     "/exemples/import.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/import/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/import/regle.sialors?v=2.0.0-dev.6",
       "octets": 493,
       "sha256": "07c5ba2f9829185545049015cec7e37b69b7ece5b6df109a2e7e6ce11a7b5b6a"
     },
     "/exemples/import.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/import/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/import/lot.csv?v=2.0.0-dev.6",
       "octets": 58,
       "sha256": "97919aab697e1186acd3ed491b8713dba51f1604b5d3a77e47e4d5216bde4d6a"
     },
     "/exemples/incidents.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/incidents/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/incidents/regle.sialors?v=2.0.0-dev.6",
       "octets": 511,
       "sha256": "8f6c5246da5882ec2fa426e7e67f9b381d3e8c41390f695b7d2be1fea7c2c2a0"
     },
     "/exemples/incidents.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/incidents/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/incidents/lot.csv?v=2.0.0-dev.6",
       "octets": 72,
       "sha256": "e9e4bc9e70bb20974d410c5038333e148cc37c93d255b4c821cd1274e98b0a44"
     },
     "/exemples/langue.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/langue/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/langue/regle.sialors?v=2.0.0-dev.6",
       "octets": 710,
       "sha256": "390272f36a958f6634193164012b1d49e10f4d9c8e45236ad082365ab6539ea4"
     },
     "/exemples/langue.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/langue/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/langue/lot.csv?v=2.0.0-dev.6",
       "octets": 82,
       "sha256": "1e487cf24a24412e9af3fca59e66c1e1097465f9f6ee51c5a4ad0e6115f693a3"
     },
     "/exemples/formation.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/formation/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/formation/regle.sialors?v=2.0.0-dev.6",
       "octets": 558,
       "sha256": "9bde68f58f60141f2edafee84513af343aad6e8ff7e602ce431179ae41488735"
     },
     "/exemples/formation.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/formation/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/formation/lot.csv?v=2.0.0-dev.6",
       "octets": 64,
       "sha256": "15a3ea57805087a1b4edb0be5ef9fdd480a11aedd2e6c80bbfb748dfc7575c71"
     },
     "/exemples/reservation.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reservation/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reservation/regle.sialors?v=2.0.0-dev.6",
       "octets": 503,
       "sha256": "b557ef2cdc84491365a4c6a31c890ae7e93f6ff003d928ce85bedaeeb5f715cf"
     },
     "/exemples/reservation.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reservation/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reservation/lot.csv?v=2.0.0-dev.6",
       "octets": 48,
       "sha256": "cdb0a490a23dffe23ea35ef27dbbf3d237e2ad76e6e42d35bbca4649871a2f53"
     },
     "/exemples/reparation.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reparation/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reparation/regle.sialors?v=2.0.0-dev.6",
       "octets": 868,
       "sha256": "008847920b3dac84ca3dbcbd6a04614db26c89749adf8fe15bd1aa1035255e28"
     },
     "/exemples/reparation.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reparation/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reparation/lot.csv?v=2.0.0-dev.6",
       "octets": 96,
       "sha256": "d183ec3d091ff7b1f58990ea4a559067cbc65849a6973b20d9b6983689de8017"
     },
     "/exemples/reserve.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reserve/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reserve/regle.sialors?v=2.0.0-dev.6",
       "octets": 686,
       "sha256": "c98cef0f6e151907a0c224155d6f01432c69f6b9fe1c5943770998ab6e10c853"
     },
     "/exemples/reserve.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reserve/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reserve/lot.csv?v=2.0.0-dev.6",
       "octets": 59,
       "sha256": "18870d511d1653103659324d940c3e536eb26e5780fd9eac6b4e5017ba1dcdaf"
     },
     "/exemples/diffusion.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/diffusion/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/diffusion/regle.sialors?v=2.0.0-dev.6",
       "octets": 639,
       "sha256": "9bc8dbd457bf7c8d00ff2bf106026e0a3759ffa1f30b203bdbc4c506048027ac"
     },
     "/exemples/diffusion.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/diffusion/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/diffusion/lot.csv?v=2.0.0-dev.6",
       "octets": 66,
       "sha256": "4a68490b5d13b4bd6f0bf19be59bb78b51d848aaa85f1be040cf41d9c40d1636"
     },
     "/exemples/rendement.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rendement/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rendement/regle.sialors?v=2.0.0-dev.6",
       "octets": 646,
       "sha256": "0dc00706592fbe80ab9e1c165fd522b5c4c08ac176906355c4c64b7ee6958bc0"
     },
     "/exemples/rendement.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rendement/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rendement/lot.csv?v=2.0.0-dev.6",
       "octets": 49,
       "sha256": "b9e8688a78e1721726d60b145f1f5a596f7f59c8142ef45efda56eeb131b5e4b"
     },
     "/exemples/echeance.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeance/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeance/regle.sialors?v=2.0.0-dev.6",
       "octets": 572,
       "sha256": "b1c516a90b24d625940fe744c26460fcc0e38561cfe34ee3edf839440fe55281"
     },
     "/exemples/echeance.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeance/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeance/lot.csv?v=2.0.0-dev.6",
       "octets": 100,
       "sha256": "02f2963a930af9539c3613f8d67a90b6223972f2625d05b149ddc583eba96405"
     },
     "/exemples/export.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/export/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/export/regle.sialors?v=2.0.0-dev.6",
       "octets": 541,
       "sha256": "c995b57f18d0be81b9b6b96251d65c1a49888409222511937779843527fa1c9f"
     },
     "/exemples/export.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/export/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/export/lot.csv?v=2.0.0-dev.6",
       "octets": 63,
       "sha256": "5c664aa96892cc57734c6a176d326a4139e6cfef8526f333249901dd922459fa"
     },
     "/exemples/qualite.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/qualite/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/qualite/regle.sialors?v=2.0.0-dev.6",
       "octets": 591,
       "sha256": "345717dbec02eb2d54dcca53a46bfd78ddfdab1995dc3d061eb33c8801a9e5f9"
     },
     "/exemples/qualite.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/qualite/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/qualite/lot.csv?v=2.0.0-dev.6",
       "octets": 58,
       "sha256": "ee7ca1f9d0baea87b73dcf8dbe1987a8d68fcdbbbed577329db670034669f42f"
     },
     "/exemples/tri.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/tri/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/tri/regle.sialors?v=2.0.0-dev.6",
       "octets": 813,
       "sha256": "6912babbacfdf5a2b13e47afd5b00f21c33b1afa45c49f8bd7b9d903032798a1"
     },
     "/exemples/tri.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/tri/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/tri/lot.csv?v=2.0.0-dev.6",
       "octets": 143,
       "sha256": "2eb31c324e7e2f026efb544693d6ca20d300e6eedb60946e5e3a05103b97a777"
     },
     "/exemples/location.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/location/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/location/regle.sialors?v=2.0.0-dev.6",
       "octets": 554,
       "sha256": "c6d0e6d5adefeedefe684df1e0c4e8e2c3834f3bf99a91b54f794b3404b0ab85"
     },
     "/exemples/location.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/location/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/location/lot.csv?v=2.0.0-dev.6",
       "octets": 117,
       "sha256": "d9a01b881b555228fbcb7f298fbd8ecac4ea617e242594826d7b587afcd6d759"
     },
     "/exemples/entretien.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/entretien/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/entretien/regle.sialors?v=2.0.0-dev.6",
       "octets": 636,
       "sha256": "816ab8caa38d51586fc84d961c09ce424afa42a227bc5335872ba303e9cf97cf"
     },
     "/exemples/entretien.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/entretien/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/entretien/lot.csv?v=2.0.0-dev.6",
       "octets": 119,
       "sha256": "c8d421b6e8c0088d811d96b1afe3c080a73fc23571061e9486b49de72472488b"
     },
     "/exemples/achats.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/achats/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/achats/regle.sialors?v=2.0.0-dev.6",
       "octets": 642,
       "sha256": "ce9652bf96e2c03c577cf12155aab0adaad1fd426973d081ee17f40bb2f92c9d"
     },
     "/exemples/achats.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/achats/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/achats/lot.csv?v=2.0.0-dev.6",
       "octets": 54,
       "sha256": "1b917b9c684efa31e8da931dbd48ad648b8fa695458a010d3c6421d74b02e6fb"
     },
     "/exemples/recours.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/regle.sialors?v=2.0.0-dev.6",
       "octets": 987,
       "sha256": "c43d245243af0fc4232b6247c69012cbcde39c7f0b2a750bb9505a987742b2b1"
     },
     "/exemples/recours.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/lot.csv?v=2.0.0-dev.6",
       "octets": 133,
       "sha256": "62fa5cc48ba339a57412f39846b994434583a9b881ce581cae3171286a265e13"
     },
     "/exemples/colisage.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/colisage/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/colisage/regle.sialors?v=2.0.0-dev.6",
       "octets": 670,
       "sha256": "3b9cab3485e55c1b04fa11a89fb80ccdc4a7e4b14027d0159b5252969e14c9ea"
     },
     "/exemples/colisage.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/colisage/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/colisage/lot.csv?v=2.0.0-dev.6",
       "octets": 59,
       "sha256": "7bc2560eb0b16c530d1816101760d3b7bb18288a679999497cdc081bc4e7d369"
     },
     "/exemples/relais.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/regle.sialors?v=2.0.0-dev.6",
       "octets": 1217,
       "sha256": "99f86a4b9688a5222462461421c973fc2214d74a0d995138d17d73022e3f8ffb"
     },
     "/exemples/relais.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/relais/lot.csv?v=2.0.0-dev.6",
       "octets": 183,
       "sha256": "a471c38c2a0abeb2e599a93a4e35bb05f7f9509fcbff808ee59890ab05bd902b"
     },
     "/exemples/vigilance.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/vigilance/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/vigilance/regle.sialors?v=2.0.0-dev.6",
       "octets": 769,
       "sha256": "da0f847412f45494cac8edbecf77519f4a5da90d9ff76909d9e1b909790322c0"
     },
     "/exemples/vigilance.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/vigilance/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/vigilance/lot.csv?v=2.0.0-dev.6",
       "octets": 171,
       "sha256": "ecbde1c689433bc58dabb3e12de2a4a2bc44037c55651a192f541efc273c45d8"
     },
     "/exemples/concordance.sialors": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/concordance/regle.sialors",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/concordance/regle.sialors?v=2.0.0-dev.6",
       "octets": 727,
       "sha256": "847f5a0d3f920f512c86d00705b67234560766424b852cafcc96907a7ae4cb6f"
     },
     "/exemples/concordance.csv": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/concordance/lot.csv",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/concordance/lot.csv?v=2.0.0-dev.6",
       "octets": 228,
       "sha256": "936e4df0ebf852c9a57bd4d6ea2114fdf0e25a76fd7ec2f47c5814414ed53d4a"
     },
     "/langage.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt",
-      "octets": 112863,
-      "sha256": "9d958b06fb6981641f804fd57b9045db021d6d25cff3043a855a033f138dee4c"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt?v=2.0.0-dev.6",
+      "octets": 113101,
+      "sha256": "3fa6339550b10bbdf7467a6845133f57f50a660787c9961214259977039ab24a"
     },
     "/llms.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.txt",
-      "octets": 17058,
-      "sha256": "4e3223fdd933cdd35d03824098a94d050e9f577cee621ab852d73a5479322035"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.txt?v=2.0.0-dev.6",
+      "octets": 19004,
+      "sha256": "39f66af85661f60e73f4035f33a77cc4e486a0cf41e8393089a533c079d406d7"
     },
     "/llms-full.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt",
-      "octets": 27498,
-      "sha256": "00b75f36a01fd72550e6f2af01ea1c8a0c6e46063fcf03a840a19e903d9b56e4"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt?v=2.0.0-dev.6",
+      "octets": 27568,
+      "sha256": "f94c7bb10c479e02e7b718139af1bb729109af45678eeaa1672fecde1e4fe075"
     },
     "/llms/langage.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt",
-      "octets": 112863,
-      "sha256": "9d958b06fb6981641f804fd57b9045db021d6d25cff3043a855a033f138dee4c"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt?v=2.0.0-dev.6",
+      "octets": 113101,
+      "sha256": "3fa6339550b10bbdf7467a6845133f57f50a660787c9961214259977039ab24a"
     },
     "/llms/chapitres.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres.txt",
-      "octets": 2379,
-      "sha256": "af1bf3892cc360a4e330cb900e333da69214dedd79d9b7c57030f004c23aa3ae"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres.txt?v=2.0.0-dev.6",
+      "octets": 2561,
+      "sha256": "a76cc107a159fb9179d95c0bea3dc0e3051736c09744ae3761ff0d8bed7bfd31"
     },
     "/llms/modeles.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/modeles.txt",
-      "octets": 980,
-      "sha256": "1d22fc7dba2c3f8e9f336fe8cae0292cc4f98fc87d86e02cf981425fe78e47bc"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/modeles.txt?v=2.0.0-dev.6",
+      "octets": 1008,
+      "sha256": "b7477c0f79924640293923e691ddec9ca8a4b8727e0fe2b3f5cbcdb8ed380387"
     },
     "/llms/qualification.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/qualification.txt",
-      "octets": 935,
-      "sha256": "f44ce647a340f951469006af8d17cd3543b4060cda8970ac552444bc41655d63"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/qualification.txt?v=2.0.0-dev.6",
+      "octets": 963,
+      "sha256": "ab2dbbff2fcf28a4358d762bebb1cce7cff07a49fbf2b5d2d60ccea9adf66cd5"
     },
     "/llms/chapitres/01.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/01.txt",
-      "octets": 8929,
-      "sha256": "5a7d008602fec8849797754bbc88f42b7019db508a70f8b7f6897abc11022813"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/01.txt?v=2.0.0-dev.6",
+      "octets": 8971,
+      "sha256": "c8932c674b72b1fd11e79374e79eb5eaba624116cfc10d894cb254a9da137cfe"
     },
     "/llms/chapitres/02.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/02.txt",
-      "octets": 9148,
-      "sha256": "43f2cd947ba192f17c7b207286897cc3791eaa9ca2344d2fcdeba70fd50e912c"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/02.txt?v=2.0.0-dev.6",
+      "octets": 9162,
+      "sha256": "db6ece576743222fad396261c40d73225387c01227a5fab6b2a9ced0917c7346"
     },
     "/llms/chapitres/03.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/03.txt",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/03.txt?v=2.0.0-dev.6",
       "octets": 10935,
       "sha256": "0f29b8c27cc0841a2cb791c2deff12ff547f98e7dc5fd58a1e4d942927ffca33"
     },
     "/llms/chapitres/04.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/04.txt",
-      "octets": 11567,
-      "sha256": "c439d20d6f52c6d983186b08ea6e5cad25d7a88a5d3445c508b641274aa566f7"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/04.txt?v=2.0.0-dev.6",
+      "octets": 11595,
+      "sha256": "bc89bf38520fd58fd730935c916a5b4a5b7be001e39182499625d6175ba067d6"
     },
     "/llms/chapitres/05.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/05.txt",
-      "octets": 10082,
-      "sha256": "6abd4048de889c4989a82e30a34525fd20096204d78cbce6411106ddb5431da6"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/05.txt?v=2.0.0-dev.6",
+      "octets": 10110,
+      "sha256": "7dc1c21c779fbee1c4024e6ee71274e0d7b8f520b911855171b63dd188150619"
     },
     "/llms/chapitres/06.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/06.txt",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/06.txt?v=2.0.0-dev.6",
       "octets": 11076,
       "sha256": "9e05e0c5b3ac5864e4d72ed317f6273513c7864e4211dd5268e2a75f540156ad"
     },
     "/llms/chapitres/07.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/07.txt",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/07.txt?v=2.0.0-dev.6",
       "octets": 7668,
       "sha256": "02474a5179bcc8b0105abe078e3125c6518e23623f357d1b157489af7e530546"
     },
     "/llms/chapitres/08.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/08.txt",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/08.txt?v=2.0.0-dev.6",
       "octets": 9424,
       "sha256": "a02a3b8abe6a152cca0427b7e05e891198efc19a98746339b7f1182df0362dce"
     },
     "/llms/chapitres/09.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/09.txt",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/09.txt?v=2.0.0-dev.6",
       "octets": 9597,
       "sha256": "6c764b2adde52a0ea7edfd02a8ce260b738adbfba47dc7c865bb96a582fca338"
     },
     "/llms/chapitres/10.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/10.txt",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/10.txt?v=2.0.0-dev.6",
       "octets": 8710,
       "sha256": "7b9cb0887fe09a4e81146760ea3bf0219bcbf6b2d35bd284664543e0d1f8c7b3"
     },
     "/llms/chapitres/11.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/11.txt",
-      "octets": 10062,
-      "sha256": "2e22dd5c597d7843f44207c996ca5dd1ca60eac5bd86fef25443f57d7a55f619"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/11.txt?v=2.0.0-dev.6",
+      "octets": 10076,
+      "sha256": "48ab3572e2d8c304fa054f2602ed5678654891249747a89801405bd54a7a6d38"
     },
     "/llms/chapitres/12.txt": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/12.txt",
-      "octets": 5665,
-      "sha256": "3873b888491bf71e63ace19efea7beab9408477e3c5a89453bb7395b6b1c1666"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres/12.txt?v=2.0.0-dev.6",
+      "octets": 5777,
+      "sha256": "a182ddc84eb472ecd868683d16ccf1dc0ecdbe8b037cb2e21b019c78fcc5459c"
     }
   },
   "source": "GitHub",
   "parcours": {
     "/": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/README.md",
-      "octets": 16509,
-      "sha256": "ea39215a623bd69ced43e6f89cc985bab373be8241a1a1812f235f280955ae2b"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/README.md?v=2.0.0-dev.6",
+      "octets": 16709,
+      "sha256": "f764b8d2e9607b75b75f8375f4eb3589520537c015c35b08b6a6cd19099d4317"
     },
     "/comparer": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/README.md",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/README.md?v=2.0.0-dev.6",
       "octets": 62965,
       "sha256": "5050601a58e6ebc55b280f8d7f01a74c513228c264132aca7b92e14392456c63"
     },
     "/formation": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt",
-      "octets": 27498,
-      "sha256": "00b75f36a01fd72550e6f2af01ea1c8a0c6e46063fcf03a840a19e903d9b56e4"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt?v=2.0.0-dev.6",
+      "octets": 27568,
+      "sha256": "f94c7bb10c479e02e7b718139af1bb729109af45678eeaa1672fecde1e4fe075"
     },
     "/formation?aide=installer": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/installation.md",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/installation.md?v=2.0.0-dev.6",
       "octets": 9374,
       "sha256": "a61dbac715969501786ff53daed5200da8fc81ce6dee0a05d374ac38211f99c3"
     },
     "/formation?projet=programmes": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/offres/README.md",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/offres/README.md?v=2.0.0-dev.6",
       "octets": 1812,
       "sha256": "509542d9864485651297f71596ce982ee4794701008d0232b816d2c2e4997077"
     },
     "/formation?projet=vigilance": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/reclamation/README.md",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/intelligence/reclamation/README.md?v=2.0.0-dev.6",
       "octets": 3654,
       "sha256": "d2f2d4ebd10a1e967dee1b915726f0a1b527d75ab02c11236d8deb1fcf3b8815"
     },
     "/formation?projet=avis": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/README.md",
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/README.md?v=2.0.0-dev.6",
       "octets": 4174,
       "sha256": "e319b74db692379bd89b91ab6827e4f7460a493a4d640325b6f049df4f3b4957"
     },
     "/formation?exemple=support": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/support.txt",
-      "octets": 2097,
-      "sha256": "c66ed39fc98a2771dc155cc51d80fb58d7c90a0e95abfc4f0c4aa068854d7833"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/support.txt?v=2.0.0-dev.6",
+      "octets": 2125,
+      "sha256": "dd26f50e730d0d015e2311d2f1f57e4bacfe9e74328893a31fe80ea9ebe7af4a"
     },
     "/formation?exemple=ia": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/ia.txt",
-      "octets": 2167,
-      "sha256": "65aad90e246a53145d9a3744865441c4f147fa3175ff17337e75d79837a88812"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/ia.txt?v=2.0.0-dev.6",
+      "octets": 2195,
+      "sha256": "043b01257eb93ba3cc1d13de80dbd246fd64af3dbdab4e6bd5c6cab9a54c61c4"
     },
     "/formation?exemple=donnees": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/donnees.txt",
-      "octets": 2064,
-      "sha256": "451179615812be14648d5989a52971b0e1f8de1d72b4b9d96e48119976937a12"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/donnees.txt?v=2.0.0-dev.6",
+      "octets": 2092,
+      "sha256": "c42a2ba1c3701769e89e4b7b4acf1e293c7365833187f8a96169ceceed025cc6"
     },
     "/formation?exemple=boutique": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/boutique.txt",
-      "octets": 2083,
-      "sha256": "9af03121fdbede4d2ff8f0303c08e53ad5fee43845efb6152556af49998f4cf2"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/boutique.txt?v=2.0.0-dev.6",
+      "octets": 2111,
+      "sha256": "ce9626dd886f5cec9a2686db7b49f64a8d2a65e45e03f1fcaf55a44d5f9a08fe"
     },
     "/formation?exemple=devops": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/devops.txt",
-      "octets": 2158,
-      "sha256": "fb4294f12da4ae74e6a4e774bdf35285d13eaca66c2b5520393cf721c9e687c6"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/devops.txt?v=2.0.0-dev.6",
+      "octets": 2186,
+      "sha256": "17883624cc39f24fd29bf5d9e9bce832e77997dae7e7ae84a4f841413bf373ee"
     },
     "/formation?exemple=apprendre": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/apprendre.txt",
-      "octets": 1993,
-      "sha256": "a69b2bbb801cf915784bfb5081099cb2637778618fcb1f10aa53606d449fe2f7"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/apprendre.txt?v=2.0.0-dev.6",
+      "octets": 2021,
+      "sha256": "77b32b99c95d4461e856e8386bcdb91eb7518d52bc98d4cf9e092af6c4ac845c"
     },
     "/formation?exemple=livraison": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/livraison.txt",
-      "octets": 1950,
-      "sha256": "f905b8fa2741621b1f61705a16f72990d36dba3617cc98459f1fb40039afe6c1"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/livraison.txt?v=2.0.0-dev.6",
+      "octets": 1978,
+      "sha256": "28d3667b7b8cc28ca0912041bd3f09da92b3f38e4ad0ac89b88099e5a43a187e"
     },
     "/formation?exemple=stock": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/stock.txt",
-      "octets": 1887,
-      "sha256": "daa52fae5e691d0d2b659972b36b9f38b185ae6635e1224d542a36938e24eafb"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/stock.txt?v=2.0.0-dev.6",
+      "octets": 1915,
+      "sha256": "5e3834556185d5e52e829b2241603b943df39d8ca6543abf55ab8db0a5fcb312"
     },
     "/formation?exemple=devis": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/devis.txt",
-      "octets": 1870,
-      "sha256": "4887702ad63983f68a1f8b1a1159e83d945a7540e241d2eb443ae762c21bd02f"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/devis.txt?v=2.0.0-dev.6",
+      "octets": 1898,
+      "sha256": "3c2cf2f0ac843c8e5af4231a65d5d1aea42074f9946d82e7cf58fa15823106bd"
     },
     "/formation?exemple=intervention": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/intervention.txt",
-      "octets": 2020,
-      "sha256": "2c7542f6e08b1c8c8f9e4701a2ca12d72efbb0b7f59a1caf37d9201140292601"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/intervention.txt?v=2.0.0-dev.6",
+      "octets": 2048,
+      "sha256": "c2a0717ef6f5f9d229733ec99527e8a29f3bad5fe5cc8b4e5c0ebafe72f169d5"
     },
     "/formation?exemple=synthese": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/synthese.txt",
-      "octets": 1973,
-      "sha256": "1c14f7b43f64de8d7136f79d91cc0f16a522127c767a7b31b2f1e7abf08502e9"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/synthese.txt?v=2.0.0-dev.6",
+      "octets": 2001,
+      "sha256": "0e54e7fc03a4d7c2c721bc29d5466d235e49912a190b75e4e67aa9415f0bd0e6"
     },
     "/formation?exemple=publication": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/publication.txt",
-      "octets": 1946,
-      "sha256": "390f8f418900365dcd626c9f610ca643a93b028748832ecad94118694c211abc"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/publication.txt?v=2.0.0-dev.6",
+      "octets": 1974,
+      "sha256": "59176cef6d4da048e61743122d3a238a7c16b2b138e272acfb4354cef7031f5d"
     },
     "/formation?exemple=assistant": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/assistant.txt",
-      "octets": 1940,
-      "sha256": "ad81b60c2de6e95e7b20e369160dca357f2e03daf9879bcbc52afd4540f96a46"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/assistant.txt?v=2.0.0-dev.6",
+      "octets": 1968,
+      "sha256": "c01a814fa8ee86e3f1883ed5bf136a87e63581639d14e1da76271848082ea16e"
     },
     "/formation?exemple=import": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/import.txt",
-      "octets": 1890,
-      "sha256": "d727cc6af27f9e122b4941ee38ad17015becd610183089d0732568422c8556aa"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/import.txt?v=2.0.0-dev.6",
+      "octets": 1918,
+      "sha256": "d887d64ff6fbf39702083fa25d5f29035d0a3cddab196e0afdf3a83c1883da35"
     },
     "/formation?exemple=incidents": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/incidents.txt",
-      "octets": 1975,
-      "sha256": "7965b984e6e7da35e0c7d4e05de74b5fcd6f7ef43e0e73c947fcb0942a92ca1f"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/incidents.txt?v=2.0.0-dev.6",
+      "octets": 2003,
+      "sha256": "358e0b5ebe4dd8f88b2dc5dc3e98f93c2050828267411a2a7f253d365db83689"
     },
     "/formation?exemple=langue": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/langue.txt",
-      "octets": 1956,
-      "sha256": "6819f04caff7c6188edf712a3f13f4bc18920675b83dcbd50155a0be860382fa"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/langue.txt?v=2.0.0-dev.6",
+      "octets": 1984,
+      "sha256": "fa7f02c228957910e93a54e2155002a1e9552ef3383026a4cf475656f4de8a66"
     },
     "/formation?exemple=formation": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/formation.txt",
-      "octets": 2010,
-      "sha256": "06eeb39f599004fa7abbe72fc579b17a2e37232df424d07040d9ba5c8b6b82ee"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/formation.txt?v=2.0.0-dev.6",
+      "octets": 2038,
+      "sha256": "95c3aa3ece8f6cd1b99601a60961965ee2e8ce839e27320d98030284099b78ca"
     },
     "/formation?exemple=reservation": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/reservation.txt",
-      "octets": 1924,
-      "sha256": "791e0d9f8bce05dc1ebffb281f44d3c91a06d021463f51da036e57e75753324c"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/reservation.txt?v=2.0.0-dev.6",
+      "octets": 1952,
+      "sha256": "fd4426acb14d55d1220d7029c2a232e99bb8e4d79a54a50204193edd32308558"
     },
     "/formation?exemple=reparation": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/reparation.txt",
-      "octets": 2341,
-      "sha256": "4b508754753867e8b8e5a5440b4fd2ae1080cb2c38a6c8eee92a072ce7a4cca5"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/reparation.txt?v=2.0.0-dev.6",
+      "octets": 2369,
+      "sha256": "629807fc6fc122996a73211186292305929ea32a042d06685ba221f4425c5c40"
     },
     "/formation?exemple=reserve": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/reserve.txt",
-      "octets": 1893,
-      "sha256": "664e159e638172e4e41b4dfb744c8e6f77be0fd3b41bc35b1e5cbd2cdd24c49a"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/reserve.txt?v=2.0.0-dev.6",
+      "octets": 1921,
+      "sha256": "50825a487f497566969bb80f060ef2b8fbdcc7b23d23b663154575ed6c10acdb"
     },
     "/formation?exemple=diffusion": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/diffusion.txt",
-      "octets": 2086,
-      "sha256": "8da0c1db0948272672076bfc26827b42c54ab1c4e3e180ef753806cdfd253a89"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/diffusion.txt?v=2.0.0-dev.6",
+      "octets": 2114,
+      "sha256": "68e7b739093d0866821481d075d3d024fbb42b9595199a5d6b278f51724f0b59"
     },
     "/formation?exemple=rendement": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/rendement.txt",
-      "octets": 1924,
-      "sha256": "72a57309d9e98043e1508808f5530c09b42dbae1df3f8aaa517acdad870076d0"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/rendement.txt?v=2.0.0-dev.6",
+      "octets": 1952,
+      "sha256": "639e21cbdc17a4438e0bbb1634f3d6073d0251570a0c0acc061154bdc41ff20b"
     },
     "/formation?exemple=echeance": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/echeance.txt",
-      "octets": 1992,
-      "sha256": "c51f4e5fbeb093be7609d67b80939c80283608fd8caef1ac4ae0a1ad4be79715"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/echeance.txt?v=2.0.0-dev.6",
+      "octets": 2020,
+      "sha256": "ec7e3ea80820b20202e53bac8fa290b59af5c20407a8ee142cad82f119ae1a1c"
     },
     "/formation?exemple=export": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/export.txt",
-      "octets": 2049,
-      "sha256": "025f73ea81ed936b2b3c00815b054ca5097a0c4fdc486464faf241693f9dcd1c"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/export.txt?v=2.0.0-dev.6",
+      "octets": 2077,
+      "sha256": "0af4bce898d3f00bdab8767ca8782ec2ab0d65726895a9c07dd094fdb5ffba9c"
     },
     "/formation?exemple=qualite": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/qualite.txt",
-      "octets": 2143,
-      "sha256": "cd839ca4c66ae9cc474df7b26d7929384ad765f2c1de4c455711a1f2b67b046a"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/qualite.txt?v=2.0.0-dev.6",
+      "octets": 2171,
+      "sha256": "4bdf6b4192ef82ee28b1f18da77a54378793d683338c14c9d6bd0c7ec7fe3883"
     },
     "/formation?exemple=tri": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/tri.txt",
-      "octets": 2109,
-      "sha256": "ca6cd4446dfbcb5f76a86d507fafdb4df84a3f732252af9ad4a388d6b00791e2"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/tri.txt?v=2.0.0-dev.6",
+      "octets": 2137,
+      "sha256": "2391954f6269dfd050c2b1c8753c564505ad87d99051e6a94b98ea64a844d6d8"
     },
     "/formation?exemple=location": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/location.txt",
-      "octets": 1944,
-      "sha256": "2307fd93fce3c246ef7b6f7d1f7496c8a522f4f1603ec5548f829d93127f3ac0"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/location.txt?v=2.0.0-dev.6",
+      "octets": 1972,
+      "sha256": "060e970fe74cc370066068636bbbf7478503f76c51162ec35d77a3bea751740d"
     },
     "/formation?exemple=entretien": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/entretien.txt",
-      "octets": 2025,
-      "sha256": "491b69bc779199acb1070f6707fa1525c9b4a5b3e9da8993cb06cf68edeb14f4"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/entretien.txt?v=2.0.0-dev.6",
+      "octets": 2053,
+      "sha256": "3ac23a9efb6e268fe65af14d5e09a9ceb0afeddeb21c2e304250d632b8fc35f3"
     },
     "/formation?exemple=achats": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/achats.txt",
-      "octets": 2011,
-      "sha256": "adc9923bcbf0350b0b153d8ec49ac27cdfdc816a150c8b69a5240fa63434903d"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/achats.txt?v=2.0.0-dev.6",
+      "octets": 2039,
+      "sha256": "4fd1a2420425b3d609ed7a5ce6e29ebdc4e057c280c959d779de443c5ecd0908"
     },
     "/formation?exemple=recours": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/recours.txt",
-      "octets": 2337,
-      "sha256": "7fbb0daefd8bd37b5adcfce47c95bc2310ee77d0b6866ffbcf1d7c7305fe2ed7"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/recours.txt?v=2.0.0-dev.6",
+      "octets": 2365,
+      "sha256": "5999b42b4ce216d78ac4c874f82dde4bd411d1c2be11610f5f104a7fbc40756e"
     },
     "/formation?exemple=colisage": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/colisage.txt",
-      "octets": 2026,
-      "sha256": "50932501ec41d249f44ee0aac518dc6d854b6a7a3036e4eb0886c0d3fd7e5fa1"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/colisage.txt?v=2.0.0-dev.6",
+      "octets": 2054,
+      "sha256": "016772fb54e9e5d1f26873fba7a3b8481e7ee7838f774b39ae3ed5f4c2402828"
     },
     "/formation?exemple=relais": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/relais.txt",
-      "octets": 2162,
-      "sha256": "29f51f9e8aa8216d256b324ad5a87e6b328c5255d5f52918e393d1025361f8e6"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/relais.txt?v=2.0.0-dev.6",
+      "octets": 2190,
+      "sha256": "314050276cebadea981b67f58e234c674b1c71265caa36a13798915548a4540e"
     },
     "/formation?exemple=vigilance": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/vigilance.txt",
-      "octets": 2064,
-      "sha256": "47db74499a35e5a90e12fabb8c1137c66ca5f3cad9853ddca9f3ec6586a4ff67"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/vigilance.txt?v=2.0.0-dev.6",
+      "octets": 2092,
+      "sha256": "ac99ec8653abf1ed4e7e56f298f230bfd56db4269121fc729d53092c21ac776d"
     },
     "/formation?exemple=concordance": {
-      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/concordance.txt",
-      "octets": 1942,
-      "sha256": "6777480da35a5f1a9209d30759522ed6ae95845784f2a725baa6222f5cd60b6e"
+      "url": "https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/cas/concordance.txt?v=2.0.0-dev.6",
+      "octets": 1970,
+      "sha256": "009fa3ece24c4ef2296264566b7db5398a403ed404d1f8947aa6f818f840f906"
     }
   }
 }

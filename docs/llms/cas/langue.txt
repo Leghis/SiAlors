@@ -10,7 +10,7 @@ La préférence explicite est prioritaire. En son absence, la langue du compte p
 
 Un client qui a un compte en anglais et demande une réponse en français rejoint la file francophone.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/langue/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/langue/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/langue/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/langue/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

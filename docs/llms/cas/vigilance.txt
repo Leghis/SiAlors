@@ -10,7 +10,7 @@ Le diagnostic fournit le nombre de contrôles, les écarts consécutifs, le rayo
 
 Après deux journées à 200 et 202 demandes, la prévision provisoire vaut 201. La ligne 9 laisse la main à une personne.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/vigilance/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/vigilance/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/vigilance/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/vigilance/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

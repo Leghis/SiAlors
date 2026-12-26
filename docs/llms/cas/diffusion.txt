@@ -10,7 +10,7 @@ La règle lit l’inventaire et la destination. La branche protégée attend la 
 
 Une pièce jointe et un destinataire externe déclenchent le contrôle. Dans l’atelier, accordez temporairement la capacité. La décision du premier dossier devient « Relecture externe ».
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/diffusion/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/diffusion/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/diffusion/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/diffusion/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

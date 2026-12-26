@@ -10,7 +10,7 @@ Le numéro de machine et l’existence d’un dossier ouvert orientent la suite.
 
 Deux signalements d’une même machine sont proposés au rapprochement uniquement si une intervention est déjà ouverte.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/intervention/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/intervention/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/intervention/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/intervention/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

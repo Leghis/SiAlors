@@ -10,7 +10,7 @@ La règle compare directement des durées. Les trois exemples encadrent la limit
 
 Avec le signe >, le trajet de 60 minutes relève de l’égalité. Passez à >= sur la première ligne pour faire échouer l’exemple central.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/apprendre/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/apprendre/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/apprendre/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/apprendre/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

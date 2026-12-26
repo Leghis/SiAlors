@@ -2,7 +2,7 @@
 
 SiAlors est un langage de programmation en français. On y écrit des règles métier, des programmes et des services locaux. Chaque règle peut être accompagnée d’exemples exécutables. Quand une condition change, on peut retrouver les dossiers concernés, la décision prise et la ligne qui l’explique.
 
-**Version d’essai 2.0.0-dev.6** · [Essayer dans le navigateur](https://sialors.ayinamaerik.workers.dev/formation?projet=vigilance) · [Apprendre](https://sialors.ayinamaerik.workers.dev/formation) · [Comparer](https://sialors.ayinamaerik.workers.dev/comparer) · [Référence](docs/langage.md) · [Journal des versions](https://sialors.ayinamaerik.workers.dev/formation?aide=changelog) · [Documentation pour les assistants](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.txt)
+**Version d’essai 2.0.0-dev.6** · [Essayer dans le navigateur](https://sialors.ayinamaerik.workers.dev/formation?projet=vigilance) · [Apprendre](https://sialors.ayinamaerik.workers.dev/formation) · [Comparer](https://sialors.ayinamaerik.workers.dev/comparer) · [Référence](docs/langage.md) · [Journal des versions](https://sialors.ayinamaerik.workers.dev/formation?aide=changelog) · [Documentation pour les assistants](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.txt?v=2.0.0-dev.6)
 
 ## Les retours ont doublé. Que prévoir pour demain ?
 
@@ -77,10 +77,10 @@ Pour un développeur qui rejoint le projet, les premiers usages conseillés sont
 
 ### Documentation pour les assistants
 
-Si un lecteur ne peut pas ouvrir le domaine du site, donnez-lui [le sommaire en texte brut sur GitHub](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.txt). Il permet de retrouver les règles, les données fictives et les explications sans ouvrir une page interactive.
+Si un lecteur ne peut pas ouvrir le domaine du site, donnez-lui [le sommaire en texte brut sur GitHub](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.txt?v=2.0.0-dev.6). Il permet de retrouver les règles, les données fictives et les explications sans ouvrir une page interactive. Gardez le numéro de version dans les liens pour éviter de relire une copie en cache de l’édition précédente.
 
-- [Référence complète](https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt) ou [douze chapitres de 12 Kio au plus](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres.txt).
-- [Guide autonome et quinze exemples](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt) et [sommaire JSON](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.json) avec les lignes et les empreintes.
+- [Référence complète](https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt?v=2.0.0-dev.6) ou [douze chapitres de 12 Kio au plus](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres.txt?v=2.0.0-dev.6).
+- [Guide autonome et quinze exemples](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt?v=2.0.0-dev.6) et [sommaire JSON](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.json?v=2.0.0-dev.6) avec les lignes et les empreintes.
 - [Les 34 situations expliquées](docs/llms/cas) dont [les tickets en attente](docs/llms/cas/support.txt) et [la revue des achats](docs/llms/cas/achats.txt). Chaque fiche relie trois décisions à leurs conditions et indique les deux commandes à essayer.
 - [Index LLM](https://sialors.ayinamaerik.workers.dev/llms.txt), [référence par chapitres](https://sialors.ayinamaerik.workers.dev/llms/chapitres.txt), [guide autonome](https://sialors.ayinamaerik.workers.dev/llms-full.txt) et [sommaire JSON](https://sialors.ayinamaerik.workers.dev/llms.json). Dans la distribution, les mêmes ressources se trouvent dans `site/dist`. L’index indique toujours la version exacte des ateliers concernés.
 

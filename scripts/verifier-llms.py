@@ -137,10 +137,13 @@ def verifier_depot():
     depot = json.loads((racine / "llms.json").read_bytes())
     url = "https://raw.githubusercontent.com/Leghis/SiAlors/main/"
     assert depot["version"] == index["version"] and depot["source"] == "GitHub"
+    edition = "?v=" + depot["version"]
 
     def lire_brut(adresse):
-        assert adresse.startswith(url)
-        chemin = (racine / adresse.removeprefix(url)).resolve()
+        assert adresse.startswith(url) and adresse.endswith(edition), adresse
+        nom = adresse.removeprefix(url).removesuffix(edition)
+        assert re.fullmatch(r"[a-zA-Z0-9_./-]+", nom), nom
+        chemin = (racine / nom).resolve()
         assert chemin.is_relative_to(racine)
         return chemin.read_bytes()
 

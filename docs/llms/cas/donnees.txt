@@ -10,7 +10,7 @@ Les critères de rapprochement sont explicites. Un nom et une adresse concordant
 
 Si les adresses sont identiques mais les noms différents, la proposition est de vérifier. Aucune fusion automatique n’a lieu.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/donnees/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/donnees/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/donnees/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/donnees/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

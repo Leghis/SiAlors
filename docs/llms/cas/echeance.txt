@@ -10,7 +10,7 @@ Le type date impose l’ordre année, mois, jour et vérifie le calendrier. La r
 
 Un contrat non renouvelé qui expire le 31 mars déclenche une proposition. Le même contrat au 1er avril reste dans le circuit ordinaire.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeance/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeance/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeance/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeance/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

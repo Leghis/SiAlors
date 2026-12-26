@@ -11,6 +11,8 @@ import { fiches } from "./contenu/bibliotheque.mjs";
 
 const racine = fileURLToPath(new URL("../", import.meta.url));
 const brut = "https://raw.githubusercontent.com/Leghis/SiAlors/main/";
+// Les lecteurs distants peuvent conserver la réponse de l’édition précédente.
+const lienBrut = (nom) => brut + nom + "?v=" + encodeURIComponent(version);
 const lire = (f) => readFileSync(join(racine, f), "utf8");
 const site = (route) => lire("site/dist" + route);
 const sha = (texte) => createHash("sha256").update(texte).digest("hex");
@@ -47,9 +49,12 @@ function declarer(route, nom, original = true) {
 
 // Conserver les programmes, CSV et contrats à leur emplacement d’origine.
 for (const [route, nom] of Object.entries({
-  "/exemples/reclamation-local.sialors":"projets/intelligence/reclamation/local.sialors",
-  "/exemples/reclamation-second.sialors":"projets/intelligence/reclamation/second.sialors",
-  "/exemples/reclamation-equilibre.sialors":"projets/intelligence/reclamation/equilibre.sialors",
+  "/exemples/reclamation-local.sialors":
+    "projets/intelligence/reclamation/local.sialors",
+  "/exemples/reclamation-second.sialors":
+    "projets/intelligence/reclamation/second.sialors",
+  "/exemples/reclamation-equilibre.sialors":
+    "projets/intelligence/reclamation/equilibre.sialors",
   "/exemples/retours.csv": "exemples/avis/retours.csv",
   "/exemples/controle.sialors": "exemples/avis/controle.sialors",
   "/exemples09/approbation.sialors":
@@ -152,7 +157,7 @@ ${regle}
 
 ${exemple}
 
-[Règle et tests](${brut + source}) · [Dossiers CSV](${brut + csv})
+[Règle et tests](${lienBrut(source)}) · [Dossiers CSV](${lienBrut(csv)})
 
 ## Comment lire la décision
 
@@ -191,7 +196,7 @@ for (const route of [
 const adresse = (route) => {
   const fichier = textes.get(route) || parcours.get(route);
   assert.ok(fichier, "Lien sans équivalent dans le dépôt · " + route);
-  return brut + fichier;
+  return lienBrut(fichier);
 };
 const liens = (texte) => {
   const resultat = texte.replace(/https:\/\/[^\s)]+/g, (url) =>
@@ -263,7 +268,11 @@ const decrire = ([route, nom]) => {
   const texte = contenu(nom);
   return [
     route,
-    { url: brut + nom, octets: Buffer.byteLength(texte), sha256: sha(texte) },
+    {
+      url: lienBrut(nom),
+      octets: Buffer.byteLength(texte),
+      sha256: sha(texte),
+    },
   ];
 };
 for (const [route, f] of Object.entries(info.ressources)) {
@@ -301,15 +310,20 @@ const aLire = new Set([
   "docs/guide-llm.md",
   "docs/langage.md",
 ]);
-for (const [nom, texte] of fichiers) {
-  assert.ok(aLire.has(nom), nom);
+const adresses = new Set([...aLire].map(lienBrut));
+function verifierLiens(texte) {
   for (const lien of texte.matchAll(
     /https:\/\/raw\.githubusercontent\.com\/[^\s)"]+/g,
   ))
     assert.ok(
-      lien[0].startsWith(brut) && aLire.has(lien[0].slice(brut.length)),
-      lien[0],
+      adresses.has(lien[0]),
+      "Adresse ou édition inconnue · " + lien[0],
     );
+}
+verifierLiens(lire("README.md"));
+for (const [nom, texte] of fichiers) {
+  assert.ok(aLire.has(nom), nom);
+  verifierLiens(texte);
   if (process.argv[2] === "--ecrire") {
     const destination = join(racine, nom);
     mkdirSync(dirname(destination), { recursive: true });
@@ -349,17 +363,21 @@ console.log(
 );
 
 if (process.argv[2] === "--public") {
-  const restant = aLire.values();
+  const restant = [...aLire]
+    .flatMap((fichier) =>
+      [brut + fichier, lienBrut(fichier)].map((url) => ({ fichier, url })),
+    )
+    .values();
   async function verifier() {
-    for (const fichier of restant)
+    for (const { fichier, url } of restant)
       for (const method of ["GET", "HEAD"]) {
-        const res = await fetch(brut + fichier, {
+        const res = await fetch(url, {
           method,
           credentials: "omit",
           redirect: "error",
           signal: AbortSignal.timeout(20000),
         });
-        const nom = method + " " + fichier;
+        const nom = method + " " + url.slice(brut.length);
         assert.equal(res.status, 200, nom);
         assert.doesNotMatch(
           res.headers.get("content-type") || "",
@@ -374,5 +392,8 @@ if (process.argv[2] === "--public") {
       }
   }
   await Promise.all(Array.from({ length: 4 }, () => verifier()));
-  console.log(aLire.size, "fichiers GitHub lus en GET et HEAD sans compte.");
+  console.log(
+    aLire.size,
+    "fichiers GitHub lus en GET et HEAD sans compte, avec et sans version.",
+  );
 }

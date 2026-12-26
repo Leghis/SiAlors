@@ -10,7 +10,7 @@ La règle vérifie les étapes déjà terminées. Elle propose le prochain modul
 
 Une personne qui a terminé l’introduction mais pas l’exercice peut passer à la pratique. Un exercice déclaré sans introduction appelle une vérification.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/formation/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/formation/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/formation/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/formation/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

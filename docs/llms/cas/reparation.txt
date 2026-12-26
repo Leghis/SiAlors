@@ -10,7 +10,7 @@ La fonction facturable écarte les lignes gratuites. La fonction avec_frais ajou
 
 Avec 20 €, 0 € et 30 €, seuls deux frais s’appliquent. Le total vaut 22,50 € + 32,50 €, soit 55 €. À 54,99 € de plafond, un centime suffit à demander l’accord.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reparation/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reparation/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reparation/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reparation/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

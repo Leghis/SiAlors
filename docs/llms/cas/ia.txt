@@ -10,7 +10,7 @@ La messagerie fournit le nombre de fichiers. La règle oriente le brouillon vers
 
 Même si le courriel annonce « aucun document joint », la présence d’un PDF suffit pour demander une seconde lecture.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/ia/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

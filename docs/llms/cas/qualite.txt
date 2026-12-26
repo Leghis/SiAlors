@@ -10,7 +10,7 @@ Deux produits entiers permettent une comparaison exacte. Le test de refus exige 
 
 Sur 200 pièces, trois défauts restent sous le seuil. Quatre donnent exactement 2 % et déclenchent une proposition d’inspection. Une saisie à 201 interrompt le lot.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/qualite/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/qualite/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/qualite/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/qualite/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

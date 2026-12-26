@@ -10,7 +10,7 @@ Le programme refuse les dates inversées puis compte les jours écoulés. Le jou
 
 Du 27 février au 3 mars 2028, cinq jours s’écoulent, dont le 29 février. Rendre le matériel le 4 mars ajoute un sixième jour.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/location/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/location/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/location/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/location/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

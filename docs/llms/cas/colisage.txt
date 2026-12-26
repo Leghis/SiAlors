@@ -10,7 +10,7 @@ Le workflow sépare le reste, les cartons complets et la taille du lot. Chaque r
 
 Avec 32 pièces et une capacité de 10, le reste vaut 2. On divise les 30 pièces restantes par 10. Trois cartons sont pleins. Il manque huit pièces pour le quatrième.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/colisage/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/colisage/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/colisage/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/colisage/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

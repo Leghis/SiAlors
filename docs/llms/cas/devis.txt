@@ -10,7 +10,7 @@ Un exemple fixe le résultat à 15 exactement. Le traitement des offres sur mesu
 
 À 14,99 %, une offre standard reste dans le circuit ordinaire. Une offre sur mesure avec la même remise part en relecture. À 15 %, les deux sont relues.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devis/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devis/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devis/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devis/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

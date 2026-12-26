@@ -10,7 +10,7 @@ La règle ajoute un nombre de jours à la révision puis compare cette date à c
 
 Après le 1er janvier 2028, le 29 février correspond au jour 59. Le 1er mars est exactement le jour 60. Une visite ce jour-là déclenche la proposition.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/entretien/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/entretien/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/entretien/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/entretien/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

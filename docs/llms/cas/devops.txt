@@ -10,7 +10,7 @@ Le même exemple peut être rejoué sur l’historique de plusieurs équipes ava
 
 Un essai isolé le vendredi garde le circuit de test. Une mise en production le même jour appelle deux relectures.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devops/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devops/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devops/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devops/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

@@ -10,7 +10,7 @@ Quatre phrases servent à apprendre deux catégories. La règle demande un score
 
 « Où est mon colis en retard » donne 86 sur 100 pour la livraison. Ce score dépasse 80. Le dossier n’est pas urgent, la proposition est donc Logistique.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/tri/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/tri/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/tri/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/tri/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

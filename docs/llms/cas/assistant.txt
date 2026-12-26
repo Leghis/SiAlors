@@ -10,7 +10,7 @@ L’application classe l’action demandée. Une modification ou une suppression
 
 Une demande de modification exige un accord même si le modèle se dit certain. Une action inconnue appelle un contrôle.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/assistant/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/assistant/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/assistant/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/assistant/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 

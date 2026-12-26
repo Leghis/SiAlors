@@ -478,7 +478,7 @@ exemple "Le délai est dépassé"
 fin
 ```
 
-Le magasin propose une revue simplifiée pour 100 € à J30 à la ligne 6. Le délai est contrôlé en premier. À J31, la ligne 4 s’applique, même pour un prix supérieur. Le fichier de test est accessible sur https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/retours.csv
+Le magasin propose une revue simplifiée pour 100 € à J30 à la ligne 6. Le délai est contrôlé en premier. À J31, la ligne 4 s’applique, même pour un prix supérieur. Le fichier de test est accessible sur https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/retours.csv?v=2.0.0-dev.6
 
 ## 15 · inclusive.sialors · seuil proposé
 
@@ -596,7 +596,7 @@ Le test typé est une fonction pure. Pour le parcours avec registre, lire `./bin
 
 - En cas de refus, restituer le diagnostic et sa ligne. Réduire le fichier fautif. Contrôler d’abord la version, le mot réservé, le type, la fin de bloc, l’exhaustivité puis les permissions.
 - Ne jamais inventer de module, de commande ou d’accès. Conserver le code dans la syntaxe SiAlors. Distinguer ce qui a été exécuté de ce qui reste à vérifier.
-- Index machine et empreintes des fichiers sur https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.json
-- Référence de développement sur https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt
-- Grammaire partielle sur https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.6.ebnf
-- Référence correspondant au moteur du site sur https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt
+- Index machine et empreintes des fichiers sur https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.json?v=2.0.0-dev.6
+- Référence de développement sur https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt?v=2.0.0-dev.6
+- Grammaire partielle sur https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.6.ebnf?v=2.0.0-dev.6
+- Référence correspondant au moteur du site sur https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt?v=2.0.0-dev.6

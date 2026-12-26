@@ -10,7 +10,7 @@ Le sujet active une fonction locale déclarée. Elle soustrait le délai à l’
 
 Après 30 heures, une facture dépasse la limite de 6 heures. Le même délai laisse 18 heures à la livraison. « colis facture » ne suffit pas à trancher. L’arrêt précède alors tout calcul.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/regle.sialors) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/lot.csv)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/regle.sialors?v=2.0.0-dev.6) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/recours/lot.csv?v=2.0.0-dev.6)
 
 ## Comment lire la décision
 
