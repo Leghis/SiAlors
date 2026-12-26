@@ -1,0 +1,16 @@
+utiliser ia
+utiliser fichiers
+
+programme mesure
+  requiert lecture "historique.txt"
+  variable serie = liste(entier)
+  pour chaque valeur_lue dans fichiers.entiers("historique.txt")
+    ajouter valeur_lue à serie
+    si taille(serie) = 23 alors
+      soit p = ia.surveiller(ia.Serie("retours-1", serie), 1)
+      afficher texte(p.valeur) + "|" + texte(p.incertain) + "|" + p.methode + "|" + texte(p.mediane) + "|" + texte(p.dernier) + "|" + texte(p.suite) + "|" + p.motif + "|" + texte(p.erreur) + "|" + texte(p.temoins) + "|" + texte(p.bas) + "|" + texte(p.haut) + "|" + p.version + "|" + p.politique
+      serie devient liste(entier)
+    fin
+  fin
+  vérifier taille(serie) = 0
+fin

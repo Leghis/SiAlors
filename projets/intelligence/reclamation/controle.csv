@@ -1,0 +1,101 @@
+attendu,message
+livraison,Le livreur a laissé un mot
+livraison,Où en est mon colis
+livraison,Quel est le suivi de mon envoi
+livraison,Ma livraison est en retard
+livraison,Il manque un paquet dans le hall
+livraison,Suivi de la livraison impossible
+livraison,Le transport est annoncé pour demain
+livraison,Je ne trouve plus le numéro de suivi
+livraison,Mon colis est déjà chez moi
+livraison,Le paquet est resté au dépôt
+livraison,Pouvez-vous préciser le jour de livraison
+livraison,Expédition à la mauvaise adresse
+livraison,Le livreur a oublié mon étage
+livraison,Confirmation de remise du colis demandée
+livraison,Je voudrais changer le point de livraison
+livraison,Le carton voyage depuis quatre jours
+livraison,Le suivi de mon exprédition ne bouge plus
+livraison,Avez-vous une nouvelle date pour mon paquet
+livraison,Le COLIS arrive en RETARD
+livraison,Comment joindre le service de transport
+livraison,L’acheminement est bloqué à l’entrepôt
+livraison,Mon envoi a changé de destination
+livraison,Retard sur la tournée du livreur
+livraison,Erreur de livraisson au bureau
+facture,Le montant a changé
+facture,Une facture pour la commande de lundi
+facture,Mon paiement apparaît en double
+facture,Il me faut un reçu pour la comptabilité
+facture,Débit inconnu sur la carte
+facture,Je ne reconnais pas la transaction
+facture,Le prélèvement a été rejeté
+facture,La facture du mois dernier est introuvable
+facture,Erreur de montant sur mon reçu
+facture,Le paiement par carte a échoué
+facture,On me demande un règlement supplémentaire
+facture,Faut-il conserver la facture
+facture,Pouvez-vous renvoyer mon justificatif
+facture,Ma carte est encore débitée
+facture,Je cherche le montant du prélèvement
+facture,Transaction refusée à la caisse
+facture,Pourquoi ce débit aujourd’hui
+facture,La facturre indique un prix différent
+facture,Je souhaite contester ce paiement
+facture,Un règlement en plusieurs fois est-il possible
+securite,La batterie présente une surchauffe
+securite,De la fumée sort du boîtier
+securite,Le téléphone est très chaud
+securite,La batterie a gonflé pendant la nuit
+securite,Odeur de fumée autour du chargeur
+securite,Une surchauffe vient de se produire
+securite,La pile semble brûlante
+securite,Ma baterie chauffe énormément
+hors-sujet,Les horaires de la bibliothèque ont changé
+hors-sujet,Un chat dort sur le canapé
+hors-sujet,Je souhaite réserver une salle
+hors-sujet,Une carte postale de la montagne
+hors-sujet,Je cherche un cours de batterie
+hors-sujet,Le transport en commun passe à midi
+hors-sujet,Combien de temps faut-il pour cuire le riz
+hors-sujet,Le débit de la rivière augmente
+hors-sujet,Écrire une histoire sur une planète
+hors-sujet,Le suivi des oiseaux migrateurs est passionnant
+hors-sujet,Le règlement du jeu a changé
+hors-sujet,Je demande un conseil pour ma plante
+ambigu,Il y a une erreur mais je ne sais pas où
+ambigu,Je viens de le voir
+ambigu,Le dossier est-il prêt
+ambigu,Ça ne marche toujours pas
+ambigu,Le retard concerne peut-être autre chose
+ambigu,Je voudrais savoir si cela compte
+ambigu,Vous aviez dit demain
+ambigu,Je demande à parler à quelqu’un
+ambigu,Je ne sais pas si le montant est en cause
+ambigu,On m’a parlé de suivi sans préciser lequel
+ambigu,Un justificatif ou simplement un renseignement
+ambigu,Pourquoi cela arrive encore
+contradiction,Le colis et la facture ont disparu
+contradiction,Livraison en retard et paiement bloqué
+contradiction,Mon paquet présente une surchauffe
+contradiction,Le livreur a signalé de la fumée
+contradiction,Batterie abîmée et débit en double
+contradiction,Envoi en attente de règlement
+contradiction,Je veux la facture de la batterie
+contradiction,Montant du transport à corriger
+contradiction,SUIVI DU COLIS ET TRANSACTION EN ATTENTE
+contradiction,Le prélèvement et la livraison sont en retard
+contradiction,Expédition du reçu de la commande
+contradiction,La fumée apparaît après le paiement
+exclusion,Ma question ne concerne pas la livraison
+exclusion,Pas de facture à réclamer
+exclusion,Le colis est sans rapport avec mon problème
+exclusion,Ne pas traiter cette transaction
+exclusion,Ce retour ne concerne PAS le paiement
+exclusion,Je ne veux pas de suivi automatique
+exclusion,Fumée sans rapport avec la commande
+exclusion,Ne pas traiter ce problème de surchauffe ici
+exclusion,Le montant est sans rapport
+exclusion,NE CONCERNE PAS la batterie
+exclusion,Pas... de débit à signaler
+exclusion,Merci de ne pas traiter le colis

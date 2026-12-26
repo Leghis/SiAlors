@@ -33,3 +33,9 @@ Les essais de développement ont utilisé uniquement les séries déjà publiée
 - Les deux agents de la [réclamation](../projets/intelligence/reclamation/) utilisent les mêmes neuf phrases, dont une pour la classe rare. Le modèle enrichi et le classique ont un seuil de 60. Trois paires incompatibles et quatre expressions exclues restent bloquantes. Une erreur grave correspond à une orientation sur une demande qui devait être suspendue, ou à une erreur impliquant la classe rare. Aucune phrase du contrôle ne sera utilisée pour modifier les réglages. Une concordance ne constitue pas un visa.
 
 Le site et le bilan doivent donner l’erreur sur l’ensemble, sur les cas non signalés de chaque édition et sur ceux que la dev.3 laissait passer. L’écart entre ces populations fait partie du résultat.
+
+### Contrôle complémentaire du tri
+
+Le premier lot de 100 demandes contient 24 livraisons, 20 factures, 8 incidents rares et quatre groupes de 12 demandes à suspendre. Le modèle enrichi seul laisse passer trois questions hors sujet. La concordance de deux modèles les arrête, avec 94 relectures. L’expression « cours de batterie » montre pourquoi un mot unique ne suffit pas à connaître l’intention.
+
+Pour l’essai complémentaire, conserver le modèle enrichi, le seuil de 60 et les mêmes exclusions et incompatibilités. Le [second modèle équilibré](../projets/intelligence/reclamation/equilibre.sialors) compte quatre exemples et douze occurrences par classe. Un mot isolé employé une seule fois dans une catégorie obtient une marge classique insuffisante. Le lot déjà lu donne 81 relectures et devient un jeu de développement pour cette variante. Évaluer les deux configurations sur 100 autres demandes de même répartition, sans modification après lecture. Signaler les erreurs graves et comparer le nombre de relectures. Le visa reste obligatoire dans les deux configurations.
