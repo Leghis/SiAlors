@@ -1,6 +1,19 @@
-# Architecture de SiAlors · 2.0.0-dev.7
+# Architecture de SiAlors · 2.0.0-dev.8
 
-[Périmètre des six chantiers](docs/architecture-2.0.md) · [Essai sur une application locale](projets/services/retours/README.md) · [Bilan](docs/bilan-2.0-dev.7.md)
+[Périmètre des six chantiers](docs/architecture-2.0.md) · [Essai sur une application locale](projets/services/retours/README.md) · [Bilan](docs/bilan-2.0-dev.8.md)
+
+## Du dépôt à la confirmation
+
+La [dev.8](docs/architecture-2.0-dev.8.md) conserve les profils locaux. Le [service de la station](projets/services/relais/README.md) peut aussi partager une base PostgreSQL dédiée. La commande `administrer` travaille directement dans la base avec un rôle distinct. Les hôtes Atlas et Orion comparent l’empreinte du programme avant d’ouvrir leur écoute privée. Le [banc](banc/relais/README.md) démarre deux noyaux Linux et interrompt les liaisons.
+
+| Étape | Décision et emplacement |
+| --- | --- |
+| Identité | [relais.go](services/relais.go) vérifie le profil, l’adresse et les certificats. [relais_droits.go](services/relais_droits.go) associe le compte à une révision dans la transaction. |
+| Dépôt | [base.go](services/base.go) regroupe ligne métier, suivi, reçu et messages. La contrainte unique de la clé départage deux demandes simultanées. |
+| Livraison | [relais_file.go](services/relais_file.go) réserve les messages par groupe. L’heure de la base, l’hôte et la génération protègent la fin du travail. Un départ est enregistré avant l’appel HTTPS. |
+| Exploitation | [relais_suivi.go](services/relais_suivi.go) filtre les lectures par titulaire et rôle. L’exploitant mesure les blocages et rapproche les messages avec le destinataire. [Contrat](docs/mesures/relais-openapi.json). |
+
+Une panne de la base empêche le dépôt. Une action extérieure déjà engagée peut aboutir après une révocation. L’application qui demande une autorisation métier doit enregistrer et vérifier sa révision. Les données privées et les clés du banc restent hors des publications.
 
 ## Du calendrier au retour arrière
 
@@ -106,4 +119,4 @@ Les noms courts d’une même cellule désignent des fichiers du premier répert
 
 ## Se repérer dans les preuves
 
-Voir [la grammaire du premier parcours](docs/grammaire-2.0.0-dev.7.ebnf), [la référence](docs/langage.md), [les arbitrages](docs/decisions-rapports-rc8.md), [la conception de la RC8](docs/architecture-1.0.1-rc.8.md) et [la qualification](docs/qualification.md). Le passage à une syntaxe ou un format incompatible demande une proposition qui décrit le problème, la migration, les refus, le coût et les tests de parité.
+Voir [la grammaire du premier parcours](docs/grammaire-2.0.0-dev.8.ebnf), [la référence](docs/langage.md), [les arbitrages](docs/decisions-rapports-rc8.md), [la conception de la RC8](docs/architecture-1.0.1-rc.8.md) et [la qualification](docs/qualification.md). Le passage à une syntaxe ou un format incompatible demande une proposition qui décrit le problème, la migration, les refus, le coût et les tests de parité.

@@ -47,6 +47,10 @@ const essentiels = [
   "/llms/exemples/echeancier.sialors",
   "/llms/exemples/periode.sialors",
   "/llms/exemples/rapprochement.sialors",
+  "/exemples/relais-openapi.json",
+  "/exemples/station-relais.sialors",
+  "/exemples/station-client.txt",
+  ...["depot","reservation","transmission"].flatMap(n=>["sialors","csv"].map(ext=>"/exemples/relais-"+n+"."+ext)),
   "/exemples/echeances-avant.sialors",
   "/exemples/echeances.sialors",
   "/exemples/garantie.sialors",
@@ -183,7 +187,7 @@ try {
     assert.equal(texte.match(/^```sialors$/gm)?.length, chapitre.exercices);
     activites += chapitre.exercices;
   }
-  assert.equal(activites, 66);
+  assert.equal(activites, 69);
   let ligne = 1;
   const contenu = docs.chapitres.map((c) => {
     const p = chemin(c.url),
@@ -232,7 +236,8 @@ try {
     .trim()
     .split("\n")
     .filter((l) => /\.(md|sialors) /.test(l));
-  assert.equal(anciens.length, 11);
+  assert.equal(anciens.length, 12);
+  assert.ok(anciens.includes("/projets/services/relais/principal.sialors /exemples/station-relais.sialors 302"));
   await serie(anciens, async (l) => {
     const [route, dest] = l.split(" ");
     assert.ok(visites.has(dest), dest);

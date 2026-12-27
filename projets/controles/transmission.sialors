@@ -1,0 +1,33 @@
+règle transmission
+  entrée confirme : booléen
+  entrée enCours : booléen
+  entrée contact : booléen
+  entrée dedoublonne : booléen
+  entrée autorise : booléen
+  si confirme ou enCours alors conserver
+  si contact et (non dedoublonne ou non autorise) alors vérifier
+  si non autorise alors proposer "Suspendre"
+  si contact alors proposer "Renvoyer avec la même clé"
+  sinon proposer "Envoyer"
+fin
+
+exemple "La station émet son premier bulletin"
+  avec confirme = faux, enCours = faux, contact = faux, dedoublonne = vrai, autorise = vrai
+  alors proposer "Envoyer"
+fin
+exemple "Un autre hôte travaille encore"
+  avec confirme = faux, enCours = vrai, contact = vrai, dedoublonne = vrai, autorise = vrai
+  alors conserver
+fin
+exemple "Le récepteur reconnaît une deuxième tentative"
+  avec confirme = faux, enCours = faux, contact = vrai, dedoublonne = vrai, autorise = vrai
+  alors proposer "Renvoyer avec la même clé"
+fin
+exemple "La station a émis sans garantie de déduplication"
+  avec confirme = faux, enCours = faux, contact = vrai, dedoublonne = faux, autorise = vrai
+  alors vérifier
+fin
+exemple "Les droits ont changé avant la première émission"
+  avec confirme = faux, enCours = faux, contact = faux, dedoublonne = vrai, autorise = faux
+  alors proposer "Suspendre"
+fin

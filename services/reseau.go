@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"net"
 	"net/http"
 	"net/url"
@@ -252,11 +253,13 @@ func (c Client) Appel(ctx context.Context, n string, args []any) (any, error) {
 }
 
 type Config struct {
-	JoursAvis                             int
-	Dossier, DSN, Cle, Certificat, CleTLS string
-	Comptes                               []Compte
-	Sortie                                io.Writer
-	Pret                                  func()
+	Hote, Interface, Autorite, AutoriteClients string
+	BailMS                                     int
+	JoursAvis                                  int
+	Dossier, DSN, Cle, Certificat, CleTLS      string
+	Comptes                                    []Compte
+	Sortie                                     io.Writer
+	Pret                                       func()
 }
 type serveur struct {
 	logMu    sync.Mutex
@@ -447,7 +450,16 @@ func Lancer(parent context.Context, p *programme.Programme, cfg Config) error {
 		return fmt.Errorf("durée de conservation invalide")
 	}
 	s := &serveur{p: p, cfg: cfg, file: make(chan depot, 256), places: make(chan struct{}, app.Limite), sessions: nouvellesSessions(cfg.Comptes)}
-	if app.Base != "" {
+	if cfg.Hote != "" {
+		b, e := ouvrirRelais(ctx, p, cfg)
+		if e != nil {
+			return e
+		}
+		defer b.Fermer()
+		s.b = b
+	} else if cfg.Interface != "" || cfg.BailMS != 0 {
+		return fmt.Errorf("hôte privé requis")
+	} else if app.Base != "" {
 		b, e := Ouvrir(ctx, p, cfg.Dossier, cfg.DSN)
 		if e != nil {
 			return e
@@ -509,12 +521,17 @@ func Lancer(parent context.Context, p *programme.Programme, cfg Config) error {
 			lancer(func() error { return s.udp(ctx, c, e) })
 			continue
 		}
+		if cfg.Hote != "" {
+			e.Adresse = s.b.relais.adresse
+		}
 		l, err := net.Listen("tcp4", e.Adresse)
 		if err != nil {
 			return err
 		}
 		fermetures = append(fermetures, l)
-		if e.Protocole == "tls" || e.Protocole == "https" {
+		if cfg.Hote != "" {
+			l = tls.NewListener(l, s.b.relais.tls)
+		} else if e.Protocole == "tls" || e.Protocole == "https" {
 			pair, er := tls.LoadX509KeyPair(cfg.Certificat, cfg.CleTLS)
 			if er != nil {
 				return fmt.Errorf("certificat et clé TLS requis")
@@ -523,6 +540,9 @@ func Lancer(parent context.Context, p *programme.Programme, cfg Config) error {
 		}
 		if e.Protocole == "http" || e.Protocole == "https" {
 			h := &http.Server{Handler: s.handler(e), ReadHeaderTimeout: 3 * time.Second, ReadTimeout: TempsIO, WriteTimeout: 10 * time.Second, IdleTimeout: 15 * time.Second, MaxHeaderBytes: 16384, BaseContext: func(net.Listener) context.Context { return ctx }}
+			if cfg.Hote != "" {
+				h.ErrorLog = log.New(io.Discard, "", 0)
+			}
 			serveurs = append(serveurs, h)
 			lancer(func() error { return h.Serve(l) })
 		} else {
@@ -530,7 +550,9 @@ func Lancer(parent context.Context, p *programme.Programme, cfg Config) error {
 		}
 	}
 	if len(app.Files) > 0 {
-		lancer(func() error { s.b.lots(ctx, s.file); return nil })
+		if cfg.Hote == "" {
+			lancer(func() error { s.b.lots(ctx, s.file); return nil })
+		}
 		for _, q := range app.Files {
 			lancer(func() error { return s.b.suivre(ctx, q) })
 		}

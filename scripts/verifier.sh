@@ -21,6 +21,18 @@ for f in retours.csv controle.sialors inclusive.sialors; do
 done
 cmp exemples/avis/regle.sialors projets/services/retours/garantie.sialors
 cmp projets/services/achats/approbation.sialors site/dist/exemples09/approbation.sialors
+cmp projets/services/relais/principal.sialors site/dist/exemples/station-relais.sialors
+cmp projets/services/relais/client.mjs site/dist/exemples/station-client.txt
+cmp docs/mesures/relais-openapi.json site/dist/exemples/relais-openapi.json
+for regle in depot reservation transmission; do
+ for ext in sialors csv; do
+  cmp "projets/controles/$regle.$ext" "site/dist/exemples/relais-$regle.$ext"
+ done
+ for outil in bin/siac bin/sialors; do
+  "./$outil" tester "projets/controles/$regle.sialors"
+  "./$outil" simuler "projets/controles/$regle.sialors" "projets/controles/$regle.csv"
+ done
+done
 # Les deux fichiers principaux consomment le même module fourni par l'hôte.
 atelier=projets/reparation
 for f in atelier.sialors devis.sialors suivi.sialors lot.csv;do

@@ -1,6 +1,6 @@
 # Que vaut l’accord si le fichier a changé ?
 
-Données et logiciels · SiAlors 2.0.0-dev.7 · Dossiers fictifs
+Données et logiciels · SiAlors 2.0.0-dev.8 · Dossiers fictifs
 
 Un service prépare un extrait de données. Un export masqué de cent lignes ou plus doit être relu avec l’accord de la personne responsable.
 
@@ -10,7 +10,7 @@ La règle contrôle le masquage et la taille. L’application de démonstration 
 
 Pour 120 lignes masquées, sans capacité de partage, le moteur demande une vérification. Après accord sur la version A, ajouter une ligne oblige à réexaminer le fichier.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/export/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/export/lot.csv?v=2.0.0-dev.7)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/export/regle.sialors?v=2.0.0-dev.8) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/export/lot.csv?v=2.0.0-dev.8)
 
 ## Comment lire la décision
 

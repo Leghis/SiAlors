@@ -41,7 +41,7 @@ const projet = (
   preuve,
   controle,
 });
-export const finsChapitres = [5, 10, 14, 18, 23, 29, 37, 42];
+export const finsChapitres = [5, 10, 14, 18, 23, 29, 37, 45];
 export const chapitresRegles = [
   "Prendre une décision",
   "Vérifier une règle",

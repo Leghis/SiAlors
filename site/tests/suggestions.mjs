@@ -348,6 +348,33 @@ assert.equal(
   premier(eco, "écouter tcp").texte,
   'écouter tcp "127.0.0.1:9082" appeler renvoi',
 );
+const serviceRelais = lire("projets/services/relais/principal.sialors");
+const avantFile = serviceRelais.split("file bulletins")[0];
+const optionsFile = serviceRelais.split("  limite ")[0];
+const actionPrivee = serviceRelais.split("  vérifier bulletins.envoyer")[0];
+assert.equal(premier("service station\n  base p", "base postgres").texte, 'base postgres "BASE_PRIVEE"');
+assert.equal(premier("service station\n  écouter https", "écouter https").texte, 'écouter https "127.0.0.1:9443"');
+assert.ok(premier(avantFile+"fil", "file").texte.includes("file messages de Recu"));
+premier(avantFile+"file bulletins de Recu\n  c","conserver sur disque");
+premier(optionsFile+"  o", "ordre par");
+premier(optionsFile+"  ordre par s", "station");
+assert.ok(!noms(optionsFile+"  ordre par p").includes("pluie"));
+assert.equal(premier(optionsFile+"  à","à chaque preparer").texte,"à chaque avis appeler preparer(avis)");
+assert.equal(premier(optionsFile+"  r","réessayer").texte,"réessayer 3 fois");
+premier(optionsFile+'  livrer "https://10.0.2.56:9444/bulletins" d',"dédupliquer");
+assert.ok(!noms(optionsFile+'  livrer "https://10.0.2.56:9444/bulletins').length);
+assert.ok(!noms(optionsFile+"  o").includes("livrer"));
+assert.equal(premier(actionPrivee+"  vérifier b","bulletins").texte,"bulletins.");
+assert.equal(premier(actionPrivee+"  vérifier bulletins.","envoyer").texte,"envoyer(recu)");
+assert.equal(premier(actionPrivee+"  vérifier bulletins.en|(", "envoyer").texte,"envoyer");
+premier(actionPrivee+"  soit code = id","identifiant");
+premier(actionPrivee+"  soit v = ve","version_droits");
+premier(actionPrivee+"  vérifier ha","habilite");
+const lectureSeule=serviceRelais.split("  retourner releves.lire")[0];
+assert.ok(!noms(lectureSeule+"  retourner bulletins.").includes("envoyer"));
+assert.ok(!noms(lectureSeule+"  retourner id").includes("identifiant"));
+assert.ok(!noms(lectureSeule+"  retourner ve").includes("version_droits"));
+premier('action saisir() : texte requiert gestion\n  route p',"route POST");
 console.log(
   essais +
     " contextes d’édition vérifiés, dont les portées, les accents, les colonnes, les signatures, les refus et les modules ouverts.",

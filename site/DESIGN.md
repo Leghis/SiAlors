@@ -147,7 +147,7 @@ L’exercice met face à face deux objets qui ne changent pas au même moment. �
 
 L’accent abricot signale la ligne modifiée. Un fond teinté et un filet marquent la branche effectivement parcourue après simulation. Le texte de l’avis et les numéros donnent la même information sans les couleurs. Le choix « Écrire ma règle » ouvre l’éditeur SiAlors avec la règle proposée. La simulation ne touche jamais au reçu. À la première frappe le résultat précédent disparaît et son export se désactive. Les diagnostics de la règle et les preuves manquantes ont chacun un message adapté. Les commandes retours, support et achats utilisent `aria-pressed`. Le tableau montre aussi les réponses inchangées. À 320 px, chaque dossier reprend le nom de ses colonnes. Si une preuve manque, l’atelier garde l’avis d’origine et remplace le résultat par une explication. Une nouvelle règle retire la comparaison précédente avant le prochain essai.
 
-Les exercices facultatifs ne modifient pas la progression des 42 leçons. Le temps du défi s’arrête à la première explication correcte, après une simulation réelle. Il est conservé uniquement dans la page. L’annulation et les réponses incomplètes sont testées. Ne pas utiliser les temps des scénarios Playwright pour décrire la compréhension des personnes.
+Les exercices facultatifs ne modifient pas la progression des leçons du cours. Le temps du défi s’arrête à la première explication correcte, après une simulation réelle. Il est conservé uniquement dans la page. L’annulation et les réponses incomplètes sont testées. Ne pas utiliser les temps des scénarios Playwright pour décrire la compréhension des personnes.
 
 ## Dev.6 · La journée qui change le planning
 
@@ -172,3 +172,13 @@ Le registre sert d’illustration et de preuve à chaque étape. Le même emplac
 Le filtre garde les cinq dossiers visibles. Le visiteur peut donc comprendre une exclusion, voir la ligne correspondante en texte et lire le motif. Changer un critère efface le résultat précédent. Les montants sont lus en millionièmes avant de demander au moteur de décider. Le calendrier modifiable conserve le même éditeur et le reçu des ateliers à deux fichiers. La barre Auto donne accès à la préférence sans masquer le code ni le résultat.
 
 Le volet de suggestions reste en dehors du défilement du fichier. La signature d’un argument est distincte des propositions sélectionnables. Les miniatures du guide ne sont pas des captures d’un terminal distant. Les vues de la galerie proviennent du site déployé dans les deux thèmes.
+
+## Un relevé, deux hôtes · dev.8
+
+La [formation consacrée au relais](https://sialors.ayinamaerik.workers.dev/formation?projet=relais) part d’un pluviomètre. Le dessin relie la station, les deux hôtes, le registre commun et le destinataire. Une branche se coupe au même moment que la réponse. L’indication de la ligne, le nombre de dépôts et les tentatives restent en texte. Le grand S et la galerie de l’accueil gardent leur place. La simulation et le banc réel ont chacun un titre.
+
+Les études 16, 49 et 60 du corpus de conception ont guidé l’alignement du reçu, le passage d’un chapitre à l’autre et la proximité du geste avec son explication. Un tableau seul ferait perdre le lieu de la coupure. Une carte seule confondrait le nombre de trajets et le nombre d’effets. Le test consiste à retrouver un seul dépôt lorsque deux tentatives apparaissent. Le principe de [lecture d’une chronologie réseau](https://developer.chrome.com/docs/devtools/network/reference) inspire aussi la liste des étapes dans le relevé. Les éléments graphiques sont dessinés pour cet atelier.
+
+Sur téléphone, simplifier les traits secondaires et ramener le contrôle à côté de la conséquence. Le dessin s’adapte à la largeur disponible. Chaque exemple retrouve son code après un changement de fichier. Le choix du destinataire est modifiable au clavier. La couleur accompagne les états nommés. En mouvement réduit, le trajet apparaît directement.
+
+L’album de relecture garde quatre états du projet sur chaque format d’écran. Cadrer ensemble les commandes, le plan, les compteurs et la ligne pour la panne sur Atlas, la reprise sur Orion et la livraison incertaine. Une quatrième vue relie le refus de la réponse tardive à la règle de réservation dans l’éditeur.

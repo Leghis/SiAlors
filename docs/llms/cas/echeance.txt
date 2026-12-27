@@ -1,6 +1,6 @@
 # Quels contrats arrivent à échéance ce trimestre ?
 
-Commerce et opérations · SiAlors 2.0.0-dev.7 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.8 · Dossiers fictifs
 
 Une équipe achats veut prévenir le responsable des contrats qui expirent au plus tard le 31 mars 2027. Les contrats déjà renouvelés sont écartés.
 
@@ -10,7 +10,7 @@ Le type date impose l’ordre année, mois, jour et vérifie le calendrier. La r
 
 Un contrat non renouvelé qui expire le 31 mars déclenche une proposition. Le même contrat au 1er avril reste dans le circuit ordinaire.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeance/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeance/lot.csv?v=2.0.0-dev.7)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeance/regle.sialors?v=2.0.0-dev.8) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeance/lot.csv?v=2.0.0-dev.8)
 
 ## Comment lire la décision
 

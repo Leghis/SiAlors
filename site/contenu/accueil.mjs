@@ -80,9 +80,9 @@ const parcours = [
   ],
   [
     "Réseau et services",
-    "Déclarez une API HTTP, échangez en TCP, UDP ou WebSocket. Un service peut fonctionner sur votre machine et répondre à une autre application.",
-    "Explorer le réseau",
-    "/formation?aide=technique#reseau-langage",
+    "Déclarez une API HTTP, échangez en TCP, UDP ou WebSocket. Avec deux serveurs et PostgreSQL, retrouvez le même relevé météo après une coupure.",
+    "Simuler la coupure",
+    "/formation?projet=relais",
   ],
   [
     "Bases de données",

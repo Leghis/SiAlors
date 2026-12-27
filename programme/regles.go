@@ -46,6 +46,15 @@ func (p *Programme) regleAppelee(n string) (regleLiee, bool, bool) {
 	return r, consigner, ok
 }
 
+// EmpreinteService identifie le lecteur, le moteur, le corps et toutes les
+// dépendances qui ont servi à construire ce service, sans relire ses fichiers.
+func (p *Programme) EmpreinteService() string { return p.signatureService }
+
+func (p *Programme) signerService(lecteur string, img Image) {
+	b, _ := json.Marshal([]any{moteur.Version, lecteur, img})
+	p.signatureService = fmt.Sprintf("%x", sha256.Sum256(b))
+}
+
 // EmpreinteRegle conserve l’identité des règles simples de la dev.4.
 // Pour un projet, le corps et les modules nommés sont liés dans l’ordre JSON.
 func EmpreinteRegle(img Image) string {

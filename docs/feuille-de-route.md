@@ -2,7 +2,7 @@
 
 ## 2.0 · Périmètre validé
 
-Le [bilan de la dev.7](bilan-2.0-dev.7.md) indique les essais et les limites. Les [six chantiers de la 2.0](architecture-2.0.md) sont validés. La première étape de développement associe les types et le langage généraliste, les applications métier, les données, l’infrastructure, l’intelligence native et l’autonomie des outils. La première preuve commune porte sur un dossier de remboursement fictif. La dernière référence de qualification reste la [RC8](qualification.md).
+Le [bilan de la dev.8](bilan-2.0-dev.8.md) indique les essais et les limites. Les [six chantiers de la 2.0](architecture-2.0.md) sont validés. La première étape de développement associe les types et le langage généraliste, les applications métier, les données, l’infrastructure, l’intelligence native et l’autonomie des outils. La première preuve commune porte sur un dossier de remboursement fictif. La dernière référence de qualification reste la [RC8](qualification.md).
 
 La [dev.1](bilan-2.0-dev.1.md) a relié une application et une règle. La [dev.2](types-2.0-dev.2.md) étend le premier chantier aux structures et fonctions à plusieurs types, aux clés contrôlées et à la transformation de listes. La [dev.3](architecture-2.0-dev.3.md) distingue les unités, impose la couverture des variantes et ajoute deux contraintes de calcul. Elle optimise aussi les regroupements vérifiés. Les [essais de la dev.3](bilan-2.0-dev.3.md) restent consultables.
 
@@ -29,6 +29,12 @@ Pour [les réclamations](../projets/intelligence/reclamation/README.md), la supe
 La [dev.7](architecture-2.0-dev.7.md) relie les jours civils, les durées, les décimaux et les champs facultatifs depuis les règles jusqu’au stockage. Le [projet de retours](../projets/services/echeances/README.md) montre les filtres, la pagination et une jointure privée. Les contrôles couvrent SQLite et PostgreSQL, les coupures, la reprise, le retour de schéma et la conservation des écritures ultérieures.
 
 L’[atelier](https://sialors.ayinamaerik.workers.dev/formation?projet=echeances) sépare la simulation et les programmes exécutés localement. L’[accueil](https://sialors.ayinamaerik.workers.dev/#comprendre) ouvre 24 exemples éditables. La formation offre 42 étapes et 24 leçons de règles. Les éditeurs du site disposent d’une aide contextuelle dès la première lettre. L’éditeur autonome charge un projet dans un navigateur sans connexion. Une application de bureau installable reste une piste à explorer. Les [mesures](bilan-2.0-dev.7.md) et la [publication](publication-site-2.0-dev.7.md) distinguent les essais automatisés sur copies, les invités Linux sans réseau et les limites de la validation.
+
+### Tâche 5 · Reprendre un service après la panne d’un hôte
+
+La [dev.8](architecture-2.0-dev.8.md) ouvre un profil privé à deux hôtes autour de PostgreSQL. Le service retrouve ses reçus par titulaire, conserve l’ordre des messages et écarte les fins de traitement périmées. Le retrait des droits s’applique aux deux hôtes sans redémarrage. L’exploitant peut examiner une livraison incertaine et la rapprocher du registre distant.
+
+La [formation](https://sialors.ayinamaerik.workers.dev/formation#etape-43) compte 45 étapes de programmation et 24 leçons de règles. Le [projet météo](../projets/services/relais/README.md) relie une simulation, le service complet et un client Node.js. Les [mesures](bilan-2.0-dev.8.md) et la [publication](publication-site-2.0-dev.8.md) distinguent les calculs, les essais du [banc privé](../banc/relais/README.md) et les limites de la machine commune. La panne de PostgreSQL bloque les deux hôtes. La reconnaissance des doublons dépend de la destination.
 
 ## Historique des jalons
 

@@ -115,6 +115,7 @@ try {
     ["avis", "Avis"],
     ["vigilance", "Vigilance"],
     ["echeances", "Echeances"],
+    ["relais", "Relais"],
   ])
     execFileSync(
       process.execPath,
@@ -125,7 +126,7 @@ try {
     process.execPath,
     [
       "tests/completion.mjs",
-      ...["Colis", "Remboursement", "Avis", "Echeances"].map((n) =>
+      ...["Colis", "Remboursement", "Avis", "Echeances", "Relais"].map((n) =>
         join(racine, n + ".html"),
       ),
     ],

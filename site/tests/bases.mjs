@@ -3,7 +3,7 @@ import { chromium } from "playwright-core";
 import { local } from "../serveur.mjs";
 import { bases, autreEssai } from "../src/bases.mjs";
 import { autreVersion } from "../src/pratiquer.mjs";
-assert.equal(bases.length, 42);
+assert.equal(bases.length, 45);
 import assert from "node:assert/strict";
 import {
   mkdtempSync,
@@ -45,7 +45,7 @@ try {
 }
 if (process.argv.includes("--natif")) {
   console.log(
-    "42 programmes, 42 variantes et 4 contre-exemples conformes sur les deux chaînes",
+    "45 programmes, 45 variantes et 4 contre-exemples conformes sur les deux chaînes",
   );
   process.exit(0);
 }
@@ -97,7 +97,7 @@ try {
     assert.equal(await lancer(), "Bonjour");
     await p.click("#corrige-base");
     assert.equal(await lancer(), bases[0].sortie);
-    assert.equal(await p.innerText("#score-bases"), "0 / 42");
+    assert.equal(await p.innerText("#score-bases"), "0 / 45");
     await p.click("#corrige-base");
     assert.equal(await ed.inputValue(), bases[0].source);
     if (
@@ -127,7 +127,7 @@ try {
         }
         await ed.fill(x.solution);
         assert.equal(await lancer(), x.sortie, x.titre);
-        assert.equal(await p.innerText("#score-bases"), i + 1 + " / 42");
+        assert.equal(await p.innerText("#score-bases"), i + 1 + " / 45");
         assert.ok(
           await p.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth + 1,
@@ -167,12 +167,12 @@ try {
       await p.reload();
       await p.waitForSelector("html[data-pret]");
       await p.waitForSelector(".saisie-sa");
-      assert.equal(await p.innerText("#score-bases"), "42 / 42");
+      assert.equal(await p.innerText("#score-bases"), "45 / 45");
       if (width < 928) await p.click("#plan-mobile");
       await p.click(".memoire-cours summary");
       await p.click("#oublier-bases");
       await p.click("#confirmer-bases");
-      assert.equal(await p.innerText("#score-bases"), "0 / 42");
+      assert.equal(await p.innerText("#score-bases"), "0 / 45");
     }
     await ouvrir(p, base + "/formation#exemple-libre");
     for (const [temps, ok] of [
@@ -213,7 +213,7 @@ try {
   }
   assert.deepEqual(erreurs, []);
   console.log(
-    "Parcours de 42 étapes, 4 pages blanches, deux compilateurs et WebAssembly, reprise et isolement vérifiés.",
+    "Parcours de 45 étapes, 4 pages blanches, deux compilateurs et WebAssembly, reprise et isolement vérifiés.",
   );
 } finally {
   await b.close();

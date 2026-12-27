@@ -1,0 +1,212 @@
+{
+  "version": "SiAlors 2.0.0-dev.8",
+  "dateUTC": "2026-12-26T22:47:22+00:00",
+  "profil": {
+    "hotes": 2,
+    "architecture": "Linux arm64",
+    "accelerateur": "hvf",
+    "processeursParHote": 2,
+    "memoireMioParHote": 512,
+    "noyau": "ebf299aa6829b15166008db24b076ac0a8b3e778c72ed66be488742aaf05d741",
+    "initramfs": "0f7da92ca19e6b87b8f0a250e3ce84cc8335c16b2369b18d96f68cc486d638b8",
+    "postgresql": "16.16",
+    "qemu": "QEMU emulator version 11.0.3",
+    "authentification": "TLS 1.3 mutuel",
+    "bailMs": 1500,
+    "liaisonsCourtes": false,
+    "programme": "34f1dec04b39818cf1ed91b905e5667aa2f7f13dde1ab4717961354f92a1c68f",
+    "moteurLinux": "1effc547e414781e23783cfc07997e65e9a7f26e8804ff275422999c5f404463"
+  },
+  "panne": {
+    "autreHotePretMs": 245.71,
+    "recuApresArretMs": 255.193,
+    "livraisonObserveeApresArretMs": 1512.918,
+    "redemarrageMs": 246.14,
+    "delaiDepotLivraisonMs": 1554,
+    "etapes": [
+      {
+        "generation": 1,
+        "hote": "atlas",
+        "evenement": "réservation",
+        "apresMs": 29
+      },
+      {
+        "generation": 1,
+        "hote": "atlas",
+        "evenement": "envoi",
+        "apresMs": 32
+      },
+      {
+        "generation": 2,
+        "hote": "orion",
+        "evenement": "reprise",
+        "apresMs": 1535
+      },
+      {
+        "generation": 2,
+        "hote": "orion",
+        "evenement": "envoi",
+        "apresMs": 1538
+      },
+      {
+        "generation": 2,
+        "hote": "orion",
+        "evenement": "livré",
+        "apresMs": 1555
+      }
+    ],
+    "tentatives": 2,
+    "effets": 1,
+    "reponseBloquee": true
+  },
+  "reponseTardive": {
+    "destinataires": 1,
+    "tentatives": 2,
+    "effets": 1,
+    "etapes": [
+      {
+        "generation": 1,
+        "hote": "orion",
+        "evenement": "réservation",
+        "apresMs": 8
+      },
+      {
+        "generation": 1,
+        "hote": "orion",
+        "evenement": "envoi",
+        "apresMs": 10
+      },
+      {
+        "generation": 2,
+        "hote": "atlas",
+        "evenement": "reprise",
+        "apresMs": 1536
+      },
+      {
+        "generation": 2,
+        "hote": "atlas",
+        "evenement": "envoi",
+        "apresMs": 1548
+      },
+      {
+        "generation": 2,
+        "hote": "atlas",
+        "evenement": "livré",
+        "apresMs": 1575
+      },
+      {
+        "generation": 1,
+        "hote": "orion",
+        "evenement": "périmé",
+        "apresMs": 1595
+      }
+    ]
+  },
+  "charge": {
+    "demandes": 9998,
+    "clients": 8,
+    "dureeMs": 22594.678,
+    "depotsParSeconde": 442.49,
+    "derniereLivraisonObserveeMs": 31811.972,
+    "livraisonsParSeconde": 314.28,
+    "p50Ms": 12.072,
+    "p95Ms": 41.901,
+    "p99Ms": 116.113
+  },
+  "controles": {
+    "depots": 10000,
+    "recusIdentiques": 10000,
+    "lignesPrivees": 10000,
+    "conflits": 10000,
+    "suivis": 10000,
+    "accesCroisesRefuses": 10000,
+    "groupes": 514,
+    "effetsLocaux": 10000,
+    "effetsDistants": 10000,
+    "tentatives": 10002,
+    "depotsParHote": {
+      "atlas": 5001,
+      "orion": 4999
+    },
+    "livraisonsParHote": {
+      "atlas": 5010,
+      "orion": 4990
+    },
+    "file": {
+      "file": "archives",
+      "utilises": 0,
+      "attente": 0,
+      "actifs": 0,
+      "expires": 0,
+      "incertains": 0,
+      "incidents": 0,
+      "suspendus": 0,
+      "livres": 10000,
+      "bloques": 0,
+      "reprises": 2,
+      "plusAncienMs": 0,
+      "p99LivraisonMs": 9208
+    }
+  },
+  "horsSerie": {
+    "identitesTLSRefusees": 6,
+    "contratEtReponseValides": true,
+    "destinationsNonDeclareesRefusees": true,
+    "annulationTransaction": true,
+    "etatBloque": {
+      "file": "bordereaux",
+      "utilises": 2,
+      "attente": 1,
+      "actifs": 0,
+      "expires": 0,
+      "incertains": 1,
+      "incidents": 0,
+      "suspendus": 0,
+      "livres": 2,
+      "bloques": 1,
+      "reprises": 1,
+      "plusAncienMs": 133,
+      "p99LivraisonMs": 82
+    },
+    "confirmationSansRenvoi": true,
+    "absencePuisReprise": true,
+    "droits": {
+      "hotes": 2,
+      "refus": 6,
+      "controleSurConnexionsOuvertesMs": 26.093,
+      "accordPerimeRefuse": true,
+      "envoiAncienSuspendu": true,
+      "executionsNouvelAccord": 1
+    },
+    "panneSansDeduplication": {
+      "etapes": [
+        {
+          "generation": 1,
+          "hote": "atlas",
+          "evenement": "réservation",
+          "apresMs": 14
+        },
+        {
+          "generation": 1,
+          "hote": "atlas",
+          "evenement": "envoi",
+          "apresMs": 16
+        },
+        {
+          "generation": 1,
+          "hote": "orion",
+          "evenement": "incertain",
+          "apresMs": 1517
+        }
+      ],
+      "essais": 1,
+      "effets": 1,
+      "apresRapprochement": "livré"
+    }
+  },
+  "confidentialite": {
+    "journaux": 3,
+    "temoins": 15,
+    "occurrences": 0
+  }
+}

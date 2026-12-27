@@ -59,6 +59,8 @@ try {
         "/llms/panorama/canopee.sialors",
         "/llms/cours/01.txt",
         "/llms/cours/11.txt",
+        "/exemples/station-relais.sialors",
+        "/exemples/station-client.txt",
         "/llms-full.txt",
         "/llms.txt",
       ];

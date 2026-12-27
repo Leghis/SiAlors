@@ -1,0 +1,1221 @@
+{
+  "components": {
+    "schemas": {
+      "Comparaison": {
+        "additionalProperties": false,
+        "properties": {
+          "montant": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+          },
+          "prevision": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+          },
+          "quantite": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+          },
+          "reserve": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+          },
+          "validation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reserve",
+          "prevision",
+          "quantite",
+          "montant",
+          "validation"
+        ],
+        "type": "object"
+      },
+      "Dossier": {
+        "additionalProperties": false,
+        "properties": {
+          "auteur": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "controle": {
+            "type": "string"
+          },
+          "empreinte": {
+            "type": "string"
+          },
+          "execute": {
+            "type": "boolean"
+          },
+          "fournisseur": {
+            "type": "string"
+          },
+          "montant": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+          },
+          "quantite": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+          },
+          "reserve": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+          },
+          "responsable": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "empreinte",
+          "auteur",
+          "reserve",
+          "fournisseur",
+          "quantite",
+          "montant",
+          "responsable",
+          "controle",
+          "execute"
+        ],
+        "type": "object"
+      },
+      "SiAlors-Avis-Decision": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "branche": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "ligne": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "motif": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "motif",
+          "branche",
+          "ligne"
+        ],
+        "type": "object"
+      },
+      "SiAlors-Avis-Ecarts": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "boolean"
+          },
+          "branche": {
+            "type": "boolean"
+          },
+          "ligne": {
+            "type": "boolean"
+          },
+          "motif": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "action",
+          "motif",
+          "branche",
+          "ligne"
+        ],
+        "type": "object"
+      },
+      "SiAlors-Avis-Entree": {
+        "additionalProperties": false,
+        "properties": {
+          "choix": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "nom": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nom",
+          "type"
+        ],
+        "type": "object"
+      },
+      "SiAlors-Avis-Page": {
+        "additionalProperties": false,
+        "properties": {
+          "avis": {
+            "items": {
+              "$ref": "#/components/schemas/SiAlors-Avis-Rapport"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "suite": {
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "avis"
+        ],
+        "type": "object"
+      },
+      "SiAlors-Avis-Paire": {
+        "additionalProperties": false,
+        "properties": {
+          "apres": {
+            "$ref": "#/components/schemas/SiAlors-Avis-Decision"
+          },
+          "avant": {
+            "$ref": "#/components/schemas/SiAlors-Avis-Decision"
+          },
+          "ecarts": {
+            "$ref": "#/components/schemas/SiAlors-Avis-Ecarts"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "type": "string"
+          },
+          "nature": {
+            "enum": [
+              "action",
+              "motif",
+              "branche",
+              "ligne",
+              "identique"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "avant",
+          "apres",
+          "ecarts",
+          "nature"
+        ],
+        "type": "object"
+      },
+      "SiAlors-Avis-Politique": {
+        "additionalProperties": false,
+        "properties": {
+          "empreinte": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "modules": {
+            "additionalProperties": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "nom": {
+            "type": "string"
+          },
+          "schema": {
+            "items": {
+              "$ref": "#/components/schemas/SiAlors-Avis-Entree"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "nom",
+          "empreinte",
+          "modules",
+          "schema"
+        ],
+        "type": "object"
+      },
+      "SiAlors-Avis-Proposition": {
+        "additionalProperties": false,
+        "properties": {
+          "modules": {
+            "additionalProperties": {
+              "minLength": 1,
+              "type": "string",
+              "x-max-utf8-bytes": 65536
+            },
+            "maxProperties": 16,
+            "propertyNames": {
+              "minLength": 1,
+              "type": "string",
+              "x-max-utf8-bytes": 80
+            },
+            "type": "object"
+          },
+          "regle": {
+            "minLength": 1,
+            "type": "string",
+            "x-max-utf8-bytes": 65536
+          }
+        },
+        "required": [
+          "regle"
+        ],
+        "type": "object"
+      },
+      "SiAlors-Avis-Rapport": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate": {
+            "$ref": "#/components/schemas/SiAlors-Avis-Politique"
+          },
+          "etat": {
+            "enum": [
+              "lu",
+              "conforme",
+              "simulé",
+              "incomplet",
+              "divergent"
+            ],
+            "type": "string"
+          },
+          "manques": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "operation": {
+            "enum": [
+              "relire",
+              "recalculer",
+              "simuler"
+            ],
+            "type": "string"
+          },
+          "recalcul": {
+            "$ref": "#/components/schemas/SiAlors-Avis-Decision"
+          },
+          "recu": {
+            "$ref": "#/components/schemas/SiAlors-Avis-Recu"
+          },
+          "simulation": {
+            "$ref": "#/components/schemas/SiAlors-Avis-Paire"
+          }
+        },
+        "required": [
+          "operation",
+          "etat",
+          "recu"
+        ],
+        "type": "object"
+      },
+      "SiAlors-Avis-Recu": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "$ref": "#/components/schemas/SiAlors-Avis-Decision"
+          },
+          "enregistre": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "expiration": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "format": {
+            "const": 1
+          },
+          "moteur": {
+            "type": "string"
+          },
+          "politique": {
+            "$ref": "#/components/schemas/SiAlors-Avis-Politique"
+          },
+          "reference": {
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "type": "string"
+          },
+          "service": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "format",
+          "service",
+          "reference",
+          "moteur",
+          "enregistre",
+          "expiration",
+          "politique",
+          "decision"
+        ],
+        "type": "object"
+      },
+      "Situation": {
+        "additionalProperties": false,
+        "properties": {
+          "fournisseur": {
+            "type": "string"
+          },
+          "jours": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+          },
+          "ouvert": {
+            "type": "boolean"
+          },
+          "plafond": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+          },
+          "prix": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "revision": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+          },
+          "stock": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "reference",
+          "stock",
+          "fournisseur",
+          "prix",
+          "jours",
+          "plafond",
+          "ouvert",
+          "revision"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "jeton": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "magasin",
+    "version": "2.0.0-dev.7"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/_avis/{regle}/simuler": {
+      "post": {
+        "description": "Le rôle fixe le titulaire. Un accord ou une clé d’idempotence ne sont pas admis. Vérifier les pièces manquantes avant de conclure.",
+        "operationId": "avis.lot",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "regle",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string",
+              "x-max-utf8-bytes": 80
+            }
+          },
+          {
+            "in": "query",
+            "name": "apres",
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limite",
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SiAlors-Avis-Proposition"
+              }
+            }
+          },
+          "required": true,
+          "x-max-utf8-bytes": 65536
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiAlors-Avis-Page"
+                }
+              }
+            },
+            "description": "Vérifier le champ etat de chaque reçu"
+          },
+          "400": {
+            "description": "Appel incorrect ou écriture demandée"
+          },
+          "403": {
+            "description": "Droit insuffisant"
+          },
+          "404": {
+            "description": "Reçu absent"
+          },
+          "409": {
+            "description": "Reçu altéré"
+          },
+          "410": {
+            "description": "Durée de conservation dépassée"
+          },
+          "413": {
+            "description": "Document trop volumineux"
+          },
+          "415": {
+            "description": "Document JSON requis"
+          },
+          "422": {
+            "description": "Règle refusée"
+          },
+          "default": {
+            "description": "Lecture interrompue"
+          }
+        },
+        "security": [
+          {
+            "jeton": []
+          }
+        ],
+        "summary": "Simuler sur une page de reçus actifs",
+        "x-lecture-seule": true,
+        "x-roles": [
+          "analyse_avis"
+        ]
+      }
+    },
+    "/_avis/{regle}/{reference}": {
+      "get": {
+        "description": "Le rôle fixe le titulaire. Un accord ou une clé d’idempotence ne sont pas admis. Vérifier les pièces manquantes avant de conclure.",
+        "operationId": "avis.relire",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "regle",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string",
+              "x-max-utf8-bytes": 80
+            }
+          },
+          {
+            "in": "path",
+            "name": "reference",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiAlors-Avis-Rapport"
+                }
+              }
+            },
+            "description": "Vérifier le champ etat de chaque reçu"
+          },
+          "400": {
+            "description": "Appel incorrect ou écriture demandée"
+          },
+          "403": {
+            "description": "Droit insuffisant"
+          },
+          "404": {
+            "description": "Reçu absent"
+          },
+          "409": {
+            "description": "Reçu altéré"
+          },
+          "410": {
+            "description": "Durée de conservation dépassée"
+          },
+          "default": {
+            "description": "Lecture interrompue"
+          }
+        },
+        "security": [
+          {
+            "jeton": []
+          }
+        ],
+        "summary": "Relire le reçu sans exécuter la règle",
+        "x-lecture-seule": true,
+        "x-roles": [
+          "analyse_avis",
+          "lecture_avis"
+        ]
+      }
+    },
+    "/_avis/{regle}/{reference}/recalculer": {
+      "get": {
+        "description": "Le rôle fixe le titulaire. Un accord ou une clé d’idempotence ne sont pas admis. Vérifier les pièces manquantes avant de conclure.",
+        "operationId": "avis.recalculer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "regle",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string",
+              "x-max-utf8-bytes": 80
+            }
+          },
+          {
+            "in": "path",
+            "name": "reference",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiAlors-Avis-Rapport"
+                }
+              }
+            },
+            "description": "Vérifier le champ etat de chaque reçu"
+          },
+          "400": {
+            "description": "Appel incorrect ou écriture demandée"
+          },
+          "403": {
+            "description": "Droit insuffisant"
+          },
+          "404": {
+            "description": "Reçu absent"
+          },
+          "409": {
+            "description": "Reçu altéré"
+          },
+          "410": {
+            "description": "Durée de conservation dépassée"
+          },
+          "default": {
+            "description": "Lecture interrompue"
+          }
+        },
+        "security": [
+          {
+            "jeton": []
+          }
+        ],
+        "summary": "Contrôler la décision historique",
+        "x-lecture-seule": true,
+        "x-roles": [
+          "analyse_avis"
+        ]
+      }
+    },
+    "/_avis/{regle}/{reference}/simuler": {
+      "post": {
+        "description": "Le rôle fixe le titulaire. Un accord ou une clé d’idempotence ne sont pas admis. Vérifier les pièces manquantes avant de conclure.",
+        "operationId": "avis.simuler",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "regle",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string",
+              "x-max-utf8-bytes": 80
+            }
+          },
+          {
+            "in": "path",
+            "name": "reference",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SiAlors-Avis-Proposition"
+              }
+            }
+          },
+          "required": true,
+          "x-max-utf8-bytes": 65536
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiAlors-Avis-Rapport"
+                }
+              }
+            },
+            "description": "Vérifier le champ etat de chaque reçu"
+          },
+          "400": {
+            "description": "Appel incorrect ou écriture demandée"
+          },
+          "403": {
+            "description": "Droit insuffisant"
+          },
+          "404": {
+            "description": "Reçu absent"
+          },
+          "409": {
+            "description": "Reçu altéré"
+          },
+          "410": {
+            "description": "Durée de conservation dépassée"
+          },
+          "413": {
+            "description": "Document trop volumineux"
+          },
+          "415": {
+            "description": "Document JSON requis"
+          },
+          "422": {
+            "description": "Règle refusée"
+          },
+          "default": {
+            "description": "Lecture interrompue"
+          }
+        },
+        "security": [
+          {
+            "jeton": []
+          }
+        ],
+        "summary": "Comparer une autre règle sur les mêmes faits",
+        "x-lecture-seule": true,
+        "x-roles": [
+          "analyse_avis"
+        ]
+      }
+    },
+    "/accords": {
+      "post": {
+        "operationId": "approuver",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "x-max-utf8-bytes": 4096
+                  },
+                  "empreinte": {
+                    "type": "string",
+                    "x-max-utf8-bytes": 4096
+                  }
+                },
+                "required": [
+                  "code",
+                  "empreinte"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dossier"
+                }
+              }
+            },
+            "description": "Succès"
+          },
+          "default": {
+            "description": "Erreur, vérifier le statut HTTP"
+          }
+        },
+        "security": [
+          {
+            "jeton": []
+          }
+        ],
+        "x-role": "responsable"
+      }
+    },
+    "/attente": {
+      "get": {
+        "operationId": "a_signer",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Dossier"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Succès"
+          },
+          "default": {
+            "description": "Erreur, vérifier le statut HTTP"
+          }
+        },
+        "security": [
+          {
+            "jeton": []
+          }
+        ],
+        "x-role": "responsable"
+      }
+    },
+    "/controles": {
+      "post": {
+        "operationId": "revoir",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "x-max-utf8-bytes": 4096
+                  },
+                  "empreinte": {
+                    "type": "string",
+                    "x-max-utf8-bytes": 4096
+                  }
+                },
+                "required": [
+                  "code",
+                  "empreinte"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dossier"
+                }
+              }
+            },
+            "description": "Succès"
+          },
+          "default": {
+            "description": "Erreur, vérifier le statut HTTP"
+          }
+        },
+        "security": [
+          {
+            "jeton": []
+          }
+        ],
+        "x-role": "controle"
+      }
+    },
+    "/dossiers": {
+      "get": {
+        "operationId": "catalogue",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Dossier"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Succès"
+          },
+          "default": {
+            "description": "Erreur, vérifier le statut HTTP"
+          }
+        },
+        "security": [
+          {
+            "jeton": []
+          }
+        ],
+        "x-role": "acheteur"
+      }
+    },
+    "/engagements": {
+      "post": {
+        "operationId": "engager",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "x-max-utf8-bytes": 4096
+                  },
+                  "empreinte": {
+                    "type": "string",
+                    "x-max-utf8-bytes": 4096
+                  }
+                },
+                "required": [
+                  "code",
+                  "empreinte"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dossier"
+                }
+              }
+            },
+            "description": "Succès"
+          },
+          "default": {
+            "description": "Erreur, vérifier le statut HTTP"
+          }
+        },
+        "security": [
+          {
+            "jeton": []
+          }
+        ],
+        "x-role": "acheteur"
+      }
+    },
+    "/projets": {
+      "post": {
+        "operationId": "soumettre",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "x-max-utf8-bytes": 4096
+                  },
+                  "reserve": {
+                    "format": "int64",
+                    "maximum": 9223372036854775807,
+                    "minimum": -9223372036854775808,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "code",
+                  "reserve"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dossier"
+                }
+              }
+            },
+            "description": "Succès"
+          },
+          "default": {
+            "description": "Erreur, vérifier le statut HTTP"
+          }
+        },
+        "security": [
+          {
+            "jeton": []
+          }
+        ],
+        "x-role": "acheteur"
+      }
+    },
+    "/revues": {
+      "get": {
+        "operationId": "a_controler",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Dossier"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Succès"
+          },
+          "default": {
+            "description": "Erreur, vérifier le statut HTTP"
+          }
+        },
+        "security": [
+          {
+            "jeton": []
+          }
+        ],
+        "x-role": "controle"
+      }
+    },
+    "/simulation": {
+      "get": {
+        "operationId": "simuler",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Comparaison"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Succès"
+          },
+          "default": {
+            "description": "Erreur, vérifier le statut HTTP"
+          }
+        },
+        "x-role": "public"
+      }
+    },
+    "/situation": {
+      "post": {
+        "operationId": "ajuster",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "fournisseur": {
+                    "type": "string",
+                    "x-max-utf8-bytes": 4096
+                  },
+                  "jours": {
+                    "format": "int64",
+                    "maximum": 9223372036854775807,
+                    "minimum": -9223372036854775808,
+                    "type": "integer"
+                  },
+                  "ouvert": {
+                    "type": "boolean"
+                  },
+                  "plafond": {
+                    "format": "int64",
+                    "maximum": 9223372036854775807,
+                    "minimum": -9223372036854775808,
+                    "type": "integer"
+                  },
+                  "prix": {
+                    "format": "int64",
+                    "maximum": 9223372036854775807,
+                    "minimum": -9223372036854775808,
+                    "type": "integer"
+                  },
+                  "stock": {
+                    "format": "int64",
+                    "maximum": 9223372036854775807,
+                    "minimum": -9223372036854775808,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "stock",
+                  "fournisseur",
+                  "prix",
+                  "jours",
+                  "plafond",
+                  "ouvert"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Situation"
+                }
+              }
+            },
+            "description": "Succès"
+          },
+          "default": {
+            "description": "Erreur, vérifier le statut HTTP"
+          }
+        },
+        "security": [
+          {
+            "jeton": []
+          }
+        ],
+        "x-role": "gestion"
+      }
+    }
+  }
+}

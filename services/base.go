@@ -73,6 +73,7 @@ func urlPG(dsn string) bool {
 }
 
 type Base struct {
+	relais    *relais
 	migration string
 	joursAvis int
 	ecrivain  *ecrivainLocal
@@ -86,6 +87,10 @@ type Base struct {
 }
 
 func (b *Base) Fermer() {
+	if b.relais != nil && b.relais.client != nil {
+		b.relais.client.CloseIdleConnections()
+		b.relais.persistant.CloseIdleConnections()
+	}
 	if b.ecrivain != nil {
 		b.ecrivain.fermer()
 	}
@@ -248,6 +253,10 @@ func connecter(ctx context.Context, p *programme.Programme, dir, dsn string, exi
 				return nil, fmt.Errorf("base PostgreSQL déjà utilisée ou inaccessible")
 			}
 			if ok {
+				var partage bool
+				if err := b.db.QueryRowContext(ctx, "SELECT to_regnamespace('sialors_relais') IS NOT NULL").Scan(&partage); err != nil || partage {
+					return nil, fmt.Errorf("base réservée au service partagé ou inaccessible")
+				}
 				break
 			}
 			select {
@@ -270,12 +279,36 @@ func Ouvrir(ctx context.Context, p *programme.Programme, dir, dsn string) (b *Ba
 			garde.Fermer()
 		}
 	}()
-	s := p.Service
 	t, e := b.debut(ctx)
 	if e != nil {
 		return nil, e
 	}
 	defer t.Rollback()
+	if e = t.preparerSchema(); e != nil {
+		return nil, e
+	}
+	if e = t.Commit(); e != nil {
+		return nil, e
+	}
+	if e = b.preparerLots(ctx); e != nil {
+		return nil, e
+	}
+	// Une connexion privée à SQLite conserve la synchronisation FULL.
+	if b.ecrivain != nil {
+		var pages int
+		if err = b.db.QueryRowContext(ctx, "PRAGMA wal_autocheckpoint=128").Scan(&pages); err != nil || pages != 128 {
+			return nil, fmt.Errorf("réglage du journal de la file locale impossible")
+		}
+	}
+	return b, nil
+}
+
+// L’installation de l’espace partagé est réservée au propriétaire de
+// la base. Un hôte qui rejoint l’espace n’initialise jamais les files.
+func (t *transaction) preparerSchema() error {
+	b, p := t.b, t.b.p
+	s := p.Service
+	var e error
 	seq := "INTEGER PRIMARY KEY AUTOINCREMENT"
 	if b.pg {
 		seq = "BIGSERIAL PRIMARY KEY"
@@ -287,57 +320,44 @@ func Ouvrir(ctx context.Context, p *programme.Programme, dir, dsn string) (b *Ba
 		"CREATE TABLE IF NOT EXISTS sa_messages (seq " + seq + ",file TEXT NOT NULL,cle TEXT NOT NULL,corps TEXT NOT NULL,groupe TEXT NOT NULL,etat TEXT NOT NULL,essais INTEGER NOT NULL DEFAULT 0,prochain BIGINT NOT NULL DEFAULT 0,resultat TEXT NOT NULL DEFAULT '',UNIQUE(file,cle))",
 	} {
 		if _, e = t.exec(req); e != nil {
-			return nil, e
+			return e
 		}
 	}
 	if e = t.controlerOuverture(); e != nil {
-		return nil, e
+		return e
 	}
 	if p.ConsigneAvis() {
 		if e = t.preparerAvis(); e != nil {
-			return nil, e
+			return e
 		}
 	}
 	if e = t.indexFiles(); e != nil {
-		return nil, e
+		return e
 	}
 	for _, tab := range s.Tables {
 		if e := t.migrer(tab); e != nil {
-			return nil, e
+			return e
 		}
 	}
 	for _, q := range s.Files {
 		if _, e = t.exec("INSERT INTO sa_capacite(nom,utilises) VALUES(?,0) ON CONFLICT(nom) DO NOTHING", q.Nom); e != nil {
-			return nil, e
+			return e
+		}
+		if b.relais != nil {
+			continue
 		}
 		etat := "attente"
 		if q.Cible != "" && !q.Dedoublonne {
 			etat = "incertain"
 		}
 		if _, e = t.exec("UPDATE sa_messages SET etat=? WHERE file=? AND etat='actif'", etat, q.Nom); e != nil {
-			return nil, e
+			return e
 		}
 		if _, e = t.exec("UPDATE sa_capacite SET utilises=(SELECT count(*) FROM sa_messages WHERE file=? AND etat IN ('attente','actif','incertain')) WHERE nom=?", q.Nom, q.Nom); e != nil {
-			return nil, e
+			return e
 		}
 	}
-	if e = t.Commit(); e != nil {
-		return nil, e
-	}
-	if e = b.preparerLots(ctx); e != nil {
-		return nil, e
-	}
-	// Les insertions groupées produisent des rafales de pages. Répartir
-	// leur recopie dans la base sur de plus petits points de contrôle.
-	// Ce paramètre est local à la connexion, distinct de la synchronisation
-	// FULL des transactions. Aucun changement du mode des autres services.
-	if b.ecrivain != nil {
-		var pages int
-		if err = b.db.QueryRowContext(ctx, "PRAGMA wal_autocheckpoint=128").Scan(&pages); err != nil || pages != 128 {
-			return nil, fmt.Errorf("réglage du journal de la file locale impossible")
-		}
-	}
-	return b, nil
+	return nil
 }
 
 // Seuls les noms contrôlés par le lecteur SiAlors entrent dans la requête.
@@ -561,10 +581,14 @@ func (t *transaction) donnees(tab *programme.Table, operation, acteur string, ar
 }
 
 func (b *Base) Agir(ctx context.Context, ac *programme.Action, compte, role, cle string, entree map[string]any) (string, error) {
-	if ac == nil || ac != b.p.Service.Actions[ac.Nom] {
+	return b.agir(ctx, ac, compte, role, cle, entree, nil)
+}
+
+func (b *Base) agir(ctx context.Context, ac *programme.Action, compte, role, cle string, entree map[string]any, demande *demandeRelais) (string, error) {
+	if ac == nil || ac != b.p.Service.Actions[ac.Nom] || (b.relais == nil) != (demande == nil) {
 		return "", ErrRefus
 	}
-	if ac.Role != "public" && (compte == "" || role != ac.Role) {
+	if demande == nil && ac.Role != "public" && (compte == "" || role != ac.Role) {
 		return "", ErrRefus
 	}
 	if ac.Ecriture() && !identifiant(cle) {
@@ -575,6 +599,16 @@ func (b *Base) Agir(ctx context.Context, ac *programme.Action, compte, role, cle
 		return "", e
 	}
 	defer t.Rollback()
+	revision := b.revision
+	if demande != nil {
+		if e = t.autoriser(demande); e != nil {
+			return "", e
+		}
+		if demande.role != ac.Role {
+			return "", ErrRefus
+		}
+		compte, revision = demande.compte, demande.revision
+	}
 	scope := []string{compte, ac.Chemin, cle}
 	// Maintenir les reçus des routes POST de la série 1.0.
 	if ac.Ecriture() && (ac.Methode != "POST" || ac.Parametre() != "") {
@@ -591,6 +625,11 @@ func (b *Base) Agir(ctx context.Context, ac *programme.Action, compte, role, cle
 	contenu := hash(serial(entree))
 	nb := 0
 	if ac.Ecriture() {
+		if demande != nil {
+			if e = t.reserverRecu(demande, uid); e != nil {
+				return "", e
+			}
+		}
 		var old, reponse string
 		e = t.une("SELECT contenu,reponse FROM sa_requetes WHERE cle=?", uid).Scan(&old, &reponse)
 		if e == nil {
@@ -621,11 +660,22 @@ func (b *Base) Agir(ctx context.Context, ac *programme.Action, compte, role, cle
 			}
 			return true, t.consigner(compte, preuve, time.Now().UTC())
 		case "identifiant":
+			if demande != nil {
+				if demande.suivi == "" {
+					return nil, ErrRefus
+				}
+				return demande.suivi, nil
+			}
 			return uid[:32], nil
 		case "version_droits":
-			return b.revision, nil
+			return revision, nil
 		case "habilite":
 			nom, role := v[0].(string), v[1].(string)
+			if demande != nil {
+				var ok bool
+				err = t.une("SELECT COALESCE(roles->>CAST(? AS text)=?,false) FROM sa_droits", nom, role).Scan(&ok)
+				return ok, err
+			}
 			return nom != "" && role != "" && b.roles[nom] == role, nil
 		case "compte":
 			return compte, nil
@@ -636,6 +686,9 @@ func (b *Base) Agir(ctx context.Context, ac *programme.Action, compte, role, cle
 				return nil, ErrRefus
 			}
 			nb++
+			if demande != nil {
+				return true, t.deposerSuivi(q, demande, nb, v[0])
+			}
 			return true, t.deposer(q, uid+"-"+strconv.Itoa(nb), v[0])
 		}
 		if tab := b.p.Service.Tables[nom]; tab != nil {

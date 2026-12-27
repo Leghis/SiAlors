@@ -499,6 +499,80 @@ fin`,
       action: "Simuler un filtre sur des lignes",
     },
   ),
+  exercice(
+    "Retrouver le reçu d’un dépôt",
+    "Une station peut présenter deux fois la même clé après une coupure. L’accès est déjà contrôlé ici. Si la clé est connue, comparez le contenu avant de rendre le reçu existant.",
+    "Pour une clé connue et un contenu identique, affichez « même reçu ». Un contenu différent doit produire « conflit ».",
+    `fonction deposer(connue : booléen, identique : booléen) : texte
+  si non connue alors
+    retourner "nouveau dépôt"
+  fin
+  si identique alors
+    retourner "même reçu"
+  fin
+  retourner "conflit"
+fin
+
+programme station
+  afficher deposer(vrai, vrai)
+fin`,
+    ["si identique alors", "si non identique alors"],
+    "même reçu",
+    "La ligne 5 doit accepter un contenu identique. Retirez la négation.",
+    "Ici la fonction décrit le choix. Dans le service réel, la clé est limitée au titulaire et à sa route. Le conflit correspond à une réponse HTTP 409.",
+    ["deposer(vrai, vrai)", "deposer(vrai, faux)", "conflit"],
+  ),
+  exercice(
+    "Fixer la fin d’une réservation",
+    "Un hôte a le droit de terminer un travail pendant une durée appelée bail. Une autre machine peut le reprendre à l’échéance. Le numéro de génération augmente à chaque réservation.",
+    "À 1 500 ms, affichez « expiré ». Avant la limite, le numéro de la réservation doit encore être celui du travail en cours.",
+    `fonction etat(numero : entier, generation : entier, instant : entier) : texte
+  si numero != generation alors
+    retourner "ancienne réponse"
+  fin
+  si instant >= 1500 alors
+    retourner "expiré"
+  fin
+  retourner "valide"
+fin
+
+programme calcul
+  afficher etat(1, 1, 1500)
+fin`,
+    [">= 1500", "> 1500"],
+    "expiré",
+    "Incluez l’instant exact de l’échéance dans le cas expiré.",
+    "Une ancienne réponse reste invalide même si le bail suivant dure encore. Sur les hôtes privés, PostgreSQL fournit l’heure et arbitre les réservations.",
+    ["etat(1, 1, 1500)", "etat(1, 2, 1510)", "ancienne réponse"],
+  ),
+  exercice(
+    "Déclarer la livraison d’un bulletin",
+    "Une file persistante garde les messages à traiter. Son destinataire HTTPS doit figurer dans les permissions. Le mot dédupliquer suppose que ce destinataire reconnaît la clé de livraison.",
+    "Corrigez l’adresse pour terminer par /bulletins au pluriel. Vérifiez les trois permissions. Le port de la station reste 9443.",
+    `fonction preparer(x : texte) : texte = x
+file bulletins de texte
+  conserver sur disque
+  réessayer 3 fois
+  livrer "https://10.0.2.56:9444/bulletins" dédupliquer
+  à chaque avis appeler preparer(avis)
+fin
+
+action envoyer() : booléen requiert observation
+  route POST "/releves" en transaction
+  retourner bulletins.envoyer("S17")
+fin
+
+service station
+  écouter https "127.0.0.1:9443"
+  base postgres "BASE_PRIVEE"
+fin`,
+    ["/bulletins", "/bulletin"],
+    "base:BASE_PRIVEE\nconnexion:https://10.0.2.56:9444/bulletins\nécoute:https://127.0.0.1:9443",
+    "Modifiez uniquement le chemin entre les guillemets de la ligne 5.",
+    "Le navigateur vérifie les droits sans ouvrir la base ni le réseau. Pour comprendre la perte d’une réponse, simulez la panne de la station.",
+    ["9444", "9445", "base:BASE_PRIVEE\nconnexion:https://10.0.2.56:9445/bulletins\nécoute:https://127.0.0.1:9443"],
+    { verifier:true, lien:"/formation?projet=relais",action:"Suivre un bulletin sur deux hôtes" },
+  ),
 ];
 
 export function autreVersion(fiche, source) {

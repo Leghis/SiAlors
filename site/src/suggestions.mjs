@@ -182,6 +182,7 @@ function contexteCode(avant, fichiers, catalogue, regle) {
     modules = new Set(["réseau", "taches"]),
     imports = new Set(),
     tables = new Map(),
+    files = new Map(),
     unites = new Set();
   let dansStructure = false;
   const piles = [{ genre: "racine", variables: new Map() }];
@@ -455,6 +456,20 @@ function contexteCode(avant, fichiers, catalogue, regle) {
           actif().droits.set(nom, [nom]);
         continue;
       }
+      if (mot === "file" && nom && actif().genre === "racine") {
+        const type = ligne.split(/\s+/)[3];
+        if (type && identifiantCode.test(nom)) {
+          files.set(nom, type);
+          ouvrir("file");
+          actif().typeMessage = type;
+          actif().clauses = new Set();
+        }
+        continue;
+      }
+      if (actif().genre === "file") {
+        actif().clauses.add(mot);
+        continue;
+      }
       if (mot === "action") {
         const f = fonctionCode(ligne.replace(/^action /, "fonction "));
         ouvrir("action", f?.params);
@@ -594,6 +609,7 @@ function contexteCode(avant, fichiers, catalogue, regle) {
     modules,
     imports,
     variables: variables(),
+    files, typeMessage: actif().typeMessage, clauses: actif().clauses,
     tables,
     unites,
     champs,
@@ -823,7 +839,7 @@ export function proposerCode({
   // Dans une instruction composée, remplacer aussi le premier mot déjà
   // saisi. Conserver l’indentation et ne jamais doubler « pour » ou « écouter ».
   const compose = ligne.match(
-    /^\s*((?:pour|écouter|ecouter|base) [\p{L}\p{M}]+)$/iu,
+    /^\s*((?:pour|écouter|ecouter|base|ordre|conserver|à|route) [\p{L}\p{M}]+)$/iu,
   )?.[1];
   const partiel = compose || ligne.match(nomFin)?.[0] || "";
   if (/^\d/.test(partiel) || partiel.length > 80) return vide();
@@ -951,7 +967,30 @@ export function proposerCode({
       seulementSignature: true,
     };
   }
-  if (ctx.bloc === "service" && enTete) {
+  if (ctx.bloc === "file") {
+    const type = ctx.typeMessage, clauses = ctx.clauses;
+    const traitements = [...ctx.fonctions.values()].filter(f =>
+      f.ligne && !f.nom.includes(".") && f.params.length === 1 &&
+      f.params[0].type === type && ["texte","booléen"].includes(f.type));
+    const groupes = ctx.champs(type).filter(c=>c.type==="texte" || c.type==="entier");
+    if(/^ordre par$/u.test(texteAvant)){
+      for(const c of groupes)
+        mot(c.nom,c.nom,`Ordonner les messages de type ${type} par ${c.nom}.`,0,"champ");
+    } else if (/^\s*livrer\s+"https:\/\/[^"]+"\s+$/u.test(ligne.slice(0, ligne.length-partiel.length))) {
+      mot("dédupliquer","dédupliquer","Uniquement si le destinataire sait reconnaître la même clé de livraison.",0);
+    } else if (enTete) {
+      if(!clauses.has("conserver")) {
+        bloc("conserver sur disque","conserver sur disque","Rendre la file persistante avant de définir ses options.",0);
+      } else if(!clauses.has("à")){
+        if(!clauses.has("limite"))bloc("limite","limite «10000» messages","Capacité de la file, de 1 à 100 000 messages.",3);
+        if(!clauses.has("traiter"))bloc("traiter","traiter «4» en parallèle","De 1 à 8 traitements simultanés par hôte.",2);
+        if(!clauses.has("réessayer"))bloc("réessayer","réessayer «3» fois","De 0 à 10 reprises. Un envoi incertain sans garantie attend une vérification.",2);
+        if(!clauses.has("ordre") && groupes.length)bloc("ordre par",`ordre par «${groupes[0].nom}»`,"Traiter dans l’ordre les messages d’un même groupe.",1);
+        if(!clauses.has("livrer"))bloc("livrer",'livrer "https://«127.0.0.1:9444»/«bulletins»"',"Déclarer l’adresse HTTPS exacte. Le destinataire doit accepter la clé de livraison.",2);
+        for(const f of traitements)bloc("à chaque "+f.nom,`à chaque avis appeler ${f.nom}(avis)`,"Appliquer la fonction à un message de type "+type+".",0);
+      } else mot("fin","fin","Terminer la file.",0);
+    }
+  } else if (ctx.bloc === "service" && enTete) {
     bloc(
       "écouter http",
       'écouter http "127.0.0.1:«9080»"',
@@ -964,6 +1003,8 @@ export function proposerCode({
       "Nom du fichier local ouvert par le service.",
       1,
     );
+    bloc("écouter https",'écouter https "127.0.0.1:«9443»"',"Écouter localement en HTTPS avec un certificat. Le mode partagé exige deux identités vérifiées.",1);
+    bloc("base postgres",'base postgres "«BASE_PRIVEE»"',"Nom de la variable d’environnement portant la connexion. Gardez les secrets hors du code.",2);
     for (const [protocole, type, port] of [
       ["tcp", "texte", 9082],
       ["udp", "octets", 9083],
@@ -1064,6 +1105,12 @@ export function proposerCode({
       for (const [nom, x] of ctx.structures)
         if (typeAttendu && x.variante && nom.startsWith(objet + "."))
           mot(nom.slice(objet.length + 1), undefined, nom, 1, "type");
+    } else if (ctx.files.has(objet) && ctx.transaction) {
+      const type = ctx.files.get(objet);
+      const valeur = [...ctx.variables.values()].find(v=>v.type===type)?.nom;
+      const argument = valeur ? `«${valeur}»` : type==="texte" ? '"«message»"' : "«message»";
+      mot("envoyer",bout.trimStart().startsWith("(")?"envoyer":`envoyer(${argument})`,
+        `Déposer un message de type ${type} dans la même transaction.`,0,"fonction");
     } else if (table && ctx.action) {
       for (const [nom, s, aide] of [
         ["lire", '"«R1»"', "Lire une ligne par clé."],
@@ -1290,6 +1337,12 @@ export function proposerCode({
           const nomTable =
             typeTable[0].toLowerCase() + typeTable.slice(1) + "s";
           const derniereTable = [...ctx.tables.keys()].at(-1);
+          const traitement=[...ctx.fonctions.values()].reverse().find(f=>f.ligne && !f.nom.includes(".") &&
+            f.params.length===1 && ["texte","booléen"].includes(f.type) &&
+            (f.params[0].type==="texte"||ctx.structures.has(f.params[0].type)));
+          bloc("file",(traitement?"":"fonction preparer(avis : texte) : texte = avis\n")+
+            `file «messages» de ${traitement?.params[0].type||"texte"}\n  conserver sur disque\n  à chaque avis appeler ${traitement?.nom||"preparer"}(avis)\nfin`,
+            "Préparer les messages après la validation de la transaction.",6);
           bloc(
             "table",
             (declaration
@@ -1390,13 +1443,15 @@ export function proposerCode({
             "Déclarer les besoins du programme avant ses instructions.",
             4,
           );
-        if (ctx.bloc === "action")
+        if (ctx.bloc === "action"){
+          bloc("route POST",'route POST "/«releves»" en transaction',"Enregistrer le reçu et les écritures ensemble. Rôle privé et clé de demande requis.",3);
           bloc(
             "route",
             'route GET "/«etat»"',
             "Associer un chemin HTTP à une lecture.",
             2,
           );
+        }
         mot(
           "afficher",
           bout.trim() ? "afficher" : "afficher ",
@@ -1490,6 +1545,16 @@ export function proposerCode({
         enTete ? 9 : 3,
         "module",
       );
+    if(ctx.transaction) {
+      for(const [n,type] of ctx.files)
+        mot(n,n+".","Déposer un message de type "+type+" dans la file.",2,"file");
+      for(const [n,args,aide] of [
+        ["identifiant","","Référence du dépôt. Elle reste la même pour une relecture."],
+        ["version_droits","","Révision à associer à un accord et à vérifier avant de l’utiliser."],
+        ["habilite", '«compte()», "«gestion»"', "Vérifier le rôle actuel d’un compte avant l’écriture."],
+      ])mot(n,bout.trimStart().startsWith("(")?n:`${n}(${args})`,aide,2,"fonction");
+    }
+    if(ctx.action)mot("compte",bout.trimStart().startsWith("(")?"compte":"compte()","Nom du titulaire actuel.",3,"fonction");
     if (ctx.action)
       for (const n of ctx.tables.keys())
         mot(n, n + ".", "Afficher les opérations autorisées.", 2, "table");

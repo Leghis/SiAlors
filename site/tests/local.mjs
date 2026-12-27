@@ -61,7 +61,10 @@ try {
       if (process.env.CAPTURES)
         await p.screenshot({
           path: "test-results/local-" + nav + "-" + n + "-" + w + ".png",
-          fullPage: true,
+          // Pendant une capture pleine page, Chrome peut passer par une
+          // hauteur de 1 px. Comme une vraie sortie de champ, cela ferme
+          // les suggestions ancrées au curseur. Capturer la zone de saisie.
+          fullPage: n !== "module",
         });
     };
     if (w === 320) await p.click("#theme");
@@ -137,8 +140,56 @@ try {
       "doubler",
     );
     await capture("module");
-    await ed.press("Enter");
-    assert.match(await ed.inputValue(), /calcul.doubler\(/);
+    // Laisser passer la mise en page et les événements de sélection avant
+    // de vérifier la stabilité du choix, même lorsque les captures sont coupées.
+    await p.evaluate(
+      () =>
+        new Promise((ok) =>
+          requestAnimationFrame(() => requestAnimationFrame(ok)),
+        ),
+    );
+    assert.ok(await ed.evaluate((e) => document.activeElement === e));
+    const option = p.locator(".sa-completion [aria-selected=true]");
+    assert.equal(
+      await option.locator(".sa-libelle-code").innerText(),
+      "doubler",
+    );
+    assert.ok(
+      await option.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return (
+          r.width > 0 &&
+          r.height > 0 &&
+          r.left >= -1 &&
+          r.top >= -1 &&
+          r.right <= innerWidth + 1 &&
+          r.bottom <= innerHeight + 1
+        );
+      }),
+      "La suggestion doit rester visible avant la validation au clavier.",
+    );
+    await p.keyboard.press("Enter");
+    assert.match(await ed.inputValue(), /calcul\.doubler\(/);
+    // La proposition doit suivre le curseur lors d'un changement de largeur.
+    // Le mobile s'élargit et la fenêtre de bureau se resserre.
+    await ed.fill(principal.split("aire")[0]);
+    await ed.pressSequentially("d");
+    assert.equal(
+      await option.locator(".sa-libelle-code").innerText(),
+      "doubler",
+    );
+    const taille = p.viewportSize();
+    await p.setViewportSize({ ...taille, width: w === 320 ? 390 : 1024 });
+    await p.evaluate(
+      () =>
+        new Promise((ok) =>
+          requestAnimationFrame(() => requestAnimationFrame(ok)),
+        ),
+    );
+    assert.ok(await option.isVisible());
+    await p.keyboard.press("Tab");
+    assert.match(await ed.inputValue(), /calcul\.doubler\(/);
+    await p.setViewportSize(taille);
     await ed.fill(principal.replace("aire", "doubler"));
     assert.equal(await run(), "8");
     const [telechargement] = await Promise.all([

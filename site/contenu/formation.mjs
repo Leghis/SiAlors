@@ -87,7 +87,7 @@ const prevoir = `<section data-seance="depart" class="lecon premier-pas" hidden>
 <img src="/trajet-560.webp" srcset="/trajet-560.webp 560w, /trajet-1140.webp 1140w" alt="Un train à quai près d’une horloge." width="1140" height="760" loading="lazy">
 <div class="prediction" role="group" aria-label="Faut-il signaler le trajet ?"><button type="button" data-reponse="oui" class="discret" aria-pressed="false">Oui</button><button type="button" data-reponse="non" class="discret" aria-pressed="false">Non</button></div>
 <p class="retour-base" id="raison-trajet" aria-live="polite">Choisissez une réponse. Vous pouvez réessayer.</p>
-<div class="suite-lecon"><a href="#etape-42" class="texte-action">${icone("retour")} Précédent</a><a href="#lecon-1" class="bouton">Écrire la condition ${icone("suivant")}</a></div></section>`;
+<div class="suite-lecon"><a href="#etape-45" class="texte-action">${icone("retour")} Précédent</a><a href="#lecon-1" class="bouton">Écrire la condition ${icone("suivant")}</a></div></section>`;
 
 const decider = `<article class="lecon exercice" id="exercice" data-seance="lecon" hidden>
 <p class="notation" id="rang"></p><h2 id="objectif" tabindex="-1"></h2>
@@ -216,6 +216,11 @@ const ateliers = [
     "Reprendre après une coupure",
     "Ajoutez une échéance, retrouvez les écritures tardives puis filtrez cinq retours par date et par montant.",
   ],
+  [
+    "relais",
+    "Un relevé, deux hôtes",
+    "Coupez la liaison d’une station météo, retrouvez le reçu et décidez quand renvoyer le bulletin.",
+  ],
 ];
 const niveaux = [
   ["Pour débuter", 0, 3],
@@ -227,7 +232,7 @@ const projet = ([url, nom, t, cle], i) =>
 const pratiquer = `<section class="lecon" data-seance="projets" hidden>
 <p class="notation">Mise en pratique</p><h2 tabindex="-1">Choisissez un projet</h2><p class="explication">Démarrez par un exemple court ou assemblez plusieurs fichiers dans un atelier. Tout se fait ici avec des données fictives.</p>
 <details class="explication-code chemin-depart" open><summary>Explorer par domaine</summary>
-<div><a href="/?programme=rosace#comprendre">Dessiner par le calcul</a><a href="#etape-18">Compter des pixels</a><a href="#etape-23">Compresser un texte</a><a href="#etape-33">Répartir un calcul</a><a href="#etape-35">Détecter une anomalie</a><a href="#etape-36">Classer des messages</a><a href="#etape-39">Préparer un client TCP</a><a href="#etape-41">Déclarer une API HTTP</a><a href="#etape-42">Stocker des données</a></div>
+<div><a href="/?programme=rosace#comprendre">Dessiner par le calcul</a><a href="#etape-18">Compter des pixels</a><a href="#etape-23">Compresser un texte</a><a href="#etape-33">Répartir un calcul</a><a href="#etape-35">Détecter une anomalie</a><a href="#etape-36">Classer des messages</a><a href="#etape-39">Préparer un client TCP</a><a href="#etape-41">Déclarer une API HTTP</a><a href="#etape-42">Stocker des données</a><a href="#etape-43">Retrouver un reçu</a><a href="#etape-45">Livrer un bulletin</a></div>
 <p>Les exercices de réseau et de stockage vérifient les déclarations et les permissions. Pour démarrer un serveur, passez dans le terminal.</p></details>
 <div class="liste-projets">${niveaux
   .map(

@@ -1,6 +1,6 @@
 # Le 29 février est-il dans les délais ?
 
-Commerce et opérations · SiAlors 2.0.0-dev.7 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.8 · Dossiers fictifs
 
 Un colis acheté le 30 janvier 2028 peut être retourné pendant trente jours. À partir de deux heures d’attente, la boutique prévoit une relance.
 
@@ -10,7 +10,7 @@ Le programme ajoute trente jours civils à l’achat. Il vérifie ensuite la dat
 
 Le 29 février, la ligne 8 propose une relance après exactement 120 minutes. Une minute plus tôt, la ligne 9 laisse le dossier tel quel.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeancier/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeancier/lot.csv?v=2.0.0-dev.7)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeancier/regle.sialors?v=2.0.0-dev.8) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/echeancier/lot.csv?v=2.0.0-dev.8)
 
 ## Comment lire la décision
 

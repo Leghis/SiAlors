@@ -1,4 +1,4 @@
-"""Trois témoins, sur les mêmes colonnes entières que les autres lecteurs."""
+"""Six témoins, sur les mêmes colonnes entières que les autres lecteurs."""
 from datetime import date, timedelta
 import json
 import resource
@@ -44,8 +44,38 @@ def rapprochement(v):
     return choix(9, "Examiner le complément") if supplement else choix(10)
 
 
+def depot(v):
+    autorise, connue, identique = v
+    if not autorise:
+        return choix(5, "Refuser")
+    if not connue:
+        return choix(6, "Enregistrer")
+    return choix(8) if identique else choix(7, "?")
+
+
+def reservation(v):
+    titulaire, numero, generation, instant, limite = v
+    if not titulaire:
+        return choix(7, "?")
+    if numero != generation:
+        return choix(8, "Écarter la réponse")
+    return choix(9, "Libérer la place") if instant >= limite else choix(10)
+
+
+def transmission(v):
+    confirme, en_cours, contact, dedoublonne, autorise = v
+    if confirme or en_cours:
+        return choix(7)
+    if contact and (not dedoublonne or not autorise):
+        return choix(8, "?")
+    if not autorise:
+        return choix(9, "Suspendre")
+    return choix(10, "Renvoyer avec la même clé") if contact else choix(11, "Envoyer")
+
+
 if __name__ == "__main__":
-    calcul = {"echeancier": echeancier, "periode": periode, "rapprochement": rapprochement}[sys.argv[1]]
+    calcul = {"echeancier": echeancier, "periode": periode, "rapprochement": rapprochement,
+              "depot": depot, "reservation": reservation, "transmission": transmission}[sys.argv[1]]
     lot = json.load(sys.stdin)
     for _ in range(int(sys.argv[2])):
         debut = time.perf_counter_ns()

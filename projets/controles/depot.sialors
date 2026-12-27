@@ -1,0 +1,26 @@
+règle depot
+  entrée autorise : booléen
+  entrée connue : booléen
+  entrée identique : booléen
+  si non autorise alors proposer "Refuser"
+  si non connue alors proposer "Enregistrer"
+  si non identique alors vérifier
+  sinon conserver
+fin
+
+exemple "Une photo du ciel est déposée pour la première fois"
+  avec autorise = vrai, connue = faux, identique = faux
+  alors proposer "Enregistrer"
+fin
+exemple "La réponse a disparu, la même photo revient avec sa clé"
+  avec autorise = vrai, connue = vrai, identique = vrai
+  alors conserver
+fin
+exemple "Deux photos différentes portent la même clé"
+  avec autorise = vrai, connue = vrai, identique = faux
+  alors vérifier
+fin
+exemple "Le rôle a été retiré"
+  avec autorise = faux, connue = vrai, identique = vrai
+  alors proposer "Refuser"
+fin

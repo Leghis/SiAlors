@@ -1,4 +1,4 @@
-# SiAlors 2.0.0-dev.7 · 09 · Prendre une décision
+# SiAlors 2.0.0-dev.8 · 09 · Prendre une décision
 
 ## Règle 1 · Écrire une condition
 

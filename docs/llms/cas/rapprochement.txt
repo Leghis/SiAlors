@@ -1,6 +1,6 @@
 # Quelle écriture demande une décision humaine ?
 
-Commerce et opérations · SiAlors 2.0.0-dev.7 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.8 · Dossiers fictifs
 
 Après le retour à l’ancien schéma, l’équipe rapproche le reçu, l’événement et les deux montants de chaque dossier.
 
@@ -10,7 +10,7 @@ La règle signale une pièce manquante ou un changement de montant. Une colonne 
 
 Pour deux montants de 12,50 et une échéance conservée, la ligne 9 demande de revoir le complément.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rapprochement/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rapprochement/lot.csv?v=2.0.0-dev.7)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rapprochement/regle.sialors?v=2.0.0-dev.8) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rapprochement/lot.csv?v=2.0.0-dev.8)
 
 ## Comment lire la décision
 

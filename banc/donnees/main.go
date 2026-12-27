@@ -78,7 +78,8 @@ func main() {
 		panic("langue scénario passages")
 	}
 	langue, nom, n := os.Args[1], os.Args[2], doit(strconv.Atoi(os.Args[3]))
-	temoin := map[string]func([]int64) moteur.Decision{"echeancier": echeancier, "periode": periode, "rapprochement": rapprochement}[nom]
+	temoin := map[string]func([]int64) moteur.Decision{"echeancier": echeancier, "periode": periode, "rapprochement": rapprochement,
+		"depot": depot, "reservation": reservation, "transmission": transmission}[nom]
 	if temoin == nil || n < 1 || n > 200 || langue != "SiAlors" && langue != "Go" {
 		panic("paramètres")
 	}

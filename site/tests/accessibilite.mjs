@@ -57,6 +57,11 @@ try {
       "/comparer?mesure=ia-volume#mesures",
       "/comparer?mesures=performances#vigilance",
       "/formation?projet=echeances",
+      "/formation#etape-45",
+      "/formation?projet=relais",
+      "/formation?aide=technique#service-partage",
+      "/comparer?mesure=relais-transmission#mesures",
+      "/comparer?mesures=performances#relais",
       "/formation?projet=echeances#calendrier",
       "/formation?projet=programmes#libre",
       "/formation?aide=guide#dates-guide",
@@ -103,6 +108,7 @@ try {
         }
       }
       if(route.includes("projet=echeances"))await p.waitForSelector("#ech-choix button")
+      if(route.includes("projet=relais")) await p.waitForFunction(()=>document.querySelector("#rl-decision")?.textContent==="Enregistrer")
       if(route.endsWith("#calendrier")||route.endsWith("#libre")){
         const ed=p.locator(route.endsWith("#libre")?"#source08":"#code-r2")
         await ed.fill("utiliser temps\nprogramme monjour\n  afficher temps")

@@ -98,6 +98,22 @@ const vues = {
     "Performances SQL",
     "L’index et la pagination par date puis par code sur 48 000 lignes.",
   ],
+  panne: [
+    "Coupure sur Atlas",
+    "La réponse est perdue. Le registre conserve un seul dépôt.",
+  ],
+  orion: [
+    "Reprise sur Orion",
+    "Le destinataire reconnaît le doublon. Une réponse tardive d’Atlas ne modifie plus la livraison.",
+  ],
+  reservation: [
+    "Vérifier la réservation",
+    "La règle écarte la réponse de l’ancien hôte et montre la ligne exécutée.",
+  ],
+  incertitude: [
+    "Livraison incertaine",
+    "Sans reconnaissance des doublons, Orion attend la vérification du registre distant.",
+  ],
   journal: ["Journal des versions", version + " · " + historique[0].titre],
   module: [
     "Erreur de type",
@@ -310,6 +326,45 @@ async function capturer() {
         await ouvrir(p, url + "/comparer?mesures=performances#donnees");
         await p.waitForSelector("#donnees:visible");
         await capture("donnees");
+        await ouvrir(p, url + "/formation?projet=relais");
+        await p.waitForFunction(
+          () => document.querySelector("#rl-decision")?.textContent === "Enregistrer",
+        );
+        const avancer = async (etats) => {
+          for (const etat of etats) {
+            await p.click("#rl-suivant");
+            await p.waitForSelector(`#rl-plan[data-etat="${etat}"]`);
+          }
+        };
+        // Conserver ensemble les compteurs, la ligne exécutée et les gestes
+        // proposés, même lorsque le plan dépasse la hauteur d'un téléphone.
+        const extrait = async (nom, cible = ".rl-parcours") => {
+          const clip = await p.locator(cible).evaluate(async (bloc) => {
+            await document.fonts.ready;
+            const rect = bloc.getBoundingClientRect();
+            const y = Math.max(0, Math.floor(rect.top + scrollY) - 8);
+            return {
+              x: 0,
+              y,
+              width: innerWidth,
+              height: Math.ceil(rect.bottom + scrollY) + 8 - y,
+            };
+          });
+          await capture(nom, { fullPage: true, clip });
+        };
+        await avancer(["depot", "coupe"]);
+        await extrait("panne");
+        await avancer(["retrouve", "expire", "confirme", "tardif"]);
+        await extrait("orion");
+        await p.click("#rl-rejouer");
+        await p.waitForFunction(
+          () => document.querySelector("#rl-decision")?.textContent === "Écarter la réponse",
+        );
+        await extrait("reservation", "#experience");
+        await p.click("#rl-repartir");
+        await p.locator('input[name="rl-dedup"][value="non"]').check();
+        await avancer(["depot", "coupe", "retrouve", "expire", "doute"]);
+        await extrait("incertitude");
         await ouvrir(p, url + "/formation?aide=changelog");
         await p.locator('[data-edition="' + version + '"]:visible').waitFor();
         await capture("journal", { fullPage: true });

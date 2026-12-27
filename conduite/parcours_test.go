@@ -1,6 +1,7 @@
 package conduite
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -213,6 +214,49 @@ func TestCourseRevoquer(t *testing.T) {
 		a, b := <-sorties, <-sorties
 		if (a.Etat == "") == (b.Etat == "") {
 			t.Fatal(a, b)
+		}
+	}
+}
+
+// Reconstruire un début de dossier avec le format de la version précédente.
+// La migration transfère le dossier en attente et exige un nouveau visa.
+func TestMigrationDepuisDerniereEdition(t *testing.T) {
+	var edition int
+	if _, e := fmt.Sscanf(moteur.Version, "2.0.0-dev.%d", &edition); e != nil || edition < 2 {
+		t.Fatal("préciser la dernière édition à reprendre")
+	}
+	programme, d, cle := config(t)
+	_, trace, err := programme.Expliquer(d.Donnees)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, numero := range []int{edition - 1, edition + 1} {
+		p, err := EnMemoire(programme, cle, droits)
+		if err != nil {
+			t.Fatal(err)
+		}
+		corps, err := json.Marshal(struct {
+			Version, Programme string
+			Dossier            Dossier
+		}{fmt.Sprintf("2.0.0-dev.%d", numero), trace.Empreinte, d})
+		if err != nil {
+			t.Fatal(err)
+		}
+		lien := p.sceau("dossier", corps)
+		if err = p.ecrire(fmt.Sprintf("flux-%x-debut.json", d.ID), preuve{Type: "début", Dossier: lien, Debut: p.maintenant().UnixNano()}); err != nil {
+			t.Fatal(err)
+		}
+		essai(t, p, d, "valider", "lea", "", ErrPortee)
+		if numero > edition {
+			essai(t, p, d, "migrer", "lea", "", ErrPortee)
+			continue
+		}
+		essai(t, p, d, "migrer", d.Auteur, "", ErrDroit)
+		essai(t, p, d, "migrer", "lea", "en attente", nil)
+		essai(t, p, d, "migrer", "lea", "", ErrDoublon)
+		essai(t, p, d, "valider", "lea", "validé", nil)
+		if !essai(t, p, d, "reprendre", "lea", "terminé", nil).Nouveau {
+			t.Fatal("reprise absente")
 		}
 	}
 }

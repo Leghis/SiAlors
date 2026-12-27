@@ -1,6 +1,6 @@
 # Référence SiAlors 2.0
 
-Aperçu de développement · 2.0.0-dev.7 · [Grammaire des premiers programmes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.7.ebnf?v=2.0.0-dev.7)
+Aperçu de développement · 2.0.0-dev.8 · [Grammaire des premiers programmes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.8.ebnf?v=2.0.0-dev.8)
 
 SiAlors est un langage de programmation typé en français. Il permet d’écrire des programmes, des fonctions et des modules, de travailler sur des fichiers, de traiter des collections, de programmer des clients et des services réseau, de stocker des données et de lancer des tâches en parallèle. Il propose aussi des modèles d’IA locale, des règles, des tests et des workflows. Choisissez les fonctions utiles à votre projet.
 
@@ -8,7 +8,7 @@ SiAlors est un langage de programmation typé en français. Il permet d’écrir
 
 Lancez `siac creer mon-projet`, `siac tester mon-projet` puis `siac executer mon-projet` pour créer un premier fichier avec une fonction et un test. Le résultat est « Bonjour SiAlors ». Les mêmes commandes existent avec `sialors`. Depuis la dev.7, le modèle initial s’appelle `demarrage`. Pour retrouver l’ancien projet avec un CSV, demandez explicitement `sialors creer mon-projet devis`.
 
-Un autre modèle peut suivre le nom du dossier. Les modèles de programme sont `trajet`, `calendrier`, `parallele` et `devis`. Les modèles réseau et services sont `echo`, `client`, `messagerie`, `envois`, `achats`, `boutique`, `retours` et `echeances`. Vérifiez les permissions avant tout lancement. Seul un répertoire neuf peut être créé.
+Un autre modèle peut suivre le nom du dossier. Les modèles de programme sont `trajet`, `calendrier`, `parallele` et `devis`. Les modèles réseau et services sont `echo`, `client`, `messagerie`, `envois`, `achats`, `boutique`, `retours`, `echeances` et `relais`. Vérifiez les permissions avant tout lancement. Seul un répertoire neuf peut être créé.
 
 Le plus petit exemple ci-dessous tient dans un fichier indépendant.
 
@@ -18,138 +18,79 @@ programme accueil
 fin
 ```
 
-Enregistrez en UTF-8 sous `bonjour.sialors`. Exécutez `siac permissions bonjour.sialors` pour vérifier les droits, puis `siac executer bonjour.sialors`. La sortie est `Bonjour`. [Guide de démarrage](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/formation.txt?v=2.0.0-dev.7) · [Plateformes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/installation.md?v=2.0.0-dev.7).
+Enregistrez en UTF-8 sous `bonjour.sialors`. Exécutez `siac permissions bonjour.sialors` pour vérifier les droits, puis `siac executer bonjour.sialors`. La sortie est `Bonjour`. [Guide de démarrage](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/formation.txt?v=2.0.0-dev.8) · [Plateformes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/installation.md?v=2.0.0-dev.8).
 
 Un programme exécute une suite de consignes. Une fonction fournit une valeur. Une règle choisit une décision pour chaque dossier. Une action de service reçoit une requête. Le moteur ne mélange pas les déclarations de règles et de programmes dans une même unité. Un test de programme utilise `vérifier`. Un exemple de règle exprime la décision attendue avec `avec` et `alors`. L’index initial d’une liste en programme vaut 0. Une position de règle commence à 1.
 
-## Des unités et des réponses précises · Dev.3
+## Services sur deux hôtes · Dev.8
 
-Un colis pèse 400 grammes. Son expédition coûte 290 centimes. Ces deux quantités sont entières, mais les confondre produirait une facture fausse. `type Grammes = entier` crée un type distinct. Écrivez `Grammes(400)` pour le construire et `poids.valeur` pour récupérer sa valeur. Le nom distingue les unités. La fonction métier doit encore contrôler le signe et les bornes.
+Une station de pluie dépose un relevé sur Atlas. La connexion tombe après la validation. Orion reçoit une seconde fois le même relevé. Il renvoie le reçu existant. Le client peut alors vérifier si l’observatoire a aussi confirmé la livraison.
 
-```sialors
-type Grammes = entier
-type Centimes = entier
-variante Offre = Tarif(Centimes) ou Refus(texte) ou AVerifier
-
-fonction offrir(poids : Grammes) : Offre
-  si poids.valeur <= 0 alors
-    retourner AVerifier()
-  fin
-  si poids.valeur > 2000 alors
-    retourner Refus("Plus de 2 kg")
-  fin
-  si poids.valeur <= 500 alors
-    retourner Tarif(Centimes(290))
-  fin
-  retourner Tarif(Centimes(490))
-fin
-
-fonction expliquer(offre : Offre) : texte
-  selon offre
-    cas Tarif(prix) alors
-      retourner texte(prix.valeur) + " centimes"
-    cas Refus(motif) alors
-      retourner motif
-    cas AVerifier() alors
-      retourner "Pesée à vérifier"
-  fin
-fin
-
-programme affranchissement
-  pour chaque grammes dans [400, 1250, 2100, 0]
-    afficher expliquer(offrir(Grammes(grammes)))
-  fin
-fin
-
-test "500 g sont encore au premier tarif"
-  vérifier expliquer(offrir(Grammes(500))) = "290 centimes"
-  vérifier expliquer(offrir(Grammes(501))) = "490 centimes"
-fin
-test "La limite inclut deux kilos"
-  vérifier expliquer(offrir(Grammes(2000))) = "490 centimes"
-  vérifier expliquer(offrir(Grammes(2001))) = "Plus de 2 kg"
-fin
-test "Une masse négative demande une vérification"
-  vérifier expliquer(offrir(Grammes(-1))) = "Pesée à vérifier"
-fin
+```sh
+siac creer station relais
+siac verifier station
+siac tester station
 ```
 
-Suivez la première ligne de données. `Grammes(400)` passe les deux contrôles, `offrir` produit `Tarif(Centimes(290))` et le premier `cas` extrait `prix`. Le programme affiche `290 centimes`, `490 centimes`, `Plus de 2 kg` puis `Pesée à vérifier`. Remplacez `Grammes(500)` par `Centimes(500)` dans un test. La compilation doit refuser le mauvais type. Retirez `cas AVerifier()` et son retour. Le compilateur signale le chemin oublié.
+Le projet contient `principal.sialors`. La table privée enregistre la mesure du titulaire. L’action `enregistrer` traite `POST /releves` en transaction. La file persistante `bulletins` garde l’ordre par station. Le serveur a besoin de trois permissions explicites, pour la base, l’écoute et la destination HTTPS. WebAssembly vérifie les déclarations. Les ports et la base restent fermés dans le navigateur.
 
-Un type nominal enveloppe un scalaire parmi `entier`, `décimal`, `booléen`, `texte`, `octets` et `flottant`. Une `variante` énumère de 2 à 64 possibilités. Chaque constructeur porte zéro ou une valeur. Pour en transporter plusieurs, réunissez-les dans une structure. Déclarez `AVerifier` sans parenthèses puis écrivez `AVerifier()` pour le construire ou le reconnaître. Dans `cas Tarif(prix) alors`, `prix` reste local à la branche. Un cas ne peut apparaître qu’une fois. Couvrez tous les cas ou ajoutez `sinon`. Préférez la couverture explicite si une nouvelle réponse doit déclencher une relecture. La paire `json.encoderType` et `json.decoderType` conserve le nom de chaque unité et du cas retenu. Le lecteur refuse une deuxième branche, même en projection.
+### Installer le mode partagé
 
-### Limiter les opérations d’une fonction générique
+Le mode local garde l’écoute sur `127.0.0.1`. SQLite reste limité à un processus. Le profil partagé exige PostgreSQL, une seule écoute HTTPS, des tables et des actions privées. Il exclut les écrans, les minuteries, les sessions HTTP temporaires et la consignation d’avis. Utiliser une base dédiée neuve, sans schéma SiAlors existant. Il ne s’agit pas d’une migration en place.
 
-```sialors
-fonction moindre[T: ordonné](a : T, b : T) : T
-  si a < b alors
-    retourner a
-  fin
-  retourner b
-fin
+Les deux hôtes et l’exploitant doivent employer la même version, le même lecteur, le même programme et les mêmes modules. Un changement d’empreinte bloque l’ouverture. La commande `administrer` passe directement par la base. L’installateur est un rôle distinct des hôtes. Il peut créer le schéma. Les hôtes reçoivent seulement les droits de fonctionnement. Le profil vérifié utilise PostgreSQL 16.
 
-fonction total[N: nombre](a : N, b : N) : N = a + b
+L’URL de `BASE_PRIVEE` a la forme `postgres://atlas@10.0.2.55:5432/relais?sslmode=verify-full&sslcert=/cles/atlas.crt&sslkey=/cles/atlas.key&sslrootcert=/cles/serveurs.crt`. Remplacer les valeurs selon le poste. Utiliser un port, une adresse IPv4 privée explicite ou la boucle locale et des chemins absolus. Le serveur PostgreSQL demande un certificat client. L’URL ne contient pas de mot de passe. Ne jamais publier les clés ou les comptes réels.
 
-programme plafond
-  afficher moindre(35, 24)
-  afficher moindre("Lyon", "Tours")
-  afficher total(1.25, 2.00)
-fin
+Le nom de l’hôte est aussi son rôle de base et le nom commun du certificat. Le certificat couvre ce nom DNS et l’adresse d’écoute. `SIALORS_CERTIFICAT` et `SIALORS_CLE_TLS` désignent les deux mêmes fichiers que dans l’URL. `SIALORS_AUTORITE` désigne les certificats racines des hôtes et du destinataire. `SIALORS_AUTORITE_CLIENTS` sert à vérifier les appelants HTTPS. Le profil exige TLS 1.3 mutuel. Le destinataire est une URL HTTPS littérale sur adresse privée ou locale, sans redirection ni paramètres de requête.
+
+```sh
+# Sur le poste de l’exploitant, avec son identité et SIALORS_COMPTES
+siac administrer station initialiser atlas orion --base BASE_PRIVEE
+# Sur Atlas, sans SIALORS_COMPTES
+siac lancer station --hote atlas --interface 10.0.2.15 --bail-ms 1500 \
+  --ecouter https://127.0.0.1:9443 --base BASE_PRIVEE \
+  --connecter https://10.0.2.56:9444/bulletins
 ```
 
-Le programme affiche `24`, `Lyon` et `3.250000`. Les deux valeurs d’un appel ont le même type. Avec `ordonné`, comparez deux entiers, deux décimaux ou deux textes. Avec `nombre`, comparez, additionnez ou soustrayez des entiers ou des décimaux. La multiplication générique et le mélange entier et décimal sont refusés. `clé` accepte les entiers ou les textes. Les calculs restent contrôlés en cas de dépassement.
+Sur Orion, fournir ses propres fichiers, son rôle, `--hote orion` et `--interface 10.0.2.16`. Ces adresses appartiennent au banc privé. Le port reste celui du fichier SiAlors. Sans `--interface`, l’adresse locale déclarée reste en vigueur. La réservation dure 15 secondes par défaut. `--bail-ms` accepte de 100 à 300 000 millisecondes. Pour une installation, prévoir le temps du calcul et du transport. Les 1 500 ms de l’essai permettent de provoquer une réponse tardive.
 
-## Les types en quatre étapes · Dev.2
+### Déposer puis retrouver le reçu
 
-Un type précise ce que représente une valeur. `400` est un entier, `"400"` est un texte. Une addition de masses utilise des entiers. Les numéros de colis restent des textes et conservent donc leurs premiers zéros. On peut laisser le compilateur déduire le type ou l’annoncer avec `soit masse : entier = 400`.
+Avec un certificat client et un jeton Bearer autorisé, envoyer le JSON `{"code":"S17","station":"Col","pluie":6.25}` à `POST /releves`. Fournir `Content-Type: application/json` et une seule `Idempotency-Key` de 1 à 96 caractères parmi les lettres ASCII, chiffres, tiret et soulignement. Un millionième s’écrit `0.000001`. Une notation avec exposant est refusée ici.
 
-### Associer des valeurs différentes
+Le titulaire, la route et la clé identifient le dépôt. La méthode et l’identifiant de chemin participent au périmètre des routes concernées. Le service compare le contenu décodé. Même clé et mêmes valeurs rendent le reçu enregistré sans exécuter une deuxième fois la modification. Des valeurs différentes donnent un conflit HTTP 409. Une entrée invalide donne 400. Une file pleine ou un stockage indisponible peuvent donner 503. Après une réponse absente ou ambiguë, conserver la clé initiale.
 
-```sialors
-structure Etiquette[A, B]
-  champ code : A
-  champ contenu : B
-fin
+- `identifiant()` fournit la référence opaque de cette écriture. `X-SiAlors-Suivi` la reprend dans la réponse réussie. `X-Request-Id` distingue les tentatives HTTP. `X-SiAlors-Hote` indique l’hôte qui répond.
+- `GET /_suivi/{id}` retrouve l’hôte d’origine et les messages avec leur rang, génération, durée en millisecondes et étapes. La relecture exige le titulaire et le rôle courants. Un autre titulaire reçoit 404. Le suivi ne contient ni le corps du message ni la clé d’origine.
+- `GET /_statut` vérifie la disponibilité du stockage. `GET /_contrat` décrit les actions et le suivi dans OpenAPI 3.1. Le certificat client est nécessaire pour ces deux routes.
 
-fonction lire[T](e : Etiquette(texte, T)) : T = e.contenu
+Le [client Node.js](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/relais/client.mjs?v=2.0.0-dev.8) s’enregistre sous `client.mjs`. Il essaie Orion après une erreur de connexion ou un 503 d’Atlas. Sa fonction `deposer` accepte les deux hôtes, l’identité, la clé et le relevé. La station est responsable du stockage de la clé avant le premier essai. `suivre` accepte un hôte, l’identité et la référence. Voir le [contrat du service](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/relais-openapi.json?v=2.0.0-dev.8).
 
-programme colis
-  soit e = Etiquette(contenu: 400, code: "A17")
-  afficher lire(e)
-fin
+### Révoquer les droits et suivre une file
+
+L’exploitant remplace la liste des comptes avec `siac administrer station droits --base BASE_PRIVEE`. La variable `SIALORS_COMPTES` contient un tableau d’objets avec `nom`, `role` et `jeton`. Le tableau vide `[]` retire tous les accès. La nouvelle révision s’applique aux deux hôtes sans redémarrage. Même une liste identique renouvelle la révision. Pour un accord métier, stocker `version_droits()` à l’autorisation, comparer cette valeur lors de l’action et vérifier le rôle avec `habilite`. La révocation empêche un nouveau départ sous l’ancienne révision. Un envoi déjà engagé peut parvenir au destinataire.
+
+Les consommateurs réservent des messages disponibles selon l’horloge de la base. Le numéro de génération, l’hôte et l’échéance protègent la validation. Une réponse arrivée à l’échéance ou après une reprise est écartée. L’ordre est propre à une file, un titulaire et une valeur de groupe. La capacité est commune aux hôtes. `traiter 4 en parallèle` fixe le nombre maximal par hôte.
+
+Le destinataire reçoit la même clé de livraison à chaque tentative du même message. Déclarer `dédupliquer` seulement s’il sait garder cette clé pendant toute la période de reprise. Une réponse HTTP 200, 201 ou 204 complète de 65 536 octets au plus confirme la livraison au sens du transport. Une réponse 202 ne suffit pas. Une livraison après perte de réponse peut rester incertaine. La garantie locale porte sur le dépôt, jamais sur l’effet final d’un service tiers.
+
+| État du suivi | Conséquence |
+| --- | --- |
+| `attente` | Message à réserver, éventuellement après un délai ou son prédécesseur. |
+| `actif` | Un hôte a réservé le message. |
+| `livré` | Traitement local terminé ou réception confirmée. |
+| `incertain` | Un contact est possible. Contrôler le destinataire avant de conclure. |
+| `incident` | Traitement local en échec. Examiner la cause. |
+| `suspendu` | Les droits ont changé avant le départ ou l’exploitant a clôturé sans renvoi. |
+
+Les états incertain et incident retiennent la place et bloquent la suite du même groupe. `siac administrer station etat --base BASE_PRIVEE` donne les comptes, l’ancienneté et le P99. `incidents [apres]` liste au plus 100 éléments. Pour continuer, passer le dernier numéro comme curseur. Vérifier la clé distante avec le récepteur et s’assurer que l’envoi précédent ne peut plus aboutir. Faute de preuve, ne rien renvoyer.
+
+```sh
+# Une seule de ces commandes, selon la preuve obtenue
+siac administrer station confirmer SUIVI RANG GENERATION recu --base BASE_PRIVEE
+siac administrer station reprendre SUIVI RANG GENERATION absent --base BASE_PRIVEE
+siac administrer station classer SUIVI RANG GENERATION absent --base BASE_PRIVEE
 ```
 
-Chaque lettre entre crochets ouvre une place pour un type. Le compilateur établit ici `A = texte` et `B = entier`. La position des arguments nommés ne change pas ce résultat. `Etiquette(texte, entier)` est le type de `e`. L’appel `lire(e)` rend un entier. Si le premier champ était un nombre, cet appel serait refusé.
-
-### Transformer ou résumer une liste
-
-Dans `projets/programmes/expedition/principal.sialors`, créez les colis A17 et C12 à destination de Lyon, de 400 et 600 grammes. B08 est pour Tours. Lancez `./bin/siac executer projets/programmes/expedition`. Vous obtenez le numéro et la ville du premier, le troisième numéro et la masse totale pour Lyon, 1 000 grammes.
-
-| Fonction du module `series` | Arguments | Résultat |
-|---|---|---|
-| `appliquer` | `liste(T)` et `fonction(T, U)` | `liste(U)` dans l’ordre original |
-| `filtrer` | `liste(T)` et `fonction(T, booléen)` | `liste(T)` des éléments retenus |
-| `reduire` | `liste(T)`, départ `U` et `fonction(U, T, U)` | Un `U`. La liste vide rend le départ |
-| `indexer` | `liste(T)` et `fonction(T, K)` | `dictionnaire(K, T)`. Un doublon arrête l’exécution |
-| `regrouper` | `liste(T)` et `fonction(T, K)` | `dictionnaire(K, liste(T))`. Un groupe par clé, dans l’ordre d’arrivée |
-
-### Choisir les clés et éviter une copie inutile
-
-```sialors
-programme quai
-  variable groupes = dictionnaire(texte, liste(entier))
-  ajouter 400 à groupes["Lyon"]
-  soit premier = groupes
-  ajouter 600 à groupes["Lyon"]
-  afficher somme(premier["Lyon"])
-  afficher somme(groupes["Lyon"])
-fin
-```
-
-Le premier ajout crée le groupe. La sortie est 400 puis 1 000. La copie précédente reste intacte. La valeur est calculée avant la clé. La destination doit être modifiable. `K: clé` limite un paramètre aux types `entier` et `texte`. Une fonction qui accepte n’importe quel type ne peut pas promettre que ce type est une clé.
-
-### Contrat du compilateur
-
-Une à huit lettres majuscules distinctes de A à Z, à déduire entièrement des paramètres ou des champs. Une lettre liée conserve le même type pendant tout l’appel. Une fonction générique passée en argument acquiert sa signature à cet appel. Chaque occurrence a ses propres lettres. Les types fixés par l’appelant restent distincts. Une relation circulaire, une contrainte non prouvée ou une lettre libre produit un diagnostic. Les structures paramétrées peuvent contenir les structures déjà définies. Pour décrire un arbre, `structure Noeud[T]` peut contenir `champ enfants : liste(Noeud(T))`. La liste peut être vide. Une référence à soi-même conserve les mêmes paramètres et doit passer par une liste, une option ou un dictionnaire. Les schémas JSON cycliques sont refusés. Les échanges avec l’hôte restent limités à 32 niveaux. Aucune conversion implicite entre deux structures de noms différents. Pas de fonction générique en guise d’action HTTP. Les contrôles de droits s’appliquent après résolution des types.
-
-Limites de cet aperçu par projet, 256 instances de structures paramétrées et 4 096 champs matérialisés. Un type occupe au plus 1 024 octets avec 48 niveaux en comptant la feuille. La résolution est bornée à 1 048 576 unités de travail, comptées à partir des longueurs de types visitées. Pour une erreur de type, comparez le type déclaré et celui du résultat. Pour un doublon dans `indexer`, corrigez la donnée ou choisissez `regrouper` si les répétitions sont normales.
+`confirmer` constate la réception sans renvoi. `reprendre` autorise un nouvel essai avec la même clé si les droits restent valables. `classer` clôt sans renvoi après constat d’absence. Une commande rejouée ou une génération périmée provoque un conflit. Le [projet de station](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/relais/principal.sialors?v=2.0.0-dev.8) et l’[atelier autonome](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/relais/README.md?v=2.0.0-dev.8) détaillent les essais.

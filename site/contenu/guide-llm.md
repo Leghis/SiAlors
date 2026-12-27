@@ -6,7 +6,7 @@
 
 SiAlors est un langage de programmation en français. Partir du domaine demandé. Une fonction, un algorithme sur des listes, un lecteur de fichier, une API, un client réseau, une file et une prévision sont des projets distincts. N’introduire une règle, un agent ou un modèle que si la tâche en a besoin.
 
-Avec la dev.7, `siac creer mon-projet` puis `siac tester mon-projet` et `siac executer mon-projet` donnent un premier projet sans droit externe. `sialors` accepte les mêmes commandes. Pour démarrer un graphe, choisir `siac creer carte trajet`. Pour reprendre l’ancien exemple sur CSV, choisir le modèle explicite `devis`. Le navigateur exécute les programmes sans accès système et vérifie les déclarations de services sans ouvrir de port.
+Depuis la dev.7, `siac creer mon-projet` puis `siac tester mon-projet` et `siac executer mon-projet` donnent un premier projet sans droit externe. `sialors` accepte les mêmes commandes. Pour démarrer un graphe, choisir `siac creer carte trajet`. Pour reprendre l’ancien exemple sur CSV, choisir le modèle explicite `devis`. Le navigateur exécute les programmes sans accès système et vérifie les déclarations de services sans ouvrir de port.
 
 Depuis la racine du paquet, lancer `./bin/siac version` et `./bin/sialors --version`. Si les versions divergent, utiliser un seul paquet cohérent. Le premier chemin utilise le compilateur écrit en SiAlors. Le second sert de référence et pilote aussi les services. La machine d’exécution est commune. Aucun code Go à écrire dans un fichier .sialors.
 
@@ -18,6 +18,7 @@ Depuis la racine du paquet, lancer `./bin/siac version` et `./bin/sialors --vers
 - La dev.5 ajoute la conservation explicite d’un avis dans une action protégée et la comparaison détaillée en lecture seule.
 - En dev.6, utiliser `ia.surveiller` pour distinguer le premier écart d’un nouveau niveau. `ia.confronter` vérifie deux avis datés. La commande `supervision` conserve leur version et exige un visa séparé avant l’outil.
 - En dev.7, `date` et `durée` sont typées jusqu’à la base. Utiliser `fourni` et `valide` pour un PATCH. Les migrations suivies exigent un essai sur copie.
+- En dev.8, le modèle de service `relais` installe la station de la section 26. Le fichier `relais.sialors` de la section 09 reste un exemple distinct de workflow. Les hôtes partagés utilisent la même version et le même lecteur.
 - Sauf indication contraire, les exemples ciblent {{version}}. Chaque bloc sialors est un fichier complet et indépendant, à enregistrer sous le nom donné dans son titre. Les chemins de projets de la référence détaillée partent de la racine du paquet.
 
 Choisir un `programme` pour une suite d’instructions, une `règle` pour décider sur un dossier, un `workflow` pour enchaîner des étapes et un `service` pour écouter et persister. Isoler les effets externes des calculs. Ne pas coller une règle au milieu d’un programme.
@@ -174,7 +175,37 @@ Le service complet utilise `principal.sialors` avec `garantie.sialors` dans le m
 
 Arrêter le service et conserver une sauvegarde restaurable. Sur une copie, examiner `siac migration suivi plan --base retours.db` puis `siac migration suivi essayer --base retours.db`. Seuls les ajouts facultatifs en fin de structure sont réversibles. Utiliser le champ `lot` de l’essai pour `appliquer LOT`. Après interruption, consulter `etat`. Vérifier `rapprocher LOT` et `relire LOT`. Les détails du journal sont privés. Une décision humaine est nécessaire avant `retour LOT`. Le retour conserve les changements ultérieurs et les champs retirés à part. Il n’annule ni une suppression métier ni un effet externe. Consulter le guide d’exploitation du projet pour les limites.
 
-## 23 · Contrôle final et accès direct
+## 23 · depot.sialors · un reçu par titulaire et par clé
+
+{{exemple:depot}}
+
+Cette règle pédagogique représente la décision. Le vrai service exécute l’écriture, le dépôt en file et la conservation du reçu dans la même transaction. Une clé réutilisée avec un autre contenu provoque un conflit 409. Rejouer exactement le même dépôt après une coupure.
+
+## 24 · reservation.sialors · ancienne réponse et fin du bail
+
+{{exemple:reservation}}
+
+La comparaison utilise des millisecondes. Sur le service, PostgreSQL fournit l’heure. À la limite exacte, le bail a expiré. Une réponse d’une ancienne génération ne peut valider une nouvelle réservation.
+
+## 25 · transmission.sialors · contact sans réponse
+
+{{exemple:transmission}}
+
+La règle suppose qu’une tentative est disponible. Lorsqu’un envoi a pu partir sans réponse confirmée et sans déduplication, ne pas relancer automatiquement. Toute nouvelle tentative exige des droits actuels.
+
+## 26 · observatoire.sialors · service privé sur deux hôtes
+
+{{exemple:observatoire}}
+
+`siac creer station relais` donne ce service sous le nom `principal.sialors`. Vérifier avec `siac verifier station` et `siac tester station`. Le navigateur peut vérifier le code sans ouvrir de port. En exploitation, utiliser une base PostgreSQL dédiée, des certificats clients et serveurs, un destinataire HTTPS autorisé et `--hote`. L’écoute par défaut reste locale. Les clés et jetons réels doivent rester hors du code et des journaux.
+
+Le client envoie `{"code":"S17","station":"Col","pluie":6.25}` sur `POST /releves` avec un jeton, un certificat et une clé `Idempotency-Key`. Le décimal s’écrit sans exposant. Après confirmation, lire `X-SiAlors-Suivi` puis `GET /_suivi/{id}` avec le même titulaire et le même rôle. Une clé de livraison reprend la référence et le rang du message. Le code 202 ou un accusé tronqué ne prouve pas la livraison.
+
+Pour une application Node.js, lire le [client de la station](https://sialors.ayinamaerik.workers.dev/exemples/station-client.txt). L’enregistrer sous `client.mjs`. `deposer` attend les deux hôtes, l’identité, la clé déjà enregistrée et le relevé. Conserver la valeur de pluie en texte décimal jusqu’à la construction du JSON. `suivre` reçoit un hôte, l’identité et la référence du reçu. Voir aussi le [contrat OpenAPI](https://sialors.ayinamaerik.workers.dev/exemples/relais-openapi.json).
+
+L’exploitant dispose de `siac administrer station etat --base BASE_PRIVEE` et de `incidents` pour rapprocher les dossiers. Avec un reçu distant, confirmer sans renvoi. Avec l’absence établie et aucun envoi en cours, reprendre explicitement ou classer. Sans preuve, garder le doute. `droits` remplace les comptes et change la révision. Pour vérifier un accord métier, conserver puis comparer `version_droits()` dans les actions d’écriture et contrôler `habilite`. Voir « Services sur deux hôtes » dans la référence.
+
+## 27 · Contrôle final et accès direct
 
 - Ouvrir ensemble les fichiers du projet dans le même dossier. Le serveur de langage relit uniquement les documents ouverts et les modules intégrés. `siac --json verifier chemin` et `sialors --json verifier chemin` précisent le fichier, la ligne et la colonne quand la position est connue. LSP compte en unités UTF-16 depuis zéro.
 

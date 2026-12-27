@@ -1,6 +1,6 @@
 # Diriger un retour vers le bon vendeur
 
-Commerce et opérations · SiAlors 2.0.0-dev.7 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.8 · Dossiers fictifs
 
 Sam a acheté une veste sur une place de marché. Le formulaire de retour arrive dans la boîte commune de la boutique.
 
@@ -10,7 +10,7 @@ La première condition cherche la référence avant de regarder le canal de vent
 
 Même si le canal est connu, une demande incomplète appelle d’abord une référence. Le vendeur ne reçoit pas un dossier inutilisable.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/boutique/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/boutique/lot.csv?v=2.0.0-dev.7)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/boutique/regle.sialors?v=2.0.0-dev.8) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/boutique/lot.csv?v=2.0.0-dev.8)
 
 ## Comment lire la décision
 

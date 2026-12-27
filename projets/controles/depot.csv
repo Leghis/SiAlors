@@ -1,0 +1,5 @@
+id,autorise,connue,identique
+D1,vrai,faux,faux
+D2,vrai,vrai,vrai
+D3,vrai,vrai,faux
+D4,faux,vrai,vrai

@@ -1,6 +1,6 @@
 # Que faire quand la division échoue ?
 
-Commerce et opérations · SiAlors 2.0.0-dev.7 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.8 · Dossiers fictifs
 
 Une usine mesure le nombre de pièces par heure. Certains lots ont une durée nulle ou un résultat qui n’est pas un nombre entier.
 
@@ -10,7 +10,7 @@ Une mesure négative arrête le lot avec le code MESURE. Une division par zéro 
 
 Quarante-quatre pièces en quatre heures donnent onze pièces par heure. Sous le seuil de douze, la règle propose un renfort. Avec zéro heure, elle demande une vérification.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rendement/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rendement/lot.csv?v=2.0.0-dev.7)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rendement/regle.sialors?v=2.0.0-dev.8) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/rendement/lot.csv?v=2.0.0-dev.8)
 
 ## Comment lire la décision
 

@@ -105,3 +105,36 @@ assert len(parametres) == 8 and not parametres["apresDate"]["required"]
 assert parametres["debut"]["schema"]["format"] == "date"
 assert parametres["minimum"]["schema"]["multipleOf"] == Decimal("0.000001")
 print("OpenAPI 3.1 · échéances · 4 corrections, 7 refus et 8 paramètres de recherche vérifiés.")
+
+# Sur le profil à deux hôtes, les deux moyens d’accès sont simultanés.
+# Les mêmes réponses sont également vérifiées sur un vrai réseau privé.
+brut = (CONTRAT.parent / "relais-openapi.json").read_text()
+validate(json.loads(brut))
+contrat = json.loads(brut, parse_float=Decimal)
+assert contrat["components"]["securitySchemes"]["certificat"] == {"type": "mutualTLS"}
+for route, operations in contrat["paths"].items():
+    for methode, op in operations.items():
+        assert op["security"] == [{"certificat": [], "jeton": []}]
+        rep = op["responses"]
+        assert {"200", "403", "404", "503"} <= rep.keys()
+        assert "X-SiAlors-Hote" in rep["200"]["headers"]
+        if methode != "get":
+            assert {"400", "409"} <= rep.keys()
+            assert "X-SiAlors-Suivi" in rep["200"]["headers"]
+            assert any(p["name"] == "Idempotency-Key" and p["required"] for p in op["parameters"])
+route = contrat["paths"]["/releves"]["post"]
+entree = schema(route["requestBody"])
+mesure = {"code": "S17", "station": "Col", "pluie": Decimal("0.000001")}
+entree.validate(mesure)
+assert not entree.is_valid({**mesure, "pluie": Decimal("0.0000001")})
+ref = "R17"
+schema(route["responses"]["200"]).validate({**mesure, "suivi": ref})
+contrat_suivi = schema(contrat["paths"]["/_suivi/{id}"]["get"]["responses"]["200"])
+message = dict(rang=1, file="bulletins", etat="incertain", generation=1, essais=1,
+               reprises=0, bloque=False, dureeMs=1500, etapes=[])
+suivi = dict(suivi=ref, origine="atlas", messages=[message])
+for etat in ["actif", "attente", "livré", "incident", "incertain", "suspendu"]:
+    contrat_suivi.validate({**suivi, "messages": [{**message, "etat": etat}]})
+assert not contrat_suivi.is_valid({**suivi, "messages": [{**message, "etat": "autre"}]})
+assert not contrat_suivi.is_valid({**suivi, "messages": [{**message, "corps": "interdit"}]})
+print("OpenAPI 3.1 · station · accès conjoint, reprise, décimaux et six états privés vérifiés.")

@@ -25,8 +25,11 @@ const colis = JSON.parse(readFileSync("../docs/mesures/destinations-v2.json","ut
 const donnees = Object.entries(
   JSON.parse(readFileSync("../docs/mesures/donnees-v2.json", "utf8")).cas,
 ).map(([id, c]) => ({ ...c, id: "donnees-" + id, lots: 120 }));
-const comparaisons = [...releves.cas, ...colis.cas, ...avis, ...ia, ...donnees];
-assert.equal(comparaisons.length, 33);
+const relais = Object.entries(
+  JSON.parse(readFileSync("../docs/mesures/decisions-relais-v2.json", "utf8")).cas,
+).map(([id, c]) => ({ ...c, id: "relais-" + id, lots: 120 }));
+const comparaisons = [...releves.cas, ...colis.cas, ...avis, ...ia, ...donnees, ...relais];
+assert.equal(comparaisons.length, 36);
 
 // Les programmes affichés dans la comparaison sont également exécutables
 // par le même moteur que la formation. Vérifier les deux branches en Wasm.
@@ -292,11 +295,11 @@ try {
     await verifier();
     if (w === 1440) {
       await p.evaluate(() => {
-        localStorage.setItem("sialors.bases.1", "[0,1,1,3,42,-1]");
+        localStorage.setItem("sialors.bases.1", "[0,1,1,3,45,-1]");
         localStorage.setItem("sialors.appris.04", "[0,2,35]");
       });
       await voir("/formation");
-      assert.equal(await p.innerText("#score-total"), "5 / 66");
+      assert.equal(await p.innerText("#score-total"), "5 / 69");
       await click("#continuer");
       await p.waitForURL("**/formation#etape-3");
       await p.keyboard.press("/");
@@ -325,7 +328,7 @@ try {
     console.log(
       nav,
       w,
-      "px · navigation, 4 programmes, recherche, formation, export, 14 langages et 33 mesures",
+      "px · navigation, 4 programmes, recherche, formation, export, 14 langages et 36 mesures",
     );
   }
   assert.deepEqual(erreurs, []);

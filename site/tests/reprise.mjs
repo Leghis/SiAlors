@@ -98,7 +98,7 @@ try {
   );
   await p.click("#lancer-base");
   await p.waitForSelector('.retour-base[data-etat="solution"]');
-  assert.equal(await p.innerText("#score-total"), "0 / 66");
+  assert.equal(await p.innerText("#score-total"), "0 / 69");
   await p.click("#corrige-base");
   assert.equal(await p.inputValue("#essai-base"), brouillon);
   await p.route(

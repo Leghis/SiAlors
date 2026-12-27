@@ -77,7 +77,7 @@ export function coursTexte({ dist, base, version, ecrire }) {
     "",
     "Pour participer, ouvrez le chemin indiqué sous l’exercice sur le site SiAlors. Une première lettre ou un point après un module importé suffit à afficher des propositions. Ctrl + Espace ouvre la liste. Entrée insère la proposition. Tab avance dans un modèle et Échap ferme la liste.",
     "",
-    "Les cinq derniers programmes déclarent des permissions. Le navigateur vérifie les droits demandés sans accéder aux fichiers, à une base ni au réseau.",
+    "Les programmes 38 à 42 et 45 déclarent des permissions. Le navigateur vérifie les droits demandés sans accéder aux fichiers, à une base ni au réseau.",
     "",
   ];
   mkdirSync(join(dist, "llms/cours"), { recursive: true });

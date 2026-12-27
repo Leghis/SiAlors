@@ -169,6 +169,10 @@ function graphique() {
       format(valeurs[i] / 1000000, 3) + " ms";
     ligne.querySelector("i").style.width = (100 * valeurs[i]) / max + "%";
   });
+  if (cas.relais) {
+    q("#evolution-mesure").textContent="Les quatre langages rendent les mêmes 10 000 décisions, même lorsque rien ne change. Ces temps couvrent le calcul en mémoire. Le banc sur deux hôtes inclut le réseau, PostgreSQL et le destinataire.";
+    return;
+  }
   if(cas.donnees){
     q("#evolution-mesure").textContent="Les quatre langages rendent les mêmes 10 000 décisions, lignes et propositions. La mesure porte sur le calcul de la règle en mémoire. Les lectures SQL et la migration sont chronométrées séparément.";
     return;
@@ -184,19 +188,19 @@ function graphique() {
   if(cas.lots) {
     const evolution =
       "Sur les mêmes fichiers, le temps médian de SiAlors a " +
-      (cas.evolution>0 ? "augmenté" : "baissé") + " de " + format(Math.abs(cas.evolution),2) + " % depuis la dev.6.";
+      (cas.evolution>0 ? "augmenté" : "baissé") + " de " + format(Math.abs(cas.evolution),2) + " % depuis la dev.7.";
     q("#evolution-mesure").textContent = evolution +
-      " Sans les optimisations de parcours, la médiane de la dev.7 est de " + format(cas.general/1e6,3) + " ms.";
+      " Sans les optimisations de parcours, la médiane de la dev.8 est de " + format(cas.general/1e6,3) + " ms.";
     return;
   }
   q("#evolution-mesure").textContent =
     "Un autre essai sur 1 200 fichiers compare deux versions de SiAlors. Pour « " +
     cas.titre +
-    " », le temps médian de la dev.7 est " +
+    " », le temps médian de la dev.8 est " +
     (cas.evolution >= 0 ? "plus long" : "plus court") +
     " de " +
     format(Math.abs(cas.evolution), 2) +
-    " % par rapport à la dev.6. Sur les " +
+    " % par rapport à la dev.7. Sur les " +
     historiques.length +
     " exercices, " +
     ralentissements +

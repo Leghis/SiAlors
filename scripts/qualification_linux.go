@@ -6,6 +6,7 @@ package main
 import (
 	"bytes"
 	"crypto/sha256"
+	"encoding/json"
 	"fmt"
 	"os"
 	"os/exec"
@@ -27,6 +28,46 @@ func lancer(n string, a ...string) string {
 		panic(fmt.Sprintf("%s %v %v %s", n, a, e, b))
 	}
 	return string(b)
+}
+
+func verifierRelais() {
+	lancer("/C2", "tester", "station.sialors")
+	lancer("/C2", "compiler", "station.sialors", "station")
+	var p struct{ Droits []string }
+	verifier(json.Unmarshal([]byte(lancer("/C2", "permissions", "station.sialors")), &p))
+	if fmt.Sprint(p.Droits) != "[base:BASE_PRIVEE connexion:https://10.0.2.56:9444/bulletins écoute:https://127.0.0.1:9443]" {
+		panic("permissions de la station")
+	}
+	for _, essai := range []struct {
+		nom    string
+		lignes []string
+	}{
+		{"depot", []string{"D1/6/proposer/Enregistrer", "D2/8/conserver/", "D3/7/vérifier/", "D4/5/proposer/Refuser"}},
+		{"reservation", []string{"R1/10/conserver/", "R2/9/proposer/Libérer la place", "R3/8/proposer/Écarter la réponse", "R4/7/vérifier/"}},
+		{"transmission", []string{"T1/11/proposer/Envoyer", "T2/7/conserver/", "T3/10/proposer/Renvoyer avec la même clé", "T4/8/vérifier/", "T5/9/proposer/Suspendre", "T6/7/conserver/"}},
+	} {
+		var lot struct {
+			Details []struct {
+				ID    string
+				Apres struct {
+					Ligne               int
+					Action, Proposition string
+				}
+			}
+		}
+		lancer("/C2", "tester", essai.nom+".sialors")
+		sortie := lancer("/C2", "--json", "simuler", essai.nom+".sialors", essai.nom+".csv")
+		verifier(json.Unmarshal([]byte(sortie), &lot))
+		if len(lot.Details) != len(essai.lignes) {
+			panic("décisions manquantes")
+		}
+		for j, d := range lot.Details {
+			if fmt.Sprintf("%s/%d/%s/%s", d.ID, d.Apres.Ligne, d.Apres.Action, d.Apres.Proposition) != essai.lignes[j] {
+				panic("ligne ou décision différente")
+			}
+		}
+	}
+	fmt.Println("Station compilée, trois permissions et quatorze décisions vérifiées")
 }
 
 var reprise func()
@@ -55,6 +96,7 @@ func main() {
 		panic("divergence")
 	}
 	fmt.Printf("C0 = C1 = C2 %x\n", sha256.Sum256(image))
+	verifierRelais()
 	paires := []byte(lancer("/C2", "--jsonl", "avis", "comparer", "regle.sialors", "inclusive.sialors", "retours.csv"))
 	if bytes.Count(paires, []byte(`"nature":"action"`)) != 1 || bytes.Count(paires, []byte(`"nature":"identique"`)) != 4 || bytes.Count(paires, []byte("\n")) != 5 {
 		panic("avis incomplets")

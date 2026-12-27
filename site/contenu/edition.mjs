@@ -6,6 +6,20 @@ export const edition = version.split(".").slice(0, 2).join(".");
 export const versionMesures = "1.0.1-rc.8";
 export const historique = [
   {
+    id:"2.0.0-dev.8",
+    titre:"Retrouver un reçu sur un autre hôte",
+    date:"26 décembre 2026",
+    url:"/relais", action:"Simuler la panne",
+    details:[
+      ["Services","Deux hôtes peuvent partager une base PostgreSQL dédiée. Une station météo montre comment retrouver la même mesure après une coupure. SQLite garde son fonctionnement local."],
+      ["Dépôt","Renvoyez la même demande avec sa clé pour lire le reçu existant. Un contenu différent provoque un conflit. Chaque titulaire consulte son propre suivi."],
+      ["Livraison","Chaque réservation a une durée et une génération. Une réponse tardive ne peut pas valider le travail repris. Quand le destinataire ne reconnaît pas les doublons, une livraison douteuse attend une vérification."],
+      ["Accès","Le mode partagé exige des certificats aux deux extrémités. L’exploitant peut retirer un rôle pendant le fonctionnement. Le rétablir ne réactive aucun ancien accord lié à la révision précédente."],
+      ["Formation","Après les exercices 43 à 45, modifiez trois règles, vérifiez le service et suivez un bulletin du pluviomètre à l’observatoire. L’éditeur et la simulation fonctionnent aussi hors ligne."],
+      ["Essais","Les six séries et deux répétitions de 10 000 demandes fictives ont rendu les mêmes reçus sur l’autre hôte. Le récepteur de test a compté chaque dépôt une fois. Les deux machines virtuelles partagent un ordinateur et une base."],
+    ],
+  },
+  {
     id:"2.0.0-dev.7",
     titre:"Programmer en français, de la première fonction aux données persistantes",
     date:"26 décembre 2026",

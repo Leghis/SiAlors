@@ -124,6 +124,10 @@ func (s *sessions) session(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(map[string]string{"session": cle, "nom": c.Nom, "role": c.Role})
 }
 func contrat(p *programme.Programme) string {
+	return decrireAPI(p, false)
+}
+
+func decrireAPI(p *programme.Programme, partage bool) string {
 	paths := map[string]map[string]any{}
 	definitions := map[string]any{}
 	type description = map[string]any
@@ -232,7 +236,11 @@ func contrat(p *programme.Programme) string {
 	if p.ConsigneAvis() {
 		contratAvis(paths, definitions)
 	}
-	return serial(map[string]any{"openapi": "3.1.0", "info": map[string]string{"title": p.Nom(), "version": moteur.Version}, "paths": paths, "components": map[string]any{"schemas": definitions, "securitySchemes": map[string]any{"jeton": map[string]string{"type": "http", "scheme": "bearer"}}}})
+	securite := map[string]any{"jeton": map[string]string{"type": "http", "scheme": "bearer"}}
+	if partage {
+		contratRelais(paths, definitions, securite)
+	}
+	return serial(map[string]any{"openapi": "3.1.0", "info": map[string]string{"title": p.Nom(), "version": moteur.Version}, "paths": paths, "components": map[string]any{"schemas": definitions, "securitySchemes": securite}})
 }
 func champsRequete(a *programme.Action, param string) []programme.Champ {
 	if param == "" {
@@ -343,7 +351,14 @@ func (s *serveur) api(w http.ResponseWriter, r *http.Request, a *programme.Actio
 		return
 	}
 	c, _, _ := s.sessions.identifier(r)
-	if a.Role != "public" && (c.Nom == "" || c.Role != a.Role) {
+	var demande *demandeRelais
+	if s.cfg.Hote != "" {
+		demande = accesRelais(r)
+		if demande == nil {
+			w.WriteHeader(403)
+			return
+		}
+	} else if a.Role != "public" && (c.Nom == "" || c.Role != a.Role) {
 		w.WriteHeader(403)
 		io.WriteString(w, `{"erreur":"Accès refusé"}`)
 		return
@@ -356,7 +371,7 @@ func (s *serveur) api(w http.ResponseWriter, r *http.Request, a *programme.Actio
 	}
 	ctx, fin := delai(r.Context())
 	defer fin()
-	rep, e := s.b.Agir(ctx, a, c.Nom, c.Role, r.Header.Get("Idempotency-Key"), args)
+	rep, e := s.b.agir(ctx, a, c.Nom, c.Role, r.Header.Get("Idempotency-Key"), args, demande)
 	if e != nil {
 		status, texte := 500, "Traitement interrompu"
 		switch {
@@ -370,6 +385,8 @@ func (s *serveur) api(w http.ResponseWriter, r *http.Request, a *programme.Actio
 			status, texte = 403, "Accès refusé"
 		case errors.Is(e, ErrEntree):
 			status, texte = 400, "Données ou identifiant invalides"
+		case demande != nil:
+			status, texte = 503, "Stockage indisponible. Réessayez avec la même clé."
 		}
 		var refus programme.Refus
 		if errors.As(e, &refus) {
@@ -378,6 +395,12 @@ func (s *serveur) api(w http.ResponseWriter, r *http.Request, a *programme.Actio
 		w.WriteHeader(status)
 		json.NewEncoder(w).Encode(map[string]string{"erreur": texte})
 		return
+	}
+	if demande != nil && demande.suivi != "" {
+		w.Header().Set("X-SiAlors-Suivi", demande.suivi)
+		s.logMu.Lock()
+		fmt.Fprintf(s.cfg.Sortie, "requête %s · suivi %s\n", w.Header().Get("X-Request-Id"), demande.suivi)
+		s.logMu.Unlock()
 	}
 	io.WriteString(w, rep)
 }
@@ -435,7 +458,8 @@ func (s *serveur) ecran(w http.ResponseWriter, r *http.Request, e programme.Ecra
 func (s *serveur) handler(ec programme.Ecoute) http.Handler {
 	app := s.p.Service
 	mux := http.NewServeMux()
-	spec := contrat(s.p)
+	partage := s.cfg.Hote != ""
+	spec := decrireAPI(s.p, partage)
 	mux.HandleFunc("GET /_contrat", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		io.WriteString(w, spec)
@@ -443,27 +467,43 @@ func (s *serveur) handler(ec programme.Ecoute) http.Handler {
 	if s.p.ConsigneAvis() && s.b != nil {
 		s.routesAvis(mux)
 	}
-	mux.HandleFunc("/_session", s.sessions.session)
+	if partage {
+		mux.HandleFunc("GET /_suivi/{id}", s.suivi)
+	} else {
+		mux.HandleFunc("/_session", s.sessions.session)
+	}
 	mux.HandleFunc("GET /_statut", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
+		if partage {
+			ctx, fin := delai(r.Context())
+			defer fin()
+			var ok bool
+			if e := s.b.db.QueryRowContext(ctx, "SELECT programme=$1 FROM sa_droits", s.p.EmpreinteService()).Scan(&ok); e != nil || !ok {
+				w.WriteHeader(503)
+				io.WriteString(w, `{"pret":false}`)
+				return
+			}
+		}
 		io.WriteString(w, `{"pret":true}`)
 	})
-	mux.Handle("GET /_ui/", http.StripPrefix("/_ui/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if strings.Contains(r.URL.Path, "/") || r.URL.Path == "page.html" {
-			http.NotFound(w, r)
-			return
-		}
-		b, e := assets.ReadFile("web/" + r.URL.Path)
-		if e != nil {
-			http.NotFound(w, r)
-			return
-		}
-		w.Header().Set("Content-Type", mime.TypeByExtension("."+strings.Split(r.URL.Path, ".")[len(strings.Split(r.URL.Path, "."))-1]))
-		if strings.HasSuffix(r.URL.Path, ".bin") {
-			w.Header().Set("Content-Type", "application/octet-stream")
-		}
-		w.Write(b)
-	})))
+	if !partage {
+		mux.Handle("GET /_ui/", http.StripPrefix("/_ui/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if strings.Contains(r.URL.Path, "/") || r.URL.Path == "page.html" {
+				http.NotFound(w, r)
+				return
+			}
+			b, e := assets.ReadFile("web/" + r.URL.Path)
+			if e != nil {
+				http.NotFound(w, r)
+				return
+			}
+			w.Header().Set("Content-Type", mime.TypeByExtension("."+strings.Split(r.URL.Path, ".")[len(strings.Split(r.URL.Path, "."))-1]))
+			if strings.HasSuffix(r.URL.Path, ".bin") {
+				w.Header().Set("Content-Type", "application/octet-stream")
+			}
+			w.Write(b)
+		})))
+	}
 	exact := func(n string) string {
 		if n == "/" {
 			return "/{$}"
@@ -492,6 +532,9 @@ func (s *serveur) handler(ec programme.Ecoute) http.Handler {
 		h.Set("Content-Security-Policy", "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self'; worker-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
 		id := prefix + "-" + strconv.FormatUint(seq.Add(1), 10)
 		h.Set("X-Request-Id", id)
+		if partage {
+			h.Set("X-SiAlors-Hote", s.cfg.Hote)
+		}
 		if r.Host != ec.Adresse || r.Header.Get("Origin") != "" && r.Header.Get("Origin") != ec.Protocole+"://"+ec.Adresse || r.Header.Get("Sec-Fetch-Site") == "cross-site" || r.URL.RawPath != "" || len(r.URL.RawQuery) > 8192 {
 			w.WriteHeader(403)
 			return
@@ -507,7 +550,7 @@ func (s *serveur) handler(ec programme.Ecoute) http.Handler {
 			w.WriteHeader(503)
 			return
 		}
-		if programme.MethodeEcriture(r.Method) && r.URL.Path != "/_session" {
+		if !partage && programme.MethodeEcriture(r.Method) && r.URL.Path != "/_session" {
 			s.logMu.Lock()
 			fmt.Fprintf(s.cfg.Sortie, "requête %s · %s\n", id, r.Method)
 			s.logMu.Unlock()

@@ -1,5 +1,16 @@
 // Aide à la lecture, distincte de la validation effectuée par le compilateur.
 const explications = [
+  [/^file\s/u, "Nomme la file et indique le type de chacun des messages qu’elle accepte."],
+  [/^conserver sur disque/u, "Enregistre les messages dans la base afin de les retrouver après un arrêt."],
+  [/^réessayer\s/u, "Limite les nouvelles tentatives. Sans garantie contre les doublons, un envoi douteux reste à vérifier."],
+  [/^traiter\s/u, "Fixe le nombre de traitements simultanés de cette file sur chaque hôte."],
+  [/^ordre par\s/u, "Traite dans l’ordre les messages d’un même groupe, par exemple ceux d’une station."],
+  [/^livrer\s.*dédupliquer/u, "Déclare la destination HTTPS. Elle doit reconnaître la clé de livraison pour ignorer un doublon."],
+  [/^livrer\s/u, "Déclare la destination HTTPS. Une réponse perdue demande un contrôle avant tout renvoi."],
+  [/^à chaque\s/u, "Indique quelle fonction prépare chaque message de la file."],
+  [/^route POST .*en transaction/u, "Regroupe le reçu, les modifications et le dépôt en file. En cas d’erreur, rien de ce groupe n’est validé."],
+  [/^retourner\s+\w+\.envoyer\(/u, "Dépose un message dans la file. L’envoi au destinataire peut se produire plus tard."],
+  [/^base postgres\s/u, "Le texte entre guillemets nomme une variable d’environnement. L’adresse et les clés restent hors du programme."],
   [
     /^programme\b/,
     "Donne un nom au programme et marque le début des instructions à exécuter.",

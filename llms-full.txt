@@ -1,16 +1,16 @@
-# SiAlors 2.0.0-dev.7 · Guide autonome pour assistants de programmation
+# SiAlors 2.0.0-dev.8 · Guide autonome pour assistants de programmation
 
-> Aperçu de développement. Moteur des ateliers du site associé · 2.0.0-dev.7. En cas d’écart, le binaire qui exécutera le fichier détermine la syntaxe disponible. Ne pas confondre édition du guide, moteur installé et qualification de production.
+> Aperçu de développement. Moteur des ateliers du site associé · 2.0.0-dev.8. En cas d’écart, le binaire qui exécutera le fichier détermine la syntaxe disponible. Ne pas confondre édition du guide, moteur installé et qualification de production.
 
 ## 01 · Choisir la version et la commande
 
 SiAlors est un langage de programmation en français. Partir du domaine demandé. Une fonction, un algorithme sur des listes, un lecteur de fichier, une API, un client réseau, une file et une prévision sont des projets distincts. N’introduire une règle, un agent ou un modèle que si la tâche en a besoin.
 
-Avec la dev.7, `siac creer mon-projet` puis `siac tester mon-projet` et `siac executer mon-projet` donnent un premier projet sans droit externe. `sialors` accepte les mêmes commandes. Pour démarrer un graphe, choisir `siac creer carte trajet`. Pour reprendre l’ancien exemple sur CSV, choisir le modèle explicite `devis`. Le navigateur exécute les programmes sans accès système et vérifie les déclarations de services sans ouvrir de port.
+Depuis la dev.7, `siac creer mon-projet` puis `siac tester mon-projet` et `siac executer mon-projet` donnent un premier projet sans droit externe. `sialors` accepte les mêmes commandes. Pour démarrer un graphe, choisir `siac creer carte trajet`. Pour reprendre l’ancien exemple sur CSV, choisir le modèle explicite `devis`. Le navigateur exécute les programmes sans accès système et vérifie les déclarations de services sans ouvrir de port.
 
 Depuis la racine du paquet, lancer `./bin/siac version` et `./bin/sialors --version`. Si les versions divergent, utiliser un seul paquet cohérent. Le premier chemin utilise le compilateur écrit en SiAlors. Le second sert de référence et pilote aussi les services. La machine d’exécution est commune. Aucun code Go à écrire dans un fichier .sialors.
 
-- 1.0.1-rc.8 et 2.0.0-dev.7 partagent ici bonjour, tri, relais et messagerie. Sans version connue, partir de ces fichiers.
+- 1.0.1-rc.8 et 2.0.0-dev.8 partagent ici bonjour, tri, relais et messagerie. Sans version connue, partir de ces fichiers.
 - La dev.1 ajoute notamment les arguments nommés des structures et le lien entre une règle et une application.
 - La dev.2 permet les structures à plusieurs paramètres de type, les index et les regroupements présentés dans expedition et quais.
 - La dev.3 ajoute les unités, les variantes et les contraintes de plafond et affranchissement.
@@ -18,7 +18,8 @@ Depuis la racine du paquet, lancer `./bin/siac version` et `./bin/sialors --vers
 - La dev.5 ajoute la conservation explicite d’un avis dans une action protégée et la comparaison détaillée en lecture seule.
 - En dev.6, utiliser `ia.surveiller` pour distinguer le premier écart d’un nouveau niveau. `ia.confronter` vérifie deux avis datés. La commande `supervision` conserve leur version et exige un visa séparé avant l’outil.
 - En dev.7, `date` et `durée` sont typées jusqu’à la base. Utiliser `fourni` et `valide` pour un PATCH. Les migrations suivies exigent un essai sur copie.
-- Sauf indication contraire, les exemples ciblent 2.0.0-dev.7. Chaque bloc sialors est un fichier complet et indépendant, à enregistrer sous le nom donné dans son titre. Les chemins de projets de la référence détaillée partent de la racine du paquet.
+- En dev.8, le modèle de service `relais` installe la station de la section 26. Le fichier `relais.sialors` de la section 09 reste un exemple distinct de workflow. Les hôtes partagés utilisent la même version et le même lecteur.
+- Sauf indication contraire, les exemples ciblent 2.0.0-dev.8. Chaque bloc sialors est un fichier complet et indépendant, à enregistrer sous le nom donné dans son titre. Les chemins de projets de la référence détaillée partent de la racine du paquet.
 
 Choisir un `programme` pour une suite d’instructions, une `règle` pour décider sur un dossier, un `workflow` pour enchaîner des étapes et un `service` pour écouter et persister. Isoler les effets externes des calculs. Ne pas coller une règle au milieu d’un programme.
 
@@ -483,7 +484,7 @@ exemple "Le délai est dépassé"
 fin
 ```
 
-Le magasin propose une revue simplifiée pour 100 € à J30 à la ligne 6. Le délai est contrôlé en premier. À J31, la ligne 4 s’applique, même pour un prix supérieur. Le fichier de test est accessible sur https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/retours.csv?v=2.0.0-dev.7
+Le magasin propose une revue simplifiée pour 100 € à J30 à la ligne 6. Le délai est contrôlé en premier. À J31, la ligne 4 s’applique, même pour un prix supérieur. Le fichier de test est accessible sur https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/retours.csv?v=2.0.0-dev.8
 
 ## 15 · inclusive.sialors · seuil proposé
 
@@ -736,13 +737,193 @@ Le service complet utilise `principal.sialors` avec `garantie.sialors` dans le m
 
 Arrêter le service et conserver une sauvegarde restaurable. Sur une copie, examiner `siac migration suivi plan --base retours.db` puis `siac migration suivi essayer --base retours.db`. Seuls les ajouts facultatifs en fin de structure sont réversibles. Utiliser le champ `lot` de l’essai pour `appliquer LOT`. Après interruption, consulter `etat`. Vérifier `rapprocher LOT` et `relire LOT`. Les détails du journal sont privés. Une décision humaine est nécessaire avant `retour LOT`. Le retour conserve les changements ultérieurs et les champs retirés à part. Il n’annule ni une suppression métier ni un effet externe. Consulter le guide d’exploitation du projet pour les limites.
 
-## 23 · Contrôle final et accès direct
+## 23 · depot.sialors · un reçu par titulaire et par clé
+
+```sialors
+règle depot
+  entrée autorise : booléen
+  entrée connue : booléen
+  entrée identique : booléen
+  si non autorise alors proposer "Refuser"
+  si non connue alors proposer "Enregistrer"
+  si non identique alors vérifier
+  sinon conserver
+fin
+
+exemple "Une photo du ciel est déposée pour la première fois"
+  avec autorise = vrai, connue = faux, identique = faux
+  alors proposer "Enregistrer"
+fin
+exemple "La réponse a disparu, la même photo revient avec sa clé"
+  avec autorise = vrai, connue = vrai, identique = vrai
+  alors conserver
+fin
+exemple "Deux photos différentes portent la même clé"
+  avec autorise = vrai, connue = vrai, identique = faux
+  alors vérifier
+fin
+exemple "Le rôle a été retiré"
+  avec autorise = faux, connue = vrai, identique = vrai
+  alors proposer "Refuser"
+fin
+```
+
+Cette règle pédagogique représente la décision. Le vrai service exécute l’écriture, le dépôt en file et la conservation du reçu dans la même transaction. Une clé réutilisée avec un autre contenu provoque un conflit 409. Rejouer exactement le même dépôt après une coupure.
+
+## 24 · reservation.sialors · ancienne réponse et fin du bail
+
+```sialors
+règle reservation
+  entrée titulaire : booléen
+  entrée numero : entier
+  entrée generation : entier
+  entrée instant : entier
+  entrée limite : entier
+  si non titulaire alors vérifier
+  si numero != $generation alors proposer "Écarter la réponse"
+  si instant >= $limite alors proposer "Libérer la place"
+  sinon conserver
+fin
+
+exemple "Le calcul de trajectoire finit pendant la réservation"
+  avec titulaire = vrai, numero = 4, generation = 4, instant = 1499, limite = 1500
+  alors conserver
+fin
+exemple "À la milliseconde limite, la réservation est finie"
+  avec titulaire = vrai, numero = 4, generation = 4, instant = 1500, limite = 1500
+  alors proposer "Libérer la place"
+fin
+exemple "Une ancienne réponse revient après la reprise"
+  avec titulaire = vrai, numero = 4, generation = 5, instant = 1510, limite = 3000
+  alors proposer "Écarter la réponse"
+fin
+exemple "Le calcul appartient à un autre groupe"
+  avec titulaire = faux, numero = 4, generation = 4, instant = 42, limite = 1500
+  alors vérifier
+fin
+```
+
+La comparaison utilise des millisecondes. Sur le service, PostgreSQL fournit l’heure. À la limite exacte, le bail a expiré. Une réponse d’une ancienne génération ne peut valider une nouvelle réservation.
+
+## 25 · transmission.sialors · contact sans réponse
+
+```sialors
+règle transmission
+  entrée confirme : booléen
+  entrée enCours : booléen
+  entrée contact : booléen
+  entrée dedoublonne : booléen
+  entrée autorise : booléen
+  si confirme ou enCours alors conserver
+  si contact et (non dedoublonne ou non autorise) alors vérifier
+  si non autorise alors proposer "Suspendre"
+  si contact alors proposer "Renvoyer avec la même clé"
+  sinon proposer "Envoyer"
+fin
+
+exemple "La station émet son premier bulletin"
+  avec confirme = faux, enCours = faux, contact = faux, dedoublonne = vrai, autorise = vrai
+  alors proposer "Envoyer"
+fin
+exemple "Un autre hôte travaille encore"
+  avec confirme = faux, enCours = vrai, contact = vrai, dedoublonne = vrai, autorise = vrai
+  alors conserver
+fin
+exemple "Le récepteur reconnaît une deuxième tentative"
+  avec confirme = faux, enCours = faux, contact = vrai, dedoublonne = vrai, autorise = vrai
+  alors proposer "Renvoyer avec la même clé"
+fin
+exemple "La station a émis sans garantie de déduplication"
+  avec confirme = faux, enCours = faux, contact = vrai, dedoublonne = faux, autorise = vrai
+  alors vérifier
+fin
+exemple "Les droits ont changé avant la première émission"
+  avec confirme = faux, enCours = faux, contact = faux, dedoublonne = vrai, autorise = faux
+  alors proposer "Suspendre"
+fin
+```
+
+La règle suppose qu’une tentative est disponible. Lorsqu’un envoi a pu partir sans réponse confirmée et sans déduplication, ne pas relancer automatiquement. Toute nouvelle tentative exige des droits actuels.
+
+## 26 · observatoire.sialors · service privé sur deux hôtes
+
+```sialors
+utiliser textes
+
+structure Releve
+  champ code : texte
+  champ station : texte
+  champ pluie : décimal
+fin
+structure Recu
+  champ code : texte
+  champ suivi : texte
+  champ station : texte
+  champ pluie : décimal
+fin
+structure Reference
+  champ code : texte
+fin
+
+table releves de Recu privée
+  clé code
+fin
+
+fonction recevable(x : Releve) : booléen
+  retourner textes.correspond(x.code, "^[A-Za-z0-9_-]{1,32}$") et taille(x.station) > 0 et taille(x.station) <= 32 et x.pluie >= 0.00
+fin
+fonction preparer(x : Recu) : texte = x.suivi
+
+file bulletins de Recu
+  conserver sur disque
+  limite 10000 messages
+  traiter 4 en parallèle
+  réessayer 3 fois
+  ordre par station
+  livrer "https://10.0.2.56:9444/bulletins" dédupliquer
+  à chaque mesure appeler preparer(mesure)
+fin
+
+action enregistrer(x : Releve) : Recu requiert observation
+  route POST "/releves" en transaction
+  vérifier recevable(x)
+  soit recu = Recu(x.code, identifiant(), x.station, x.pluie)
+  vérifier releves.creer(recu)
+  vérifier bulletins.envoyer(recu)
+  retourner recu
+fin
+
+action consulter(x : Reference) : Recu requiert observation
+  route GET "/releves/{code}"
+  retourner releves.lire(x.code)
+fin
+
+service observatoire
+  écouter https "127.0.0.1:9443"
+  base postgres "BASE_PRIVEE"
+fin
+
+test "Un jour sec est une mesure"
+  vérifier recevable(Releve("A-17", "Col", 0.00))
+  vérifier non recevable(Releve("A-18", "Col", -1.00))
+fin
+```
+
+`siac creer station relais` donne ce service sous le nom `principal.sialors`. Vérifier avec `siac verifier station` et `siac tester station`. Le navigateur peut vérifier le code sans ouvrir de port. En exploitation, utiliser une base PostgreSQL dédiée, des certificats clients et serveurs, un destinataire HTTPS autorisé et `--hote`. L’écoute par défaut reste locale. Les clés et jetons réels doivent rester hors du code et des journaux.
+
+Le client envoie `{"code":"S17","station":"Col","pluie":6.25}` sur `POST /releves` avec un jeton, un certificat et une clé `Idempotency-Key`. Le décimal s’écrit sans exposant. Après confirmation, lire `X-SiAlors-Suivi` puis `GET /_suivi/{id}` avec le même titulaire et le même rôle. Une clé de livraison reprend la référence et le rang du message. Le code 202 ou un accusé tronqué ne prouve pas la livraison.
+
+Pour une application Node.js, lire le [client de la station](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/relais/client.mjs?v=2.0.0-dev.8). L’enregistrer sous `client.mjs`. `deposer` attend les deux hôtes, l’identité, la clé déjà enregistrée et le relevé. Conserver la valeur de pluie en texte décimal jusqu’à la construction du JSON. `suivre` reçoit un hôte, l’identité et la référence du reçu. Voir aussi le [contrat OpenAPI](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/relais-openapi.json?v=2.0.0-dev.8).
+
+L’exploitant dispose de `siac administrer station etat --base BASE_PRIVEE` et de `incidents` pour rapprocher les dossiers. Avec un reçu distant, confirmer sans renvoi. Avec l’absence établie et aucun envoi en cours, reprendre explicitement ou classer. Sans preuve, garder le doute. `droits` remplace les comptes et change la révision. Pour vérifier un accord métier, conserver puis comparer `version_droits()` dans les actions d’écriture et contrôler `habilite`. Voir « Services sur deux hôtes » dans la référence.
+
+## 27 · Contrôle final et accès direct
 
 - Ouvrir ensemble les fichiers du projet dans le même dossier. Le serveur de langage relit uniquement les documents ouverts et les modules intégrés. `siac --json verifier chemin` et `sialors --json verifier chemin` précisent le fichier, la ligne et la colonne quand la position est connue. LSP compte en unités UTF-16 depuis zéro.
 
 - En cas de refus, restituer le diagnostic et sa ligne. Réduire le fichier fautif. Contrôler d’abord la version, le mot réservé, le type, la fin de bloc, l’exhaustivité puis les permissions.
 - Ne jamais inventer de module, de commande ou d’accès. Conserver le code dans la syntaxe SiAlors. Distinguer ce qui a été exécuté de ce qui reste à vérifier.
-- Index machine et empreintes des fichiers sur https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.json?v=2.0.0-dev.7
-- Référence de développement sur https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt?v=2.0.0-dev.7
-- Grammaire partielle sur https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.7.ebnf?v=2.0.0-dev.7
-- Référence correspondant au moteur du site sur https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt?v=2.0.0-dev.7
+- Index machine et empreintes des fichiers sur https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.json?v=2.0.0-dev.8
+- Référence de développement sur https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt?v=2.0.0-dev.8
+- Grammaire partielle sur https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.8.ebnf?v=2.0.0-dev.8
+- Référence correspondant au moteur du site sur https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt?v=2.0.0-dev.8

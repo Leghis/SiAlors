@@ -319,6 +319,7 @@ func lier(img Image, a *espaceLiaison) (p *Programme, err error) {
 		l.declarations(lignes)
 	}
 	if p.Service != nil {
+		p.signerService("SIA2", img)
 		if e := p.valideService(); e != nil {
 			if d, ok := e.(*Diagnostic); ok && img.unites[""].ir == img.Corps {
 				return nil, situer(d, img.unites[""].source)

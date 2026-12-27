@@ -43,6 +43,11 @@ try {
         "/comparer?mesure=colis-absentes#mesures",
         "/formation?projet=retours",
         "/formation?projet=echeances",
+        "/formation#etape-45",
+        "/formation?projet=relais",
+        "/formation?aide=technique#service-partage",
+        "/comparer?mesure=relais-transmission#mesures",
+        "/comparer?mesures=performances#relais",
         "/comparer?mesures=performances#donnees",
         "/formation?aide=guide#dates-guide",
         "/formation?projet=vigilance",
@@ -57,6 +62,7 @@ try {
       ]) {
     await ouvrir(p, url + route);
     if(route.includes("?projet=echeances"))await p.waitForSelector("#ech-choix button")
+    if(route.includes("projet=relais")) await p.waitForFunction(()=>document.querySelector("#rl-decision")?.textContent==="Enregistrer")
     if(route.includes("?projet=vigilance")) {
       await p.waitForSelector("#vg-export:enabled");
       if(route.includes("activite=reclamation")) {

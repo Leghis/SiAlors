@@ -86,6 +86,7 @@ class Rapport:
         unites="Médianes sur 10 000 colis en millisecondes",
         a_label="Voie générale",
         b_label="Dev.4 optimisée",
+        format_nombre=num,
     ):
         maximum = max(v for _, a, b in items for v in [a, b])
         corps = [
@@ -95,7 +96,7 @@ class Rapport:
             corps.append('<div class="barre"><b>' + balise(nom) + "</b><div>")
             for formule, v in (("generale", a), ("rapide", b)):
                 corps.append(
-                    f'<div class="{formule}"><i style="width:{v / maximum * 100:.2f}%"></i><span>{num(v / 1e6, 2)}</span></div>'
+                    f'<div class="{formule}"><i style="width:{v / maximum * 100:.2f}%"></i><span>{format_nombre(v / 1e6, 2)}</span></div>'
                 )
             corps.append("</div></div>")
         self.corps.append("".join(corps) + "</figure>")

@@ -1,4 +1,4 @@
-# SiAlors 2.0.0-dev.7 · 07 · Calcul, IA et tests
+# SiAlors 2.0.0-dev.8 · 07 · Calcul, IA et tests
 
 ## Programme 30 · Écrire une fonction générique
 

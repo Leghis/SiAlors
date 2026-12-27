@@ -1,36 +1,109 @@
 
 
+## Décider avec des données locales · 1.0
 
-## Notes historiques de compilation
+Le mot `utiliser ia` donne accès à une bibliothèque locale. Les exemples ci-dessous se lancent depuis le répertoire extrait. Aucun modèle à télécharger. Les ventes, les identités et les commandes sont fictives.
 
-## Petites règles et gros fichiers · 1.0.1-rc.7
+```sh
+./bin/sialors executer projets/intelligence/prevision
+./bin/sialors tester projets/intelligence/approvisionnement
+./bin/sialors executer projets/intelligence/approvisionnement
+./bin/sialors executer projets/intelligence/intentions --lire apprentissage.csv --lire controle.csv
+```
 
-Le code reste le même. Dans un document ouvert par `siac`, les lignes identiques à la même position peuvent reprendre leur traduction. Le fichier entier repasse à la vérification des noms, des types et des permissions. Fermer le document supprime cette mémoire. La commande de compilation complète repart du texte entier.
+### Prévoir les ventes
 
-Sur un lot CSV, chaque tranche contrôle ses identifiants. La fusion vérifie aussi les doublons entre tranches, dans la limite de 100 000 dossiers. Un même identifiant rencontré au début et à la fin du fichier invalide donc le lot. La première erreur est expliquée dans l’ordre du fichier. Quatre processeurs logiques au maximum participent à la même comparaison.
+```text
+utiliser ia
+programme ventes
+  soit historique = ia.Serie("v1", [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27])
+  soit demain = ia.prevoir(historique, 1)
+  afficher demain.valeur
+  afficher demain.methode
+fin
+```
 
-Dans [postes à ouvrir](https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/equipes.sialors?v=2.0.0-dev.7), essayez 0, 20, 21, 60 et 61 dans `mesures.txt`, un nombre par ligne. Les réponses sont 0, 1, 2, 2 et 4. Dans [colis restants](https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/report.sialors?v=2.0.0-dev.7), essayez 127, 128, 129. Les réponses sont 0, 0, 1. Les nombres sont ici des quantités positives ou nulles.
+Chaque entier représente une quantité pour une durée identique. Ici, 16 jours de ventes augmentent d’une unité par jour. La valeur attendue est 28. Enlevez le dernier jour puis vérifiez si la prévision devient 27. En cas de rupture brutale, relisez la proposition. Ne remplacez jamais une vente inconnue par zéro sans vérifier sa signification.
 
-## De la règle au fichier signé · 1.0.1-rc.6
+| Appel | Ce qu’il calcule | Contrat |
+| --- | --- | --- |
+| `ia.Serie(version, valeurs)` | Une liste ordonnée du plus ancien au plus récent | Version locale de 1 à 64 octets. Jusqu’à 4 096 entiers de 0 à un milliard. Contrôles au calcul |
+| `ia.prevoir(serie, horizon)` | Total du prochain bloc | Horizon de 1 à 90. Au moins deux blocs complets. Jusqu’aux 32 derniers blocs, alignés sur la fin de la série |
+| `ia.delai(distances, delais, distance)` | Régression linéaire à une variable, arrondie à l’entier | Au moins huit paires, longueurs identiques. Le dernier quart mesure les erreurs. Extrapolation signalée |
+| `ia.anomalie(serie, mesure, minimum)` | Écart à la médiane au-delà de cinq écarts absolus médians | Au moins sept observations. Rayon au moins égal au minimum positif |
+| `ia.rythme(serie, mesure, minimum, periode)` | Écart à la médiane de la phase attendue | Période connue de 2 à 128. Huit cycles complets. Rayon commun estimé à partir des écarts de toutes les phases |
+| `ia.Offre(nom, prix, delai, capacite)` | Une proposition fournisseur | Nom non vide, prix unitaire positif en centimes. Quantité et délai positifs ou nuls |
+| `ia.choisir(besoin, budget, jours, offres, limite)` | Sélection de l’offre la moins chère qui peut satisfaire tout le besoin | Budget en centimes. Limite de recherche de 1 à 4 096 offres. Un arrêt anticipé interdit d’engager la dépense |
 
-Un petit programme de décision passe par les mêmes contrôles qu’une application plus grande. Si vous changez un seuil, `siac` relit votre texte entier. Les noms d’instructions courants sont préparés avec la grammaire. Aucune clé, ligne du client ou réponse précédente ne sert à deviner la suivante.
+La prévision donne `valeur`, `bas`, `haut`, `methode`, `erreur`, `temoins`, `version` et `incertain`. La fourchette empirique utilise les écarts absolus historiques. Elle ne garantit aucune couverture future. Une alerte indique `centre`, `rayon`, `anormale` et `version`. Comparez toujours la nouvelle valeur à un passé qui ne la contient pas.
 
-Avec [la boutique de lampes](https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/stock.sialors?v=2.0.0-dev.7), écrivez 11, 12, 35 et 36 sur des lignes distinctes de `mesures.txt`. Compilez avec `siac compiler stock.sialors stock`. L’exécutable est créé dans un emplacement libre, avec des permissions réservées au propriétaire. Sur Mac, la signature est locale. Pour lui donner uniquement le droit de lire ce fichier, lancez `./stock --lire mesures.txt`. Les quatre réponses sont 37, 24, 1 et 0. Avec onze lampes restantes, la boutique veut revenir à 48. Dès douze, sa cible passe à 36. Aucun achat n’est envoyé.
+### Distinguer un conseil d’un engagement
 
-Dans [l’exercice sur la file](https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/attente.sialors?v=2.0.0-dev.7), remplacez le fichier de mesures par 31, 32, 79, 80, 127 et 128. Vous devez obtenir 0, 1, 1, 2, 2 et 3. Le résultat exprime un niveau d’alerte fictif. En service réel, un message en attente de traitement et un dépôt validé ont des significations distinctes. Un reçu confirme le dépôt. Si le destinataire est distant, vérifiez aussi son état de livraison.
+Un `ia.Plan` contient `fournisseur`, `quantite`, `montant`, `ecartees`, `motif` et `incertain`. Pour 20 ventes attendues et 12 lampes en magasin, 8 suffisent sans réserve. La réserve de 5 fait passer la commande à 13. Pin offre 170 € mais met neuf jours, au-delà des sept permis. Chêne livre en trois jours et facture 200 €. Les deux montants sont 1 600 € et 2 600 €. Passez le délai à huit jours. Sans offre admissible, le plan est incertain et doit s’arrêter.
 
-## Compilation complète et rejeu · 1.0.1-rc.5
+Ouvrez **Essayer les achats.command** sur Mac ou créez un dossier avec `./bin/sialors creer magasin achats`. Pour un lancement manuel, définissez des comptes distincts comme dans le lanceur, puis utilisez `./bin/sialors lancer magasin --ecouter http://127.0.0.1:9085 --base achats.db`. Le magasin intègre les ventes dans le fichier SiAlors. Il émet un événement local, sans achat externe.
 
-Le fichier `compilateur/independant.sialors` reste la source de la grammaire. Pour un programme ordinaire, `siac` utilise la traduction native de la grammaire officielle. Il lit l’intégralité du fichier, construit les instructions SIA2 et fait contrôler chaque accès. Une version modifiée du compilateur fonctionne grâce à la machine interprétée. Les instructions et budgets sont comparés pendant la qualification.
+1. `GET /simulation` calcule les deux propositions. L’acheteur soumet un code et une réserve à `POST /projets`.
+2. Le responsable sélectionne le dossier et confirme avec `POST /accords`. Dès 250 000 centimes, un contrôleur distinct doit confirmer via `POST /controles`.
+3. Seul l’acheteur initial peut demander `POST /engagements`. Dans la même transaction, le service relit les faits, vérifie les rôles avec `habilite` et compare la révision des droits avec `version_droits()`. Il réserve la proposition et dépose un seul événement.
+4. `POST /situation` est réservé à la gestion. Tout changement de révision exige un nouvel examen, même après rétablissement du prix. La fonction `ia.empreinte` identifie le contenu d’une liste ordonnée de textes. La vérification des comptes reste obligatoire.
 
-Pour l’essayer, créez dans un dossier vierge un fichier `mesures.txt` contenant 99, 100, 101, 599, 600 et 601, un entier par ligne. Copiez-y [le programme de facturation](https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/energie.sialors?v=2.0.0-dev.7). Exécutez `siac compiler energie.sialors energie` puis `./energie --lire mesures.txt`. Les montants en centimes sont 1 688, 1 700, 1 718, 10 682, 10 700 et 10 725. [Le classement des retards](https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/retards.sialors?v=2.0.0-dev.7) montre comment tester les deux côtés d’un seuil.
+### Apprendre et contrôler la qualité
 
-Pour reprendre une demande, le client doit conserver sa clé d’origine et son contenu. Une clé identique avec un contenu modifié reçoit `CONFLIT`. Les demandes restent soumises à la capacité du service. Une livraison réseau peut encore être en attente après l’accusé de dépôt. Consultez le journal avant de conclure que le destinataire a reçu le message.
+```text
+utiliser ia
+programme orientation
+  soit jeu = [ia.Exemple("stock", "lampe stock"), ia.Exemple("vente", "vente prix")]
+  soit modele = ia.apprendre(jeu, "essai-1")
+  soit avis = ia.classer(modele, "stock lampe", 60)
+  afficher avis.classe
+  afficher avis.relire
+  soit bilan = ia.evaluer(modele, [ia.Exemple("vente", "prix")], 60)
+  afficher bilan.justes
+fin
+```
 
-## Compiler, lire et confirmer · 1.0.1-rc.4
+Chaque classe correspond à une destination. Le score de 0 à 100 mesure l’écart entre les meilleurs sujets. Relevez le seuil pour demander davantage de relectures. `ia.evaluer` retourne `justes`, `erreurs`, `relectures` et `version`. Gardez les exemples d’évaluation à part. Les phrases de cet exercice illustrent l’interface. Elles sont trop peu nombreuses pour décider d’une mise en service.
 
-Le compilateur `siac` traduit chaque ligne en tenant compte de son contexte. Le validateur de document peut conserver la traduction d’une ligne pure tant que le texte, le bloc, la profondeur et le mode de lecture sont identiques. Il recommence la liaison, y compris les contrôles des types et des droits. La commande de compilation complète repart de la source.
+`ia.apprendre` construit le classifieur enrichi, `ia.renforcer` combine trois ordres d’apprentissage. Le second ne gagne pas systématiquement. Un apprentissage par exécution locale, hors service et tâches imbriquées. Les paramètres du modèle sont opaques et restent en mémoire. De 2 à 64 classes, au plus 20 000 exemples et 8 Mio de textes cumulés. Une phrase est limitée à 1 024 octets et 128 mots. La bibliothèque limite aussi les indices et coefficients. Les règles déclaratives gardent leur propre format plus compact, documenté ci-dessous.
 
-Pour traiter une liste de mesures, placez un entier décimal signé par ligne dans `mesures.txt`. Déclarez `requiert lecture "mesures.txt"` et utilisez `pour chaque x dans fichiers.entiers("mesures.txt")`. Accordez le droit à l’exécution avec `--lire mesures.txt`. Un fichier invalide est refusé avant la boucle. Les limites restent de 100 000 éléments et 8 Mio. [Le tarif d’expédition](https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/flux/expeditions.sialors?v=2.0.0-dev.7) suppose des poids positifs ou nuls, en grammes.
+### Ventes irrégulières et messages à relire
 
-Pour un dépôt TCP, conservez la clé et le contenu jusqu’à la réponse `OK`. Un envoi identique sous la même clé est accepté une seule fois. Un contenu différent sous la même clé déclenche `CONFLIT`. SQLite peut enregistrer le résultat d’un court traitement local de texte dans la transaction du dépôt. Pour les traitements asynchrones et les livraisons externes, le reçu confirme seulement le dépôt. Conservez les contrôles de l’état et des reprises. [Exemple complet](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/messagerie/principal.sialors?v=2.0.0-dev.7).
+`ia.prevoirStable(serie, horizon)` demande au moins douze périodes entières. Le programme additionne les observations de chaque période en partant de la fin et prend la médiane des douze derniers totaux. Si les deux valeurs centrales diffèrent, leur moyenne est arrondie à l’entier supérieur. Il conserve jusqu’à dix erreurs sur les périodes précédentes. `temoins` vaut zéro quand il n’y a aucun recul. Dans ce cas, la fourchette ne mesure aucune fiabilité et `incertain` vaut vrai. Vérifiez ce champ avant d’agir.
+
+`ia.apprendreFormes(exemples, "tri-1")` ajoute des indices de forme aux fragments de texte. `ia.orienter(modele, phrase, 40, "urgent", 70)` exige 70 pour la catégorie urgente et 40 pour les autres. Chaque seuil est un entier de 0 à 100. Le second doit être au moins égal au premier. La classe choisie doit exister. Le score est une marge, sans interprétation en pourcentage de certitude. Un avis à relire ne doit jamais entraîner d’action automatique. Le module expérimental d’arbitrage n’est associé à aucun modèle neuronal.
+
+### Traduire un programme et reconstruire le compilateur
+
+```sh
+./bin/siac verifier compilateur/independant.sialors
+./bin/siac reconstruire compilateur/independant.sialors C1
+./C1 reconstruire compilateur/independant.sialors C2
+cmp C1 C2
+```
+
+Dans un dossier de travail, créez `calcul.sialors` avec les trois lignes suivantes.
+
+```text
+programme calcul
+  afficher (7 + 4) * 3
+fin
+```
+
+`./bin/siac instructions calcul.sialors` affiche les instructions symboliques SIA2. `./bin/siac compiler calcul.sialors calcul` crée un fichier autonome. `./calcul` affiche 33. Pour un service, passez les autorisations habituelles au démarrage, depuis le dossier qui contient la base. Les tests intégrés doivent réussir avant la création d’un exécutable.
+
+Une règle devient aussi un programme autonome. Les modules sont recherchés dans son dossier. Les capacités s’accordent à chaque appel. Le programme produit du JSON. `--trace` ajoute les étapes et l’empreinte du plan compilé. Cette empreinte est distincte de celle du texte original.
+
+```sh
+./bin/siac compiler projets/achats/commande.sialors achat
+./achat quantite=10 prix=500
+./achat --autoriser engagement quantite=10 prix=500
+./bin/siac compiler projets/controles/relais.sialors relais
+./relais --trace "incident=ordinateur écran" heures=48
+```
+
+La première commande d’achat rend `vérifier`, la deuxième propose une revue. Le relais s’interrompt pour relecture faute d’information. Le terminal `sialors` conserve la voie de développement en Go, notamment pour le débogage, les comparaisons et la reprise durable. `sialors construire` utilise SIA2. Un plan embarqué réalise une décision locale à chaque appel. Le journal de reprise, les connexions et les pilotes système sont fournis séparément par l’hôte. Le compilateur écrit en SiAlors se reconstruit avec `siac` installé, sans kit Go. La machine, le contrôle des types, les opérations natives et les pilotes sont encore en Go. Les limites de temps, de mémoire et d’image peuvent refuser une source volumineuse même valide. Consultez la [qualification de la 1.0](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/qualification.txt?v=2.0.0-dev.8).
+
+### Reprise depuis la 0.9
+
+`workflow migrer` est réservé à un dossier 0.9.0 ou 1.0.0 en attente, sans décision ni visa. Utilisez les mêmes arguments que pour `workflow etat`. L’hôte doit fournir la clé d’origine, la source et les données inchangées, la même révision et une personne habilitée distincte de l’auteur. La migration conserve le délai initial. Elle réserve le visa de la 0.9, puis impose un nouvel accord explicite en 1.0. Un dossier déjà validé ou refusé ne peut pas être transféré par cette commande. Terminez son traitement sur la version d’origine ou procédez à une nouvelle revue maîtrisée.

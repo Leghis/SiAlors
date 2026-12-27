@@ -34,6 +34,30 @@ func piloterService(p *programme.Programme, op, dir string, args []string, out i
 		}
 		v := args[0]
 		args = args[1:]
+		if x == "--hote" || x == "--interface" || x == "--bail-ms" {
+			if op != "lancer" || v == "" {
+				return services.ErrEntree
+			}
+			switch x {
+			case "--hote":
+				if cfg.Hote != "" {
+					return services.ErrEntree
+				}
+				cfg.Hote = v
+			case "--interface":
+				if cfg.Interface != "" {
+					return services.ErrEntree
+				}
+				cfg.Interface = v
+			case "--bail-ms":
+				n, e := strconv.Atoi(v)
+				if cfg.BailMS != 0 || e != nil || n < 100 || n > 300000 {
+					return services.ErrEntree
+				}
+				cfg.BailMS = n
+			}
+			continue
+		}
 		k := map[string]string{"--ecouter": "écoute", "--base": "base", "--connecter": "connexion"}[x]
 		if k == "" || !slices.Contains(p.Droits, k+":"+v) {
 			return fmt.Errorf("autorisation non déclarée pour %s", x)
@@ -48,6 +72,15 @@ func piloterService(p *programme.Programme, op, dir string, args []string, out i
 	defer fin()
 	if app.Pilote == "postgres" {
 		cfg.DSN = os.Getenv(app.Base)
+	}
+	if op == "administrer" {
+		if app.Pilote != "postgres" || len(permis) != 1 || len(autres) == 0 {
+			return services.ErrEntree
+		}
+		return administrerService(ctx, p, cfg.DSN, autres, out)
+	}
+	if (cfg.Interface != "" || cfg.BailMS != 0) && cfg.Hote == "" {
+		return services.ErrEntree
 	}
 	if op == "migration" {
 		if len(autres) == 0 || len(autres) > 3 || len(autres) == 3 && autres[0] != "relire" || len(permis) != 1 || app.Base == "" {
@@ -126,6 +159,15 @@ func piloterService(p *programme.Programme, op, dir string, args []string, out i
 		}
 		cfg.JoursAvis = n
 	}
+	if cfg.Hote != "" {
+		cfg.Autorite = os.Getenv("SIALORS_AUTORITE")
+		cfg.AutoriteClients = os.Getenv("SIALORS_AUTORITE_CLIENTS")
+		if os.Getenv("SIALORS_COMPTES") != "" {
+			return fmt.Errorf("les comptes partagés se modifient avec administrer projet droits")
+		}
+		cfg.Pret = func() { fmt.Fprintln(out, "Service privé prêt") }
+		return services.Lancer(ctx, p, cfg)
+	}
 	if len(app.Actions) > 0 {
 		if s := os.Getenv("SIALORS_COMPTES"); s != "" {
 			cs, e := services.Comptes(s)
@@ -145,3 +187,63 @@ func piloterService(p *programme.Programme, op, dir string, args []string, out i
 	return services.Lancer(ctx, p, cfg)
 }
 func cleService() string { return rand.Text() + rand.Text() }
+
+func administrerService(ctx context.Context, p *programme.Programme, dsn string, args []string, out io.Writer) error {
+	cmd := services.Administration{Operation: args[0]}
+	switch cmd.Operation {
+	case "initialiser", "droits":
+		if cmd.Operation == "initialiser" {
+			if len(args) < 3 || len(args) > 17 {
+				return services.ErrEntree
+			}
+			cmd.Hotes = args[1:]
+		} else if len(args) != 1 {
+			return services.ErrEntree
+		}
+		s := os.Getenv("SIALORS_COMPTES")
+		if strings.TrimSpace(s) == "[]" {
+			cmd.Comptes = []services.Compte{}
+		} else {
+			cs, e := services.Comptes(s)
+			if e != nil {
+				return e
+			}
+			cmd.Comptes = cs
+		}
+	case "etat":
+		if len(args) != 1 {
+			return services.ErrEntree
+		}
+	case "incidents":
+		if len(args) > 2 {
+			return services.ErrEntree
+		}
+		if len(args) == 2 {
+			n, e := strconv.ParseInt(args[1], 10, 64)
+			if e != nil || n < 0 {
+				return services.ErrEntree
+			}
+			cmd.Apres = n
+		}
+	case "confirmer", "reprendre", "classer":
+		if len(args) != 5 || (cmd.Operation == "confirmer" && args[4] != "recu") || (cmd.Operation != "confirmer" && args[4] != "absent") {
+			return fmt.Errorf("vérifiez le reçu distant ou l’absence de l’effet avant le rapprochement")
+		}
+		rang, e := strconv.Atoi(args[2])
+		if e != nil {
+			return services.ErrEntree
+		}
+		g, e := strconv.ParseInt(args[3], 10, 64)
+		if e != nil {
+			return services.ErrEntree
+		}
+		cmd.Suivi, cmd.Rang, cmd.Generation = args[1], rang, g
+	default:
+		return services.ErrEntree
+	}
+	r, e := services.Administrer(ctx, p, dsn, cmd)
+	if e != nil {
+		return e
+	}
+	return json.NewEncoder(out).Encode(r)
+}

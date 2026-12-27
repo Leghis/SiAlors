@@ -1,6 +1,6 @@
 # Référence SiAlors 2.0
 
-Aperçu de développement · 2.0.0-dev.7 · [Grammaire des premiers programmes](grammaire-2.0.0-dev.7.ebnf)
+Aperçu de développement · 2.0.0-dev.8 · [Grammaire des premiers programmes](grammaire-2.0.0-dev.8.ebnf)
 
 SiAlors est un langage de programmation typé en français. Il permet d’écrire des programmes, des fonctions et des modules, de travailler sur des fichiers, de traiter des collections, de programmer des clients et des services réseau, de stocker des données et de lancer des tâches en parallèle. Il propose aussi des modèles d’IA locale, des règles, des tests et des workflows. Choisissez les fonctions utiles à votre projet.
 
@@ -8,7 +8,7 @@ SiAlors est un langage de programmation typé en français. Il permet d’écrir
 
 Lancez `siac creer mon-projet`, `siac tester mon-projet` puis `siac executer mon-projet` pour créer un premier fichier avec une fonction et un test. Le résultat est « Bonjour SiAlors ». Les mêmes commandes existent avec `sialors`. Depuis la dev.7, le modèle initial s’appelle `demarrage`. Pour retrouver l’ancien projet avec un CSV, demandez explicitement `sialors creer mon-projet devis`.
 
-Un autre modèle peut suivre le nom du dossier. Les modèles de programme sont `trajet`, `calendrier`, `parallele` et `devis`. Les modèles réseau et services sont `echo`, `client`, `messagerie`, `envois`, `achats`, `boutique`, `retours` et `echeances`. Vérifiez les permissions avant tout lancement. Seul un répertoire neuf peut être créé.
+Un autre modèle peut suivre le nom du dossier. Les modèles de programme sont `trajet`, `calendrier`, `parallele` et `devis`. Les modèles réseau et services sont `echo`, `client`, `messagerie`, `envois`, `achats`, `boutique`, `retours`, `echeances` et `relais`. Vérifiez les permissions avant tout lancement. Seul un répertoire neuf peut être créé.
 
 Le plus petit exemple ci-dessous tient dans un fichier indépendant.
 
@@ -21,6 +21,79 @@ fin
 Enregistrez en UTF-8 sous `bonjour.sialors`. Exécutez `siac permissions bonjour.sialors` pour vérifier les droits, puis `siac executer bonjour.sialors`. La sortie est `Bonjour`. [Cours sans installation](https://sialors.ayinamaerik.workers.dev/debuter) · [Plateformes](https://sialors.ayinamaerik.workers.dev/installer).
 
 Un programme exécute une suite de consignes. Une fonction fournit une valeur. Une règle choisit une décision pour chaque dossier. Une action de service reçoit une requête. Le moteur ne mélange pas les déclarations de règles et de programmes dans une même unité. Un test de programme utilise `vérifier`. Un exemple de règle exprime la décision attendue avec `avec` et `alors`. L’index initial d’une liste en programme vaut 0. Une position de règle commence à 1.
+
+## Services sur deux hôtes · Dev.8
+
+Une station de pluie dépose un relevé sur Atlas. La connexion tombe après la validation. Orion reçoit une seconde fois le même relevé. Il renvoie le reçu existant. Le client peut alors vérifier si l’observatoire a aussi confirmé la livraison.
+
+```sh
+siac creer station relais
+siac verifier station
+siac tester station
+```
+
+Le projet contient `principal.sialors`. La table privée enregistre la mesure du titulaire. L’action `enregistrer` traite `POST /releves` en transaction. La file persistante `bulletins` garde l’ordre par station. Le serveur a besoin de trois permissions explicites, pour la base, l’écoute et la destination HTTPS. WebAssembly vérifie les déclarations. Les ports et la base restent fermés dans le navigateur.
+
+### Installer le mode partagé
+
+Le mode local garde l’écoute sur `127.0.0.1`. SQLite reste limité à un processus. Le profil partagé exige PostgreSQL, une seule écoute HTTPS, des tables et des actions privées. Il exclut les écrans, les minuteries, les sessions HTTP temporaires et la consignation d’avis. Utiliser une base dédiée neuve, sans schéma SiAlors existant. Il ne s’agit pas d’une migration en place.
+
+Les deux hôtes et l’exploitant doivent employer la même version, le même lecteur, le même programme et les mêmes modules. Un changement d’empreinte bloque l’ouverture. La commande `administrer` passe directement par la base. L’installateur est un rôle distinct des hôtes. Il peut créer le schéma. Les hôtes reçoivent seulement les droits de fonctionnement. Le profil vérifié utilise PostgreSQL 16.
+
+L’URL de `BASE_PRIVEE` a la forme `postgres://atlas@10.0.2.55:5432/relais?sslmode=verify-full&sslcert=/cles/atlas.crt&sslkey=/cles/atlas.key&sslrootcert=/cles/serveurs.crt`. Remplacer les valeurs selon le poste. Utiliser un port, une adresse IPv4 privée explicite ou la boucle locale et des chemins absolus. Le serveur PostgreSQL demande un certificat client. L’URL ne contient pas de mot de passe. Ne jamais publier les clés ou les comptes réels.
+
+Le nom de l’hôte est aussi son rôle de base et le nom commun du certificat. Le certificat couvre ce nom DNS et l’adresse d’écoute. `SIALORS_CERTIFICAT` et `SIALORS_CLE_TLS` désignent les deux mêmes fichiers que dans l’URL. `SIALORS_AUTORITE` désigne les certificats racines des hôtes et du destinataire. `SIALORS_AUTORITE_CLIENTS` sert à vérifier les appelants HTTPS. Le profil exige TLS 1.3 mutuel. Le destinataire est une URL HTTPS littérale sur adresse privée ou locale, sans redirection ni paramètres de requête.
+
+```sh
+# Sur le poste de l’exploitant, avec son identité et SIALORS_COMPTES
+siac administrer station initialiser atlas orion --base BASE_PRIVEE
+# Sur Atlas, sans SIALORS_COMPTES
+siac lancer station --hote atlas --interface 10.0.2.15 --bail-ms 1500 \
+  --ecouter https://127.0.0.1:9443 --base BASE_PRIVEE \
+  --connecter https://10.0.2.56:9444/bulletins
+```
+
+Sur Orion, fournir ses propres fichiers, son rôle, `--hote orion` et `--interface 10.0.2.16`. Ces adresses appartiennent au banc privé. Le port reste celui du fichier SiAlors. Sans `--interface`, l’adresse locale déclarée reste en vigueur. La réservation dure 15 secondes par défaut. `--bail-ms` accepte de 100 à 300 000 millisecondes. Pour une installation, prévoir le temps du calcul et du transport. Les 1 500 ms de l’essai permettent de provoquer une réponse tardive.
+
+### Déposer puis retrouver le reçu
+
+Avec un certificat client et un jeton Bearer autorisé, envoyer le JSON `{"code":"S17","station":"Col","pluie":6.25}` à `POST /releves`. Fournir `Content-Type: application/json` et une seule `Idempotency-Key` de 1 à 96 caractères parmi les lettres ASCII, chiffres, tiret et soulignement. Un millionième s’écrit `0.000001`. Une notation avec exposant est refusée ici.
+
+Le titulaire, la route et la clé identifient le dépôt. La méthode et l’identifiant de chemin participent au périmètre des routes concernées. Le service compare le contenu décodé. Même clé et mêmes valeurs rendent le reçu enregistré sans exécuter une deuxième fois la modification. Des valeurs différentes donnent un conflit HTTP 409. Une entrée invalide donne 400. Une file pleine ou un stockage indisponible peuvent donner 503. Après une réponse absente ou ambiguë, conserver la clé initiale.
+
+- `identifiant()` fournit la référence opaque de cette écriture. `X-SiAlors-Suivi` la reprend dans la réponse réussie. `X-Request-Id` distingue les tentatives HTTP. `X-SiAlors-Hote` indique l’hôte qui répond.
+- `GET /_suivi/{id}` retrouve l’hôte d’origine et les messages avec leur rang, génération, durée en millisecondes et étapes. La relecture exige le titulaire et le rôle courants. Un autre titulaire reçoit 404. Le suivi ne contient ni le corps du message ni la clé d’origine.
+- `GET /_statut` vérifie la disponibilité du stockage. `GET /_contrat` décrit les actions et le suivi dans OpenAPI 3.1. Le certificat client est nécessaire pour ces deux routes.
+
+Le [client Node.js](https://sialors.ayinamaerik.workers.dev/exemples/station-client.txt) s’enregistre sous `client.mjs`. Il essaie Orion après une erreur de connexion ou un 503 d’Atlas. Sa fonction `deposer` accepte les deux hôtes, l’identité, la clé et le relevé. La station est responsable du stockage de la clé avant le premier essai. `suivre` accepte un hôte, l’identité et la référence. Voir le [contrat du service](https://sialors.ayinamaerik.workers.dev/exemples/relais-openapi.json).
+
+### Révoquer les droits et suivre une file
+
+L’exploitant remplace la liste des comptes avec `siac administrer station droits --base BASE_PRIVEE`. La variable `SIALORS_COMPTES` contient un tableau d’objets avec `nom`, `role` et `jeton`. Le tableau vide `[]` retire tous les accès. La nouvelle révision s’applique aux deux hôtes sans redémarrage. Même une liste identique renouvelle la révision. Pour un accord métier, stocker `version_droits()` à l’autorisation, comparer cette valeur lors de l’action et vérifier le rôle avec `habilite`. La révocation empêche un nouveau départ sous l’ancienne révision. Un envoi déjà engagé peut parvenir au destinataire.
+
+Les consommateurs réservent des messages disponibles selon l’horloge de la base. Le numéro de génération, l’hôte et l’échéance protègent la validation. Une réponse arrivée à l’échéance ou après une reprise est écartée. L’ordre est propre à une file, un titulaire et une valeur de groupe. La capacité est commune aux hôtes. `traiter 4 en parallèle` fixe le nombre maximal par hôte.
+
+Le destinataire reçoit la même clé de livraison à chaque tentative du même message. Déclarer `dédupliquer` seulement s’il sait garder cette clé pendant toute la période de reprise. Une réponse HTTP 200, 201 ou 204 complète de 65 536 octets au plus confirme la livraison au sens du transport. Une réponse 202 ne suffit pas. Une livraison après perte de réponse peut rester incertaine. La garantie locale porte sur le dépôt, jamais sur l’effet final d’un service tiers.
+
+| État du suivi | Conséquence |
+| --- | --- |
+| `attente` | Message à réserver, éventuellement après un délai ou son prédécesseur. |
+| `actif` | Un hôte a réservé le message. |
+| `livré` | Traitement local terminé ou réception confirmée. |
+| `incertain` | Un contact est possible. Contrôler le destinataire avant de conclure. |
+| `incident` | Traitement local en échec. Examiner la cause. |
+| `suspendu` | Les droits ont changé avant le départ ou l’exploitant a clôturé sans renvoi. |
+
+Les états incertain et incident retiennent la place et bloquent la suite du même groupe. `siac administrer station etat --base BASE_PRIVEE` donne les comptes, l’ancienneté et le P99. `incidents [apres]` liste au plus 100 éléments. Pour continuer, passer le dernier numéro comme curseur. Vérifier la clé distante avec le récepteur et s’assurer que l’envoi précédent ne peut plus aboutir. Faute de preuve, ne rien renvoyer.
+
+```sh
+# Une seule de ces commandes, selon la preuve obtenue
+siac administrer station confirmer SUIVI RANG GENERATION recu --base BASE_PRIVEE
+siac administrer station reprendre SUIVI RANG GENERATION absent --base BASE_PRIVEE
+siac administrer station classer SUIVI RANG GENERATION absent --base BASE_PRIVEE
+```
+
+`confirmer` constate la réception sans renvoi. `reprendre` autorise un nouvel essai avec la même clé si les droits restent valables. `classer` clôt sans renvoi après constat d’absence. Une commande rejouée ou une génération périmée provoque un conflit. Le [projet de station](../projets/services/relais/principal.sialors) et l’[atelier autonome](https://sialors.ayinamaerik.workers.dev/formation?projet=relais) détaillent les essais.
 
 ## Des unités et des réponses précises · Dev.3
 
@@ -1147,7 +1220,7 @@ Arrêtez la boutique avec Ctrl + C. Avec le même terminal et une destination ne
 
 Vérifiez que le compte retrouve son historique. Après l’arrêt de la copie, exécutez `unset cle SIALORS_COMPTES`. Si vous avez modifié le projet, restaurez aussi le même code. Isolez les sorties réseau avant de relancer une sauvegarde pour éviter de répéter des envois. Les journaux et les reçus contiennent des données métier. Ils sont conservés sur disque sans expiration automatique ni chiffrement applicatif. Prévoyez les droits sur le dossier, la surveillance de sa taille et un plan d’archivage.
 
-`base sqlite "boutique.db"` utilise SQLite embarqué, WAL et synchronisation complète. Un seul processus SiAlors à la fois ouvre la base. `base postgres "BOUTIQUE_PG"` lit l’URL dans la variable du même nom, avec l’accord `--base BOUTIQUE_PG`. Utilisez une base PostgreSQL dédiée, un rôle restreint et `sslmode=verify-full` avec hôte vérifiable. Le mode `disable` est limité à un répertoire de socket Unix privé du compte local, sans hôte réseau. Une session unique prend un verrou consultatif. Après une rupture, arrêtez et relancez pour le reprendre. PostgreSQL, certificats, sauvegardes et restauration de ce serveur sont administrés séparément.
+`base sqlite "boutique.db"` utilise SQLite embarqué, WAL et synchronisation complète. Un seul processus SiAlors à la fois ouvre la base. `base postgres "BOUTIQUE_PG"` lit l’URL dans la variable du même nom, avec l’accord `--base BOUTIQUE_PG`. Utilisez une base PostgreSQL dédiée, un rôle restreint et `sslmode=verify-full` avec hôte vérifiable. Le mode `disable` est limité à un répertoire de socket Unix privé du compte local, sans hôte réseau. En mode classique, une session unique prend un verrou consultatif. Après une rupture, arrêtez et relancez pour le reprendre. Le mode partagé de la dev.8 possède une installation distincte dans une base dédiée. PostgreSQL, certificats, sauvegardes et restauration de ce serveur sont administrés séparément.
 
 ### Réseau et files de travail
 
@@ -1177,7 +1250,7 @@ Exécutez `./bin/sialors executer sonde.sialors --connecter tcp://127.0.0.1:9082
 
 - TCP et TLS utilisent une longueur de quatre octets en ordre réseau, puis au plus 65 536 octets. UDP utilise un datagramme, avec un maximum de 60 000 octets à l’émission du client. Une ligne `écouter websocket "/direct" appeler repondre` partage l’écoute HTTP ou HTTPS. Le mode client accepte aussi `ws` et `wss`. TLS et HTTPS attendent les chemins PEM via `SIALORS_CERTIFICAT` et `SIALORS_CLE_TLS`.
 - `réseau.obtenir(url)`, `réseau.poster(url, json, cle)` et `réseau.resoudre("dns://exemple.org")` sont réservés au programme principal, avec une adresse littérale autorisée. Les requêtes HTTP ne suivent pas les redirections. L’option `--jeton-client URL` réserve `SIALORS_JETON_CLIENT` à cette destination. Un secret doit passer par une connexion chiffrée ou la boucle locale.
-- Les écoutes se limitent à `127.0.0.1`. Les gestionnaires directs de texte ou d’octets sont accessibles aux autres processus de la machine. N’y exposez aucune donnée sensible. Un gestionnaire de file attend une clé. Le code des fonctions ordinaires ne peut ouvrir une connexion.
+- Par défaut, les écoutes se limitent à `127.0.0.1`. Le profil partagé décrit au début de cette référence peut aussi écouter sur l’adresse privée indiquée avec `--interface`. Il exige l’identité de l’hôte et le certificat des deux extrémités. Les gestionnaires directs de texte ou d’octets sont accessibles aux autres processus de la machine. N’y exposez aucune donnée sensible. Un gestionnaire de file attend une clé. Le code des fonctions ordinaires ne peut ouvrir une connexion.
 - `taches.appliquer([1, 2, 3], carre, 2)` avec `utiliser taches` applique une fonction pure aux valeurs et attend une liste dans l’ordre initial. Une erreur interrompt le groupe. Le parallélisme va de 1 à 32 sur au plus 10 000 éléments simples. Les budgets sont partagés, les groupes imbriqués sont sérialisés. `toutes les 60 s appeler bilan` dans un service appelle périodiquement une fonction pure qui reçoit le temps Unix en secondes et renvoie le texte à afficher. La minuterie n’est pas un calendrier persistant.
 
 ### Interrompre la messagerie et reprendre
@@ -1202,9 +1275,9 @@ unset SIALORS_CLE_RESEAU
 
 `réseau.publier(url, cle, message)` dépose un message. `réseau.lot(url, prefixe, messages, n)` ouvre jusqu’à 128 connexions TCP ou TLS pour 10 000 éléments maximum. Les identifiants commencent à `prefixe-0`. Un dépôt confirmé signifie que le message a été enregistré. Le traitement peut encore être en attente. Réutilisez les mêmes clés et les mêmes contenus après une coupure. Modifier un message déjà déposé avec la même clé provoque un conflit.
 
-`file expeditions de Reservation` conserve les commandes avant leur préparation. `limite 10000 messages` borne les travaux en cours ou en attente, jusqu’à 100 000. `traiter 4 en parallèle` lance au plus quatre traitements de ce lot, jusqu’à huit. `ordre par reference` fait patienter les messages suivants d’une référence tant qu’un travail précédent reste en attente, actif ou incertain. `réessayer 3 fois` autorise trois tentatives supplémentaires. `sinon envoyer vers incidents` nomme les échecs conservés dans le journal.
+Dans le service local, `file expeditions de Reservation` conserve les commandes avant leur préparation. `limite 10000 messages` borne les travaux en cours ou en attente, jusqu’à 100 000. `traiter 4 en parallèle` lance au plus quatre traitements de ce lot, jusqu’à huit. `ordre par reference` fait patienter les messages suivants d’une référence tant qu’un travail précédent reste en attente, actif ou incertain. `réessayer 3 fois` autorise trois tentatives supplémentaires. `sinon envoyer vers incidents` nomme les échecs conservés dans le journal.
 
-Une file locale peut demander `livrer "https://exemple.org/colis"` avec autorisation explicite de cette URL. Le serveur transmet le message en JSON avec une clé stable. N’ajoutez `dédupliquer` que si le destinataire s’engage à reconnaître cette clé pendant toute la période de reprise. Sinon, après un doute, vérifiez le résultat auprès de lui. À l’arrêt, utilisez `messages PROJET FILE CLE --base BASE` puis `confirmer PROJET FILE CLE --base BASE` si la livraison est acquise ou `reprendre PROJET FILE CLE --base BASE` si elle doit être tentée de nouveau. Les modèles fournis exécutent un traitement local, sans transporteur réel.
+Une file locale peut demander `livrer "https://exemple.org/colis"` avec autorisation explicite de cette URL. Le serveur transmet le message en JSON avec une clé stable. N’ajoutez `dédupliquer` que si le destinataire s’engage à reconnaître cette clé pendant toute la période de reprise. Sinon, après un doute, vérifiez le résultat auprès de lui. À l’arrêt, utilisez `messages PROJET FILE CLE --base BASE` puis `confirmer PROJET FILE CLE --base BASE` si la livraison est acquise ou `reprendre PROJET FILE CLE --base BASE` si elle doit être tentée de nouveau. Les modèles locaux de cet exemple n’appellent aucun transporteur. Pour le profil partagé, voir « Services sur deux hôtes » et les opérations de `siac administrer`. Le modèle `relais` déclare un destinataire HTTPS privé.
 
 Pour distribuer le modèle, utilisez `./bin/sialors construire magasin magasin/boutique` puis lancez `./boutique --ecouter http://127.0.0.1:9080 --base boutique.db` depuis le dossier du destinataire, après configuration de ses propres comptes. Le moteur et l’interface sont embarqués. Gardez les répertoires de données distincts des fichiers distribués.
 

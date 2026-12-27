@@ -91,6 +91,14 @@ const pages = [
     "lireDate",
   ],
   [
+    "relais",
+    livre("relais")+"#experience",
+    "code-r2",
+    "règle station\n  ",
+    "entr",
+    "entrée",
+  ],
+  [
     "avis",
     livre("avis"),
     "code-r2",
@@ -100,7 +108,7 @@ const pages = [
   ],
 ];
 const cas = hors.length
-  ? ["types", "retours", "avis", "echeances"]
+  ? ["types", "retours", "avis", "echeances", "relais"]
       .slice(0, hors.length)
       .map((nom, i) => {
         const x = pages.find((x) => x[0] === nom).slice();

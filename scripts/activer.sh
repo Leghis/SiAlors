@@ -38,6 +38,7 @@ case "$version" in
  "SiAlors 2.0.0-dev.2") test "$("$stage/siac" version)" = "SiAlors 2.0.0-dev.2 · SIA2" ;;
  "SiAlors 2.0.0-dev.3") test "$("$stage/siac" version)" = "SiAlors 2.0.0-dev.3 · SIA2" ;;
  "SiAlors 2.0.0-dev.4") test "$("$stage/siac" version)" = "SiAlors 2.0.0-dev.4 · SIA2" ;;
+ "SiAlors 2.0.0-dev.8") test "$("$stage/siac" version)" = "SiAlors 2.0.0-dev.8 · SIA2" ;;
  "SiAlors 2.0.0-dev.7") test "$("$stage/siac" version)" = "SiAlors 2.0.0-dev.7 · SIA2" ;;
  "SiAlors 2.0.0-dev.6") test "$("$stage/siac" version)" = "SiAlors 2.0.0-dev.6 · SIA2" ;;
  "SiAlors 2.0.0-dev.5") test "$("$stage/siac" version)" = "SiAlors 2.0.0-dev.5 · SIA2" ;;

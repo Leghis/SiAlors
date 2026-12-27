@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { local } from "../serveur.mjs";
+import { bases } from "../src/bases.mjs";
 import { ouvrir, lancerNavigateur } from "./ouvrir.mjs";
 
 mkdirSync("test-results", { recursive: true });
@@ -91,6 +92,11 @@ try {
         ["calendrier", "formation?projet=echeances#calendrier"],
         ["migration", "formation?aide=technique#migration"],
         ["donnees", "comparer?mesures=performances#donnees"],
+        ["relais", "formation?projet=relais"],
+        ["ligne-relais", "formation?projet=relais#experience"],
+        ["reprise-reseau", "comparer?mesures=performances#relais"],
+        ["service-relais", "formation?aide=technique#service-partage"],
+        ["exercice-relais", "formation#etape-45"],
         ["journal", "formation?aide=changelog"],
       ].entries()) {
         // Cliquer le sélecteur après le saut à une ancre peut ramener la page en haut.
@@ -98,11 +104,22 @@ try {
         await theme(palette);
         await ouvrir(p, url + "/" + chemin);
         assert.equal(await p.getAttribute("html", "data-theme"), palette);
+        if (chemin.includes("projet=relais"))
+          await p.waitForFunction(
+            () => document.querySelector("#rl-decision")?.textContent === "Enregistrer",
+          );
         if (chemin.includes("projet=echeances"))
           await p.waitForSelector("#ech-choix button");
         if (chemin.includes("projet=vigilance"))
           await p.waitForSelector("#vg-export:enabled");
-        if (chemin.includes("#"))
+        // Le cours affiche l’étape dans un éditeur partagé entre les exercices.
+        if (nom === "exercice-relais") {
+          await p.waitForSelector('[href="#etape-45"][aria-current="step"]', {
+            state: "attached",
+          });
+          assert.equal(await p.innerText("#but-base"), bases[44].titre);
+          assert.equal(await p.inputValue("#essai-base"), bases[44].source);
+        } else if (chemin.includes("#"))
           await p.waitForSelector("#" + chemin.split("#")[1] + ":visible");
         if (["periode", "calendrier"].includes(nom)) {
           const cible = p.locator("#" + chemin.split("#")[1] + " h2").first();

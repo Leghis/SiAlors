@@ -67,7 +67,7 @@ def restauration(copies, machines):
         (o, p) for o in ("sialors", "siac") for p in ("SQLite", "PostgreSQL")
     }
     for c in copies:
-        assert c["origine"] == "2.0.0-dev.6" and c["version"] == VERSION
+        assert c["origine"] == "2.0.0-dev.7" and c["version"] == VERSION
         assert c["ecritures"] == 56 and c["aExaminer"] == 28
         assert c["lignes"] == dict(metier_commandes=2, metier_dossiers=28, sa_avis=28, sa_capacite=1,
                                    sa_messages=28, sa_politiques=1, sa_requetes=60)
@@ -80,7 +80,7 @@ def restauration(copies, machines):
 
 def verifier():
     attendus = dict(pages())
-    for confirmation, prefixe in enumerate(("", "dev.7-confirmation/")):
+    for confirmation, prefixe in enumerate(("", "dev.8-confirmation/")):
         fichier = MESURES / prefixe / "donnees-v2.json"
         subprocess.run([sys.executable, "-B", Path(__file__).with_name("mesurer.py"),
                         "--sortie", fichier, "--verifier"], check=True, cwd=ROOT)
@@ -88,7 +88,7 @@ def verifier():
         requetes(prefixe + "requetes-v2.json", attendus, confirmation)
         requetes("dev.7-pilote/" + ("confirmation" if confirmation else "initial") + ".json", attendus, confirmation)
         restauration(lire(prefixe + "restauration-v2.json"), lire(prefixe + "reprise-linux-v2.json"))
-    controle = lire("dev.7-controle/reprises-v2.json")
+    controle = lire("dev.8-controle/reprises-v2.json")
     assert set(controle) == {"A", "B"}
     for serie in controle.values():
         restauration(serie["restauration"], serie["reprise-linux"])

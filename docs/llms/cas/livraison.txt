@@ -1,6 +1,6 @@
 # Prévenir le client avant un retard de livraison
 
-Commerce et opérations · SiAlors 2.0.0-dev.7 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.8 · Dossiers fictifs
 
 Une équipe de transport suit les colis à l’approche de la dernière tournée. Elle veut contacter les clients quand le créneau promis devient difficile à tenir.
 
@@ -10,7 +10,7 @@ Le statut du colis passe avant le retard estimé. L’équipe peut essayer un se
 
 Un colis déjà remis avec 50 minutes de retard reste clos. Un colis en transit avec 30 minutes de retard mérite un message.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/livraison/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/livraison/lot.csv?v=2.0.0-dev.7)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/livraison/regle.sialors?v=2.0.0-dev.8) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/livraison/lot.csv?v=2.0.0-dev.8)
 
 ## Comment lire la décision
 

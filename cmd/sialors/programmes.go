@@ -44,11 +44,17 @@ const aideProgrammes = `SiAlors · Développer un programme en français
   sialors migration projet plan|essayer|etat --base nom.db
   sialors migration projet appliquer|rapprocher|retour lot --base nom.db
   sialors migration projet relire lot [apres] --base nom.db
+  sialors administrer projet initialiser atlas orion --base BASE_PRIVEE
+  sialors administrer projet droits|etat --base BASE_PRIVEE
+  sialors administrer projet incidents [apres] --base BASE_PRIVEE
+  sialors administrer projet confirmer suivi rang generation recu --base BASE_PRIVEE
+  sialors administrer projet reprendre|classer suivi rang generation absent --base BASE_PRIVEE
+  sialors lancer projet --hote atlas --ecouter https://127.0.0.1:9443 --base BASE_PRIVEE
   sialors cle
 Sans modèle, creer fournit une fonction et un test sans droit système.
 Programmes · demarrage, trajet, calendrier, parallele, devis.
 Réseau et services · echo, client, messagerie, envois, achats, boutique,
-retours, echeances. Le modèle devis inclut un exemple de CSV.
+retours, echeances, relais. Le modèle devis inclut un exemple de CSV.
 Accordez chaque connexion avec --connecter URL et liez la clé de messagerie
 à une seule destination avec --cle-reseau URL. Les secrets restent dans
 SIALORS_COMPTES, SIALORS_CLE_RESEAU ou SIALORS_JETON_CLIENT à l’exécution.
@@ -74,7 +80,7 @@ Exemple
 
 func commandeProgramme(args []string) bool {
 	switch args[0] {
-	case "cle", "lancer", "migration", "messages", "sauvegarder", "reprendre", "confirmer", "creer", "créer", "executer", "exécuter", "deboguer", "déboguer", "profiler", "formater", "verrouiller", "construire", "publier", "ajouter", "editeur", "éditeur", "documentation", "doc":
+	case "cle", "lancer", "administrer", "migration", "messages", "sauvegarder", "reprendre", "confirmer", "creer", "créer", "executer", "exécuter", "deboguer", "déboguer", "profiler", "formater", "verrouiller", "construire", "publier", "ajouter", "editeur", "éditeur", "documentation", "doc":
 		return true
 	case "permissions", "tester", "verifier", "vérifier":
 		if len(args) != 2 {

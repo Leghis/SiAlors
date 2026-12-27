@@ -1,0 +1,7 @@
+id,confirme,enCours,contact,dedoublonne,autorise
+T1,faux,faux,faux,vrai,vrai
+T2,faux,vrai,vrai,vrai,vrai
+T3,faux,faux,vrai,vrai,vrai
+T4,faux,faux,vrai,faux,vrai
+T5,faux,faux,faux,vrai,faux
+T6,vrai,faux,vrai,faux,faux

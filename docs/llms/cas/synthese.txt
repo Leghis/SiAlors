@@ -1,6 +1,6 @@
 # Vérifier les sources d’un résumé généré
 
-IA et contenu · SiAlors 2.0.0-dev.7 · Dossiers fictifs
+IA et contenu · SiAlors 2.0.0-dev.8 · Dossiers fictifs
 
 Une équipe produit chaque lundi une synthèse de demandes clients. Elle veut que chaque résumé puisse être rapproché des demandes d’origine.
 
@@ -10,7 +10,7 @@ Un vérificateur externe compte les références et indique si elles sont access
 
 Trois références ne suffisent pas si l’une manque. La synthèse revient alors à une personne pour vérification.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/synthese/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/synthese/lot.csv?v=2.0.0-dev.7)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/synthese/regle.sialors?v=2.0.0-dev.8) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/synthese/lot.csv?v=2.0.0-dev.8)
 
 ## Comment lire la décision
 

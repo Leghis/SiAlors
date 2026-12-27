@@ -295,7 +295,7 @@ func (b *Base) reclamer(ctx context.Context, q *programme.File) ([]Message, erro
 	}
 	return ms, t.Commit()
 }
-func (b *Base) traiter(ctx context.Context, q *programme.File, m *Message) {
+func (b *Base) preparerMessage(ctx context.Context, q *programme.File, m *Message) {
 	var x any
 	d := json.NewDecoder(bytes.NewBufferString(m.corps))
 	d.UseNumber()
@@ -315,7 +315,16 @@ func (b *Base) traiter(ctx context.Context, q *programme.File, m *Message) {
 		m.Resultat = ""
 		return
 	}
+	m.Etat = "livré"
+}
+
+func (b *Base) traiter(ctx context.Context, q *programme.File, m *Message) {
+	b.preparerMessage(ctx, q, m)
+	if m.Etat != "livré" {
+		return
+	}
 	if q.Cible != "" {
+		m.Etat = "incident"
 		req, e := http.NewRequestWithContext(ctx, "POST", q.Cible, bytes.NewBufferString(m.corps))
 		if e != nil {
 			return
@@ -382,6 +391,9 @@ func (b *Base) consommer(ctx context.Context, q *programme.File) (int, error) {
 	return len(lot), t.Commit()
 }
 func (b *Base) suivre(ctx context.Context, q *programme.File) error {
+	if b.relais != nil {
+		return b.suivreRelais(ctx, q)
+	}
 	for ctx.Err() == nil {
 		n, e := b.consommer(ctx, q)
 		if e != nil {

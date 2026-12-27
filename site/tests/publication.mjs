@@ -137,10 +137,31 @@ try {
       ),
       "Version du pied de page de " + doc,
     );
-  for (const nom of ["envois","retours","achats","echeances"]) {
+  for (const nom of ["envois","retours","achats","echeances","relais"]) {
     const contrat=JSON.parse(lirePublic("exemples/"+nom+"-openapi.json"));
     assert.equal(contrat.info.version,version);
-    if(nom!=="envois")assert.equal(contrat.paths["/_avis/{regle}/{reference}/simuler"].post["x-lecture-seule"],true);
+    if(nom==="relais") {
+      assert.deepEqual(contrat.paths["/_suivi/{id}"].get.security,[{certificat:[],jeton:[]}]);
+      for (const mode of ["fixe", "alternance"]) {
+        const r=JSON.parse(lirePublic("relais-siac-"+mode+"-v2.json"));
+        assert.equal(r.version,"SiAlors "+version+" · SIA2");
+        assert.equal(r.charge.changementsHote, mode==="fixe" ? 0 : 9990);
+        assert.equal(r.controles.recusIdentiques,10000);
+        assert.equal(r.profil.moteurLinux,JSON.parse(lirePublic("relais-confirmation-v2.json")).profil.moteurLinux);
+      }
+      for (const nom of ["relais", "relais-fixe"]) for(const suffixe of ["", "-confirmation", "-controle"]){
+        const r=JSON.parse(lirePublic(nom+suffixe+"-v2.json"));
+        assert.equal(r.version,"SiAlors "+version+(suffixe==="-confirmation"?" · SIA2":""));
+        assert.equal(r.profil.liaisonsCourtes,suffixe==="-controle");
+        assert.equal(r.charge.clientFixe,nom==="relais-fixe");
+        assert.equal(r.charge.changementsHote,r.charge.clientFixe ? 0 : 9990);
+        assert.equal(r.horsSerie.droits.clesConcurrentes,2);
+        assert.equal(r.horsSerie.droits.executionsNouvelAccord,1);
+        assert.equal(r.controles.recusIdentiques,10000);
+        assert.equal(r.controles.effetsDistants,10000);
+        assert.ok(r.horsSerie.droits.accordPerimeRefuse);
+      }
+    } else if(nom!=="envois")assert.equal(contrat.paths["/_avis/{regle}/{reference}/simuler"].post["x-lecture-seule"],true);
   }
   for(const nom of ["avis","avis-confirmation"]){
     const releve=JSON.parse(lirePublic(nom+"-v2.json"));
@@ -150,7 +171,7 @@ try {
   for (const [nom, tours] of [["continu", 24], ["rafales", 12]]) {
     const serie = JSON.parse(lirePublic(nom + "-controle-v2.json"));
     assert.equal(serie.version, "SiAlors " + version);
-    for (const pilote of ["Dev6", "Dev7", "GoMultiple"]) {
+    for (const pilote of ["Dev7", "Dev8", "GoMultiple"]) {
       assert.equal(serie.cas[pilote].length, tours);
       assert.ok(serie.cas[pilote].every(x => x.verifies === 10000 && x.conflits === 0));
     }

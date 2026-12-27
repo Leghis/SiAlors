@@ -14,7 +14,7 @@ ICI = Path(__file__).resolve().parent
 RACINE = ICI.parents[1]
 DEST = RACINE / "docs/mesures/memoire-projets-v2.json"
 scenarios = runpy.run_path(str(ICI/"mesurer.py"))
-AVANT, APRES = "2.0.0-dev.6", "2.0.0-dev.7"
+AVANT, APRES = "2.0.0-dev.7", "2.0.0-dev.8"
 ORDRE = [AVANT, APRES, APRES, AVANT] * 3
 
 

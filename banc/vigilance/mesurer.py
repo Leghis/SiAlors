@@ -160,14 +160,14 @@ def banc(path, verifier, jeux=cas, dossier=ICI):
     if verifier:
         d = json.loads(path.read_text())
         assert (d["version"], d["ordres"], d["chauffe"], d["mesures"]) == (
-            "2.0.0-dev.7",
+            "2.0.0-dev.8",
             ORDRES,
             CHAUFFE,
             PASSAGES,
         )
     else:
         d = {
-            "version": "2.0.0-dev.7",
+            "version": "2.0.0-dev.8",
             "ordres": ORDRES,
             "chauffe": CHAUFFE,
             "mesures": PASSAGES,

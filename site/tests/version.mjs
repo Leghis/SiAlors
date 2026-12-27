@@ -18,9 +18,12 @@ const fichier = (n) =>
   readFileSync("../docs/mesures/" + n + ".json", "utf8").trim();
 const mesures = ["flux-v2", "destinations-v2"].reduce(
   (n, f) => n + JSON.parse(fichier(f)).cas.length,
-  Object.keys(JSON.parse(fichier("donnees-v2")).cas).length + Object.keys(JSON.parse(fichier("vigilance-temps-v2")).cas).length + 2 *
-    JSON.parse(fichier("avis-v2")).cas.filter((c) => c.dossiers === 10000)
-      .length,
+  Object.keys(JSON.parse(fichier("decisions-relais-v2")).cas).length +
+    Object.keys(JSON.parse(fichier("donnees-v2")).cas).length +
+    Object.keys(JSON.parse(fichier("vigilance-temps-v2")).cas).length +
+    2 *
+      JSON.parse(fichier("avis-v2")).cas.filter((c) => c.dossiers === 10000)
+        .length,
 );
 try {
   assert.equal(historique[0].id, version);
@@ -123,24 +126,50 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth + 1,
       ),
     );
-    const ech=historique.find(h=>h.id==="2.0.0-dev.7")
-    assert.equal(ech.id,version)
-    assert.equal(await notice.getByRole("link",{name:"Explorer la formation",exact:true}).getAttribute("href"), "/formation");
-    assert.equal(await notice.getByRole("link",{name:"Essayer les 24 exemples",exact:true}).getAttribute("href"), "/#comprendre");
-    await notice.getByRole("link",{name:ech.action,exact:true}).click()
-    await p.waitForURL(base+"/formation?projet=echeances")
-    await p.waitForFunction(()=>document.querySelector("#ech-jour")?.textContent==="2028-02-29")
-    assert.equal(await p.locator("#ech-choix button").count(),5)
-    await suivre()
-    const vigilance=historique.find(h=>h.id==="2.0.0-dev.6");
-    if(vigilance.id!==version) {
-      await p.selectOption("#edition",vigilance.id);
+    const ech = historique.find((h) => h.id === "2.0.0-dev.7");
+    const relais = historique.find((h) => h.id === "2.0.0-dev.8");
+    assert.equal(relais.id, version);
+    await notice
+      .getByRole("link", { name: relais.action, exact: true })
+      .click();
+    await p.waitForURL(base + "/formation?projet=relais");
+    await p.waitForFunction(
+      () =>
+        document.querySelector("#rl-decision")?.textContent === "Enregistrer",
+    );
+    await suivre();
+    await p.selectOption("#edition", ech.id);
+    await lire(ech.id);
+    assert.equal(
+      await notice
+        .getByRole("link", { name: "Explorer la formation", exact: true })
+        .getAttribute("href"),
+      "/formation",
+    );
+    assert.equal(
+      await notice
+        .getByRole("link", { name: "Essayer les 24 exemples", exact: true })
+        .getAttribute("href"),
+      "/#comprendre",
+    );
+    await notice.getByRole("link", { name: ech.action, exact: true }).click();
+    await p.waitForURL(base + "/formation?projet=echeances");
+    await p.waitForFunction(
+      () => document.querySelector("#ech-jour")?.textContent === "2028-02-29",
+    );
+    assert.equal(await p.locator("#ech-choix button").count(), 5);
+    await suivre();
+    const vigilance = historique.find((h) => h.id === "2.0.0-dev.6");
+    if (vigilance.id !== version) {
+      await p.selectOption("#edition", vigilance.id);
       await lire(vigilance.id);
     }
-    await notice.getByRole("link",{name:vigilance.action,exact:true}).click();
-    await p.waitForURL(base+"/formation?projet=vigilance");
+    await notice
+      .getByRole("link", { name: vigilance.action, exact: true })
+      .click();
+    await p.waitForURL(base + "/formation?projet=vigilance");
     await p.waitForSelector("#vg-export:enabled");
-    assert.equal(await p.textContent("#vg-ligne"),"Ligne 8");
+    assert.equal(await p.textContent("#vg-ligne"), "Ligne 8");
     await suivre();
     const avis = historique.find((h) => h.id === "2.0.0-dev.5");
     if (avis.id !== version) {
@@ -170,16 +199,22 @@ try {
     await ouvrir(p, base + "/comparer?mesure=colis-absentes#mesures");
     assert.equal(await p.locator("#scenario-mesure option").count(), mesures);
     assert.equal(await p.inputValue("#scenario-mesure"), "colis-absentes");
-    for(const cas of Object.keys(JSON.parse(fichier("donnees-v2")).cas)){
-      const scenario="donnees-"+cas
-      await p.selectOption("#scenario-mesure",scenario)
-      assert.equal(await p.inputValue("#scenario-mesure"),scenario)
-      assert.ok((await p.textContent("#evolution-mesure")).includes("décisions"))
+    for (const cas of Object.keys(JSON.parse(fichier("donnees-v2")).cas)) {
+      const scenario = "donnees-" + cas;
+      await p.selectOption("#scenario-mesure", scenario);
+      assert.equal(await p.inputValue("#scenario-mesure"), scenario);
+      assert.ok(
+        (await p.textContent("#evolution-mesure")).includes("décisions"),
+      );
     }
-    await ouvrir(p,base+"/comparer?mesures=performances#donnees")
-    assert.equal(await p.locator("#donnees table").count(),4)
-    assert.ok((await p.innerText("#donnees")).includes("PostgreSQL"))
-    await ouvrir(p, base + "/comparer?mesures=performances#mesures-v2");
+    for (const cas of Object.keys(
+      JSON.parse(fichier("decisions-relais-v2")).cas,
+    )) {
+      await p.selectOption("#scenario-mesure", "relais-" + cas);
+      assert.ok(
+        (await p.textContent("#evolution-mesure")).includes("deux hôtes"),
+      );
+    }
     const nombre = (n, d) =>
       n.toLocaleString("fr-FR", {
         minimumFractionDigits: d,
@@ -189,12 +224,94 @@ try {
       const v = [...a].sort((x, y) => x - y);
       return (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
     };
+    await ouvrir(p, base + "/comparer?mesures=performances#relais");
+    assert.ok((await p.innerText("#relais")).includes("PostgreSQL"));
+    const tableaux = p.locator("#relais table");
+    assert.equal(await tableaux.count(), 5);
+    const donnees = new Map();
+    const telechargements = await p
+      .locator("#relais a[download]")
+      .evaluateAll((liens) => liens.map((a) => a.getAttribute("href")));
+    assert.equal(telechargements.length, 10);
+    for (const chemin of telechargements) {
+      assert.match(chemin, /^\/(?:decisions-)?relais[-a-z]*-v2\.json$/);
+      const nom = chemin.slice(1, -8);
+      donnees.set(nom, JSON.parse(readFileSync("dist" + chemin)));
+    }
+    assert.equal(donnees.size, 10);
+    const alternance = ["relais", "relais-confirmation", "relais-controle"];
+    const fixe = alternance.map((n) => n.replace("relais", "relais-fixe"));
+    const controle = async (i, valeurs) => {
+      assert.deepEqual(
+        await tableaux.nth(i).locator("tbody td").allTextContents(),
+        valeurs,
+        "Tableau du service " + i,
+      );
+    };
+    await controle(
+      0,
+      alternance.flatMap((n) => {
+        const d = donnees.get(n).panne;
+        return [
+          d.autreHotePretMs,
+          d.recuApresArretMs,
+          d.livraisonObserveeApresArretMs,
+        ].map((v) => nombre(v, 1));
+      }),
+    );
+    for (const [i, noms] of [alternance, fixe].entries()) {
+      await controle(
+        1 + i,
+        noms.flatMap((n) => {
+          const { charge, controles } = donnees.get(n);
+          const debit = (charge.demandes * 1000) / charge.dureeMs;
+          assert.ok(Math.abs(charge.depotsParSeconde - debit) <= 0.00501);
+          return [
+            nombre(charge.depotsParSeconde, 1),
+            nombre(charge.p99Ms, 1),
+            nombre(charge.livraisonsParSeconde, 1),
+            nombre(controles.file.p99LivraisonMs / 1000, 3),
+          ];
+        }),
+      );
+    }
+    await controle(
+      3,
+      [
+        [fixe[1], "relais-siac-fixe"],
+        [alternance[1], "relais-siac-alternance"],
+      ].flatMap((noms) =>
+        ["p99Ms", "depotsParSeconde"].flatMap((cle) =>
+          noms.map((n) => nombre(donnees.get(n).charge[cle], 1)),
+        ),
+      ),
+    );
+    // Recalculer chaque médiane à partir des durées après échauffement.
+    await controle(
+      4,
+      ["depot", "reservation", "transmission"].flatMap((cas) =>
+        ["decisions-relais", "decisions-relais-confirmation"].flatMap((n) => {
+          const serie = donnees.get(n);
+          return ["SiAlors", "Go", "JavaScript", "Python"].map((langue) => {
+            const temps = serie.cas[cas].bruts[langue].flatMap((r) =>
+              r.ns.slice(serie.chauffe),
+            );
+            assert.equal(temps.length, 120);
+            const valeur = mediane(temps);
+            assert.equal(valeur, serie.cas[cas].stats[langue].p50);
+            return nombre(valeur / 1e6, 3);
+          });
+        }),
+      ),
+    );
+    await ouvrir(p, base + "/comparer?mesures=performances#donnees");
+    assert.equal(await p.locator("#donnees table").count(), 4);
+    assert.ok((await p.innerText("#donnees")).includes("PostgreSQL"));
+    await ouvrir(p, base + "/comparer?mesures=performances#mesures-v2");
     const relire = async (nom, attendu) => {
-      const details = p
-        .locator("#mesures-v2 details")
-        .filter({
-          has: p.locator('a[href="/' + nom + '-confirmation-v2.json"]'),
-        });
+      const details = p.locator("#mesures-v2 details").filter({
+        has: p.locator('a[href="/' + nom + '-confirmation-v2.json"]'),
+      });
       await details.locator("summary").press("Enter");
       assert.ok(await details.locator("table").isVisible());
       assert.deepEqual(
@@ -208,7 +325,7 @@ try {
       );
       await details.locator("summary").press("Enter");
     };
-    const series = ["", "dev.7-confirmation/"];
+    const series = ["", "dev.8-confirmation/"];
     const longs = series.map(
       (prefixe) => JSON.parse(fichier(prefixe + "latences-v2")).cas,
     );
@@ -216,17 +333,17 @@ try {
       "latences",
       longs[0].flatMap((_, i) =>
         longs.flatMap((lots) =>
-          ["Dev6", "Dev7"].map((k) => nombre(lots[i].stats[k].p99 / 1000, 1)),
+          ["Dev7", "Dev8"].map((k) => nombre(lots[i].stats[k].p99 / 1000, 1)),
         ),
       ),
     );
     await relire(
       "continu",
-      series.flatMap((prefixe) =>
+      [...series, "dev.8-controle/"].flatMap((prefixe) =>
         ["continu", "rafales"].flatMap((id) => {
           const mesures = JSON.parse(fichier(prefixe + id + "-v2")).cas;
           return ["debit", "p99Ns"].flatMap((cle) =>
-            ["Dev6", "Dev7"].map((k) => {
+            ["Dev7", "Dev8"].map((k) => {
               const v = mediane(mesures[k].map((essai) => essai[cle]));
               return cle === "debit"
                 ? nombre(v, 0)

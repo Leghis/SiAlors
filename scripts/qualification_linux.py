@@ -51,6 +51,9 @@ def essai(arch,kernel,d,copie=None):
                            ("independant.sialors","compilateur/independant.sialors"),
                            ("prevision.sialors","projets/intelligence/prevision/principal.sialors"),
                            ("calendrier.sialors","projets/programmes/calendrier/principal.sialors"),
+                           ("station.sialors","projets/services/relais/principal.sialors"),
+                           *[(nom+"."+ext, "projets/controles/"+nom+"."+ext)
+                             for nom in ("depot","reservation","transmission") for ext in ("sialors","csv")],
                            ("retours-ia.sialors","projets/intelligence/retours/principal.sialors"),
                            ("validation.sialors","projets/intelligence/validation/principal.sialors"),
                            *[(x+".sialors","projets/intelligence/reclamation/"+x+".sialors") for x in ["local","second","equilibre"]],

@@ -1,4 +1,4 @@
-# SiAlors 2.0.0-dev.7 · 06 · Types et précision
+# SiAlors 2.0.0-dev.8 · 06 · Types et précision
 
 ## Programme 24 · Distinguer deux unités
 

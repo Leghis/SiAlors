@@ -1,0 +1,363 @@
+{
+  "components": {
+    "schemas": {
+      "Recu": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "pluie": {
+            "multipleOf": 1e-06,
+            "type": "number",
+            "x-exposant": false
+          },
+          "station": {
+            "type": "string"
+          },
+          "suivi": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "suivi",
+          "station",
+          "pluie"
+        ],
+        "type": "object"
+      },
+      "Suivi_relais": {
+        "additionalProperties": false,
+        "properties": {
+          "messages": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "bloque": {
+                  "type": "boolean"
+                },
+                "dureeMs": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "essais": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "etapes": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "apresMs": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "evenement": {
+                        "type": "string"
+                      },
+                      "generation": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "hote": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "generation",
+                      "hote",
+                      "evenement",
+                      "apresMs"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "etat": {
+                  "enum": [
+                    "attente",
+                    "actif",
+                    "incertain",
+                    "incident",
+                    "suspendu",
+                    "livré"
+                  ],
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "generation": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "rang": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "reprises": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "rang",
+                "file",
+                "etat",
+                "generation",
+                "essais",
+                "reprises",
+                "bloque",
+                "dureeMs",
+                "etapes"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "origine": {
+            "type": "string"
+          },
+          "suivi": {
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "suivi",
+          "origine",
+          "messages"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "certificat": {
+        "type": "mutualTLS"
+      },
+      "jeton": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "observatoire",
+    "version": "2.0.0-dev.8"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/_suivi/{id}": {
+      "get": {
+        "operationId": "suivi_relais",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Suivi_relais"
+                }
+              }
+            },
+            "description": "Même titulaire et même rôle",
+            "headers": {
+              "X-SiAlors-Hote": {
+                "description": "Identité de l’hôte qui répond",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Accès refusé"
+          },
+          "404": {
+            "description": "Suivi absent"
+          },
+          "503": {
+            "description": "Stockage indisponible"
+          }
+        },
+        "security": [
+          {
+            "certificat": [],
+            "jeton": []
+          }
+        ]
+      }
+    },
+    "/releves": {
+      "post": {
+        "operationId": "enregistrer",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "x-max-utf8-bytes": 4096
+                  },
+                  "pluie": {
+                    "multipleOf": 1e-06,
+                    "type": "number",
+                    "x-exposant": false
+                  },
+                  "station": {
+                    "type": "string",
+                    "x-max-utf8-bytes": 4096
+                  }
+                },
+                "required": [
+                  "code",
+                  "station",
+                  "pluie"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recu"
+                }
+              }
+            },
+            "description": "Succès",
+            "headers": {
+              "X-SiAlors-Hote": {
+                "description": "Identité de l’hôte qui répond",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-SiAlors-Suivi": {
+                "description": "Référence stable du dépôt. Utiliser GET /_suivi/{id}.",
+                "schema": {
+                  "pattern": "^[A-Za-z0-9_-]{1,96}$",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Paramètres ou données non valides"
+          },
+          "403": {
+            "description": "Accès refusé"
+          },
+          "404": {
+            "description": "Objet absent pour ce titulaire"
+          },
+          "409": {
+            "description": "Condition de l’action non satisfaite ou clé déjà utilisée avec un autre contenu"
+          },
+          "503": {
+            "description": "File pleine ou stockage indisponible. Conserver la même clé et les mêmes données."
+          },
+          "default": {
+            "description": "Erreur, vérifier le statut HTTP"
+          }
+        },
+        "security": [
+          {
+            "certificat": [],
+            "jeton": []
+          }
+        ],
+        "x-role": "observation"
+      }
+    },
+    "/releves/{code}": {
+      "get": {
+        "operationId": "consulter",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recu"
+                }
+              }
+            },
+            "description": "Succès",
+            "headers": {
+              "X-SiAlors-Hote": {
+                "description": "Identité de l’hôte qui répond",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Paramètres ou données non valides"
+          },
+          "403": {
+            "description": "Accès refusé"
+          },
+          "404": {
+            "description": "Objet absent pour ce titulaire"
+          },
+          "409": {
+            "description": "Condition de l’action non satisfaite"
+          },
+          "503": {
+            "description": "Service temporairement indisponible"
+          },
+          "default": {
+            "description": "Erreur, vérifier le statut HTTP"
+          }
+        },
+        "security": [
+          {
+            "certificat": [],
+            "jeton": []
+          }
+        ],
+        "x-role": "observation"
+      }
+    }
+  }
+}

@@ -113,6 +113,10 @@ try {
     assert.equal(await p.locator(".ligne").count(), 1);
     assert.ok((await p.locator(".ligne").textContent()).includes("#44"));
     await voir("/performances");
+    assert.equal(await p.inputValue("#sujet-actif"), "relais");
+    assert.ok(await p.locator("#relais").isVisible());
+    assert.equal(await p.locator("#relais table").count(), 5);
+    await p.selectOption("#sujet-actif", "donnees");
     assert.equal(await p.inputValue("#sujet-actif"), "donnees");
     assert.ok(await p.locator("#donnees").isVisible());
     await p.selectOption("#sujet-actif", "duel");

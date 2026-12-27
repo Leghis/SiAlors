@@ -1,121 +1,88 @@
 
-## Outils de la RC8 et extensions de la dev.4
+### Relire, recalculer et simuler
 
-- `quotient(a, b)` donne la partie entière vers zéro, `a % b` donne le reste. `/` reste exact. Division par zéro et dépassement du quotient signé interrompent le calcul.
-- `minimum(liste)` et `maximum(liste)` sur une liste non vide d’entiers ou de décimaux exacts. `textes.decimal(s)` donne une option comme `textes.entier(s)`. `textes.remplacer(s, ancien, nouveau)` remplace toutes les occurrences disjointes. Le motif doit être non vide et la sortie ne peut dépasser 8 Mio.
-- `vérifier condition sinon "explication"` permet un diagnostic choisi dans un programme. L’explication est littérale. Une action conserve son refus métier.
-- En dev.4, `json.encoderType(v)` représente une unité par une seule clé portant son nom qualifié et une variante par son seul cas actif. Un cas sans donnée contient `null`. `json.decoderType(texte, "liste(port.Offre)")` lit ce format et renvoie un résultat à contrôler avec `valide`, `raison` et `valeur`. Le nom du type doit être un littéral connu à la compilation. Une expression variable, une branche ou une unité inconnue, un champ privé non exposable et les types récursifs sont refusés. Même `json.projeter` ne peut retirer un second cas. Les fonctions historiques `json.encoder` et `json.decoder` conservent la clé `valeur` pour les anciennes unités hors variante. Ce format ne prouve pas l’unité d’origine.
-- `json.decoder(texte, "Article")` retourne un `résultat(Article,texte)`. Le nom littéral désigne une structure ou une variante locale déclarée. Lecture stricte par défaut. `json.projeter` accepte les champs supplémentaires et les vérifie aussi pour les doublons et limites. Un champ `option(T)` manquant ou nul donne une option vide. Les autres champs sont obligatoires. Les objets, listes, booléens, textes, entiers et décimaux peuvent être imbriqués. Pas d’exposant pour les valeurs numériques lues, ni d’arrondi implicite. Profondeur 32, 32 768 valeurs et 1 Mio par document. Une option d’option est ambiguë et refusée. `json.encoder(valeur)` produit le texte JSON. Une option vide devient null.
-- `réseau.interroger(adresse, [parametre])` retourne un `résultat(texte,texte)`. Le programme principal déclare et reçoit le modèle littéral exact. Une à huit valeurs de requête de 256 octets au plus remplacent les marqueurs `{valeur}` dans leur ordre. Encodage par le client, aucun jeton ajouté, aucune redirection. HTTPS ou HTTP local sur 127.0.0.1 avec port. La réponse est limitée à 64 Kio. [Exemple complet](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/meteo/principal.sialors?v=2.0.0-dev.7).
-- Une action GET et une action POST peuvent partager le même chemin. Les colonnes de table restent scalaires ou facultatives. Les réponses acceptent aussi les structures imbriquées, listes, décimaux et options. Les fichiers du service et les accès externes restent séparés.
+Le service connaît les comptes de `SIALORS_COMPTES`. Avec le rôle `lecture_avis:magasin`, un compte peut relire les reçus du titulaire fictif `magasin`. Le rôle `analyse_avis:magasin` ajoute le recalcul et l’essai d’une autre règle. Sans suffixe, la portée se limite aux propres reçus du compte. Un rôle métier seul ne donne aucun accès à ces routes. Réserver l’analyse aux personnes habilitées à connaître les faits, car des règles successives peuvent permettre de les déduire. Après une modification de la configuration, redémarrer le service avec les nouveaux rôles. Le serveur vérifie l’autorisation à chaque appel.
 
-## Programmes autonomes de la 0.8
+Avec un service local déjà configuré, un dossier R1 existant et un jeton de lecture ou d’analyse injecté dans `SIALORS_JETON_AVIS`, utiliser les commandes suivantes. Le terminal refuse le renvoi vers une autre adresse et limite le service à une origine HTTP de boucle locale avec port.
 
-**Point de départ.** Pour calculer, répéter une opération et produire un résultat, ouvrez [un exemple de programme](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/programmes/README.md?v=2.0.0-dev.7). Pour décider entre plusieurs réponses à partir d’un dossier, utilisez une règle. Les deux modes utilisent des fichiers `.sialors`. Le reste de cette référence, à partir de « Une règle », décrit le mode décision.
+```sh
+./bin/siac avis relire http://127.0.0.1:9086 garantie R1
+./bin/siac avis recalculer http://127.0.0.1:9086 garantie R1
+./bin/siac --json avis simuler http://127.0.0.1:9086 garantie R1 exemples/avis/inclusive.sialors
+./bin/siac --json avis lot http://127.0.0.1:9086 garantie exemples/avis/inclusive.sialors
+```
 
-```text
-programme colis
-  variable total = 0
-  pour chaque livraison dans [2, 5, 7]
-    total devient total + livraison
-  fin
-  afficher total
+| Opération HTTP sur le service de retours | Effet de lecture |
+| --- | --- |
+| `GET /_avis/garantie/R1` | Relit la décision enregistrée, sans lancer de règle. |
+| `GET /_avis/garantie/R1/recalculer` | Vérifie les pièces et exécute les instructions archivées. |
+| `POST /_avis/garantie/R1/simuler` | Vérifie le recalcul, puis applique la candidate aux mêmes faits, sans accord ni écriture. |
+| `POST /_avis/garantie/simuler?limite=50` | Analyse les reçus encore valides du titulaire, dans l’ordre des références. |
+
+Les deux POST acceptent un objet JSON avec le texte complet dans `regle` et, au besoin, un objet `modules` qui associe chaque nom au texte du module. Ne pas transmettre un chemin de fichier. Le corps sérialisé est limité à 64 Kio. Le lot renvoie `avis` et éventuellement `suite`. Passer cette référence comme dernier argument de `avis lot` ou comme valeur de `apres` à la page suivante. La limite vaut 50 par défaut, 100 au plus. La lecture de plusieurs pages ne fige pas les écritures concurrentes.
+
+Les états `lu`, `conforme` et `simulé` correspondent aux trois opérations réussies. Un autre moteur, des faits manquants ou des instructions absentes empêchent de conclure. Examiner `incomplet` et `manques`. Un résultat historique différent donne `divergent` et bloque aussi la simulation. Le terminal rend 0 en cas de succès, 1 si un rapport est incomplet ou divergent et 2 pour une erreur. Un refus, un reçu absent, altéré ou expiré ne vaut jamais confirmation. Les commandes ne corrigent aucune pièce et ne remettent aucun message en file.
+
+Pour les achats, les accords distincts sont liés à la politique appliquée. Passer de 2 500 € à 3 000 € laisse la commande de 2 600 € et ses accords intacts pendant l’essai. La mise en service d’une autre règle ne permet pas de réutiliser ces accords pour engager l’achat. Repartir d’une nouvelle demande.
+
+## Relier un programme et une règle · Aperçu 2.0
+
+Le dossier `projets/services/retours` contient le service complet, sa règle `garantie.sialors` et un petit programme `essai.sialors`. Essayez `./bin/siac executer projets/services/retours/essai.sialors`. Les fichiers se trouvent dans la même distribution. Le code suivant suffit avec la règle fournie.
+
+```sialors
+utiliser garantie
+structure Faits
+  champ jours : entier
+  champ montant : décimal
+fin
+programme retour
+  soit faits = Faits(montant: 100.00, jours: 30)
+  soit d = garantie.decider(faits)
+  afficher d.action
+  afficher d.proposition
+  afficher d.ligne
 fin
 ```
 
-Le premier arrivage fait passer le compteur de 0 à 2. Les deux suivants le font monter à 7 puis à 14. Le premier `fin` ferme la boucle. Le second termine le programme. Pour essayer, enregistrez ce fichier sous `colis.sialors`, puis lancez `sialors executer colis.sialors`. Le terminal affiche `14`.
+On lit « proposer », « Revue simplifiée » puis 6. Remplacez 100.00 par 100.01. La règle demande une vérification à la ligne 5. Aucun montant ne quitte l’application. Le choix entre construction positionnelle et nommée est libre. Tous les champs sont obligatoires, dans une seule notation. Leurs valeurs sont évaluées dans l’ordre écrit. Les noms et les types de la structure doivent correspondre exactement aux entrées de la règle.
 
-### D’une fonction à un test
+Le nom de la règle correspond au fichier. Une règle importée peut utiliser les modules de calcul du projet. Une règle de service ne peut pas devenir un workflow. Les entrées simples utilisent leurs types SiAlors. Un choix, une date civile ou une durée dans la règle reçoit un texte à valider. Une proposition protégée reste bloquée. `d.empreinte` identifie les instructions de la règle, sans les données du dossier. Elle n’est jamais une preuve d’autorisation. `tester` rejoue les exemples de la règle avec les tests de l’application.
 
-```text
-fonction prix_unitaire(prix : entier, reduction : entier) : entier
-  vérifier reduction >= 0 et reduction <= prix
-  retourner prix - reduction
-fin
-programme magasin
-  soit montant = prix_unitaire(500, 50)
-  afficher monnaie(montant, "EUR")
-fin
-test "Réduction de cinquante centimes"
-  vérifier prix_unitaire(500, 50) = 450
-fin
-```
+### Ouvrir un projet dans un éditeur
 
-`soit` fixe le résultat de l’expression à droite du signe égal. Une fonction reçoit des paramètres typés et retourne le type promis sur tous les chemins. `vérifier` arrête le calcul si la proposition est fausse. Le programme affiche `4,50 EUR`. `sialors tester magasin.sialors` lance seulement les tests. Les tests restent sans accès système. Le constructeur les rejoue avant de produire l’exécutable.
+Les commandes `siac editeur` et `sialors editeur` utilisent LSP sur l’entrée et la sortie standard. Envoyez le texte complet du fichier principal et des modules locaux avec `didOpen` ou `didChange`. Dans un même dossier, ouvrir, modifier, fermer puis rouvrir un fichier met à jour les diagnostics des programmes qui y font appel. Un module ouvert seul est vérifié avec le projet qui l’importe. Les modules de la bibliothèque sont intégrés. L’éditeur accepte 64 documents ouverts au plus. Le terminal, lui, lit les dépendances autorisées du projet. Une URI de l’éditeur n’autorise jamais une lecture sur le disque. Le moteur autonome fournit la synchronisation et les diagnostics. Le pilote historique propose aussi le formatage et la navigation dans les symboles.
 
-### Règles de lecture et de portée
+Avec `siac --json verifier projet` ou `sialors --json verifier projet`, un diagnostic localisé comprend `erreur`, `fichier`, `ligne` et `colonne`. Le terminal et la machine web comptent les caractères Unicode à partir de 1. LSP compte les lignes et les unités UTF-16 à partir de 0. Les erreurs de ressources ou d’image sans source n’ont pas toujours de position. Si une expression comporte plusieurs occurrences du même nom, la colonne peut indiquer la première occurrence plausible.
 
-1. Commencez par les `utiliser`, les structures et les fonctions. Déclarez exactement un `programme` et vos blocs `test "nom"`. Les commentaires commencent par `#`, en dehors des guillemets. Respectez les accents et la casse. Les espaces en début de ligne facilitent la lecture.
-2. Une déclaration est visible dans son bloc après son initialisation. Un même nom ne peut pas masquer une variable de son bloc parent. Les paramètres, les noms de boucle et les déclarations `soit` sont fixes. Seule une `variable` accepte `devient`. Une affectation conserve le type. Les changements ultérieurs d’une collection ne modifient pas les copies faites auparavant.
-3. Écrivez `si condition alors`, un bloc, éventuellement `sinon` et un deuxième bloc, puis `fin`. Pour plusieurs valeurs, utilisez `selon expression`, des branches `cas 1 alors`, un `sinon` et `fin`. Un seul chemin est retenu. Les deux branches sont vérifiées à la compilation. Les opérateurs `et` et `ou` s’arrêtent dès que la réponse est connue.
-4. `pour chaque i dans intervalle(0, 3)` parcourt 0, 1 et 2. La borne finale est exclue. `tant que condition` teste la condition avant chaque tour. Terminez chaque boucle par `fin`. Une boucle sur une liste parcourt la version de la liste au début du tour d’ensemble.
-5. Pour une fonction courte, utilisez `fonction double(n : entier) : entier = n * 2`. Les fonctions multilignes terminent par `fin`. La récursion est bornée. Le moteur refuse les accès au système depuis les fonctions, y compris celles d’une bibliothèque.
-6. Une fonction peut recevoir une autre fonction. `fonction(entier, booléen)` désigne une fonction qui reçoit un entier et répond par un booléen. `[T]` introduit un paramètre de type déduit à l’appel. Une fonction générique peut par exemple recevoir `liste(T)` et renvoyer `option(T)`. La dev.2 peut en déduire jusqu’à huit.
+### Composer deux fonctions et transmettre un tarif
 
-### Valeurs et collections
-
-| Besoin | Écriture et comportement |
-|---|---|
-| Compter | `entier` signé sur 64 bits. Division exacte, `%` pour le reste. Un dépassement est une erreur. |
-| Calculer un prix | `décimal` à six décimales au plus. `monnaie(450, "EUR")` attend des centimes entiers. |
-| Approcher un calcul | `flottant(25)` convertit un entier. `maths.racine` et `maths.arrondir` servent aux calculs approchés. Les valeurs non finies sont refusées. |
-| Texte ou octets | `taille("été")` vaut 3 caractères Unicode. `taille(textes.encoder("été"))` vaut 5 octets en UTF-8. |
-| Liste | `variable panier = liste(entier)` puis `ajouter 12 à panier`. Le premier indice vaut zéro. `panier[0] devient 15` exige un indice existant. `trier` rend une copie et `somme` additionne les nombres exacts. |
-| Index | `variable prix = dictionnaire(texte, entier)` puis `prix["A"] devient 300`. Une clé est un texte ou un entier. `chercher(prix, "B")` rend une option. `prix["B"]` échoue si la clé manque. |
-| Ensemble | `variable vus = ensemble(texte)`, `ajouter "A" à vus`, `contient(vus, "A")`. `clés(vus)` suit l’ordre de première insertion. |
-| Absence | `option(entier)` est vide, `présent(0)` contient zéro. `valide` indique la présence. `valeur` lit le contenu et `ou_sinon(option, repli)` fournit un repli. Les arguments des fonctions sont évalués avant l’appel. |
-| Résultat | `succès(3, "")` et `échec(0, "rupture")` ont le type `résultat(entier, texte)`. Utilisez `valide`, puis `valeur` ou `raison`. Ce sont deux variantes explicites. |
-| Données structurées | `structure Ligne` suivie de déclarations `champ prix : entier` puis `fin`. Les valeurs sont fournies dans l’ordre des champs, par exemple `Ligne(300)`. Les champs se lisent avec un point. |
-
-### Un projet à plusieurs fichiers
-
-```text
-utiliser fichiers
-utiliser tarif
-programme devis
-  requiert lecture "commandes.csv"
-  soit lignes = fichiers.lire_csv("commandes.csv", tarif.Ligne)
-  soit montant = tarif.total(lignes)
-  afficher monnaie(montant, "EUR")
-fin
-```
-
-`utiliser tarif` charge le fichier voisin `tarif.sialors`. Celui-ci commence par `module tarif`, contient des structures ou fonctions et termine par `fin`. `privé fonction` réserve une fonction au module. Les dépendances sont directes. Cette édition ne résout pas une chaîne d’imports imbriqués. Les bibliothèques `series` et `calculs` sont écrites en SiAlors et embarquées dans le terminal.
-
-```text
+```sialors
+utiliser json
 utiliser series
-fonction positif(n : entier) : booléen = n > 0
-programme tri
-  soit valeurs = series.filtrer([0, 5, 3], positif)
-  afficher somme(valeurs)
+type Centimes = entier
+variante Offre = Tarif(Centimes) ou AVerifier
+fonction copier[A](x : A) : A = x
+programme transmettre
+  soit prix = [Tarif(Centimes(290)), AVerifier()]
+  soit copie = series.appliquer(prix, copier)
+  soit document = json.encoderType(copie)
+  soit lu = json.decoderType(document, "liste(Offre)")
+  vérifier valide(lu)
+  afficher json.encoderType(valeur(lu))
 fin
 ```
 
-### Bibliothèque disponible
+Ce fichier affiche `[{"Tarif":{"Centimes":290}},{"AVerifier":null}]`. Dans `series.appliquer(prix, copier)`, la liste donne le type `Offre` et le compilateur déduit `fonction(Offre,Offre)`. Pour conserver une fonction sans l’appeler tout de suite, écrivez `soit copie : fonction(entier,entier) = copier`. Sans annotation ni argument pour fixer A, la déclaration est refusée. Les contraintes `nombre`, `ordonné` et `clé` continuent à s’appliquer. Une fonction générique reste interdite comme action de service.
 
-| Module | Fonctions |
-|---|---|
-| `series` | `premier`, `filtrer` et `appliquer` sur les listes. |
-| `calculs` | `minimum`, `maximum` et `borner` sur les entiers. |
-| `textes` | `majuscules`, `minuscules`, `contient`, `decouper`, `joindre`, `entier`, `encoder`, `decoder`, `correspond` avec motif de 512 octets au plus. |
-| `json` | `lire` et `ecrire` pour un objet de textes, sans clés répétées. Pour les objets imbriqués, utilisez les nouveaux appels typés décrits ci-dessus. |
-| `temps` | `date` transforme des secondes Unix en date UTC. `jour("2026-12-21")` donne 1 pour lundi, jusqu’à 7 pour dimanche. |
-| `maths` | `racine` et `arrondir` pour les flottants. |
-| `compression` | `compresser` et `decompresser` pour du texte UTF-8 au format gzip. |
-| `fichiers` | `lire`, `lignes`, `lire_csv`, `contenu` pour lister un dossier et `creer` pour un nouveau fichier. L’en-tête CSV reprend les noms de champs, dans n’importe quel ordre. |
+Pour le même calcul avec deux fichiers, ouvrez `projets/programmes/offres/principal.sialors` et `port.sialors` puis lancez `siac tester projets/programmes/offres` et `siac executer projets/programmes/offres`. Le prix porte alors la clé `port.Centimes`. Une masse à la place de ce prix est refusée. La correction consiste à passer le prix en centimes, sans renommer arbitrairement un poids.
 
-### Qui autorise quoi ?
+### Services et données
 
-Le bloc `programme` énumère les droits avant toute instruction. Le lanceur exige les autorisations correspondantes. Les noms sont littéraux, locaux, sans séparateur de dossier, point initial ni lien symbolique. Le terminal lit depuis le dossier du fichier source. Un exécutable autonome utilise le dossier courant.
-
-| Déclaration | Au lancement | Dans le programme |
-|---|---|---|
-| `requiert lecture "prix.csv"` | `--lire prix.csv` | `fichiers.lire("prix.csv")` |
-| `requiert écriture "total.txt"` | `--ecrire total.txt` | `vérifier fichiers.creer("total.txt", "24")`, création exclusive |
-| `requiert répertoire "rapports"` | `--dossier rapports` | `fichiers.contenu("rapports")` |
-| `requiert environnement "REGION"` | `--env REGION` | `environnement("REGION")` |
-| `requiert arguments` | `--arguments -- bonjour` | `arguments()` |
-| `requiert horloge` | `--horloge` | `horloge()` en secondes Unix |
-| `requiert hasard` | `--hasard` | `hasard(10)` entre 0 inclus et 10 exclu |
-
-Les fichiers déjà créés restent présents après une erreur ultérieure. N’accordez aucun droit inutile. Une donnée autorisée peut être affichée, envoyée à une sortie autorisée ou visible dans le débogueur. Utilisez des données fictives pour les tests et gardez le débogage privé.
+- Une route GET lit. Les routes POST, PUT, PATCH et DELETE exigent `en transaction` et un rôle authentifié. L’application définit elle-même le traitement et la réponse. L’en-tête `Idempotency-Key` est obligatoire pour ces quatre méthodes. Pour une même cible et une même clé, répéter la demande retrouve le reçu, modifier le contenu provoque un conflit.
+- `route GET "/retours/{code}"` lie le dernier segment au champ texte `code` de la structure d’entrée. Il ne peut pas être redonné dans la requête. Identifiant de 1 à 96 lettres ASCII, chiffres, tirets ou traits bas. Pour une écriture dont le seul champ est ce segment, envoyez un corps vide. Sinon les autres champs forment un objet JSON.
+- Une écriture peut recevoir des structures, listes, variantes, unités et options imbriquées dans le corps JSON. Le chemin fournit seul sa clé. Un corps ne dépasse pas 65 536 octets. Un texte reçu ne dépasse pas 4 096 octets et ne contient pas NUL. Le serveur vérifie le corps avant d’ouvrir la transaction. Les champs supplémentaires, répétés, hors limites ou de type incorrect sont refusés. Les paramètres de GET restent scalaires, éventuellement facultatifs.
+- Une action dont l’entrée contient un champ composé ou facultatif utilise les unités nommées. Les actions à entrée scalaire déjà admises gardent leur représentation historique, y compris `{"valeur":500}` pour une unité en sortie. Une variante contient toujours un seul cas et ses unités portent leur nom. Le document OpenAPI 3.1 de `GET /_contrat` distingue le corps du chemin, les choix exclusifs et les champs obligatoires des champs facultatifs.
+- Dans `projets/services/envois`, la route `POST /envois/A17` reçoit par exemple `{"colis":[{"masse":{"Grammes":400}}]}`. Avec le rôle gestion et une clé d’idempotence, elle renvoie `{"code":"A17","masse":{"Grammes":400},"offre":{"Tarif":{"Centimes":290}}}`. Un poids nul demande une vérification. Un colis trop lourd ou un plafond dépassé produit un refus. Aucune expédition réelle.
+- Les entrées d’API acceptent un décimal exact. Les tables acceptent aussi `option(texte)`, `option(entier)`, `option(booléen)`, `option(décimal)`, `option(date)` et `option(durée)`. Un champ absent en base devient une option vide. La clé demeure un texte non vide. Le formulaire automatique reste limité aux entrées texte, entier ou booléen d’une route POST fixe.
+- `dossiers.apres("", 20)` commence par les 20 premières clés. Remplacer le texte vide par la dernière clé reçue pour continuer dans l’ordre de la base. `dossiers.compter()` compte les lignes accessibles. `dossiers.chercher("montant", 12.50, 20, 0)` applique une égalité. `dossiers.entre("montant", 5.00, 25.00, 20, 0)` inclut les bornes. La taille d’une page va de 1 à 200. Les filtres gardent la séparation des titulaires. Deux pages successives ne figent pas un instantané si les données changent.
+- `ia.tendance(serie, horizon)` prévoit le total de la prochaine période à partir de 9 à 23 périodes complètes récentes. Une période couvre de 1 à 90 observations. Inspecter `incertain` et `temoins` avant d’agir. `ia.arbitrer(avis, cadre)` examine la liste des classes, le seuil, l’ambiguïté et l’accord métier. Un avis ne donne jamais une permission. Voir `projets/intelligence/suivi`.

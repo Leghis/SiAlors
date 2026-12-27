@@ -1,80 +1,132 @@
 
-## Calendrier, requêtes et migrations · Dev.7
+## Des unités et des réponses précises · Dev.3
 
-Un retour acheté le 30 janvier 2028 peut être demandé jusqu’au 29 février inclus. Calculer le jour civil sans horloge, conserver une durée en secondes et garder les six décimales du montant évite une conversion en heure locale ou en nombre approché.
+Un colis pèse 400 grammes. Son expédition coûte 290 centimes. Ces deux quantités sont entières, mais les confondre produirait une facture fausse. `type Grammes = entier` crée un type distinct. Écrivez `Grammes(400)` pour le construire et `poids.valeur` pour récupérer sa valeur. Le nom distingue les unités. La fonction métier doit encore contrôler le signe et les bornes.
 
 ```sialors
-utiliser temps
-utiliser json
+type Grammes = entier
+type Centimes = entier
+variante Offre = Tarif(Centimes) ou Refus(texte) ou AVerifier
 
-structure Retour
-  champ code : texte
-  champ achat : date
-  champ attente : durée
-  champ montant : décimal
-fin
-
-fonction echeance(r : Retour) : date
-  retourner temps.ajouterJours(r.achat, 30)
-fin
-
-programme calendrier
-  soit achat = valeur(temps.lireDate("2028-01-30"))
-  soit delai = valeur(temps.lireDuree("2 h"))
-  soit retour = Retour("R12", achat, delai, 100.000001)
-  afficher echeance(retour)
-  afficher temps.secondes(retour.attente)
-  afficher json.encoder(retour)
+fonction offrir(poids : Grammes) : Offre
+  si poids.valeur <= 0 alors
+    retourner AVerifier()
+  fin
+  si poids.valeur > 2000 alors
+    retourner Refus("Plus de 2 kg")
+  fin
+  si poids.valeur <= 500 alors
+    retourner Tarif(Centimes(290))
+  fin
+  retourner Tarif(Centimes(490))
 fin
 
-test "Février compte 29 jours en 2028"
-  soit debut = valeur(temps.lireDate("2028-01-30"))
-  soit limite = valeur(temps.lireDate("2028-02-29"))
-  vérifier temps.joursEntre(debut, limite) = 30
-  vérifier temps.ajouterJours(debut, 30) = limite
+fonction expliquer(offre : Offre) : texte
+  selon offre
+    cas Tarif(prix) alors
+      retourner texte(prix.valeur) + " centimes"
+    cas Refus(motif) alors
+      retourner motif
+    cas AVerifier() alors
+      retourner "Pesée à vérifier"
+  fin
 fin
-test "Un siècle ordinaire"
-  vérifier non valide(temps.lireDate("2100-02-29"))
+
+programme affranchissement
+  pour chaque grammes dans [400, 1250, 2100, 0]
+    afficher expliquer(offrir(Grammes(grammes)))
+  fin
 fin
-test "Zéro seconde est une durée"
-  vérifier valide(temps.lireDuree("0 s"))
-  vérifier non valide(temps.lireDuree("-1 h"))
+
+test "500 g sont encore au premier tarif"
+  vérifier expliquer(offrir(Grammes(500))) = "290 centimes"
+  vérifier expliquer(offrir(Grammes(501))) = "490 centimes"
+fin
+test "La limite inclut deux kilos"
+  vérifier expliquer(offrir(Grammes(2000))) = "490 centimes"
+  vérifier expliquer(offrir(Grammes(2001))) = "Plus de 2 kg"
+fin
+test "Une masse négative demande une vérification"
+  vérifier expliquer(offrir(Grammes(-1))) = "Pesée à vérifier"
 fin
 ```
 
-`siac tester projets/programmes/calendrier` vérifie trois cas. `siac executer projets/programmes/calendrier` affiche `2028-02-29`, `7200` puis le dossier JSON. Dans un éditeur du site, taper `temps.` pour afficher les signatures locales ou utiliser Compléter et Ctrl + Espace. Les suggestions dépendent de la position et des fichiers du projet ouverts dans l’exercice. Les flèches parcourent la liste, Entrée insère, Tab avance dans un bloc et Échap ferme la liste.
+Suivez la première ligne de données. `Grammes(400)` passe les deux contrôles, `offrir` produit `Tarif(Centimes(290))` et le premier `cas` extrait `prix`. Le programme affiche `290 centimes`, `490 centimes`, `Plus de 2 kg` puis `Pesée à vérifier`. Remplacez `Grammes(500)` par `Centimes(500)` dans un test. La compilation doit refuser le mauvais type. Retirez `cas AVerifier()` et son retour. Le compilateur signale le chemin oublié.
 
-### Conversions explicites
+Un type nominal enveloppe un scalaire parmi `entier`, `décimal`, `booléen`, `texte`, `octets` et `flottant`. Une `variante` énumère de 2 à 64 possibilités. Chaque constructeur porte zéro ou une valeur. Pour en transporter plusieurs, réunissez-les dans une structure. Déclarez `AVerifier` sans parenthèses puis écrivez `AVerifier()` pour le construire ou le reconnaître. Dans `cas Tarif(prix) alors`, `prix` reste local à la branche. Un cas ne peut apparaître qu’une fois. Couvrez tous les cas ou ajoutez `sinon`. Préférez la couverture explicite si une nouvelle réponse doit déclencher une relecture. La paire `json.encoderType` et `json.decoderType` conserve le nom de chaque unité et du cas retenu. Le lecteur refuse une deuxième branche, même en projection.
 
-- `temps.lireDate(texte)` renvoie `option(date)`. Le format accepté est `AAAA-MM-JJ`, de `0001-01-01` à `9999-12-31`, en calendrier grégorien. Les heures, les fuseaux, l’année zéro et les jours inexistants sont refusés. `temps.lireDuree(texte)` renvoie `option(durée)`. Utiliser un nombre entier non négatif et une unité `s`, `min`, `h` ou `j`. Un jour représente 86 400 secondes. Les fractions et les dépassements de l’entier signé à 64 bits sont refusés.
-- Vérifier avec `valide` avant de lire une entrée incertaine avec `valeur`. `temps.secondes(attente)` donne un entier. `temps.joursEntre(debut, finPeriode)` donne le nombre signé de jours de la première date à la seconde. `temps.ajouterJours(debut, -1)` donne la veille. Sortir du calendrier est une erreur. Les anciennes fonctions `temps.date` et `temps.jour` conservent leur représentation textuelle ou entière.
-- Les règles importées conservent la nature de leurs entrées `date` et `durée`. Les faits du programme doivent avoir ces mêmes types. Une chaîne JSON représente un jour ou une durée dans le format attendu. Les sorties de durée sont normalisées en secondes, par exemple `"7200 s"`. En SQL, le jour est un entier AAAAMMJJ, la durée un entier de secondes et le décimal un entier de millionièmes.
-- Sur une option décodée depuis un champ JSON, `fourni(x.frais)` est faux si la clé manque. Pour `null`, `fourni` est vrai et `valide` faux. Pour `0`, les deux sont vrais. Ces trois cas permettent de conserver, d’effacer ou de fixer des frais avec PATCH. Relire une ligne SQL ou encoder une option vide en JSON ne restitue pas l’absence initiale de la clé. L’encodage écrit `null`.
+### Limiter les opérations d’une fonction générique
 
-### Recherche et relation autorisée
+```sialors
+fonction moindre[T: ordonné](a : T, b : T) : T
+  si a < b alors
+    retourner a
+  fin
+  retourner b
+fin
 
-Le client de démonstration `exemples/retours-web/boutique.mjs` appelle le service depuis un serveur Node.js. `python3 -B scripts/boutique_retours.py` vérifie le double clic, le conflit de clé et le cas hors connexion sur une base de test.
+fonction total[N: nombre](a : N, b : N) : N = a + b
 
-Le service `projets/services/echeances` traite `POST /commandes`, `POST /retours`, `GET /retours/{code}`, `PATCH /retours/{code}`, `GET /echeances` et `GET /rapprochements`. Chaque titulaire possède ses dossiers et ses commandes. Les contrôles portent sur les deux côtés de la relation. Le rôle `gestion` est nécessaire. Les écritures exigent aussi une clé d’idempotence.
-
-- `dossiers.filtrer("echeance,montant", debut, finPeriode, minimum, maximum, apresDate, apresCode, limite, inverse)` combine un champ date et un champ décimal connus à la compilation. Les deux intervalles sont inclusifs. Les lignes sans date ou sans montant sont exclues. Pour la première page, fournir `option(date)` et `""` comme curseur. Transmettre ensuite `présent(dernierJour)` et le dernier code. Le tri se fait par date et code en ordre binaire UTF-8. `inverse` renverse les deux clés. La limite est comprise entre 1 et 200. Le couple départage les égalités mais la pagination ne fige pas les données. Une modification de la clé de tri impose une nouvelle lecture pour obtenir un inventaire cohérent.
-- Déclarer `index echeance` pour accélérer le parcours par titulaire, date et code. Déclarer `index commande vers commandes avec Rapprochement` pour utiliser `dossiers.joindre("commande", apres, limite)`. Les deux tables sont privées. La structure de résultat déclare `source : Retour` et `cible : Commande`. Une ligne sans correspondance reste absente du résultat. La relation n’effectue ni suppression en cascade ni écriture. Aucun texte SQL libre n’est accepté.
-
-### Changer de schéma
-
-Arrêter le service et disposer d’une sauvegarde restaurable. Travailler sur une copie. L’outil local `siac` ou `sialors` utilise le projet cible, une autorisation `--base` et le verrou du pilote. L’essai exige un accès en écriture. La base SQLite ou le serveur PostgreSQL restent à la charge de l’opérateur. Le navigateur ne possède aucune de ces permissions.
-
-```sh
-siac migration suivi plan --base retours.db
-siac migration suivi essayer --base retours.db
-siac migration suivi appliquer LOT --base retours.db
-siac migration suivi etat --base retours.db
-siac migration suivi rapprocher LOT --base retours.db
-siac migration suivi relire LOT --base retours.db
+programme plafond
+  afficher moindre(35, 24)
+  afficher moindre("Lyon", "Tours")
+  afficher total(1.25, 2.00)
+fin
 ```
 
-Le plan compare la déclaration et la base sans démarrer le service. L’essai transforme des copies temporaires dans une transaction annulée. Remplacer `LOT` par le champ `lot` renvoyé après l’essai. Toute dérive de l’inventaire invalide l’essai. Après interruption, `etat` indique `initial`, `appliqué` ou `revenu`. Répéter une application déjà validée avec le même lot conserve son état. Un lot revenu ne peut pas être réactivé.
+Le programme affiche `24`, `Lyon` et `3.250000`. Les deux valeurs d’un appel ont le même type. Avec `ordonné`, comparez deux entiers, deux décimaux ou deux textes. Avec `nombre`, comparez, additionnez ou soustrayez des entiers ou des décimaux. La multiplication générique et le mélange entier et décimal sont refusés. `clé` accepte les entiers ou les textes. Les calculs restent contrôlés en cas de dépassement.
 
-`rapprocher` contrôle le journal des mutations de tables et les reçus. `relire` montre les lignes, leurs états antérieurs et leurs réponses privées. Ajouter la valeur `suite` après le lot pour la page suivante. Ne jamais publier ces sorties. Sur décision de l’opérateur, `siac migration suivi retour LOT --base retours.db` conserve les lignes complètes avant de retirer les colonnes ajoutées du schéma actif. Les créations, changements et suppressions intervenus depuis l’application sont respectés. `aExaminer` compte les lignes avec au moins une valeur ajoutée à examiner. Une personne décide de la suite. L’inventaire d’un lot revenu est celui du retour. Les effets externes restent à rapprocher séparément.
+## Les types en quatre étapes · Dev.2
 
-Un seul lot actif. La voie réversible accepte des colonnes facultatives ajoutées en fin de structure. Elle refuse les changements de clé, de visibilité, de nom, d’ordre, de type ou les suppressions. Pour rester compatible avec les anciens projets, l’ouverture ordinaire sait encore ajouter certains champs scalaires non temporels avec leurs valeurs initiales. Cette voie historique ne produit aucun lot de retour. Préférer le plan explicite. Les copies et les journaux ont besoin d’une politique de conservation distincte de l’expiration des avis.
+Un type précise ce que représente une valeur. `400` est un entier, `"400"` est un texte. Une addition de masses utilise des entiers. Les numéros de colis restent des textes et conservent donc leurs premiers zéros. On peut laisser le compilateur déduire le type ou l’annoncer avec `soit masse : entier = 400`.
+
+### Associer des valeurs différentes
+
+```sialors
+structure Etiquette[A, B]
+  champ code : A
+  champ contenu : B
+fin
+
+fonction lire[T](e : Etiquette(texte, T)) : T = e.contenu
+
+programme colis
+  soit e = Etiquette(contenu: 400, code: "A17")
+  afficher lire(e)
+fin
+```
+
+Chaque lettre entre crochets ouvre une place pour un type. Le compilateur établit ici `A = texte` et `B = entier`. La position des arguments nommés ne change pas ce résultat. `Etiquette(texte, entier)` est le type de `e`. L’appel `lire(e)` rend un entier. Si le premier champ était un nombre, cet appel serait refusé.
+
+### Transformer ou résumer une liste
+
+Dans `projets/programmes/expedition/principal.sialors`, créez les colis A17 et C12 à destination de Lyon, de 400 et 600 grammes. B08 est pour Tours. Lancez `./bin/siac executer projets/programmes/expedition`. Vous obtenez le numéro et la ville du premier, le troisième numéro et la masse totale pour Lyon, 1 000 grammes.
+
+| Fonction du module `series` | Arguments | Résultat |
+|---|---|---|
+| `appliquer` | `liste(T)` et `fonction(T, U)` | `liste(U)` dans l’ordre original |
+| `filtrer` | `liste(T)` et `fonction(T, booléen)` | `liste(T)` des éléments retenus |
+| `reduire` | `liste(T)`, départ `U` et `fonction(U, T, U)` | Un `U`. La liste vide rend le départ |
+| `indexer` | `liste(T)` et `fonction(T, K)` | `dictionnaire(K, T)`. Un doublon arrête l’exécution |
+| `regrouper` | `liste(T)` et `fonction(T, K)` | `dictionnaire(K, liste(T))`. Un groupe par clé, dans l’ordre d’arrivée |
+
+### Choisir les clés et éviter une copie inutile
+
+```sialors
+programme quai
+  variable groupes = dictionnaire(texte, liste(entier))
+  ajouter 400 à groupes["Lyon"]
+  soit premier = groupes
+  ajouter 600 à groupes["Lyon"]
+  afficher somme(premier["Lyon"])
+  afficher somme(groupes["Lyon"])
+fin
+```
+
+Le premier ajout crée le groupe. La sortie est 400 puis 1 000. La copie précédente reste intacte. La valeur est calculée avant la clé. La destination doit être modifiable. `K: clé` limite un paramètre aux types `entier` et `texte`. Une fonction qui accepte n’importe quel type ne peut pas promettre que ce type est une clé.
+
+### Contrat du compilateur
+
+Une à huit lettres majuscules distinctes de A à Z, à déduire entièrement des paramètres ou des champs. Une lettre liée conserve le même type pendant tout l’appel. Une fonction générique passée en argument acquiert sa signature à cet appel. Chaque occurrence a ses propres lettres. Les types fixés par l’appelant restent distincts. Une relation circulaire, une contrainte non prouvée ou une lettre libre produit un diagnostic. Les structures paramétrées peuvent contenir les structures déjà définies. Pour décrire un arbre, `structure Noeud[T]` peut contenir `champ enfants : liste(Noeud(T))`. La liste peut être vide. Une référence à soi-même conserve les mêmes paramètres et doit passer par une liste, une option ou un dictionnaire. Les schémas JSON cycliques sont refusés. Les échanges avec l’hôte restent limités à 32 niveaux. Aucune conversion implicite entre deux structures de noms différents. Pas de fonction générique en guise d’action HTTP. Les contrôles de droits s’appliquent après résolution des types.
+
+Limites de cet aperçu par projet, 256 instances de structures paramétrées et 4 096 champs matérialisés. Un type occupe au plus 1 024 octets avec 48 niveaux en comptant la feuille. La résolution est bornée à 1 048 576 unités de travail, comptées à partir des longueurs de types visitées. Pour une erreur de type, comparez le type déclaré et celui du résultat. Pour un doublon dans `indexer`, corrigez la donnée ou choisissez `regrouper` si les répétitions sont normales.

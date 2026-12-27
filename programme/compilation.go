@@ -72,6 +72,7 @@ type instruction struct {
 	calcul     func(int64, int64) (int64, error)
 }
 type Programme struct {
+	signatureService                   string
 	unites                             map[string]string
 	choix                              *choixEntiers
 	variantes                          map[string][]brancheType
@@ -514,6 +515,7 @@ func compiler(source string, modules map[string]string, reference bool) (p *Prog
 		a.definitions()
 	}
 	if p.Service != nil {
+		p.signerService("source", Image{Corps: source, Modules: modules})
 		if e := p.valideService(); e != nil {
 			if d, ok := e.(*Diagnostic); ok {
 				return nil, situer(d, source)

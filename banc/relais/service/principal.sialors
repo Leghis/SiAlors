@@ -1,0 +1,107 @@
+utiliser textes
+structure Demande
+  champ code : texte
+  champ lot : texte
+  champ jours : entier
+  champ montant : décimal
+  champ canal : texte
+  champ note : texte
+fin
+structure Recu
+  champ code : texte
+  champ suivi : texte
+  champ suite : texte
+fin
+structure Avis
+  champ suivi : texte
+  champ lot : texte
+  champ suite : texte
+fin
+structure Reference
+  champ code : texte
+fin
+structure Accord
+  champ code : texte
+  champ revision : texte
+  champ utilise : booléen
+fin
+
+table retours de Recu privée
+  clé code
+fin
+table accords de Accord privée
+  clé code
+fin
+
+fonction suiteRetour(jours : entier, montant : décimal) : texte
+  si jours > 30 alors
+    retourner "hors délai"
+  fin
+  si montant > 100.00 alors
+    retourner "à vérifier"
+  fin
+  retourner "reçu"
+fin
+
+fonction preparer(x : Avis) : texte = x.suivi
+
+file archives de Avis
+  conserver sur disque
+  limite 10000 messages
+  traiter 6 en parallèle
+  réessayer 3 fois
+  ordre par lot
+  livrer "https://10.0.2.56:9444/archives" dédupliquer
+  à chaque avis appeler preparer(avis)
+fin
+file bordereaux de Avis
+  conserver sur disque
+  limite 64 messages
+  traiter 2 en parallèle
+  réessayer 3 fois
+  ordre par lot
+  livrer "https://10.0.2.56:9444/bordereaux"
+  à chaque avis appeler preparer(avis)
+fin
+
+action enregistrer(x : Demande) : Recu requiert gestion
+  route POST "/retours" en transaction
+  vérifier textes.correspond(x.code, "^[A-Za-z0-9_-]{1,32}$") et taille(x.lot) > 0 et x.jours >= 0 et x.montant >= 0.00
+  soit recu = Recu(x.code, identifiant(), suiteRetour(x.jours, x.montant))
+  vérifier retours.creer(recu)
+  soit avis = Avis(recu.suivi, x.lot, recu.suite)
+  si x.canal = "archive" alors
+    vérifier archives.envoyer(avis)
+  sinon
+    vérifier x.canal = "bordereau"
+    vérifier bordereaux.envoyer(avis)
+  fin
+  retourner recu
+fin
+action consulter(x : Reference) : Recu requiert gestion
+  route GET "/retours/{code}"
+  retourner retours.lire(x.code)
+fin
+action total() : entier requiert gestion
+  route GET "/total"
+  retourner retours.compter()
+fin
+action autoriser(x : Reference) : booléen requiert gestion
+  route POST "/accords" en transaction
+  retourner accords.creer(Accord(x.code, version_droits(), faux))
+fin
+action utiliserAccord(x : Reference) : booléen requiert gestion
+  route POST "/executions" en transaction
+  soit a = accords.lire(x.code)
+  vérifier habilite(compte(), "gestion") et a.revision = version_droits() et non a.utilise
+  retourner accords.modifier(Accord(x.code, a.revision, vrai))
+fin
+service reprise
+  écouter https "127.0.0.1:9443"
+  base postgres "BASE_PRIVEE"
+fin
+test "Les deux bornes sont incluses"
+  vérifier suiteRetour(30, 100.00) = "reçu"
+  vérifier suiteRetour(30, 100.01) = "à vérifier"
+  vérifier suiteRetour(31, 100.00) = "hors délai"
+fin

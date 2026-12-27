@@ -1,5 +1,7 @@
 # Comparer quatre implémentations
 
+**Édition 2.0.0-dev.8.** [Mesurer un service à deux hôtes](relais/README.md) · [Rejouer les campagnes](#reprise-et-livraison--200-dev8) · [Lire le bilan](../docs/bilan-2.0-dev.8.md)
+
 À la racine du projet, `make comparer` compile le moteur et le témoin Go puis exécute les témoins Python et JavaScript. Les résultats et les CSV synthétiques sont recréés dans `banc/` sans modifier les données publiées. L’ensemble des résultats de référence est dans [comparatif.json](../docs/mesures/comparatif.json).
 
 | Jeu | Politique initiale | Politique suivante |
@@ -415,6 +417,8 @@ node banc/destinations/imprimer.mjs bin/relecture/Comparatif.html bin/relecture/
 
 ## Données, migrations et éditeurs · 2.0.0-dev.7
 
+Les commandes de cette section concernent le code de la révision `6f5b004`. Les [données d’origine](../docs/mesures/dev.7) sont conservées avec les [confirmations](../docs/mesures/dev.7-confirmation).
+
 La [dev.6](../docs/mesures/dev.6) et ses [confirmations](../docs/mesures/dev.6-confirmation) restent disponibles. Les séries de la dev.7 ajoutent trois règles aux comparaisons de la dev.6, deux pilotes de stockage et deux exercices de restauration. Les temps de règle excluent le service et les lectures SQL.
 
 | Cas | 10 000 entrées fictives par cas | Vérification individuelle |
@@ -433,7 +437,7 @@ Les écritures qui suivent remplacent les mesures dans la copie. Préparer les d
 essai=$(mktemp -d)
 mkdir "$essai/dev6" "$essai/dev7"
 git archive 78fa391 | tar -xf - -C "$essai/dev6"
-git archive HEAD | tar -xf - -C "$essai/dev7"
+git archive 6f5b004 | tar -xf - -C "$essai/dev7"
 (cd "$essai/dev6" && make executable)
 cd "$essai/dev7"
 make vigilance
@@ -483,4 +487,68 @@ Le [bilan](../docs/bilan-2.0-dev.7.md) est généré depuis les relevés publié
 mkdir -p bin/relecture
 python3 -B banc/donnees/bilan.py bin/relecture/Comparatif.html bin/relecture/bilan.md
 node banc/destinations/imprimer.mjs bin/relecture/Comparatif.html bin/relecture/Bilan.pdf
+```
+
+## Reprise et livraison · 2.0.0-dev.8
+
+La [station météo](../projets/services/relais/README.md) et le service de retours du [banc à deux hôtes](relais/README.md) utilisent le même mécanisme. On chronomètre séparément le dépôt d’une demande, sa livraison au récepteur et le temps pour retrouver le reçu malgré la panne. Le premier lot alterne les machines à chaque demande. Dans le second lot, quatre clients restent sur Atlas et quatre sur Orion. La relecture exhaustive utilise toujours l’autre hôte. Deux répétitions de siac en ordre inverse complètent les six résultats. Chaque lot comporte trois séries indépendantes de 10 000 demandes fictives. Le contrôle force le récepteur à fermer la connexion après une réponse. Les deux autres séries emploient respectivement `sialors` et `siac`.
+
+Les comparaisons en mémoire portent sur trois décisions supplémentaires. Le [dépôt](../projets/controles/depot.sialors) distingue nouvelle demande, relecture, conflit et accès refusé. La [réservation](../projets/controles/reservation.sialors) contrôle la génération et l’échéance. La [transmission](../projets/controles/transmission.sialors) distingue l’attente, la suspension, l’incertitude et la reprise. Le fichier [decisions.py](relais/decisions.py) donne séparément le résultat attendu pour les 30 000 dossiers par langage. Les quatre implémentations reçoivent les mêmes entrées. Les contrôles comparent les lignes et les décisions hors du temps mesuré, y compris les réponses qui conservent l’état. Chaque série collecte 120 mesures après chauffe. Un calcul sur des valeurs en mémoire ne mesure pas la reprise du service.
+
+### Reproduire dans une copie neuve
+
+Fournir Git, Make, Go 1.27.5 avec le compilateur C pour SQLite, Node.js, Python, les utilitaires de PostgreSQL 16 avec TLS, deux noyaux Linux et les outils du [banc à deux hôtes](relais/README.md). Les contrôles SQL utilisent uniquement une base PostgreSQL locale et jetable indiquée par `SIALORS_PG_ESSAI`. Exécuter avec un compte utilisateur ordinaire. La base des deux invités est créée séparément par le banc. Les commandes suivantes écrivent dans les copies de travail. Se placer sur le commit de cette édition.
+
+```sh
+set -eu
+essai=$(mktemp -d)
+mkdir "$essai/dev7" "$essai/dev8"
+git archive 6f5b004 | tar -xf - -C "$essai/dev7"
+git archive HEAD | tar -xf - -C "$essai/dev8"
+(cd "$essai/dev7" && make executable)
+cd "$essai/dev8"
+make executable
+make vigilance
+./scripts/mesurer-v2.sh ../dev7
+make avis
+python3 -B banc/destinations/confirmer.py ../dev7
+python3 -B banc/services/rafales.py ../dev7/bin/siac --confirmation
+python3 -B banc/services/rafales.py ../dev7/bin/siac --continu --confirmation
+python3 -B banc/flux/latences.py ../dev7/bin/mesurer-flux --confirmation
+make decisions-relais
+python3 -B banc/services/rafales.py ../dev7/bin/siac --controle
+python3 -B banc/services/rafales.py ../dev7/bin/siac --continu --controle
+make requetes
+make donnees
+```
+
+Pour les restaurations, placer les noyaux contrôlés par [qualification_linux.py](../scripts/qualification_linux.py) dans `$NOYAUX/aarch64/kernel` et `$NOYAUX/x86_64/kernel`. Pour la charge privée, utiliser le dossier `$ALPINE` qui contient les deux fichiers ARM64 épinglés par [invites.py](relais/invites.py). Zig 0.14.1 est utilisé pour les deux variantes Linux avec SQLite statique. Définir ces chemins absolus dans le terminal. Les quatre répertoires de sortie doivent être neufs. La procédure garde les mesures initiales à part jusqu’à réussite de tous les essais.
+
+```sh
+python3 -Bu scripts/mesurer-reprises.py ../dev7 "$NOYAUX" "$essai/reprises"
+banc/relais/qualifier.sh "$ALPINE" "$essai/rotation"
+banc/relais/qualifier.sh "$ALPINE" "$essai/fixe" --client-fixe
+mkdir -p "$essai/bis/fixe" "$essai/bis/alternance"
+GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -buildvcs=false -tags sia2 -trimpath -ldflags='-s -w' -o "$essai/lecteur" ./cmd/sialors
+python3 -Bu banc/relais/mesurer.py --cli bin/siac --moteur "$essai/lecteur" --alpine "$ALPINE" --sia2 --schemas --client-fixe "$essai/bis/fixe/relais-v2.json"
+python3 -Bu banc/relais/mesurer.py --cli bin/siac --moteur "$essai/lecteur" --alpine "$ALPINE" --sia2 --schemas "$essai/bis/alternance/relais-v2.json"
+cp -R "$essai/bis/." docs/mesures/dev.8-repetition/
+cp -R "$essai/reprises/." docs/mesures/
+cp -R "$essai/rotation/." docs/mesures/
+cp -R "$essai/fixe/." docs/mesures/dev.8-fixe/
+python3 -B scripts/preuves-v2.py
+python3 -B banc/destinations/confirmer.py
+```
+
+Pour relire les relevés fournis sans mesurer la vitesse, voir `make verifier-v2`. Le contrôle des données réseau recalcule les débits depuis les durées, les profils et les invariants des agrégats. Il faut relancer `qualifier.sh` pour effectuer de nouvelles coupures et vérifier chaque reçu individuel. Aucune donnée de travail réelle n’est nécessaire. Les copies du service, journaux et secrets sont éphémères.
+
+### Lire les variations
+
+Les mesures sont locales sur Apple M3. Certaines séries historiques ont ponctuellement partagé la machine avec des vérifications du site. Les contrôles de débit sont exécutés l’un après l’autre. La charge générale du Mac peut varier pendant la mesure. Les trois séries SQLite sont visibles dans les [résultats détaillés](https://sialors.ayinamaerik.workers.dev/comparer?mesures=performances#mesures-v2). Les deux témoins de stockage n’écrivent pas exactement le même état.
+
+Le [bilan](../docs/bilan-2.0-dev.8.md) distingue les résultats de l’édition des [essais intermédiaires](../docs/mesures/dev.8-pilote/README.md). Les relevés de la dev.7 restent dans [dev.7](../docs/mesures/dev.7), [dev.7-confirmation](../docs/mesures/dev.7-confirmation) et [dev.7-controle](../docs/mesures/dev.7-controle). Le comparatif imprimable se reconstruit après la publication.
+
+```sh
+python3 -B banc/relais/bilan.py bin/comparatif.html docs/bilan-2.0-dev.8.md
+node banc/destinations/imprimer.mjs bin/comparatif.html bin/bilan.pdf
 ```

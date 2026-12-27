@@ -13,6 +13,7 @@ import {
   bonjour,
   libre,
 } from "./contenu/programmes.mjs";
+import { pageRelais, sourcesRelais } from "./contenu/relais.mjs";
 import { pageEcheances, sourcesEcheances } from "./contenu/echeances.mjs";
 import { pageVigilance, sourcesVigilance } from "./contenu/vigilance.mjs";
 import { pageAvis, situationsAvis } from "./contenu/avis.mjs";
@@ -215,7 +216,7 @@ save(
 );
 save("exemples/expedition.sialors", coursTypes[3].source);
 save("exemples/envois.sialors", read("../projets/services/envois/principal.sialors"));
-for (const nom of ["envois","retours","achats","echeances"])
+for (const nom of ["envois","retours","achats","echeances","relais"])
   save("exemples/"+nom+"-openapi.json", read("../docs/mesures/"+nom+"-openapi.json"));
 save("exemples/offres.json", read("../docs/mesures/offres.json"));
 save(
@@ -224,6 +225,19 @@ save(
 );
 for (const id of ["tarifs", "plafond"])
   save("exemples/" + id + ".sialors", read("../banc/flux/" + id + ".sialors"));
+page(
+  "relais",
+  "Un relevé, deux hôtes · Services partagés · SiAlors",
+  pageRelais + '<p class="wrap r2-note"><a class="textlink" href="/performances#relais">Comparer les essais sur deux hôtes</a> · <a class="textlink" href="/technique#service-partage">Configurer le service</a> · <a class="textlink" href="/exemples/relais-openapi.json">Contrat OpenAPI</a> · <a class="textlink" href="/exemples/station-client.txt" download="client.mjs">Télécharger le client Node.js</a></p><script type="module" src="/relais.mjs"></script>',
+  "Interrompez l’envoi d’un bulletin météo et retrouvez le même reçu. Exécutez les règles de dépôt, de réservation et de livraison.",
+);
+save("sources-relais.mjs","export const sourcesRelais="+JSON.stringify(sourcesRelais)+";");
+save("exemples/station-relais.sialors",sourcesRelais.service+"\n");
+save("exemples/station-client.txt",read("../projets/services/relais/client.mjs"));
+for(const nom of Object.keys(sourcesRelais.csv)) {
+  save("exemples/relais-"+nom+".sialors",sourcesRelais[nom]+"\n");
+  save("exemples/relais-"+nom+".csv",sourcesRelais.csv[nom]+"\n");
+}
 page(
   "echeances",
   "Après la coupure · Données et migrations · SiAlors",
@@ -280,7 +294,7 @@ save("exemples/quais-direct.sialors", read("../banc/v2/quais-direct.sialors"));
 save("exemples/quais.sialors", read("../banc/v2/quais.sialors"));
 for (const n of [
   "quais",
-  "donnees", "requetes", "restauration", "reprise-linux",
+  "relais", "decisions-relais", "donnees", "requetes", "restauration", "reprise-linux",
   "vigilance",
   "classement",
   "vigilance-temps",
@@ -300,10 +314,14 @@ for (const n of [
   "previsions",
 ])
   save(n + "-v2.json", read("../docs/mesures/" + n + "-v2.json"));
-for (const n of ["destinations", "editeurs", "avis", "continu", "rafales", "latences", "classement", "vigilance-temps", "donnees", "requetes", "restauration", "reprise-linux"])
-  save(n + "-confirmation-v2.json", read("../docs/mesures/dev.7-confirmation/" + n + "-v2.json"));
-for (const n of ["continu", "rafales", "reprises"])
-  save(n + "-controle-v2.json", read("../docs/mesures/dev.7-controle/" + n + "-v2.json"));
+for (const n of ["destinations", "editeurs", "avis", "continu", "rafales", "latences", "classement", "vigilance-temps", "donnees", "requetes", "restauration", "reprise-linux", "relais", "decisions-relais"])
+  save(n + "-confirmation-v2.json", read("../docs/mesures/dev.8-confirmation/" + n + "-v2.json"));
+for (const [chemin, nom] of [["", ""], ["dev.8-confirmation/", "-confirmation"], ["dev.8-controle/", "-controle"]])
+  save("relais-fixe" + nom + "-v2.json", read("../docs/mesures/dev.8-fixe/"+chemin+"relais-v2.json"));
+for (const mode of ["fixe", "alternance"])
+  save("relais-siac-" + mode + "-v2.json", read("../docs/mesures/dev.8-repetition/"+mode+"/relais-v2.json"));
+for (const n of ["continu", "rafales", "reprises", "relais"])
+  save(n + "-controle-v2.json", read("../docs/mesures/dev.8-controle/" + n + "-v2.json"));
 page(
   "comparer",
   "Comparer les langages · SiAlors",
@@ -684,6 +702,7 @@ for (const f of [
   "avis.mjs",
   "vigilance.mjs",
   "echeances.mjs",
+  "relais.mjs",
   "editeur.mjs",
   "agents.mjs",
   "prudence.mjs",

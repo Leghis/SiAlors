@@ -23,6 +23,10 @@ const exemples = {
   echeancier: lire("projets/controles/echeancier.sialors"),
   periode: lire("projets/controles/periode.sialors"),
   rapprochement: lire("projets/controles/rapprochement.sialors"),
+  observatoire: lire("projets/services/relais/principal.sialors"),
+  depot: lire("projets/controles/depot.sialors"),
+  reservation: lire("projets/controles/reservation.sialors"),
+  transmission: lire("projets/controles/transmission.sialors"),
   garantie: lire("exemples/avis/regle.sialors"),
   inclusive: lire("exemples/avis/inclusive.sialors"),
   expedition: lire("projets/programmes/expedition/principal.sialors"),
@@ -82,6 +86,8 @@ export function documenter(dist, moteur, catalogue) {
     for (const fichier of ["exemples/reclamation-local.sialors","exemples/reclamation-second.sialors","exemples/reclamation-equilibre.sialors",
       "exemples/controle.sialors","exemples09/approbation.sialors",
       "exemples/echeances-avant.sialors","exemples/echeances.sialors","exemples/garantie.sialors","exemples/echeances-openapi.json",
+      "exemples/station-relais.sialors","exemples/station-client.txt","exemples/relais-openapi.json",
+      ...["depot","reservation","transmission"].flatMap(n=>["sialors","csv"].map(ext=>"exemples/relais-"+n+"."+ext)),
       "exemples/retours-openapi.json","exemples/achats-openapi.json","exemples/envois-openapi.json"]){
       ecrire("/"+fichier,readFileSync(join(dist,fichier),"utf8"));
     }
@@ -114,7 +120,7 @@ export function documenter(dist, moteur, catalogue) {
 
 ## Accès direct sans HTML
 - [Galerie de 24 programmes indépendants en français](${base}/llms/panorama.txt)
-- [Formation en 11 chapitres · 42 programmes et 24 règles avec leurs tests](${base}/formation.txt)
+- [Formation en 11 chapitres · 45 programmes et 24 règles avec leurs tests](${base}/formation.txt)
 - [Référence par chapitres de 12 Kio au plus](${base}/llms/chapitres.txt)
 - [Guide autonome, commandes, limites et ${index.length} sources complètes](${base}/llms-full.txt)
 - [Sommaire JSON, versions, lignes et empreintes SHA-256](${base}/llms.json)
@@ -134,6 +140,7 @@ ${index.map((entree) => `- [${entree.fichier}](${entree.url})`).join("\n")}
 - 2.0 dev.4 · projets avec modules, fonctions génériques en argument, JSON typé et contrats de service imbriqués.
 - 2.0 dev.5 · conserver un reçu, vérifier le calcul et comparer deux règles avec la commande avis.
 - 2.0 dev.6 · prévoir une rupture avec ia.surveiller, confronter deux avis datés et suspendre un agent avant son outil.
+- 2.0 dev.8 · partager un service PostgreSQL en réseau privé, retrouver un reçu et suivre une livraison incertaine.
 - 2.0 dev.7 · traiter les jours civils et les secondes, filtrer par date et montant, essayer une migration et rapprocher les écritures.
 - Dans un doute sur la cible, utiliser le socle commun. Une demande de permission ne vaut jamais un accord. Ne pas copier de jetons ou de données privées dans le code.
 
@@ -151,7 +158,7 @@ ${moteur===version?`- [Contrôle des achats](${base}/exemples09/approbation.sial
 - [Premier avis enrichi](${base}/exemples/reclamation-local.sialors)
 - [Second avis prudent](${base}/exemples/reclamation-second.sialors)
 - [Variante élargie avec des erreurs connues](${base}/exemples/reclamation-equilibre.sialors)
-- [Atelier interactif](${base}/formation?projet=avis)`:"- La version des ateliers de cette copie précède la commande avis. Utiliser les exemples du guide dans la dev.7."}
+- [Atelier interactif](${base}/formation?projet=avis)`:"- La version des ateliers de cette copie précède la commande avis. Utiliser les exemples du guide dans la version indiquée en tête."}
 
 ${moteur===version?`## Données et migrations
 - [Service initial à enregistrer comme principal.sialors](${base}/exemples/echeances-avant.sialors)
@@ -159,6 +166,14 @@ ${moteur===version?`## Données et migrations
 - [Règle commune à placer dans les deux dossiers](${base}/exemples/garantie.sialors)
 - [Contrat OpenAPI des échéances](${base}/exemples/echeances-openapi.json)
 - [Atelier de reprise](${base}/formation?projet=echeances)
+
+## Services sur deux hôtes
+- [Station météo à enregistrer comme principal.sialors](${base}/exemples/station-relais.sialors)
+- [Contrat du service privé et du suivi](${base}/exemples/relais-openapi.json)
+- [Atelier des deux hôtes](${base}/formation?projet=relais)
+- [Décider d’un dépôt](${base}/exemples/relais-depot.sialors) · [Données](${base}/exemples/relais-depot.csv)
+- [Contrôler un bail](${base}/exemples/relais-reservation.sialors) · [Données](${base}/exemples/relais-reservation.csv)
+- [Décider d’une livraison](${base}/exemples/relais-transmission.sialors) · [Données](${base}/exemples/relais-transmission.csv)
 `:""}
 ## Cas pratiques du site · ${moteur}
 ${catalogue.split("## Exemples exécutables\n").at(-1).trim()}

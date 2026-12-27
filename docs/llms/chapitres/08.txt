@@ -1,99 +1,138 @@
 
-## Types et expressions
+## Nouveautés de la 0.6
 
-| Type | Valeur d’exemple | Contrainte |
-| --- | --- | --- |
-| `date` | `"2028-02-29"` | Jour civil valide de 0001 à 9999 |
-| `entier` | `-4` | Entier signé sur 64 bits, sans séparateur de milliers |
-| `décimal` | `-2.50` | Nombre exact au millionième, avec un point si la partie fractionnaire est présente |
-| `durée` | `120 min` | Entier positif ou nul avec s, min, h ou j. Un jour vaut 86 400 secondes |
-| `booléen` | `vrai` | vrai ou faux |
-| `texte` | `"commande web"` | Chaîne UTF-8 entre guillemets doubles dans la règle, texte brut dans le CSV |
-| `liste(entier)` | `[1, 2, 3]` | Zéro à 32 éléments du même type. Les listes imbriquées et les listes de choix ne sont pas admises |
-| `choix(a, b)` | `a` | Liste fermée de deux identifiants distincts au minimum |
+### Apprendre sur des exemples de texte
 
-Les opérateurs `=` et `!=` comparent deux valeurs scalaires de même type. Le préfixe `$` rend la référence à une variable explicite. À droite d’une comparaison avec un choix, il distingue le nom d’un champ d’une valeur littérale du choix. Une comparaison entre choix exige les mêmes libellés dans le même ordre. Les champs `entier` et `décimal` ont des types distincts. Les opérateurs `<`, `<=`, `>`, `>=` s’appliquent aux nombres, aux dates et aux durées. Les comparaisons sont évaluées avant `non`, puis viennent `et` et `ou`. Utilisez des parenthèses pour lever une ambiguïté. Les connecteurs évaluent le second membre uniquement si nécessaire. Toutes les données d’entrée sont validées, y compris celles des branches non retenues.
-
-## Version 0.4 · Dossiers, contrôles et capacités
+Dans ce magasin, « livraison » et « facture » sont deux catégories. Le programme apprend sur les phrases qui suivent chaque mot-clé `classe`. Un message reçu ne modifie jamais cet apprentissage. Les blocs `exemple` de la règle testent le résultat attendu. Ils ne servent pas à apprendre.
 
 ```text
-structure Message
-  champ externe : booléen
-  champ fichiers : entier
+modèle accueil
+  classe livraison "colis livraison retard"
+  classe livraison "commande colis suivi"
+  classe facture "facture paiement montant"
+  classe facture "facture paiement reçu"
 fin
-règle diffusion
-  entrée message : Message
-  exiger message.fichiers >= 0 sinon erreur INVENTAIRE "Vérifiez le nombre de fichiers."
-  si message.externe et message.fichiers > 0 alors proposer "Relecture externe" requiert diffusion_externe
+règle orientation
+  entrée message : texte
+  soit motif = classer(accueil, message, 80)
+  si motif = inconnu alors vérifier
+  si motif = livraison alors proposer "Logistique"
+  sinon proposer "Facturation"
+fin
+
+exemple "Le mot colis ne suffit pas"
+  avec message = "colis"
+  alors vérifier
+fin
+
+exemple "Deux indices"
+  avec message = "Mon colis est en retard"
+  alors proposer "Logistique"
+fin
+```
+
+`classer(nom, texte, seuil)` produit un choix fermé compris entre `inconnu` et les catégories dans leur ordre de première apparition. Le seuil est un entier littéral de 0 à 100 inclus. La valeur exacte du seuil est acceptée. `score_ia(nom, texte)` donne un entier de 0 à 100 avant ce filtre. Une égalité en tête ou l’absence de tout mot reconnu renvoie toujours zéro et `inconnu`. Un appel dans la règle produit une étape de trace avec le nom du modèle, le résultat et le score, sans le texte reçu.
+
+Le modèle naïf de Bayes multinomial est appris à la compilation. Une suite de lettres ou chiffres forme un mot. La casse est ignorée, les accents sont conservés. Les mots répétés comptent plusieurs fois, les mots inconnus sont ignorés et l’ordre est perdu. Les catégories ont le même poids initial. Pour chaque mot et chaque catégorie, le moteur divise le nombre d’occurrences augmenté de 1 par le nombre de mots de la catégorie augmenté de la taille du vocabulaire. Il additionne les logarithmes de ces poids arrondis au millionième puis normalise les poids relatifs. Le score arrondi est une préférence interne. Il ne garantit pas une probabilité de réussite.
+
+Avec ces exemples, « colis » vaut 75 et « colis en retard » vaut 86. « colis facture » donne une égalité. « Ceci ne concerne ni le paiement ni la facture » provoque une erreur de tri. Évaluer les refus et les erreurs sur des messages distincts des phrases d’apprentissage. Un classement ne confère jamais de permission. Les agents de la 0.7 choisissent des fonctions déclarées. La production de texte libre reste hors du moteur.
+
+Déclarer les modèles dans le fichier principal après les fonctions et avant les structures et la règle. Les limites suivantes s’appliquent.
+
+- Quatre modèles au maximum. De 2 à 64 catégories chacun. Le nom `inconnu` est réservé à l’abstention.
+- Au plus 128 phrases et 512 mots distincts par modèle. Une phrase d’apprentissage comporte de 1 à 128 mots.
+- Au plus 128 mots par message et 1 024 octets par valeur d’entrée. Le coût statique d’un appel inclut 128 unités par catégorie, en plus du texte et de l’opération.
+
+### Calculer un délai
+
+`jours_entre(date_a, date_b)` rend le nombre signé de jours de la première date à la seconde. À dates égales il vaut zéro. `ajouter_jours(date_a, entier)` décale la date en avant ou en arrière. Le calendrier civil est indépendant de la machine et du fuseau. La période admise va du 1er janvier 0001 au 31 décembre 9999. Sortir de cet intervalle déclenche `DATE_LIMITE`.
+
+```text
+règle location
+  entrée depart : date
+  entrée retour : date
+  exiger retour >= $depart sinon erreur DATES "Dates inversées."
+  soit limite = ajouter_jours(depart, 5)
+  si retour > $limite alors vérifier
   sinon conserver
 fin
 
-exemple "À relire sans autorisation"
-  avec message.externe = vrai, message.fichiers = 1
-  alors vérifier
+exemple "Année bissextile"
+  avec depart = "2028-02-27", retour = "2028-03-03"
+  alors conserver
 fin
 ```
 
-### Structures personnalisées
+Les nouveaux noms de fonctions `jours_entre`, `ajouter_jours`, `classer` et `score_ia` sont réservés. Renommer toute fonction personnalisée homonyme avant migration.
 
-Une structure décrit les champs obligatoires d’une entrée. Placez-la après les modules, imports et fonctions, avant la règle. Un champ peut utiliser tout type de valeur ou une structure déjà déclarée. Les structures peuvent servir plusieurs fois. Les cycles sont impossibles dans cet ordre. Limites de 16 structures, quatre niveaux et 32 champs élémentaires après dépliage de toutes les entrées. Les structures ne sont pas des paramètres de fonctions en 0.4. Passez leurs champs individuellement.
+### Exécuter une règle depuis une application
 
-Le CSV, les exemples et l’API Go emploient les noms complets comme `message.externe`. Une structure imbriquée peut donner `commande.client.nom`. Les colonnes manquantes ou supplémentaires et les champs mal typés invalident le dossier.
+La règle produit une décision. Les adaptateurs du programme hôte choisissent les données et ce qui est fait du résultat. Le service écoute uniquement sur 127.0.0.1 avec un jeton obligatoire, sans capacité métier et sans chargement de code reçu. Utiliser un répertoire privé distinct pour chaque flux. Le fichier d’entrée .jsonl contient un objet de chaînes par ligne, avec un identifiant unique `id` de 1 à 64 lettres ASCII, chiffres, traits d’union ou soulignés.
 
-```text
-id,message.externe,message.fichiers
-D2,vrai,1
-D1,faux,1
-D3,vrai,0
+```sh
+mkdir -m 700 decisions
+./bin/sialors automatiser exemples/tri/regle.sialors projets/controles/messages.jsonl decisions
+./bin/sialors automatiser exemples/tri/regle.sialors exemples/tri/lot.csv decisions
 ```
 
-### Erreurs explicites
+Chaque commande vérifie les exemples et les données avant le premier dépôt. Un lot contient au plus 1 000 dossiers et 8 Mio, un objet JSON au plus 64 Kio. Un dépôt est créé sans écrasement. Un conflit avec un fichier existant ou une erreur disque peut laisser les décisions déjà déposées. Conserver les clés pour reprendre le travail. La commande de lot n’appelle aucun relais.
 
-Placez les préconditions `exiger` après les entrées et avant les variables. La première précondition fausse arrête l’évaluation et le lot entier. Le code est un identifiant distinct par précondition, le message est un texte constant de 256 octets au plus. Avec `--json`, le champ `code` vaut ici `METIER.INVENTAIRE`. En Go, `errors.As` permet de retrouver `*moteur.ErreurMetier`. Le plafond est de 32 préconditions par règle.
+Le serveur se lance avec `./bin/sialors servir exemples/tri/regle.sialors 8787 decisions` après définition de `SIALORS_JETON`. Chaque requête comporte un en-tête `Authorization` de type Bearer. Les routes `GET /v1/etat` et `POST /v1/decider`, `/v1/expliquer`, `/v1/simuler`, `/v1/evenements` sont décrites dans la page Technique. Le dépôt d’événement HTTP peut appeler une adresse HTTPS fixée par l’exploitant. Les doublons donnent 409. Un échec de livraison donne 202. `./bin/sialors livrer decisions demande-01` reprend le dépôt sous la même clé. Le destinataire doit dédupliquer. Aucune garantie de livraison unique de bout en bout.
 
-`essayer(expression, repli)` évalue le second argument uniquement en cas de division par zéro, de perte de précision, de dépassement arithmétique ou de durée négative. Les deux expressions doivent avoir le même type. Une erreur du repli remonte normalement. Un champ manquant, un index de liste hors limites, un quota dépassé ou une capacité absente ne peuvent être contournés ainsi. Exemple avec une cadence négative réservée aux calculs impossibles.
+L’hôte Go peut exiger deux validations pour une proposition protégée. `hote.OuvrirDouble` reçoit le programme, la demande, une durée et une fonction qui vérifie les habilitations. Appeler `Valider` avec deux identités indépendantes distinctes du sujet, puis `Utiliser` avec la demande inchangée. Le contrôle vérifie de nouveau les habilitations et la révision. `Revoquer` bloque l’utilisation. L’hôte doit authentifier les personnes, protéger les données et vérifier l’action réelle. Les validations sont en mémoire.
+
+## Nouveau dans la 0.5
+
+### Dates civiles
+
+Une `date` est un jour du calendrier grégorien entre le 1er janvier 0001 et le 31 décembre 9999. Les années bissextiles sont vérifiées. Utilisez exactement dix caractères AAAA-MM-JJ, sans espaces, heure ni fuseau. Le moteur n’utilise jamais la date du système. Fournissez la date de référence comme entrée ou comme constante dans la règle.
 
 ```text
-règle cadence
-  entrée pièces : entier
-  entrée heures : entier
-  exiger pièces >= 0 et heures >= 0 sinon erreur MESURE "Vérifiez les valeurs."
-  soit rythme = essayer(pièces / heures, -1)
-  si rythme < 0 alors vérifier
+règle calendrier
+  entrée expiration : date
+  entrée renouvele : booléen
+  si renouvele alors conserver
+  si expiration <= "2027-03-31" alors proposer "Prévenir le responsable"
   sinon conserver
 fin
 
-exemple "Durée nulle"
-  avec pièces = 12, heures = 0
-  alors vérifier
+exemple "Dernier jour du trimestre"
+  avec expiration = "2027-03-31", renouvele = faux
+  alors proposer "Prévenir le responsable"
 fin
 ```
 
-Le nom de fonction `essayer` est désormais réservé à cette opération. Si un ancien projet a déclaré sa propre fonction de ce nom, renommez-la. Les nouveaux mots en tête de déclaration restent utilisables comme noms de champs dans les contextes appropriés.
+Dans le CSV, écrivez `C1,2027-03-31,faux` sous `id,expiration,renouvele`. En source, la valeur entre guillemets prend le type date dans un contexte qui attend une date, notamment à droite d’un champ date. Une chaîne isolée conserve le type texte. Les comparaisons entre dates, `entre` et `dans` sont permises. Les opérations arithmétiques et les déclarations `liste(date)` ne font pas partie de cette version. Une structure personnalisée qui portait le nom `date` doit être renommée.
 
-### Capacité d’une proposition
+### Tester un refus métier
 
-Seule une décision `proposer` peut se terminer par `requiert nom`. Quand la condition est vraie et la capacité absente, le programme rend immédiatement `vérifier` à cette ligne. La règle ne reçoit aucun droit par défaut. En Go, `p.Capacites()` énumère les capacités requises, `p.AvecCapacites("diffusion_externe")` retourne une nouvelle vue et `q.AvecCapacites()` révoque les droits sur une autre copie. Un droit inconnu ou répété est refusé. Les fonctions et les modules ne peuvent pas accorder de droits.
+```text
+règle inspection
+  entrée controlees : entier
+  entrée defauts : entier
+  exiger controlees entre 1 et 1000000 et defauts >= 0 et defauts <= $controlees sinon erreur COMPTAGE "Comptage incohérent."
+  si defauts * 100 >= controlees * 2 alors proposer "Inspection"
+  sinon conserver
+fin
 
-Dans le terminal, répétez `--autoriser` si plusieurs capacités sont nécessaires. Cette option s’applique aux commandes `evaluer`, `simuler` et `comparer`. En comparaison locale, les deux programmes doivent reconnaître tous les droits demandés. Dans l’atelier, les exemples et la référence restent sans droit, seule la règle de travail reçoit la capacité simulée. Une modification du programme ou un changement de scénario retire la capacité.
-
-```sh
-./bin/sialors --json --trace evaluer exemples/diffusion/regle.sialors message.externe=vrai message.fichiers=1
-./bin/sialors --autoriser diffusion_externe simuler exemples/diffusion/regle.sialors exemples/diffusion/lot.csv
+exemple "Comptage impossible"
+  avec controlees = 200, defauts = 201
+  alors erreur COMPTAGE
+fin
 ```
 
-Cette capacité régit une proposition de la branche annotée. L’hôte reste responsable du choix de la règle approuvée, de l’authentification et de la vérification réelle avant tout effet externe. Une règle modifiable librement pourrait omettre la clause. Aucun programme SiAlors n’envoie de message.
+`alors erreur COMPTAGE` ne réussit que si la précondition portant le code COMPTAGE échoue. Un code inconnu est rejeté à la compilation. Une décision ordinaire, un autre code ou une erreur de calcul font échouer ce test. Dans le résultat JSON de `tester`, l’action de test `erreur` indique le code dans `proposition` et la ligne de la précondition dans `obtenu.ligne`. Le champ `ok` signale le résultat. Lors d’une évaluation réelle, l’erreur reste `METIER.COMPTAGE` et un lot invalide est refusé en entier.
 
-### Explications et historique
+### Préparer un lot réutilisable en Go
 
-L’API `p.Expliquer(donnees)` produit la décision, la trace et l’erreur éventuelle. `p.ExpliquerPremier(csv)` concerne exclusivement le premier dossier. Utilisez-la après validation de l’ensemble du lot. Une trace décrit les préconditions, les variables, les tests de branches, les replis et les capacités, dans la limite de 256 étapes. Elle ne reproduit ni identifiant CSV, ni valeurs, ni proposition libre. Les noms, les codes, les résultats logiques et les lignes peuvent néanmoins révéler des informations sur la règle ou le dossier.
+`lot, err := avant.Preparer(csv)` contrôle les identifiants, les colonnes et les valeurs scalaires. Après vérification de l’erreur, `lot.Comparer(avant, apres)` ou `lot.Simuler(apres)` rejoue toutes les préconditions et applique les droits de chaque programme. Les règles doivent avoir exactement les mêmes entrées dans le même ordre, avec les mêmes types et le même ordre des choix. Le CSV peut réorganiser ses colonnes. Les listes utilisent le traitement direct.
 
-L’atelier garde en mémoire huit traces de calculs réussis, effaçables et perdues au rechargement. Le terminal n’écrit aucun historique sans `--journal`. Choisissez un dossier privé existant. L’option enregistre une trace par évaluation, y compris en cas d’échec de validation après compilation. Une impossibilité d’écriture fait échouer la commande. `historique` affiche au plus cent fichiers récents, sans supprimer les précédents.
+Le lot reste en mémoire tant que l’application le conserve. Il est immuable et utilisable concurremment. Limites cumulatives de 8 Mio, 100 000 dossiers, 400 000 valeurs, puis budget de calcul à chaque passage. Le stockage supplémentaire n’est utile que pour rejouer les mêmes données. La préparation n’atteste pas que le contenu satisfait les préconditions métier.
 
-```sh
-mkdir -p journal-local
-./bin/sialors --journal journal-local evaluer exemples/diffusion/regle.sialors message.externe=vrai message.fichiers=1
-./bin/sialors --json historique journal-local
-```
+### Accord local de l’application hôte
 
-L’empreinte SHA-256 identifie le texte principal et les modules fournis, rangés par nom. La version du moteur et les contrôles de capacité observés sont enregistrés séparément. Le journal est local, modifiable et sans rotation automatique. Il n’est ni signé ni certifié. Organisez sa conservation et son accès dans l’application.
+Le paquet Go `sialors/hote` offre `Approuver(programme, demande, duree)`. La demande porte un `Sujet` et une `Revision` de 1 à 128 caractères ASCII parmi les lettres, chiffres et `._-:`, une `Capacite` et les `Donnees` exactes. L’hôte doit authentifier le sujet, choisir une règle de confiance, vérifier le droit et attribuer au document complet une révision immuable. Le moteur vérifie que la proposition atteinte demande effectivement ce seul droit.
+
+Le résultat `Accord` est local au processus, sans sérialisation des droits. `accord.Utiliser(programme, demande)` ne retourne la proposition qu’une fois. Une copie de l’accord ne donne aucune utilisation supplémentaire. Une différence de sujet, de révision, de droit, d’empreinte des sources ou de données brutes rend cette tentative et les suivantes impossibles. `accord.Revoquer()` annule un accord encore disponible. La durée doit être positive et ne peut dépasser quinze minutes. À l’échéance l’utilisation échoue, même si l’hôte a conservé la poignée. L’hôte doit libérer ses accords inutilisés, limiter leur nombre et vérifier à nouveau les droits au moment d’une action réelle. Le démonstrateur du site utilise deux minutes et une identité fictive.
+
+L’option `--autoriser` et le sélecteur de l’atelier permettent une simulation répétée de capacités sur une règle. L’accord à usage unique est une interface distincte destinée à l’application hôte.

@@ -128,8 +128,46 @@ def editeur():
 
 
 
+def station(lecteur, projet):
+    droits = [
+        "base:BASE_PRIVEE",
+        "connexion:https://10.0.2.56:9444/bulletins",
+        "écoute:https://127.0.0.1:9443",
+    ]
+    assert (projet / "principal.sialors").read_bytes() == (
+        RACINE / "projets/services/relais/principal.sialors"
+    ).read_bytes()
+    assert json.loads((projet / "principal.verrou.json").read_text()) == {
+        "modules": {}, "droits": droits,
+    }
+    assert json.loads(lancement("permissions", projet, commande=lecteur)) == {
+        "programme": "observatoire", "droits": droits,
+    }
+    assert "1 test" in lancement("tester", projet, commande=lecteur)
+
+    # Pas de base ni de certificat dans l’environnement minimal. Tout
+    # lancement doit échouer avant une écoute ou un accès réseau.
+    base = ("--base", "BASE_PRIVEE")
+    hote = ("--hote", "atlas", "--interface", "10.0.2.15")
+    ecoute = ("--ecouter", "https://127.0.0.1:9443")
+    cible = ("--connecter", "https://10.0.2.56:9444/bulletins")
+    for operation, options in [
+        ("lancer", (*base, *hote, *ecoute, *cible)),
+        ("administrer", ("etat", *base)),
+    ]:
+        assert "identité" in lancement(operation, projet, *options, commande=lecteur, code=2)
+    refus = lancement("lancer", projet, *base, *hote, *ecoute, "--connecter",
+                      "https://10.0.2.56:9444/autre", commande=lecteur, code=2)
+    assert "autorisation non déclarée" in refus
+    for options in [("--interface", "10.0.2.15"), ("--bail-ms", "1500"),
+                    (*hote, "--bail-ms", "99"), (*hote, "--bail-ms", "300001"),
+                    (*hote, "--hote", "orion")]:
+        erreur = lancement("lancer", projet, *base, *ecoute, *cible, *options, commande=lecteur, code=2)
+        assert "entrée invalide" in erreur
+
+
 def modeles(d):
-    noms = "demarrage trajet calendrier parallele devis echo client messagerie envois achats boutique retours echeances".split()
+    noms = "demarrage trajet calendrier parallele devis echo client messagerie envois achats boutique retours echeances relais".split()
     for exe in [SI, SI.with_name("siac")]:
         projet = d / ("debut-" + exe.name)
         lancement("creer", projet, commande=exe)
@@ -149,11 +187,13 @@ def modeles(d):
             assert "Projet créé" in reponse["message"]
             for lecteur in (SI, SI.with_name("siac")):
                 assert "valide" in lancement("verifier", cible, commande=lecteur)
+                if nom == "relais":
+                    station(lecteur, cible)
             contenu = {p.name: p.read_bytes() for p in cible.iterdir()}
             if exe.name == "siac":
                 origine = d / (nom + "-sialors")
                 assert contenu == {p.name: p.read_bytes() for p in origine.iterdir()}, nom
-    print("Démarrage, refus et 13 modèles identiques et vérifiés par les deux lecteurs.")
+    print(f"Démarrage, refus et {len(noms)} modèles identiques et vérifiés par les deux lecteurs.")
 
 
 if __name__ == "__main__":

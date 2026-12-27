@@ -1,4 +1,4 @@
-# SiAlors 2.0.0-dev.7 · 10 · Vérifier une règle
+# SiAlors 2.0.0-dev.8 · 10 · Vérifier une règle
 
 ## Règle 9 · Protéger une proposition
 

@@ -8,7 +8,7 @@ from tri import LOTS, VARIANTES, campagne, logique
 
 tri = []
 temps = []
-for base in (MESURES, MESURES / "dev.7-confirmation"):
+for base in (MESURES, MESURES / "dev.8-confirmation"):
     f = base / "classement-v2.json"
     campagne(f, True)
     tri.append(json.loads(f.read_bytes()))

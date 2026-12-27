@@ -1,9 +1,9 @@
 [
   {
     "aExaminer": 28,
-    "applicationNS": 9667083,
+    "applicationNS": 11352167,
     "ecritures": 56,
-    "essaiNS": 8937875,
+    "essaiNS": 12063834,
     "lignes": {
       "metier_commandes": 2,
       "metier_dossiers": 28,
@@ -14,19 +14,19 @@
       "sa_requetes": 60
     },
     "octets": 225280,
-    "origine": "2.0.0-dev.6",
+    "origine": "2.0.0-dev.7",
     "outil": "sialors",
     "pilote": "SQLite",
-    "restaurationNS": 17851458,
-    "retourNS": 11880417,
-    "sauvegardeNS": 10755000,
-    "version": "2.0.0-dev.7"
+    "restaurationNS": 23904167,
+    "retourNS": 15314667,
+    "sauvegardeNS": 14302292,
+    "version": "2.0.0-dev.8"
   },
   {
     "aExaminer": 28,
-    "applicationNS": 10352083,
+    "applicationNS": 14523500,
     "ecritures": 56,
-    "essaiNS": 9338667,
+    "essaiNS": 12317834,
     "lignes": {
       "metier_commandes": 2,
       "metier_dossiers": 28,
@@ -37,19 +37,19 @@
       "sa_requetes": 60
     },
     "octets": 225280,
-    "origine": "2.0.0-dev.6",
+    "origine": "2.0.0-dev.7",
     "outil": "siac",
     "pilote": "SQLite",
-    "restaurationNS": 20051333,
-    "retourNS": 12214000,
-    "sauvegardeNS": 10215334,
-    "version": "2.0.0-dev.7"
+    "restaurationNS": 22404625,
+    "retourNS": 13880625,
+    "sauvegardeNS": 13295875,
+    "version": "2.0.0-dev.8"
   },
   {
     "aExaminer": 28,
-    "applicationNS": 21224291,
+    "applicationNS": 21655042,
     "ecritures": 56,
-    "essaiNS": 14371541,
+    "essaiNS": 17572041,
     "lignes": {
       "metier_commandes": 2,
       "metier_dossiers": 28,
@@ -60,19 +60,19 @@
       "sa_requetes": 60
     },
     "octets": 95584,
-    "origine": "2.0.0-dev.6",
+    "origine": "2.0.0-dev.7",
     "outil": "sialors",
     "pilote": "PostgreSQL",
-    "restaurationNS": 48983459,
-    "retourNS": 19155041,
-    "sauvegardeNS": 39539208,
-    "version": "2.0.0-dev.7"
+    "restaurationNS": 55843750,
+    "retourNS": 21337916,
+    "sauvegardeNS": 33799458,
+    "version": "2.0.0-dev.8"
   },
   {
     "aExaminer": 28,
-    "applicationNS": 18940125,
+    "applicationNS": 42413250,
     "ecritures": 56,
-    "essaiNS": 15418416,
+    "essaiNS": 43051750,
     "lignes": {
       "metier_commandes": 2,
       "metier_dossiers": 28,
@@ -83,12 +83,12 @@
       "sa_requetes": 60
     },
     "octets": 95584,
-    "origine": "2.0.0-dev.6",
+    "origine": "2.0.0-dev.7",
     "outil": "siac",
     "pilote": "PostgreSQL",
-    "restaurationNS": 77680292,
-    "retourNS": 28821459,
-    "sauvegardeNS": 34281375,
-    "version": "2.0.0-dev.7"
+    "restaurationNS": 59382875,
+    "retourNS": 28120167,
+    "sauvegardeNS": 39157709,
+    "version": "2.0.0-dev.8"
   }
 ]

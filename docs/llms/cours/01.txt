@@ -1,4 +1,4 @@
-# SiAlors 2.0.0-dev.7 · 01 · Les premières lignes
+# SiAlors 2.0.0-dev.8 · 01 · Les premières lignes
 
 ## Programme 1 · Afficher un message
 

@@ -1,0 +1,59 @@
+utiliser textes
+
+structure Releve
+  champ code : texte
+  champ station : texte
+  champ pluie : décimal
+fin
+structure Recu
+  champ code : texte
+  champ suivi : texte
+  champ station : texte
+  champ pluie : décimal
+fin
+structure Reference
+  champ code : texte
+fin
+
+table releves de Recu privée
+  clé code
+fin
+
+fonction recevable(x : Releve) : booléen
+  retourner textes.correspond(x.code, "^[A-Za-z0-9_-]{1,32}$") et taille(x.station) > 0 et taille(x.station) <= 32 et x.pluie >= 0.00
+fin
+fonction preparer(x : Recu) : texte = x.suivi
+
+file bulletins de Recu
+  conserver sur disque
+  limite 10000 messages
+  traiter 4 en parallèle
+  réessayer 3 fois
+  ordre par station
+  livrer "https://10.0.2.56:9444/bulletins" dédupliquer
+  à chaque mesure appeler preparer(mesure)
+fin
+
+action enregistrer(x : Releve) : Recu requiert observation
+  route POST "/releves" en transaction
+  vérifier recevable(x)
+  soit recu = Recu(x.code, identifiant(), x.station, x.pluie)
+  vérifier releves.creer(recu)
+  vérifier bulletins.envoyer(recu)
+  retourner recu
+fin
+
+action consulter(x : Reference) : Recu requiert observation
+  route GET "/releves/{code}"
+  retourner releves.lire(x.code)
+fin
+
+service observatoire
+  écouter https "127.0.0.1:9443"
+  base postgres "BASE_PRIVEE"
+fin
+
+test "Un jour sec est une mesure"
+  vérifier recevable(Releve("A-17", "Col", 0.00))
+  vérifier non recevable(Releve("A-18", "Col", -1.00))
+fin

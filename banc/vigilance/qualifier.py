@@ -144,7 +144,7 @@ def comparer(titre, lot, ancien, actuel, controle):
 
 def construire(dev3=None, dev5=None, temoin=None):
     seed = graine()
-    edition = "2.0.0-dev.7"
+    edition = "2.0.0-dev.8"
     d = {
         "version": edition,
         "graine": seed,

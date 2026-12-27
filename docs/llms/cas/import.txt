@@ -1,6 +1,6 @@
 # Écarter les lignes incomplètes d’un catalogue
 
-Données et logiciels · SiAlors 2.0.0-dev.7 · Dossiers fictifs
+Données et logiciels · SiAlors 2.0.0-dev.8 · Dossiers fictifs
 
 Un distributeur reçoit une nouvelle liste de produits de ses fournisseurs. Certains articles n’ont pas de référence ou pas de désignation.
 
@@ -10,7 +10,7 @@ L’équipe définit ses critères de contrôle. Sur les lignes correctement for
 
 Sans référence, un article repart au fournisseur. Avec référence mais sans nom, il passe à la rédaction.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/import/regle.sialors?v=2.0.0-dev.7) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/import/lot.csv?v=2.0.0-dev.7)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/import/regle.sialors?v=2.0.0-dev.8) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/import/lot.csv?v=2.0.0-dev.8)
 
 ## Comment lire la décision
 

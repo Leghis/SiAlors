@@ -21,8 +21,8 @@ if index["moteurAteliers"] == index["version"]:
     )
     assert index["version"] in (racine / "llms.txt").read_text().splitlines()[0]
 assert index["moteurAteliers"] in (site / "langage.txt").read_text()[:180]
-assert len(index["sections"]) == 23 and len(index["exemples"]) == 19
-assert len({e["fichier"] for e in index["exemples"]}) == 19
+assert len(index["sections"]) == 27 and len(index["exemples"]) == 23
+assert len({e["fichier"] for e in index["exemples"]}) == 23
 for s in index["sections"]:
     assert lignes[s["ligne"] - 1] == "## " + s["titre"]
 for chemin, res in index["ressources"].items():
@@ -167,7 +167,7 @@ def verifier_depot():
     for c in depot["chapitres"]:
         assert reference.splitlines()[c["ligne"] - 1].startswith("#")
     assert len(depot["formation"]) == len(index["formation"]) == 11
-    assert sum(chapitre["exercices"] for chapitre in depot["formation"]) == 66
+    assert sum(chapitre["exercices"] for chapitre in depot["formation"]) == 69
     for a, b in zip(index["formation"], depot["formation"], strict=True):
         assert a["titre"] == b["titre"] and a["exercices"] == b["exercices"]
         assert lire_brut(b["url"]) == (site / a["url"].split("://")[1].split("/", 1)[1]).read_bytes()

@@ -12,6 +12,7 @@ const flux = [
   "expeditions",
 ];
 const anciens = new Map([
+  ["/projets/services/relais/principal.sialors", "/exemples/station-relais.sialors"],
   ["/projets/tri/boutique.sialors", "/boutique-modele.sialors"],
   [
     "/projets/services/messagerie/principal.sialors",
@@ -244,7 +245,7 @@ export function annoncer(dist, base, ressources) {
     "/boutique-modele.sialors",
   ]);
   // Chaque format garde son propre MIME lorsque le corpus grandit.
-  for (const ext of ["sialors","csv","json"]) textes.add("/exemples/*."+ext);
+  for (const ext of ["sialors","csv","json","txt"]) textes.add("/exemples/*."+ext);
   for (const route of textes) {
     const type = route.endsWith(".csv") ? "text/csv" : route.endsWith(".json") ? "application/json" : "text/plain";
     const valeur = "  Content-Type: " + type + "; charset=utf-8";

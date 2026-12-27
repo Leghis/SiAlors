@@ -23,8 +23,24 @@ function rapprochement([recu,evenement,avant,apres,complement]){
  if(avant!==apres)return choix(8,"?")
  return complement?choix(9,"Examiner le complément"):choix(10)
 }
+function depot([autorise,connue,identique]){
+ if(!autorise)return choix(5,"Refuser")
+ if(!connue)return choix(6,"Enregistrer")
+ return identique?choix(8):choix(7,"?")
+}
+function reservation([titulaire,numero,generation,instant,limite]){
+ if(!titulaire)return choix(7,"?")
+ if(numero!==generation)return choix(8,"Écarter la réponse")
+ return instant>=limite?choix(9,"Libérer la place"):choix(10)
+}
+function transmission([confirme,enCours,contact,dedoublonne,autorise]){
+ if(confirme||enCours)return choix(7)
+ if(contact&&(!dedoublonne||!autorise))return choix(8,"?")
+ if(!autorise)return choix(9,"Suspendre")
+ return contact?choix(10,"Renvoyer avec la même clé"):choix(11,"Envoyer")
+}
 const lot=JSON.parse(readFileSync(0,"utf8"))
-const operation={echeancier,periode,rapprochement}[process.argv[2]]
+const operation={echeancier,periode,rapprochement,depot,reservation,transmission}[process.argv[2]]
 for(let j=0;j<Number(process.argv[3]);j++){
  const depart=process.hrtime.bigint(),reponses=lot.map(operation)
  const ns=process.hrtime.bigint()-depart

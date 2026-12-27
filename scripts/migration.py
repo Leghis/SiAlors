@@ -1,4 +1,4 @@
-"""Migration de 0.9.0, 1.0.0, 1.0.1-rc.1, 1.0.1-rc.2, 1.0.1-rc.3, 1.0.1-rc.4, 1.0.1-rc.5, 1.0.1-rc.6, 1.0.1-rc.7, 1.0.1-rc.8, 2.0.0-dev.1, 2.0.0-dev.2, 2.0.0-dev.3, 2.0.0-dev.4, 2.0.0-dev.5 ou 2.0.0-dev.6 sur des données synthétiques dans un dossier privé."""
+"""Migration de 0.9.0, 1.0.0, 1.0.1-rc.1, 1.0.1-rc.2, 1.0.1-rc.3, 1.0.1-rc.4, 1.0.1-rc.5, 1.0.1-rc.6, 1.0.1-rc.7, 1.0.1-rc.8, 2.0.0-dev.1, 2.0.0-dev.2, 2.0.0-dev.3, 2.0.0-dev.4, 2.0.0-dev.5, 2.0.0-dev.6 ou 2.0.0-dev.7 sur des données synthétiques dans un dossier privé."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json, os, secrets, shutil, sqlite3, subprocess, sys, urllib.request
@@ -11,7 +11,7 @@ with TemporaryDirectory() as tmp:
     (ancien/"bin").mkdir(parents=True)
     shutil.copy2(Path(sys.argv[1]).resolve(),ancien/"bin/sialors")
     version=subprocess.check_output([ancien/"bin/sialors","version"],text=True).strip()
-    assert version in ("SiAlors 0.9.0","SiAlors 1.0.0","SiAlors 1.0.1-rc.1","SiAlors 1.0.1-rc.2","SiAlors 1.0.1-rc.3","SiAlors 1.0.1-rc.4","SiAlors 1.0.1-rc.5","SiAlors 1.0.1-rc.6","SiAlors 1.0.1-rc.7","SiAlors 1.0.1-rc.8","SiAlors 2.0.0-dev.1","SiAlors 2.0.0-dev.2","SiAlors 2.0.0-dev.3","SiAlors 2.0.0-dev.4","SiAlors 2.0.0-dev.5","SiAlors 2.0.0-dev.6")
+    assert version in ("SiAlors 0.9.0","SiAlors 1.0.0","SiAlors 1.0.1-rc.1","SiAlors 1.0.1-rc.2","SiAlors 1.0.1-rc.3","SiAlors 1.0.1-rc.4","SiAlors 1.0.1-rc.5","SiAlors 1.0.1-rc.6","SiAlors 1.0.1-rc.7","SiAlors 1.0.1-rc.8","SiAlors 2.0.0-dev.1","SiAlors 2.0.0-dev.2","SiAlors 2.0.0-dev.3","SiAlors 2.0.0-dev.4","SiAlors 2.0.0-dev.5","SiAlors 2.0.0-dev.6","SiAlors 2.0.0-dev.7")
     if version!="SiAlors 0.9.0":
         shutil.copy2(Path(sys.argv[2]).resolve(),ancien/"bin/siac")
     dest=d/"installation"
@@ -70,7 +70,7 @@ with TemporaryDirectory() as tmp:
     assert subprocess.run(["/bin/sh",envtest,root,dest],timeout=8,capture_output=True).returncode!=0
     assert si.resolve()==debut and cli("version").strip()==version
     installer(root)
-    assert cli("version").strip()=="SiAlors 2.0.0-dev.7"
+    assert cli("version").strip()=="SiAlors 2.0.0-dev.8"
     workflow("valider",2)
     workflow("migrer",2,ident="A2")
     workflow("migrer",2,config=dict(env,SIALORS_RELECTEUR="auteur"))

@@ -82,7 +82,7 @@ try {
         await p.waitForSelector(".retour-base[data-etat=ok]");
         assert.equal(await p.innerText("#resultat-base"), "Bonjour Léa");
         await tourner(portrait);
-        assert.equal(await p.innerText("#score-total"), "1 / 66");
+        assert.equal(await p.innerText("#score-total"), "1 / 69");
         await p.tap('#navigation a[href="/comparer"]');
         await p.waitForSelector("#autre-langue-choix");
         await p.tap('[data-tache="livraison"]');
@@ -135,7 +135,7 @@ try {
         await p.waitForSelector("#av-export:enabled");
         assert.equal(await p.innerText("#av-bilan"), "5 reçus d’origine");
         await ouvrir(p, origine + "/formation");
-        assert.equal(await p.innerText("#score-total"), "1 / 66");
+        assert.equal(await p.innerText("#score-total"), "1 / 69");
         console.log(
           profil,
           portrait.width + "×" + portrait.height,

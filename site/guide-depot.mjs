@@ -32,6 +32,7 @@ const parcours = new Map([
   ["/formation", "docs/llms/formation.txt"],
   ["/formation?aide=installer", "docs/installation.md"],
   ["/formation?projet=programmes", "projets/programmes/README.md"],
+  ["/formation?projet=relais", "projets/services/relais/README.md"],
   ["/formation?projet=echeances", "projets/services/echeances/README.md"],
   ["/formation?projet=vigilance", "projets/intelligence/reclamation/README.md"],
   ["/formation?projet=avis", "exemples/avis/README.md"],
@@ -52,6 +53,9 @@ function declarer(route, nom, original = true) {
 for (const [route, nom] of Object.entries({
   "/exemples/garantie.sialors": "projets/services/echeances/garantie.sialors",
   "/exemples/echeances-avant.sialors": "projets/services/echeances/avant/principal.sialors",
+  "/exemples/station-client.txt": "projets/services/relais/client.mjs",
+  "/exemples/station-relais.sialors": "projets/services/relais/principal.sialors",
+  ...Object.fromEntries(["depot","reservation","transmission"].flatMap(n=>["sialors","csv"].map(ext=>["/exemples/relais-"+n+"."+ext,"projets/controles/"+n+"."+ext]))),
   "/exemples/echeances.sialors": "projets/services/echeances/principal.sialors",
   "/exemples/reclamation-local.sialors":
     "projets/intelligence/reclamation/local.sialors",
@@ -70,7 +74,7 @@ for (const [route, nom] of Object.entries({
   "/boutique-modele.sialors": "projets/tri/boutique.sialors",
 }))
   declarer(route, nom);
-for (const service of ["retours", "achats", "envois", "echeances"])
+for (const service of ["retours", "achats", "envois", "echeances", "relais"])
   declarer(
     "/exemples/" + service + "-openapi.json",
     "docs/mesures/" + service + "-openapi.json",
@@ -82,6 +86,10 @@ for (const chemin of Object.keys(info.ressources))
     declarer(chemin, chemin.replace("/llms/", "banc/"));
 
 const programmes = {
+  depot: "projets/controles/depot.sialors",
+  reservation: "projets/controles/reservation.sialors",
+  transmission: "projets/controles/transmission.sialors",
+  observatoire: "projets/services/relais/principal.sialors",
   calendrier: "projets/programmes/calendrier/principal.sialors",
   echeancier: "projets/controles/echeancier.sialors",
   periode: "projets/controles/periode.sialors",

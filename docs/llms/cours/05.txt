@@ -1,4 +1,4 @@
-# SiAlors 2.0.0-dev.7 · 05 · Textes et collections
+# SiAlors 2.0.0-dev.8 · 05 · Textes et collections
 
 ## Programme 19 · Découper une phrase
 

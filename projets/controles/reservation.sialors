@@ -1,0 +1,28 @@
+règle reservation
+  entrée titulaire : booléen
+  entrée numero : entier
+  entrée generation : entier
+  entrée instant : entier
+  entrée limite : entier
+  si non titulaire alors vérifier
+  si numero != $generation alors proposer "Écarter la réponse"
+  si instant >= $limite alors proposer "Libérer la place"
+  sinon conserver
+fin
+
+exemple "Le calcul de trajectoire finit pendant la réservation"
+  avec titulaire = vrai, numero = 4, generation = 4, instant = 1499, limite = 1500
+  alors conserver
+fin
+exemple "À la milliseconde limite, la réservation est finie"
+  avec titulaire = vrai, numero = 4, generation = 4, instant = 1500, limite = 1500
+  alors proposer "Libérer la place"
+fin
+exemple "Une ancienne réponse revient après la reprise"
+  avec titulaire = vrai, numero = 4, generation = 5, instant = 1510, limite = 3000
+  alors proposer "Écarter la réponse"
+fin
+exemple "Le calcul appartient à un autre groupe"
+  avec titulaire = faux, numero = 4, generation = 4, instant = 42, limite = 1500
+  alors vérifier
+fin
