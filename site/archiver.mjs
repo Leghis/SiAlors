@@ -38,6 +38,7 @@ try {
   node("hors-ligne.mjs", join(dossier, "Relais.html"), "--relais");
   node("hors-ligne.mjs", join(dossier, "Vigilance.html"), "--vigilance");
   node("hors-ligne.mjs", join(dossier, "Avis.html"), "--avis");
+  node("hors-ligne.mjs", join(dossier, "Essai.html"), "--essai");
   writeFileSync(
     join(dossier, "Lire avant de commencer.txt"),
     `SiAlors · Site local · ${version}
@@ -48,7 +49,9 @@ Sur Mac avec Node.js, ouvrez « Ouvrir SiAlors.command ». Le site s’ouvre sur
 
 Sur les autres systèmes avec Node.js, placez-vous dans ce dossier, lancez « node serveur.mjs » et ouvrez l’adresse indiquée dans votre navigateur. Le serveur écoute uniquement sur 127.0.0.1. Utilisez Ctrl + C pour l’arrêter.
 
-Pour programmer sans installation, ouvrez « Editeur.html ». Vous pouvez charger vos propres fichiers, modifier 24 exemples et télécharger chaque fichier de travail. Vos modifications sont en mémoire jusqu’à la fermeture.\n\nPour les exercices autonomes, ouvrez « Relais.html », « Echeances.html », « Vigilance.html », « Avis.html », « Colis.html » ou « Remboursement.html » dans un navigateur récent. Ces six ateliers sont autonomes. Chacun contient le moteur, ses fichiers et ses polices.
+Pour programmer sans installation, ouvrez « Editeur.html ». Vous pouvez charger vos propres fichiers, modifier 25 exemples et télécharger chaque fichier de travail. Vos modifications sont en mémoire jusqu’à la fermeture.\n\nPour les exercices autonomes, ouvrez « Relais.html », « Echeances.html », « Vigilance.html », « Avis.html », « Colis.html » ou « Remboursement.html » dans un navigateur récent. Ces six ateliers sont autonomes. Chacun contient le moteur, ses fichiers et ses polices.
+
+Pour comparer un seuil de priorité dans un tableau et dans SiAlors, ouvrez « Essai.html ». Cette page facultative fonctionne hors ligne et n’envoie aucun relevé.
 
 Les programmes d’essai s’exécutent dans votre navigateur. N’utilisez que des données fictives. SiAlors est en développement.
 `,

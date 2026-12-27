@@ -44,7 +44,7 @@ def fonctions_absentes(version):
     if version in avant_dates:
         limites["fevrier"] = "fonction « temps.lireDate » inconnue"
     if version in debut:
-        for programme in ("canopee", "relief", "triangle"):
+        for programme in ("canopee", "conduite", "relief", "triangle"):
             limites[programme] = "fonction « quotient » inconnue"
         limites["meteo"] = "fonction « json.decoder » inconnue"
         limites["velos"] = limites["tri"] = "fonction « json.encoder » inconnue"
@@ -80,7 +80,7 @@ def verifier_galerie():
             if a != b:
                 raise ValueError(("sortie différente", f))
         partages += 1
-    if sorted(absentes) != limites or partages + len(limites) != 24:
+    if sorted(absentes) != limites or partages + len(limites) != 25:
         raise ValueError(("galerie incomplète", limites))
     print(partages, "programmes communs de la galerie. Dépendance absente dans",
           version, "·", ", ".join(limites) or "aucune")

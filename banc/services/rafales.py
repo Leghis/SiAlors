@@ -10,12 +10,12 @@ import mesurer
 
 def campagne(ancien, continu=False):
     actuel=mesurer.si
-    outils={"Dev7":ancien,"Dev8":actuel.with_name("siac")}
+    outils={"Dev8":ancien,"Dev9":actuel.with_name("siac")}
     for nom,p in outils.items():
         version=subprocess.check_output([p,"version"],text=True).strip()
-        if version!="SiAlors "+("2.0.0-dev.7" if nom=="Dev7" else "2.0.0-dev.8")+" · SIA2":
+        if version!="SiAlors "+("2.0.0-dev.8" if nom=="Dev8" else "2.0.0-dev.9")+" · SIA2":
             raise ValueError(version)
-    cas={k:[]for k in ("Dev7","Dev8","GoMultiple")}
+    cas={k:[]for k in ("Dev8","Dev9","GoMultiple")}
     ordre=list(permutations(cas))*(4 if continu else 2)
     try:
         for tour in ordre:
@@ -27,7 +27,7 @@ def campagne(ancien, continu=False):
         mesurer.si=actuel
     for k,v in cas.items():
         print(k,*(median(x[f]for x in v)for f in ("debit","p50Ns","p95Ns","p99Ns")))
-    return dict(version="SiAlors 2.0.0-dev.8",ordre=ordre,cas=cas,tours=len(ordre),demandes=10000,connexions=100)
+    return dict(version="SiAlors 2.0.0-dev.9",ordre=ordre,cas=cas,tours=len(ordre),demandes=10000,connexions=100)
 
 if __name__=="__main__":
     parser = ArgumentParser(description=__doc__)
@@ -41,6 +41,6 @@ if __name__=="__main__":
     sortie="continu-v2.json" if args.continu else "rafales-v2.json"
     dossier=mesurer.racine/"docs/mesures"
     if args.confirmation or args.controle:
-        dossier=dossier/("dev.8-confirmation" if args.confirmation else "dev.8-controle")
+        dossier=dossier/("dev.9-confirmation" if args.confirmation else "dev.9-controle")
         dossier.mkdir(exist_ok=True)
     (dossier/sortie).write_text(json.dumps(d,separators=(",",":"))+"\n")

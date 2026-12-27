@@ -1,6 +1,6 @@
 # Orienter les messages par langue
 
-Service client · SiAlors 2.0.0-dev.8 · Dossiers fictifs
+Service client · SiAlors 2.0.0-dev.9 · Dossiers fictifs
 
 Une entreprise reçoit ses demandes en français et en anglais. Un client peut choisir la langue du contrat ou une autre langue pour sa réponse.
 
@@ -10,7 +10,7 @@ La préférence explicite est prioritaire. En son absence, la langue du compte p
 
 Un client qui a un compte en anglais et demande une réponse en français rejoint la file francophone.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/langue/regle.sialors?v=2.0.0-dev.8) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/langue/lot.csv?v=2.0.0-dev.8)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/langue/regle.sialors?v=2.0.0-dev.9) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/langue/lot.csv?v=2.0.0-dev.9)
 
 ## Comment lire la décision
 

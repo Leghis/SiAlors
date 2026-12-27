@@ -6,7 +6,8 @@ import { calculerPanorama } from "../verifier-panorama.mjs";
 import { lancerNavigateur, ouvrir } from "./ouvrir.mjs";
 
 const reference = calculerPanorama();
-assert.equal(reference.length, 24);
+assert.equal(reference.length, 25);
+assert.equal(reference[0].nom, "conduite");
 const nav = process.env.NAVIGATEUR || "chrome";
 const srv = process.env.PUBLIC_URL ? null : await local(0);
 const url = process.env.PUBLIC_URL || "http://127.0.0.1:" + srv.address().port;
@@ -92,11 +93,11 @@ try {
       .nth(2)
       .click();
     assert.equal(await p.inputValue("#galerie-famille"), "1");
-    assert.equal(await visibles.count(), 4);
+    assert.equal(await visibles.count(), 5);
     await p.press("#galerie-niveau-choix", "End");
     await p.press("#galerie-niveau-choix", "Enter");
     assert.equal(await p.inputValue("#galerie-niveau"), "3");
-    assert.equal(await visibles.count(), 1);
+    assert.equal(await visibles.count(), 2);
     await go("#galerie-reset");
     await p.fill("#galerie-requete", "echiquier");
     assert.equal(await visibles.count(), 1);
@@ -180,17 +181,22 @@ try {
         );
         if (
           !autre &&
-          ["canopee", "relief", "robot", "tri", "ciel"].includes(c.nom)
+          ["conduite", "canopee", "relief", "robot", "tri", "ciel"].includes(
+            c.nom,
+          )
         )
           await photo(c.nom);
-        if (c.nom === "tri" && autre) {
+        if (
+          ["tri", "sonar", "ondes", "velos", "relief"].includes(c.nom) &&
+          autre
+        ) {
           const a = p.locator("#direct-etape");
           const final = await p.locator("#direct-graphe").innerHTML();
           await a.press("Home");
           assert.equal(await a.inputValue(), "1");
           assert.notEqual(await p.locator("#direct-graphe").innerHTML(), final);
           assert.equal(await p.locator("#direct-lire").isVisible(), !mobile);
-          if (!mobile) {
+          if (!mobile && c.nom === "tri") {
             await go("#direct-lire");
             await p.waitForSelector("#direct-lire.en-cours");
             await go("#direct-lire");
@@ -204,6 +210,11 @@ try {
         await go("#direct-grand");
         await p.waitForSelector("#agrandi-sa[open] svg");
         await dimensions("Image");
+        const agrandi = p.locator("#agrandi-sa #direct-etape");
+        await agrandi.press("Home");
+        assert.match(await p.innerText("#agrandi-bilan"), /1 rangée de 19/);
+        await agrandi.press("End");
+        assert.match(await p.innerText("#agrandi-bilan"), /19 rangées de 19/);
         await go("#agrandi-sa [data-clore]");
         for (const ext of ["svg", "sialors"]) {
           const [d] = await Promise.all([

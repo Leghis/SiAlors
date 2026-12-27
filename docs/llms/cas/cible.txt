@@ -1,0 +1,56 @@
+# Comment préparer ce programme ?
+
+Développement · SiAlors 2.0.0-dev.9 · Dossiers fictifs
+
+Une équipe souhaite livrer une application de calcul. Un autre de ses projets a besoin d’accéder à un fichier.
+
+Les deux programmes sont valides mais ne dépendent pas des mêmes ressources.
+
+La première condition contrôle les tests. Les droits et les opérations déterminent ensuite si le programme doit garder la machine SIA2.
+
+La ligne 8 propose un source C si le compilateur système manque. La ligne 9 conserve la construction native prévue quand toutes les conditions sont réunies.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/cible/regle.sialors?v=2.0.0-dev.9) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/cible/lot.csv?v=2.0.0-dev.9)
+
+## Comment lire la décision
+
+### SIA2 · ligne 7
+
+Les tests passent, mais le programme lit un fichier.
+
+`valide = vrai, acces = vrai, compatible = vrai, compilateur = vrai`
+
+`si acces ou non compatible alors proposer "SIA2"`
+
+Un droit est nécessaire. Le lanceur SIA2 pourra le contrôler.
+
+### Source C · ligne 8
+
+Le calcul est compatible. Cette machine ne dispose pas de compilateur C.
+
+`valide = vrai, acces = faux, compatible = vrai, compilateur = faux`
+
+`si non compilateur alors proposer "Source C"`
+
+Les tests passent et le calcul est compatible. Le source C peut être compilé sur un autre poste.
+
+### Conserver · ligne 9
+
+Le programme est compatible, testé, sans accès et le poste dispose du compilateur C.
+
+`valide = vrai, acces = faux, compatible = vrai, compilateur = vrai`
+
+`sinon conserver`
+
+Tous les contrôles sont favorables. La cible native est conservée.
+
+## Limite et exercice
+
+Cette règle lit quatre indicateurs fictifs. Seul l’examen réel du programme par le compilateur détermine sa compatibilité.
+
+Essayez la même commande sur un calcul et sur un service.
+
+```sh
+./bin/siac tester exemples/cible/regle.sialors
+./bin/siac simuler exemples/cible/regle.sialors exemples/cible/lot.csv
+```

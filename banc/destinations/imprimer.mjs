@@ -63,7 +63,7 @@ try {
   );
   const tache = (await page.title()).match(/tâche (\d+)/);
   assert.ok(tache, "Numéro de tâche absent");
-  assert.equal(pages.length, { 1: 15, 2: 18, 3: 20, 4: 21, 5: 18 }[tache[1]]);
+  assert.equal(pages.length, { 1: 15, 2: 18, 3: 20, 4: 21, 5: 18, 6: 24 }[tache[1]]);
   assert.deepEqual(
     pages.filter((p) => p.marge < 0 || p.bas < 40 || p.tropLarge),
     [],

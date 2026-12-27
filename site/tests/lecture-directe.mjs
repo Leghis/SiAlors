@@ -16,6 +16,7 @@ const liens = new Set([
   "/llms/langage.txt",
   "/llms/grammaire.txt",
   "/llms/chapitres.txt",
+  "/llms/calcul-natif.txt",
   ...Object.keys(index.ressources),
 ]);
 const textes = new Map();
@@ -53,12 +54,16 @@ try {
       const directs = [
         "/langage.txt",
         "/llms/chapitres.txt",
+        "/llms/calcul-natif.txt",
         "/llms/chapitres/01.txt",
         "/formation.txt",
         "/llms/panorama.txt",
         "/llms/panorama/canopee.sialors",
         "/llms/cours/01.txt",
         "/llms/cours/11.txt",
+        "/llms/cours/12.txt",
+        "/llms/cours/17.txt",
+        "/llms/panorama/conduite.sialors",
         "/exemples/station-relais.sialors",
         "/exemples/station-client.txt",
         "/llms-full.txt",

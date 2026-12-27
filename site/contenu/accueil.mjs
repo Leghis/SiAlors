@@ -11,7 +11,7 @@ const couverture = `<section class="large couverture" aria-labelledby="promesse"
 <div class="monogram" aria-hidden="true">${grandS()}</div></section>`;
 
 function essais() {
-  const cas = panorama.slice(0, 4);
+  const cas = panorama.slice(0, 5);
   const niveau = ["", "Découverte", "Pratique", "Avancé"];
   return `<section id="comprendre" class="large direct" aria-labelledby="direct-titre">
     <div class="direct-entete">
@@ -35,16 +35,16 @@ function essais() {
       <div class="direct-defiler"><button type="button" id="direct-avant" aria-label="Exemple précédent">${icone("retour")}</button>
       <span id="direct-numero">01 / ${panorama.length}</span>
       <button type="button" id="direct-apres" aria-label="Exemple suivant">${icone("suivant")}</button>
-      <span id="direct-niveau">Découverte</span></div>
+      <span id="direct-niveau">Avancé · Conduite</span></div>
       <h2 id="direct-titre" tabindex="-1">${cas[0].titre}</h2>
       <p id="direct-detail">${cas[0].detail}</p>
       <div class="direct-source">
-        <div class="direct-barre"><label for="direct-code">rosace.sialors</label><span id="direct-outils"></span></div>
+        <div class="direct-barre"><label for="direct-code">${cas[0].nom}.sialors</label><span id="direct-outils"></span></div>
         <div class="r2-ed"><div class="r2-lignes" aria-hidden="true"></div><div class="r2-miroir" aria-hidden="true"></div>
         <textarea id="direct-code" maxlength="32768" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-describedby="direct-consigne" rows="7" wrap="off">${e(cas[0].source)}</textarea></div>
       </div>
       <div class="direct-actions"><button type="button" id="direct-executer">${icone("lecture", 17)}<span>Exécuter</span></button>
-      <button type="button" id="direct-variante">Essayer avec 3</button>
+      <button type="button" id="direct-variante">${cas[0].essai}</button>
       <button type="button" id="direct-retablir" title="Rétablir le programme" aria-label="Rétablir le programme">${icone("reset", 19)}</button></div>
       <p id="direct-consigne">${cas[0].consigne}</p><div class="raccourcis-direct"><button type="button" id="direct-selection">Modifier la valeur</button><button type="button" id="direct-vers-dessin" class="petit-ecran">Voir le résultat ${icone("bas", 16)}</button></div></div>
       <div class="direct-reponse" tabindex="-1">
@@ -52,16 +52,37 @@ function essais() {
         <div id="direct-animation" hidden>
           <button id="direct-lire" aria-label="Lire les étapes" type="button">${icone("lecture", 17)}</button>
           <input id="direct-etape" type="range" aria-label="Étape du dessin" min="1" max="160" value="160">
-          <output for="direct-etape" id="direct-rang"></output>
+          <output for="direct-etape" aria-live="off" id="direct-rang"></output>
+          <button id="direct-vitesse" type="button" hidden aria-label="Changer la vitesse de lecture">×2</button>
+        </div>
+        <div id="direct-reperes" role="group" aria-label="Moments du trajet" hidden>
+          <button type="button" data-moment="0">Feu</button><button type="button" data-moment="1">Trafic</button><button type="button" data-moment="2">Déport</button><button type="button" data-moment="3">Travaux</button><button type="button" data-moment="4">Retour</button><button type="button" data-moment="5">Arrivée</button>
         </div>
         <div role="status" aria-live="polite" aria-atomic="true"><strong id="direct-bilan"></strong><p id="direct-etat"></p></div>
+        <div id="direct-explication" hidden>
+          <button type="button" id="direct-regle">Voir la ligne</button>
+          <span id="direct-duree"></span>
+        </div>
         <div id="direct-dessin" hidden><button type="button" aria-haspopup="dialog" id="direct-grand">${icone("agrandir", 17)}Agrandir</button><button type="button" id="direct-svg">${icone("bas", 17)}Image SVG</button></div>
+        <details id="direct-mesures" hidden>
+          <summary>Comprendre le trajet</summary>
+          <div class="telemetrie">
+            <p>Le curseur se déplace sur les deux courbes. Cliquez sur un point du trajet ou utilisez les flèches du curseur de temps.</p>
+            <div>Vitesse <strong id="mesure-vitesse"></strong></div>
+            <svg id="trace-vitesse" viewBox="0 0 360 60" aria-hidden="true"></svg>
+            <div>Position sur la route <strong id="mesure-voie"></strong></div>
+            <svg id="trace-voie" viewBox="0 0 360 60" aria-hidden="true"></svg>
+            <div><span id="mesure-distance"></span><span id="mesure-instant"></span></div>
+            <p>Chaque tour dure 0,2 seconde. La voiture bleue suit une trajectoire fixée à l’avance. La ligne verte indique le passage calculé pour la voiture blanche.</p>
+          </div>
+        </details>
         <details id="direct-sortie"><summary>Voir la sortie du moteur</summary><samp tabindex="0"></samp></details><button type="button" class="petit-ecran" id="direct-vers-code">Revenir au code ↑</button>
       </div>
     </div>
-    <dialog id="agrandi-sa" class="dialogue-direct" aria-labelledby="agrandi-titre"><div class="galerie-entete"><h2 id="agrandi-titre">Dessin</h2><button type="button" class="rond" aria-label="Fermer le dessin" data-clore>${icone("fermer")}</button></div><div id="agrandi-image"></div><p id="agrandi-bilan"></p></dialog>
+    <dialog id="agrandi-sa" class="dialogue-direct" aria-labelledby="agrandi-titre"><div class="galerie-entete"><h2 id="agrandi-titre">Dessin</h2><button type="button" class="rond" aria-label="Fermer le dessin" data-clore>${icone("fermer")}</button></div><div id="agrandi-image"></div><div id="grand-lecteur"></div><p id="agrandi-bilan"></p></dialog>
+    <p hidden id="direct-limites">Simulation pédagogique. Les positions sont fictives. La ligne verte relie les positions calculées par le programme. Aucun véhicule réel n’est connecté.</p>
     <div class="direct-fin"><a href="/formation?projet=programmes#libre">Écrire librement ${icone("suivant", 17)}</a>
-    <a id="direct-lien" target="_blank" rel="noopener" href="/?programme=rosace#comprendre">Lien de l’exemple ${icone("lien", 17)}</a>\n    <button type="button" id="direct-export">Télécharger le fichier ${icone("bas", 16)}</button></div>
+    <a id="direct-lien" target="_blank" rel="noopener" href="/?programme=conduite#comprendre">Lien de l’exemple ${icone("lien", 17)}</a>\n    <button type="button" id="direct-export">Télécharger le fichier ${icone("bas", 16)}</button></div>
   </section>`;
 }
 
@@ -110,7 +131,7 @@ const parcours = [
   ],
   [
     "Compilation et outils",
-    "Vérifiez un projet de plusieurs fichiers, lisez un diagnostic, lancez les tests et construisez un exécutable. Les éditeurs en ligne proposent noms et signatures.",
+    "Vérifiez un projet et lancez ses tests. Créez une application avec la machine SiAlors ou traduisez un calcul en C. Les éditeurs proposent des noms et des signatures.",
     "Explorer le compilateur",
     "/formation?projet=compilateur",
   ],
@@ -159,7 +180,7 @@ const questions = [
   ],
   [
     "Que peut-on exécuter dans le navigateur ?",
-    `Les programmes de calcul, de texte et d’IA locale fonctionnent dans WebAssembly. Le navigateur peut vérifier un service, mais il ne lui donne ni port réseau ni base de données. Utilisez <a href="/formation?aide=installer">le terminal</a> pour ouvrir un fichier, lancer un service ou compiler une application.`,
+    `Les programmes de calcul, de texte et d’IA locale fonctionnent dans WebAssembly. Le navigateur peut vérifier un service, mais il ne lui donne ni port réseau ni base de données. Les neuf dernières étapes de programmation permettent aussi <a href="/formation#etape-46">d’exporter un calcul en C</a>. Utilisez <a href="/formation?aide=installer">le terminal</a> pour ouvrir un fichier, lancer un service ou compiler une application.`,
   ],
   [
     "Comment l’utiliser dans un projet existant ?",

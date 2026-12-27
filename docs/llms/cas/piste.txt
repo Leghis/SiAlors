@@ -1,0 +1,56 @@
+# Faut-il changer de voie ?
+
+Science et technique · SiAlors 2.0.0-dev.9 · Dossiers fictifs
+
+Sur le circuit fictif de l’accueil, le véhicule arrive près d’un feu et d’un chantier. La voiture bleue peut l’empêcher de se déporter.
+
+L’absence de voisin ne suffit pas à décider. Il faut aussi connaître le feu et la disponibilité de la voie actuelle.
+
+La ligne 5 vérifie le feu avant d’examiner les travaux. La ligne 7 tient compte du voisin.
+
+Quand le passage se libère, la ligne 8 propose de se déporter. Sans travaux, la ligne 6 conserve la voie.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/piste/regle.sialors?v=2.0.0-dev.9) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/piste/lot.csv?v=2.0.0-dev.9)
+
+## Comment lire la décision
+
+### Attendre · ligne 5
+
+Au feu rouge, la voie de gauche est libre mais le chantier ferme celle de droite.
+
+`rouge = vrai, travaux = vrai, libre = vrai`
+
+`si rouge alors proposer "Attendre"`
+
+Le feu reste prioritaire même si la voie voisine est libre.
+
+### Conserver · ligne 6
+
+Le feu est vert et la voie de droite est dégagée. Il y a du monde à gauche.
+
+`rouge = faux, travaux = faux, libre = faux`
+
+`si non travaux alors conserver`
+
+La voie actuelle est ouverte. La voiture peut garder sa trajectoire.
+
+### Se déporter · ligne 8
+
+La voie de droite est fermée et la voie de gauche est libre. Le feu est vert.
+
+`rouge = faux, travaux = vrai, libre = vrai`
+
+`sinon proposer "Se déporter"`
+
+Le feu est vert et le véhicule voisin a déjà dépassé la zone.
+
+## Limite et exercice
+
+Les trois observations sont fictives. Le calcul n’analyse aucune image et ne commande pas de véhicule.
+
+Dans le trajet animé, partez au vert et repérez la première manœuvre différente.
+
+```sh
+./bin/siac tester exemples/piste/regle.sialors
+./bin/siac simuler exemples/piste/regle.sialors exemples/piste/lot.csv
+```

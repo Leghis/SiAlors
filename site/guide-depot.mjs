@@ -211,12 +211,13 @@ for (const route of [
   "/llms/chapitres.txt",
   "/llms/modeles.txt",
   "/llms/qualification.txt",
+  "/llms/calcul-natif.txt",
   ...info.chapitres.map((c) => new URL(c.url).pathname),
   ...info.formation.map((c) => new URL(c.url).pathname),
 ]) {
   assert.match(
     route,
-    /^\/llms\/(?:chapitres|modeles|qualification|(?:chapitres|cours)\/[0-9]+)\.txt$/,
+    /^\/llms\/(?:chapitres|modeles|qualification|calcul-natif|(?:chapitres|cours)\/[0-9]+)\.txt$/,
   );
   declarer(route, "docs" + route, false);
 }
@@ -269,6 +270,7 @@ for (const chemin of [
   "/llms/chapitres.txt",
   "/llms/modeles.txt",
   "/llms/qualification.txt",
+  "/llms/calcul-natif.txt",
 ])
   produire(
     textes.get(chemin),
@@ -314,6 +316,11 @@ for (const [route, f] of Object.entries(info.ressources)) {
   assert.equal(f.sha256, sha(site(route)), route);
   assert.ok(textes.has(route), route);
 }
+assert.deepEqual(
+  Object.keys(info.ressources).sort(),
+  [...textes.keys()].filter(route => route !== "/llms.json").sort(),
+  "Le site et le dépôt doivent couvrir tous les mêmes documents.",
+);
 const ressources = Object.fromEntries(
   [...textes].filter(([r]) => r !== "/llms.json").map(decrire),
 );

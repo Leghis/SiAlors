@@ -1,0 +1,5 @@
+id,rouge,travaux,libre
+P1,vrai,vrai,vrai
+P2,faux,faux,faux
+P3,faux,vrai,vrai
+P4,faux,vrai,faux

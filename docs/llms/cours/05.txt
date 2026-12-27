@@ -1,4 +1,6 @@
-# SiAlors 2.0.0-dev.8 · 05 · Textes et collections
+# SiAlors 2.0.0-dev.9 · 05 · Textes et collections
+
+Pratique · Décomposer un texte, compter les occurrences et vérifier un aller-retour de compression. Revoir /formation#etape-15
 
 ## Programme 19 · Découper une phrase
 

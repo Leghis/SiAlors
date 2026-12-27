@@ -18,6 +18,7 @@ const fichier = (n) =>
   readFileSync("../docs/mesures/" + n + ".json", "utf8").trim();
 const mesures = ["flux-v2", "destinations-v2"].reduce(
   (n, f) => n + JSON.parse(fichier(f)).cas.length,
+  Object.keys(JSON.parse(fichier("decisions-distribution-v2")).cas).length +
   Object.keys(JSON.parse(fichier("decisions-relais-v2")).cas).length +
     Object.keys(JSON.parse(fichier("donnees-v2")).cas).length +
     Object.keys(JSON.parse(fichier("vigilance-temps-v2")).cas).length +
@@ -128,7 +129,14 @@ try {
     );
     const ech = historique.find((h) => h.id === "2.0.0-dev.7");
     const relais = historique.find((h) => h.id === "2.0.0-dev.8");
-    assert.equal(relais.id, version);
+    const autonomie = historique[0];
+    assert.equal(autonomie.id, version);
+    await notice.getByRole("link", {name:autonomie.action,exact:true}).click();
+    await p.waitForURL(base+"/?programme=conduite#comprendre");
+    await p.waitForSelector("#comprendre[data-exemple-actif=conduite] #direct-graphe svg");
+    await suivre();
+    await p.selectOption("#edition",relais.id);
+    await lire(relais.id);
     await notice
       .getByRole("link", { name: relais.action, exact: true })
       .click();
@@ -148,7 +156,7 @@ try {
     );
     assert.equal(
       await notice
-        .getByRole("link", { name: "Essayer les 24 exemples", exact: true })
+        .getByRole("link", { name: "Essayer les 25 exemples", exact: true })
         .getAttribute("href"),
       "/#comprendre",
     );
@@ -214,6 +222,10 @@ try {
       assert.ok(
         (await p.textContent("#evolution-mesure")).includes("deux hôtes"),
       );
+    }
+    for(const cas of Object.keys(JSON.parse(fichier("decisions-distribution-v2")).cas)){
+      await p.selectOption("#scenario-mesure","distribution-"+cas);
+      assert.match(await p.textContent("#evolution-mesure"),/quatre langages/);
     }
     const nombre = (n, d) =>
       n.toLocaleString("fr-FR", {
@@ -325,7 +337,7 @@ try {
       );
       await details.locator("summary").press("Enter");
     };
-    const series = ["", "dev.8-confirmation/"];
+    const series = ["", "dev.9-confirmation/"];
     const longs = series.map(
       (prefixe) => JSON.parse(fichier(prefixe + "latences-v2")).cas,
     );
@@ -333,17 +345,17 @@ try {
       "latences",
       longs[0].flatMap((_, i) =>
         longs.flatMap((lots) =>
-          ["Dev7", "Dev8"].map((k) => nombre(lots[i].stats[k].p99 / 1000, 1)),
+          ["Dev8", "Dev9"].map((k) => nombre(lots[i].stats[k].p99 / 1000, 1)),
         ),
       ),
     );
     await relire(
       "continu",
-      [...series, "dev.8-controle/"].flatMap((prefixe) =>
+      [...series, "dev.9-controle/"].flatMap((prefixe) =>
         ["continu", "rafales"].flatMap((id) => {
           const mesures = JSON.parse(fichier(prefixe + id + "-v2")).cas;
           return ["debit", "p99Ns"].flatMap((cle) =>
-            ["Dev7", "Dev8"].map((k) => {
+            ["Dev8", "Dev9"].map((k) => {
               const v = mediane(mesures[k].map((essai) => essai[cle]));
               return cle === "debit"
                 ? nombre(v, 0)

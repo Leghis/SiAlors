@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { mesuresV2, mesuresAvis, mesuresIA, mesuresDonnees, mesuresRelais } from "./resultats-v2.mjs";
+import { mesuresV2, mesuresAvis, mesuresIA, mesuresDonnees, mesuresRelais, mesuresAutonomie } from "./resultats-v2.mjs";
 import { interne } from "./qualification.mjs";
 import { mesures10 } from "./ateliers.mjs";
 import { reseau09 } from "./services.mjs";
@@ -104,6 +104,7 @@ ${items([
 ])}</section>
 ${simulation}
 <section class="bande-texte" id="services"><p class="eyebrow">Services locaux</p><h2>Qui décide du prix ?</h2><p>Votre navigateur transmet l’article et la quantité. Le serveur contrôle la session et le rôle, puis lit le prix en base. Il refuse un champ ajouté, comme un prix inventé. Il filtre les commandes par propriétaire avant de les retourner.</p><p>Les services écoutent uniquement sur cet ordinateur. Les secrets sont fournis au démarrage. Une écoute, une base et une connexion sortante requièrent chacune une permission. Les exemples restent expérimentaux et n’ont pas fait l’objet d’un audit indépendant.</p>${action("/services#apprendre","Tester ces limites")}</section>
+<section class="bande-texte"><p class="eyebrow">Installer un outil</p><h2>D’où vient le fichier ?</h2><p>Contrôlez l’empreinte du paquet avant toute exécution. Comparez-la à une valeur de confiance obtenue séparément. L’installateur vérifie ensuite la signature du manifeste, les fichiers, leurs permissions et la plateforme. Une clé fournie avec le même paquet ne démontre pas à elle seule qui l’a produit.</p><p>Après un changement de version, testez le retour sur une copie en relisant les reçus. Changer la commande active ne restaure pas les bases. Une application native ou un source C modifié doit faire l’objet de sa propre revue. <a class="textlink" href="/formation?aide=installer">Consulter les étapes d’installation</a>.</p></section>
 <section class="split"><div><p class="eyebrow">Distribuer une application</p><h2>Que garantit le contrôle&nbsp;?</h2><p>Au lancement, SiAlors vérifie les instructions embarquées et les droits. Le destinataire doit encore autoriser le fichier ou la connexion demandés. Une empreinte permet de détecter une différence avec un fichier de référence.</p></div><div><h3>Identifier l’éditeur</h3><p>La signature locale du Mac de développement ne certifie pas l’identité de l’éditeur. La diffusion macOS avec Developer ID et notarisation, le test sur un second Mac et l’audit indépendant restent à faire. Réservez cette version aux essais supervisés.</p><a class="textlink" href="/compilateur">Essayer une lecture refusée</a></div></section>
 ${securite07}
 ${protections}
@@ -111,8 +112,9 @@ ${protections}
 <p class="small">Pour approfondir, consultez les recommandations de l’OWASP sur ${ref("https://genai.owasp.org/llmrisk/llm062025-excessive-agency/", "les permissions excessives des agents IA")}.</p></section>
 ${fin("/technique", "Lire les contraintes techniques du langage")}</article>`;
 export const performances = `<article class="wrap pad article">
-${ouverture("Aperçu 2.0 · Apple M3", "Mesurer un programme.", `Combien de temps faut-il pour retrouver un reçu, lire une page de données ou compiler un programme ? Choisissez une expérience pour voir ce qui a été chronométré et les variations entre les essais.`, action("#relais", "Reprendre un service") + action("#duel", "Comparer à Go", "textlink") + action("#duel-interne","Les deux compilateurs","textlink") + action("#mesurer", "Tester cet appareil", "textlink"), `<aside class="chrono-hero"><span class="eyebrow">Support · ${version}</span><strong>${temps(supportRC.SiAlors4.p50)} <small>ms</small></strong><p>Temps médian pour comparer deux règles de priorité avec quatre processeurs logiques.</p><div class="jauge" aria-hidden="true">${Array.from({ length: 41 }, (_, i) => "<i></i>").join("")}</div><span>1 processeur · ${temps(supportRC.SiAlors1.p50)} ms</span><span>2 processeurs · ${temps(supportRC.SiAlors2.p50)} ms</span></aside>`)}
+${ouverture("Aperçu 2.0 · Apple M3", "Mesurer un programme.", `Combien de temps faut-il pour retrouver un reçu, lire une page de données ou compiler un programme ? Choisissez une expérience pour voir ce qui a été chronométré et les variations entre les essais.`, action("#autonomie", "Construire un calcul") + action("#relais", "Reprendre un service","textlink") + action("#duel", "Comparer à Go", "textlink") + action("#duel-interne","Les deux compilateurs","textlink") + action("#mesurer", "Tester cet appareil", "textlink"), `<aside class="chrono-hero"><span class="eyebrow">Support · ${version}</span><strong>${temps(supportRC.SiAlors4.p50)} <small>ms</small></strong><p>Temps médian pour comparer deux règles de priorité avec quatre processeurs logiques.</p><div class="jauge" aria-hidden="true">${Array.from({ length: 41 }, (_, i) => "<i></i>").join("")}</div><span>1 processeur · ${temps(supportRC.SiAlors1.p50)} ms</span><span>2 processeurs · ${temps(supportRC.SiAlors2.p50)} ms</span></aside>`)}
 <div class="stats">${[1,2,4].map(n=>`<div><strong>${victoires(n)} <small>/ 16</small></strong><h3>${n} processeur${n===1?" logique":"s logiques"}</h3><p>Situations où SiAlors passe devant Go optimisé en médiane.</p></div>`).join("")}</div>
+${mesuresAutonomie}
 ${mesuresRelais}
 ${mesuresDonnees}
 ${duel}
@@ -154,6 +156,22 @@ ${action("/technique#lots", "Comment réutiliser un lot", "textlink")}</div>
 ${fin("/technique", "Examiner le fonctionnement du moteur")}</article>`;
 export const technique = `<article class="wrap pad article">
 ${ouverture("Référence technique", "Du navigateur au serveur.", "Le navigateur exécute les calculs en WebAssembly. Sur votre machine, le terminal lance aussi les programmes qui utilisent des fichiers, une base ou le réseau.", action("/guide", "Lire le guide") + action("/langage.txt", "Référence texte", "textlink"), scene("moteur", "Un ordinateur et un terminal reliés.", "Un programme SiAlors peut être vérifié avant de lui donner des droits sur la machine.", true))}
+<section class="bande-texte" id="calcul-natif"><p class="eyebrow">Applications · Calcul natif</p>
+<h2>Comment compiler un calcul natif ?</h2>
+<p>Vous pouvez envoyer un programme complet avec la machine SiAlors ou compiler un calcul autonome. Pour voir la différence, téléchargez le programme de la dernière leçon et placez-le dans un dossier neuf. Ces commandes supposent que <code>siac</code> est disponible dans votre terminal.</p>
+<pre><code>siac tester calcul.sialors
+siac compiler calcul.sialors calcul-sia2
+siac emettre-c calcul.sialors calcul.c
+siac natif calcul.sialors calcul
+./calcul --json</code></pre>
+<p>La deuxième ligne produit l’application habituelle. La troisième permet de relire le C. La quatrième lance <code>/usr/bin/cc</code> avec C11, les optimisations de niveau 2 et des entiers de 128 bits. Elle a été testée avec Clang sur Mac et GCC sur Linux. Le résultat s’appuie sur la bibliothèque C du système. Conservez des noms de sortie libres.</p>
+<h3>Que puis-je traduire ?</h3>
+<p>Entiers, décimaux exacts, booléens, textes, listes simples en lecture, intervalles, conditions, boucles, fonctions directes, récursion, tests et affichage de valeurs simples. Les calculs conservent les refus de dépassement et de division inexacte. Les tests passent dans SiAlors avant la création du fichier.</p>
+<p>Gardez <code>compiler</code> pour les services, les règles liées, les modèles, les permissions, les pilotes de stockage, les flottants, les structures, les types génériques, les collections avancées et le parallélisme. La commande <code>natif</code> refuse une opération hors périmètre, même dans une branche non exécutée.</p>
+<details class="explication09"><summary>Quelles limites sont vérifiées ?</summary>
+<p>La traduction accepte au total 128 fonctions et tests, 8 192 instructions et 2 Mio de C. Chaque fonction dispose au plus de 32 paramètres et de 2 048 registres. La compilation système s’arrête après 45 secondes.</p>
+<p>Un calcul peut atteindre 64 niveaux d’appel, 100 000 éléments par collection, 10 millions d’opérations, 64 Mio de mémoire logique et 1 Mio de sortie. Pour vérifier un refus, lancez <code>./calcul --json --budget 1</code>. La réponse donne la ligne où le budget est épuisé. Le compteur logique ne mesure pas la mémoire physique du processus.</p></details>
+<div class="actions"><a class="textlink" href="/formation#etape-54">Construire le calcul de la salle</a><a class="textlink" href="/comparer?mesures=performances#autonomie">Comparer les deux modes</a><a class="textlink" href="/formation?aide=installer">Préparer un poste</a></div></section>
 <section class="bande-texte" id="reseau-langage"><p class="eyebrow">Réseau</p><h2>Écrire un service HTTP</h2>
 <p>Une action reçoit une requête et renvoie une valeur. La ligne 2 relie le chemin <code>/signal</code> à une lecture publique. La ligne 3 fournit la réponse. L’écoute reste sur la machine locale.</p>
 <pre><code>${e(readFileSync(new URL("../../exemples/panorama/signal.sialors",import.meta.url),"utf8"))}</code></pre>

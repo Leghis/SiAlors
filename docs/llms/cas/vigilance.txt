@@ -1,6 +1,6 @@
 # Faut-il prévoir une deuxième équipe ?
 
-Commerce et opérations · SiAlors 2.0.0-dev.8 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.9 · Dossiers fictifs
 
 La boutique reçoit d’habitude environ 100 demandes par jour. La dernière journée en compte 200. L’équipe compare les derniers relevés avant de modifier le planning.
 
@@ -10,7 +10,7 @@ Le diagnostic fournit le nombre de contrôles, les écarts consécutifs, le rayo
 
 Après deux journées à 200 et 202 demandes, la prévision provisoire vaut 201. La ligne 9 laisse la main à une personne.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/vigilance/regle.sialors?v=2.0.0-dev.8) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/vigilance/lot.csv?v=2.0.0-dev.8)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/vigilance/regle.sialors?v=2.0.0-dev.9) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/vigilance/lot.csv?v=2.0.0-dev.9)
 
 ## Comment lire la décision
 

@@ -1,0 +1,6 @@
+id,valide,acces,compatible,compilateur
+C1,vrai,vrai,vrai,vrai
+C2,vrai,faux,vrai,faux
+C3,vrai,faux,vrai,vrai
+C4,faux,faux,vrai,vrai
+C5,vrai,faux,faux,vrai

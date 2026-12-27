@@ -5,7 +5,7 @@ const lire = (chemin) =>
   readFileSync(new URL("../../" + chemin, import.meta.url), "utf8").trimEnd();
 const banc = JSON.parse(lire("docs/mesures/relais-v2.json"));
 const second = JSON.parse(
-  lire("docs/mesures/dev.8-confirmation/relais-v2.json"),
+  lire("docs/mesures/dev.9-confirmation/relais-v2.json"),
 );
 const duree = (x) => x.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
 const regles = ["depot", "reservation", "transmission"];

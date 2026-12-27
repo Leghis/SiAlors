@@ -49,7 +49,7 @@ try {
     assert.ok(await symbole.isVisible());
     assert.equal(await symbole.locator("g path").count(), 14);
     assert.equal(await symbole.locator("circle").count(), 1);
-    assert.equal(await p.locator("#comprendre [data-essai]").count(), 4);
+    assert.equal(await p.locator("#comprendre [data-essai]").count(), 5);
     assert.equal(await p.locator("#exemples article").count(),12);
     assert.equal(await p.locator("#principe img").count(),1);
     assert.equal(await p.locator("#navigation a:visible").count(),3);

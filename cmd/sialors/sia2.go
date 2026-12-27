@@ -58,6 +58,9 @@ func actionCompilateur(c *programme.Programme, op, path string, args []string, o
 		return fail(programme.NommerDiagnostic(e, filepath.Base(path)))
 	}
 	if img.EstDecision() {
+		if op == "natif" || op == "emettre-c" {
+			return fail("règle de décision hors de la cible native. Utilisez la compilation SIA2")
+		}
 		return appliquerPlan(img, op, args, out, errout, structure, filepath.Base(path), q)
 	}
 	p, e := programme.Lier(img)
@@ -119,6 +122,21 @@ func suiteProgramme(img programme.Image, q programme.Projet, p *programme.Progra
 			return 0
 		}
 		return msg(fmt.Sprintf("%d test(s) réussi(s).", r.Tests))
+	case "natif", "emettre-c":
+		if len(args) != 1 || img.Corps == "" {
+			return fail(op + " dossier sortie")
+		}
+		code, err := p.SourceC()
+		if err != nil {
+			return fail(programme.NommerDiagnostic(err, filepath.Base(path)))
+		}
+		if err = fabriquerCalcul(code, args[0], op == "natif"); err != nil {
+			return fail(err)
+		}
+		if op == "emettre-c" {
+			return msg("Source C créé. Tests réussis. Aucun droit demandé.")
+		}
+		return msg("Exécutable natif créé. Tests réussis. Aucun droit demandé.")
 	case "compiler", "construire", "reconstruire":
 		if img.Corps == "" {
 			return fail("image de compilation manquante")
@@ -224,7 +242,7 @@ func embarquer(args []string, img programme.Image, mode byte, e error) int {
 		return 0
 	}
 	if len(args) < 2 {
-		return fail("siac creer dossier [modèle], siac editeur, siac supervision aide, siac avis aide ou siac [--json] verifier|permissions|tester|instructions|compiler|reconstruire|executer chemin [sortie ou droits]")
+		return fail("siac creer dossier [modèle], siac editeur, siac supervision aide, siac avis aide ou siac [--json] verifier|permissions|tester|instructions|compiler|natif|emettre-c|reconstruire|executer chemin [sortie ou droits]")
 	}
 	return actionCompilateur(p, args[0], fichierPrincipal(args[1]), args[2:], os.Stdout, os.Stderr, structure)
 }

@@ -1,0 +1,198 @@
+# SiAlors 2.0.0-dev.9 · 17 · Relecture des modèles
+
+Avancé · Repérer une exclusion, une contradiction ou un seuil qui laisse passer trop d’erreurs. Revoir /formation#lecon-16
+
+## Règle 21 · Reconnaître une formulation exclue
+
+Un message peut contenir le bon mot et dire le contraire de ce que l’on croit. Le modèle peut réserver certaines expressions à une personne.
+
+Lorsqu’une personne écrit « ce n’est pas », le sujet qui suit risque d’être trompeur. Ajoutez une expression à écarter pour demander une relecture.
+
+Partie à modifier
+
+```text
+écarter "annuler"
+```
+
+Indice · Écrivez écarter suivi de « ce n’est pas » entre guillemets droits.
+
+Corrigé
+
+```sialors
+modèle support
+  classe papier "imprimante impression papier"
+  classe papier "imprimer une feuille"
+  classe reseau "connexion internet wifi"
+  classe reseau "réseau routeur sans fil"
+  écarter "ce n’est pas"
+fin
+règle equipe
+  entrée message : texte
+  soit sujet = classer(support, message, 0)
+  si sujet = papier alors proposer "Impression"
+  si sujet = reseau alors proposer "Réseau"
+  sinon vérifier
+fin
+
+exemple "Demande simple"
+  avec message = "imprimante"
+  alors proposer "Impression"
+fin
+
+exemple "Un sujet écarté"
+  avec message = "Ce n’est pas l’imprimante"
+  alors vérifier
+fin
+```
+
+Une expression réservée empêche le classement automatique. Il reste d’autres façons de formuler une négation.
+
+Le mot imprimante est un indice. La phrase « Ce n’est pas l’imprimante » l’exclut explicitement, ce qui empêche de suivre cet indice seul.
+
+/formation#lecon-21
+
+## Règle 22 · Séparer deux sujets
+
+L’impression peut concerner deux objets. Si le réseau est aussi en cause, il faut examiner les deux questions ensemble.
+
+Une demande contient deux indices d’impression et un indice de réseau. Déclarez les deux sujets incompatibles pour éviter qu’une majorité de mots impose un choix.
+
+Partie à modifier
+
+```text
+écarter "annuler"
+```
+
+Indice · Remplacez la ligne par séparer, puis les deux noms de classe, papier et reseau.
+
+Corrigé
+
+```sialors
+modèle support
+  classe papier "imprimante impression papier"
+  classe papier "imprimer une feuille"
+  classe reseau "connexion internet wifi"
+  classe reseau "réseau routeur sans fil"
+  séparer papier reseau
+fin
+règle equipe
+  entrée message : texte
+  soit sujet = classer(support, message, 0)
+  si sujet = papier alors proposer "Impression"
+  si sujet = reseau alors proposer "Réseau"
+  sinon vérifier
+fin
+
+exemple "Deux sujets"
+  avec message = "imprimante papier et wifi"
+  alors vérifier
+fin
+
+exemple "Connexion"
+  avec message = "internet"
+  alors proposer "Réseau"
+fin
+```
+
+Un mot propre à chaque catégorie suffit à déclencher une relecture, indépendamment du nombre de répétitions.
+
+Le papier et le wifi renvoient à deux domaines différents. La demande mélangée reste à examiner, une demande sur Internet seul peut être classée.
+
+/formation#lecon-22
+
+## Règle 23 · Reconnaître une faute de frappe
+
+Le mode enrichi apprend aussi des fragments de trois et quatre caractères. Il peut reconnaître un mot malgré une lettre manquante.
+
+Il manque une lettre dans « imprimnte ». Ajoutez le mot enrichi après le nom du modèle pour utiliser aussi des fragments de mots.
+
+Partie à modifier
+
+```text
+support
+```
+
+Indice · Conservez support et ajoutez enrichi, séparé par une espace.
+
+Corrigé
+
+```sialors
+modèle support enrichi
+  classe papier "imprimante impression papier"
+  classe papier "imprimer une feuille"
+  classe reseau "connexion internet wifi"
+  classe reseau "réseau routeur sans fil"
+fin
+règle equipe
+  entrée message : texte
+  soit sujet = classer(support, message, 20)
+  si sujet = papier alors proposer "Impression"
+  si sujet = reseau alors proposer "Réseau"
+  sinon vérifier
+fin
+
+exemple "Une lettre oubliée"
+  avec message = "imprimnte"
+  alors proposer "Impression"
+fin
+
+exemple "Sans aucun mot"
+  avec message = "..."
+  alors vérifier
+fin
+```
+
+La faute ne bloque plus ce classement. Une ressemblance peut également provoquer une erreur.
+
+Le modèle enrichi reconnaît des fragments dans « imprimnte ». Une suite de signes sans mot reste indéterminée.
+
+/formation#lecon-23
+
+## Règle 24 · Choisir quand relire
+
+Un seuil élevé augmente les relectures. Un seuil faible laisse passer davantage de dossiers, y compris des erreurs. Le score ne donne pas un pourcentage de réussite.
+
+Le règlement impose un minimum de 60. Le seuil 100 empêche même les propositions bien étayées. Corrigez cette valeur sans désactiver la séparation des deux sujets.
+
+Partie à modifier
+
+```text
+100
+```
+
+Indice · Remplacez 100 par 60. Le conflit entre papier et reseau reste prioritaire.
+
+Corrigé
+
+```sialors
+modèle support enrichi
+  classe papier "imprimante impression papier"
+  classe papier "imprimer une feuille"
+  classe reseau "connexion internet wifi"
+  classe reseau "réseau routeur sans fil"
+  séparer papier reseau
+fin
+règle equipe
+  entrée message : texte
+  soit sujet = classer(support, message, 60)
+  si sujet = papier alors proposer "Impression"
+  si sujet = reseau alors proposer "Réseau"
+  sinon vérifier
+fin
+
+exemple "Plusieurs indices"
+  avec message = "imprimer une feuille"
+  alors proposer "Impression"
+fin
+
+exemple "Deux services"
+  avec message = "imprimante et internet"
+  alors vérifier
+fin
+```
+
+Le programme traite une demande claire et laisse la demande mixte à une personne. Il faut encore essayer ce réglage sur de nouveaux messages.
+
+Un seuil plus bas laisse passer « imprimer une feuille ». La séparation des sujets reste active pour « imprimante et internet ».
+
+/formation#lecon-24

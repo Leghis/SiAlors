@@ -294,6 +294,7 @@ save("exemples/quais-direct.sialors", read("../banc/v2/quais-direct.sialors"));
 save("exemples/quais.sialors", read("../banc/v2/quais.sialors"));
 for (const n of [
   "quais",
+  "decisions-distribution", "applications", "conduite", "calculs", "paquets", "postes",
   "relais", "decisions-relais", "donnees", "requetes", "restauration", "reprise-linux",
   "vigilance",
   "classement",
@@ -314,14 +315,14 @@ for (const n of [
   "previsions",
 ])
   save(n + "-v2.json", read("../docs/mesures/" + n + "-v2.json"));
-for (const n of ["destinations", "editeurs", "avis", "continu", "rafales", "latences", "classement", "vigilance-temps", "donnees", "requetes", "restauration", "reprise-linux", "relais", "decisions-relais"])
-  save(n + "-confirmation-v2.json", read("../docs/mesures/dev.8-confirmation/" + n + "-v2.json"));
-for (const [chemin, nom] of [["", ""], ["dev.8-confirmation/", "-confirmation"], ["dev.8-controle/", "-controle"]])
-  save("relais-fixe" + nom + "-v2.json", read("../docs/mesures/dev.8-fixe/"+chemin+"relais-v2.json"));
+for (const n of ["destinations", "editeurs", "avis", "continu", "rafales", "latences", "classement", "vigilance-temps", "donnees", "requetes", "restauration", "reprise-linux", "relais", "decisions-relais", "decisions-distribution", "applications"])
+  save(n + "-confirmation-v2.json", read("../docs/mesures/dev.9-confirmation/" + n + "-v2.json"));
+for (const [chemin, nom] of [["", ""], ["dev.9-confirmation/", "-confirmation"], ["dev.9-controle/", "-controle"]])
+  save("relais-fixe" + nom + "-v2.json", read("../docs/mesures/dev.9-fixe/"+chemin+"relais-v2.json"));
 for (const mode of ["fixe", "alternance"])
-  save("relais-siac-" + mode + "-v2.json", read("../docs/mesures/dev.8-repetition/"+mode+"/relais-v2.json"));
+  save("relais-siac-" + mode + "-v2.json", read("../docs/mesures/dev.9-repetition/"+mode+"/relais-v2.json"));
 for (const n of ["continu", "rafales", "reprises", "relais"])
-  save(n + "-controle-v2.json", read("../docs/mesures/dev.8-controle/" + n + "-v2.json"));
+  save(n + "-controle-v2.json", read("../docs/mesures/dev.9-controle/" + n + "-v2.json"));
 page(
   "comparer",
   "Comparer les langages · SiAlors",
@@ -676,6 +677,7 @@ for (const f of [
   "edition.css",
   "annexes.mjs",
   "accueil.mjs",
+  "conduite.mjs",
   "dessins.mjs",
   "galerie.mjs",
   "cours.mjs",

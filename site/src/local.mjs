@@ -30,7 +30,10 @@ function terminerLocal(force = false) {
     calculLocal?.terminate();
     calculLocal = null;
   }
-  champLocal("run-r2").disabled = champLocal("verifier-local").disabled = false;
+  champLocal("natif-local").disabled =
+    champLocal("run-r2").disabled =
+    champLocal("verifier-local").disabled =
+      false;
   champLocal("stop-local").hidden = true;
 }
 function retourLocal(bilan, detail = "", sortie = "", image = null) {
@@ -40,6 +43,8 @@ function retourLocal(bilan, detail = "", sortie = "", image = null) {
     vue = champLocal("dessin-local");
   texte.textContent = sortie;
   texte.hidden = !sortie;
+  champLocal("navigation-locale").hidden = true;
+  champLocal("position-dessin").oninput = null;
   vue.replaceChildren();
   vue.hidden = !image;
   if (image) vue.append(image);
@@ -115,7 +120,7 @@ codeLocal.addEventListener("input", () => {
 codeLocal.addEventListener("keyup", positionLocale);
 codeLocal.addEventListener("pointerup", positionLocale);
 codeLocal.addEventListener("select", positionLocale);
-function lancerLocal(verifier) {
+function lancerLocal(verifier, natif = false) {
   terminerLocal(!champLocal("stop-local").hidden);
   const id = idLocal,
     programme = projetLocal.fichiers.get(projetLocal.entree);
@@ -127,7 +132,10 @@ function lancerLocal(verifier) {
     [...projetLocal.fichiers].filter(([n]) => n !== projetLocal.entree),
   );
   retourLocal(verifier ? "Vérification…" : "Calcul en cours…");
-  champLocal("run-r2").disabled = champLocal("verifier-local").disabled = true;
+  champLocal("natif-local").disabled =
+    champLocal("run-r2").disabled =
+    champLocal("verifier-local").disabled =
+      true;
   champLocal("stop-local").hidden = false;
   function echouer(message) {
     if (id === idLocal) {
@@ -177,6 +185,25 @@ function lancerLocal(verifier) {
         }
         return;
       }
+      if (natif) {
+        if (!r.sourceC)
+          return retourLocal(
+            "Traduction indisponible",
+            "Rechargez l’éditeur de la même version que le moteur.",
+          );
+        const lien = document.createElement("a");
+        lien.href = URL.createObjectURL(
+          new Blob([r.sourceC], { type: "text/plain;charset=utf-8" }),
+        );
+        lien.download = "calcul.c";
+        lien.click();
+        setTimeout(() => URL.revokeObjectURL(lien.href), 5000);
+        retourLocal(
+          "Source C prêt",
+          "Les tests du projet ont réussi. Compilez calcul.c avec Clang ou GCC sur votre poste.",
+        );
+        return;
+      }
       if (r.limite) {
         retourLocal("Code valide", r.limite);
         return;
@@ -196,16 +223,45 @@ function lancerLocal(verifier) {
         texte,
         dessin?.svg,
       );
+      if (dessin?.max) {
+        const curseur = champLocal("position-dessin");
+        const actualiser = (d) => {
+          const t = d.conduite
+            ? (d.pos / 5).toLocaleString("fr-FR") + " s"
+            : d.pos + " / " + d.max;
+          champLocal("etape-locale").textContent = d.unite + " · " + t;
+          curseur.setAttribute("aria-valuetext", d.unite + " · " + t);
+          champLocal("bilan-local").textContent = d.titre;
+          champLocal("detail-local").textContent =
+            d.precision || "Calcul effectué sur cet appareil.";
+          champLocal("dessin-local").replaceChildren(d.svg);
+        };
+        curseur.max = dessin.max;
+        curseur.value = dessin.pos;
+        curseur.oninput = () =>
+          actualiser(
+            dessinerLocal(projetLocal.exemple, texte, Number(curseur.value)),
+          );
+        champLocal("navigation-locale").hidden = false;
+        actualiser(dessin);
+      }
     };
     delaiLocal = setTimeout(
       () => echouer("Délai dépassé. Vérifiez les boucles."),
       12000,
     );
-    calculLocal.postMessage({ id, programme, modules: autres, verifier });
+    calculLocal.postMessage({
+      id,
+      programme,
+      modules: autres,
+      verifier,
+      natif,
+    });
   } catch {
     echouer("Impossible de charger le moteur dans ce navigateur.");
   }
 }
+champLocal("natif-local").onclick = () => lancerLocal(false, true);
 champLocal("verifier-local").onclick = () => lancerLocal(true);
 champLocal("run-r2").onclick = () => lancerLocal(false);
 champLocal("stop-local").onclick = () => {

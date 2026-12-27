@@ -1,6 +1,6 @@
 # Référence SiAlors 2.0
 
-Aperçu de développement · 2.0.0-dev.8 · [Grammaire des premiers programmes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.8.ebnf?v=2.0.0-dev.8)
+Aperçu de développement · 2.0.0-dev.9 · [Grammaire des premiers programmes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/grammaire-2.0.0-dev.9.ebnf?v=2.0.0-dev.9)
 
 SiAlors est un langage de programmation typé en français. Il permet d’écrire des programmes, des fonctions et des modules, de travailler sur des fichiers, de traiter des collections, de programmer des clients et des services réseau, de stocker des données et de lancer des tâches en parallèle. Il propose aussi des modèles d’IA locale, des règles, des tests et des workflows. Choisissez les fonctions utiles à votre projet.
 
@@ -18,7 +18,7 @@ programme accueil
 fin
 ```
 
-Enregistrez en UTF-8 sous `bonjour.sialors`. Exécutez `siac permissions bonjour.sialors` pour vérifier les droits, puis `siac executer bonjour.sialors`. La sortie est `Bonjour`. [Guide de démarrage](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/formation.txt?v=2.0.0-dev.8) · [Plateformes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/installation.md?v=2.0.0-dev.8).
+Enregistrez en UTF-8 sous `bonjour.sialors`. Exécutez `siac permissions bonjour.sialors` pour vérifier les droits, puis `siac executer bonjour.sialors`. La sortie est `Bonjour`. [Guide de démarrage](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/formation.txt?v=2.0.0-dev.9) · [Plateformes](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/installation.md?v=2.0.0-dev.9).
 
 Un programme exécute une suite de consignes. Une fonction fournit une valeur. Une règle choisit une décision pour chaque dossier. Une action de service reçoit une requête. Le moteur ne mélange pas les déclarations de règles et de programmes dans une même unité. Un test de programme utilise `vérifier`. Un exemple de règle exprime la décision attendue avec `avec` et `alors`. L’index initial d’une liste en programme vaut 0. Une position de règle commence à 1.
 
@@ -65,7 +65,7 @@ Le titulaire, la route et la clé identifient le dépôt. La méthode et l’ide
 - `GET /_suivi/{id}` retrouve l’hôte d’origine et les messages avec leur rang, génération, durée en millisecondes et étapes. La relecture exige le titulaire et le rôle courants. Un autre titulaire reçoit 404. Le suivi ne contient ni le corps du message ni la clé d’origine.
 - `GET /_statut` vérifie la disponibilité du stockage. `GET /_contrat` décrit les actions et le suivi dans OpenAPI 3.1. Le certificat client est nécessaire pour ces deux routes.
 
-Le [client Node.js](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/relais/client.mjs?v=2.0.0-dev.8) s’enregistre sous `client.mjs`. Il essaie Orion après une erreur de connexion ou un 503 d’Atlas. Sa fonction `deposer` accepte les deux hôtes, l’identité, la clé et le relevé. La station est responsable du stockage de la clé avant le premier essai. `suivre` accepte un hôte, l’identité et la référence. Voir le [contrat du service](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/relais-openapi.json?v=2.0.0-dev.8).
+Le [client Node.js](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/relais/client.mjs?v=2.0.0-dev.9) s’enregistre sous `client.mjs`. Il essaie Orion après une erreur de connexion ou un 503 d’Atlas. Sa fonction `deposer` accepte les deux hôtes, l’identité, la clé et le relevé. La station est responsable du stockage de la clé avant le premier essai. `suivre` accepte un hôte, l’identité et la référence. Voir le [contrat du service](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/mesures/relais-openapi.json?v=2.0.0-dev.9).
 
 ### Révoquer les droits et suivre une file
 
@@ -93,4 +93,4 @@ siac administrer station reprendre SUIVI RANG GENERATION absent --base BASE_PRIV
 siac administrer station classer SUIVI RANG GENERATION absent --base BASE_PRIVEE
 ```
 
-`confirmer` constate la réception sans renvoi. `reprendre` autorise un nouvel essai avec la même clé si les droits restent valables. `classer` clôt sans renvoi après constat d’absence. Une commande rejouée ou une génération périmée provoque un conflit. Le [projet de station](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/relais/principal.sialors?v=2.0.0-dev.8) et l’[atelier autonome](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/relais/README.md?v=2.0.0-dev.8) détaillent les essais.
+`confirmer` constate la réception sans renvoi. `reprendre` autorise un nouvel essai avec la même clé si les droits restent valables. `classer` clôt sans renvoi après constat d’absence. Une commande rejouée ou une génération périmée provoque un conflit. Le [projet de station](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/relais/principal.sialors?v=2.0.0-dev.9) et l’[atelier autonome](https://raw.githubusercontent.com/Leghis/SiAlors/main/projets/services/relais/README.md?v=2.0.0-dev.9) détaillent les essais.

@@ -1,0 +1,255 @@
+# SiAlors 2.0.0-dev.9 · 14 · Fonctions et refus
+
+Pratique · Réutiliser une règle, distinguer un refus d’une erreur et vérifier ses exemples. Revoir /formation#lecon-4
+
+## Règle 6 · Réutiliser une fonction
+
+Une fonction est un calcul auquel on donne un nom. Un module est un fichier qui regroupe des fonctions. Le point sépare le module de la fonction.
+
+Un module regroupe des fonctions réutilisables. Celui qui se nomme frais propose la fonction ajouter. Appelez frais.ajouter(prix) avant de comparer au plafond de 40 €.
+
+Partie à modifier
+
+```text
+prix > 40
+```
+
+Indice · Écrivez frais.ajouter(prix) à la place du prix brut pour réutiliser le calcul défini au-dessus de la règle.
+
+Corrigé
+
+```sialors
+module frais
+fonction ajouter(x : décimal) : décimal = x + 2.50
+fin
+utiliser frais
+règle leçon_6
+  entrée prix : décimal
+  si frais.ajouter(prix) > 40 alors vérifier
+  sinon conserver
+fin
+
+exemple "Situation 1"
+  avec prix = 37.50
+  alors conserver
+fin
+
+exemple "Situation 2"
+  avec prix = 38.00
+  alors vérifier
+fin
+```
+
+Les deux devis utilisent la même fonction. Changer ses frais en un seul endroit changera les deux calculs.
+
+Le module frais ajoute 2,50. Les totaux deviennent 40 et 40,50. Seul le second dépasse 40.
+
+/formation#lecon-6
+
+## Règle 7 · Lire une structure
+
+Une structure décrit plusieurs champs liés. Le point de article.stock signifie « le stock de cet article ». Le signe moins permet de calculer ce qui reste.
+
+Le type Article regroupe les quantités. Vérifiez la réserve si le stock après la commande tombe sous cinq. Les champs se lisent avec un point.
+
+Partie à modifier
+
+```text
+article.stock < 5
+```
+
+Indice · Soustrayez article.demande de article.stock, puis comparez la différence à cinq.
+
+Corrigé
+
+```sialors
+structure Article
+champ stock : entier
+champ demande : entier
+fin
+règle leçon_7
+  entrée article : Article
+  si article.stock - article.demande < 5 alors vérifier
+  sinon conserver
+fin
+
+exemple "Situation 1"
+  avec article.stock = 12, article.demande = 7
+  alors conserver
+fin
+
+exemple "Situation 2"
+  avec article.stock = 12, article.demande = 8
+  alors vérifier
+fin
+```
+
+La réserve vaut cinq dans le premier cas et quatre dans le second. Seul le second demande une vérification.
+
+Lire les deux champs d’une même fiche donne 12 − 7 = 5 puis 12 − 8 = 4. Le deuxième calcul passe sous 5.
+
+/formation#lecon-7
+
+## Règle 8 · Prévoir une erreur
+
+La forme essayer(calcul, repli) permet de choisir une valeur de secours. Le signe / divise. Une division par zéro est impossible. essayer demande un autre résultat si le calcul échoue. Une cadence normale ne peut pas être négative.
+
+Si la division exacte échoue, la mesure doit être vérifiée. Donnez à essayer le calcul et une valeur de repli négative, puis testez cette valeur.
+
+Partie à modifier
+
+```text
+pièces / heures < 0
+```
+
+Indice · Placez la division et la valeur de secours −1 dans essayer, séparées par une virgule. Comparez le résultat à zéro.
+
+Corrigé
+
+```sialors
+règle leçon_8
+  entrée pièces : entier
+  entrée heures : entier
+  si essayer(pièces / heures, -1) < 0 alors vérifier
+  sinon conserver
+fin
+
+exemple "Situation 1"
+  avec pièces = 44, heures = 4
+  alors conserver
+fin
+
+exemple "Situation 2"
+  avec pièces = 44, heures = 0
+  alors vérifier
+fin
+```
+
+Le calcul donne onze quand la durée est connue. Quand elle vaut zéro, la règle repère la valeur de secours.
+
+44 divisé par 4 donne 11. Quand le nombre d’heures vaut zéro, essayer fournit −1 pour signaler le calcul impossible.
+
+/formation#lecon-8
+
+## Règle 9 · Protéger une proposition
+
+Une capacité est le nom donné à une permission. Le logiciel qui utilise SiAlors décide de l’accorder. Sans elle, le résultat d’une proposition protégée devient « vérifier ».
+
+proposer prépare une réponse à valider. Ici, une capacité est une permission. Le message externe avec pièce jointe exige la permission diffusion_externe. Complétez la décision avec requiert diffusion_externe. Ici, le moteur n’a reçu aucun droit.
+
+Partie à modifier
+
+```text
+proposer "Relecture"
+```
+
+Indice · Après le nom de la proposition, ajoutez requiert puis le nom diffusion_externe.
+
+Corrigé
+
+```sialors
+règle leçon_9
+  entrée externe : booléen
+  entrée fichiers : entier
+  si externe et fichiers > 0 alors proposer "Relecture" requiert diffusion_externe
+  sinon conserver
+fin
+
+exemple "Situation 1"
+  avec externe = vrai, fichiers = 1
+  alors vérifier
+fin
+
+exemple "Situation 2"
+  avec externe = faux, fichiers = 1
+  alors conserver
+fin
+```
+
+Un fichier externe déclenche un contrôle sans autorisation. Une pièce interne ne suit pas cette branche.
+
+Un fichier destiné à une personne extérieure exige le droit de diffusion. Si le droit manque, le moteur demande une relecture. Un fichier interne reste inchangé.
+
+/formation#lecon-9
+
+## Règle 10 · Lire une date
+
+Le type date oblige à fournir un jour qui existe. Écrivez une année, un mois puis un jour. Dans la règle, les guillemets encadrent la date.
+
+Repérez les contrats à relire au plus tard le 31 mars 2027. Incluez le dernier jour du trimestre. La date s’écrit entre guillemets, année en premier.
+
+Partie à modifier
+
+```text
+expiration < "2027-03-31"
+```
+
+Indice · Le signe < s’arrête la veille de la limite. Ajoutez = pour inclure le dernier jour du mois.
+
+Corrigé
+
+```sialors
+règle trimestre
+  entrée expiration : date
+  si expiration <= "2027-03-31" alors vérifier
+  sinon conserver
+fin
+
+exemple "Dernier jour"
+  avec expiration = "2027-03-31"
+  alors vérifier
+fin
+
+exemple "Lendemain"
+  avec expiration = "2027-04-01"
+  alors conserver
+fin
+```
+
+Le dernier jour du trimestre est inclus. Le lendemain appartient déjà au trimestre suivant.
+
+Le 31 mars est inclus dans la période. Le 1er avril vient après. La comparaison porte sur des jours civils.
+
+/formation#lecon-10
+
+## Règle 11 · Tester un refus
+
+Une précondition est un contrôle obligatoire au début de la règle. Avec exiger, le calcul s’arrête si cette condition est fausse. Un code nomme la cause de l’arrêt.
+
+L’atelier contrôle 200 pièces. Exigez que le nombre de pièces défectueuses ne dépasse pas le total, avec le code COMPTAGE. Le second test attend précisément cette erreur.
+
+Partie à modifier
+
+```text
+defauts >= 0
+```
+
+Indice · Vérifiez deux limites avec et. Les défauts doivent être au moins zéro et au plus $total.
+
+Corrigé
+
+```sialors
+règle refus
+  entrée total : entier
+  entrée defauts : entier
+  exiger defauts >= 0 et defauts <= $total sinon erreur COMPTAGE "Revoir la saisie."
+  si defauts > 0 alors vérifier
+  sinon conserver
+fin
+
+exemple "Lot entier"
+  avec total = 200, defauts = 200
+  alors vérifier
+fin
+
+exemple "Impossible"
+  avec total = 200, defauts = 201
+  alors erreur COMPTAGE
+fin
+```
+
+Une erreur peut être la bonne réponse. Le test attend COMPTAGE et échoue si le programme accepte une saisie impossible.
+
+200 défauts pour 200 unités est possible. Le nombre 201 est incompatible avec ce total. Le refus COMPTAGE précède l’évaluation du taux.
+
+/formation#lecon-11

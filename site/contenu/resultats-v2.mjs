@@ -12,7 +12,7 @@ const lire = (nom) =>
 const destinations = lire("destinations"),
   editeurs = lire("editeurs");
 function confirmer(nom, premier) {
-  const second = lire("dev.8-confirmation/" + nom);
+  const second = lire("dev.9-confirmation/" + nom);
   // Entrées, sorties, positions et protocole restent les mêmes aux deux passages.
   const protocole = (serie) =>
     JSON.stringify(serie, (k, v) =>
@@ -33,10 +33,10 @@ const essais = lire("latences"),
   previsions = lire("previsions");
 const continu = lire("continu"),
   vagues = lire("rafales"),
-  continuBis = lire("dev.8-confirmation/continu"),
-  vaguesBis = lire("dev.8-confirmation/rafales"),
-  controleContinu = lire("dev.8-controle/continu"),
-  controleVagues = lire("dev.8-controle/rafales");
+  continuBis = lire("dev.9-confirmation/continu"),
+  vaguesBis = lire("dev.9-confirmation/rafales"),
+  controleContinu = lire("dev.9-controle/continu"),
+  controleVagues = lire("dev.9-controle/rafales");
 for (const [a, b] of [
   [continu, continuBis],
   [vagues, vaguesBis],
@@ -57,7 +57,7 @@ for (const [a, b] of [
     throw Error("La répétition du stockage est incomplète");
 }
 const delaisBis = confirmer("latences", essais);
-const p99PlusLent = (c) => c.stats.Dev8.p99 > c.stats.Dev7.p99;
+const p99PlusLent = (c) => c.stats.Dev9.p99 > c.stats.Dev8.p99;
 const ralentissements = essais.cas.filter(
   (c, i) => p99PlusLent(c) && p99PlusLent(delaisBis.cas[i]),
 );
@@ -91,7 +91,7 @@ if (
 )
   throw Error("Résultats incomplets pour l’aperçu 2.0");
 const gagne = (k) =>
-  essais.cas.filter((x) => x.stats.Dev8[k] < x.stats.GoCompact[k]).length;
+  essais.cas.filter((x) => x.stats.Dev9[k] < x.stats.GoCompact[k]).length;
 const fmt = (v, n = 2) =>
   v.toLocaleString("fr-FR", {
     minimumFractionDigits: n,
@@ -113,9 +113,10 @@ const mediane = (t, k, col) => {
   const l = t.cas[k].map((x) => x[col]).sort((a, b) => a - b);
   return (l[l.length / 2 - 1] + l[l.length / 2]) / 2;
 };
+const plusLong = (...series) => series.filter(s=>mediane(s,"Dev9","p99Ns")>mediane(s,"Dev8","p99Ns")).length;
 const ecartDebit = (t) => {
   const n =
-    100 * (mediane(t, "Dev8", "debit") / mediane(t, "Dev7", "debit") - 1);
+    100 * (mediane(t, "Dev9", "debit") / mediane(t, "Dev8", "debit") - 1);
   return (n > 0 ? "+" : "") + fmt(n, 1) + " %";
 };
 export const prevoirV2 = `<section class="bande-texte r2-mesures" id="previsions-v2">
@@ -161,22 +162,22 @@ ${tableau(
   essais.cas.map((c) => [
     titre(c.id),
     ...["p50", "p99"].flatMap((k) =>
-      ["Dev8", "GoCompact"].map((m) => fmt(c.stats[m][k] / 1000)),
+      ["Dev9", "GoCompact"].map((m) => fmt(c.stats[m][k] / 1000)),
     ),
   ]),
 )}
 </details>
-<p>Par rapport à la dev.7 réévaluée, ${essais.cas.filter((c) => c.stats.Dev8.p50 > c.stats.Dev7.p50).length} médianes sont plus lentes. Les deux versions reçoivent les mêmes sources et les mêmes données. Les petites différences peuvent varier d’un essai à l’autre.</p>
+<p>Par rapport à la dev.8 réévaluée, ${essais.cas.filter((c) => c.stats.Dev9.p50 > c.stats.Dev8.p50).length} médianes sont plus lentes. Les deux versions reçoivent les mêmes sources et les mêmes données. Les petites différences peuvent varier d’un essai à l’autre.</p>
 <details class="explication09"><summary>Les délais les plus longs se répètent-ils&nbsp;?</summary>
-<p>Le P99 correspond au fichier classé 1&nbsp;188ᵉ sur 1&nbsp;200, du plus rapide au plus lent. Sur les retards, il passe de ${delaiRetards(essais, "Dev7")} à ${delaiRetards(essais, "Dev8")} µs entre les deux versions. Une deuxième campagne reprend les 18 situations avec les mêmes fichiers et les mêmes programmes. Sur les retards, elle donne ${delaiRetards(delaisBis, "Dev7")} puis ${delaiRetards(delaisBis, "Dev8")} µs.</p>
+<p>Le P99 correspond au fichier classé 1&nbsp;188ᵉ sur 1&nbsp;200, du plus rapide au plus lent. Sur les retards, il passe de ${delaiRetards(essais, "Dev8")} à ${delaiRetards(essais, "Dev9")} µs entre les deux versions. Une deuxième campagne reprend les 18 situations avec les mêmes fichiers et les mêmes programmes. Sur les retards, elle donne ${delaiRetards(delaisBis, "Dev8")} puis ${delaiRetards(delaisBis, "Dev9")} µs.</p>
 <p>${ralentissements.length === 1 && ralentissements[0].id === "retards" ? "Les retards sont le seul cas où le P99 augmente dans les deux séries." : "Le P99 augmente dans les deux séries pour " + ralentissements.length + " des 18 situations."} ${ralentissements.length > 1 ? "Cela concerne " + ralentissements.map(c=>titre(c.id).toLocaleLowerCase("fr-FR")).join(", ") + "." : ""} Ces délais sont sensibles à la charge de la machine.</p>
 ${tableau(
   "P99 en µs pour 10 000 valeurs · deux campagnes séparées",
-  ["Dev.7 · 1", "Dev.8 · 1", "Dev.7 · 2", "Dev.8 · 2"],
+  ["Dev.8 · 1", "Dev.9 · 1", "Dev.8 · 2", "Dev.9 · 2"],
   essais.cas.map((c, i) => [
     titre(c.id),
     ...[c, delaisBis.cas[i]].flatMap((jeu) =>
-      ["Dev7", "Dev8"].map((k) => fmt(jeu.stats[k].p99 / 1000, 1)),
+      ["Dev8", "Dev9"].map((k) => fmt(jeu.stats[k].p99 / 1000, 1)),
     ),
   ]),
 )}
@@ -190,9 +191,9 @@ ${tableau(
   [
     ["SiAlors", "SiAlors · fiches"],
     ["SiAlorsDirect", "SiAlors · numéros"],
-    ["Dev7", "Dev.7 · fiches"],
-    ["Dev7Direct", "Dev.7 · numéros"],
-    ["Reference", "Dev.8 · lecteur Go"],
+    ["Dev8", "Dev.8 · fiches"],
+    ["Dev8Direct", "Dev.8 · numéros"],
+    ["Reference", "Dev.9 · lecteur Go"],
     ["Go", "Go · table de hachage"],
     ["GoDense", "Go · clés denses"],
     ["JavaScript", "JavaScript"],
@@ -202,20 +203,20 @@ ${tableau(
     ...["p50", "p95", "p99"].map((k) => fmt(quais.stats[m][k] / 1e6, 3)),
   ]),
 )}
-<p>À source identique, la durée médiane avec fiches passe de ${fmt(quais.stats.Dev7.p50 / 1000, 2)} à ${fmt(quais.stats.SiAlors.p50 / 1000, 2)} µs entre la dev.7 et la dev.8. Le moteur reconnaît le calcul complet et conserve la position des lignes d’origine. Les identifiants denses permettent de repérer les doublons avec un bit par numéro. Le second témoin Go emploie aussi cette technique.</p>
+<p>À source identique, la durée médiane avec fiches passe de ${fmt(quais.stats.Dev8.p50 / 1000, 2)} à ${fmt(quais.stats.SiAlors.p50 / 1000, 2)} µs entre la dev.8 et la dev.9. Le moteur reconnaît le calcul complet et conserve la position des lignes d’origine. Les identifiants denses permettent de repérer les doublons avec un bit par numéro. Le second témoin Go emploie aussi cette technique.</p>
 <p>Sur ces données, le temps SiAlors avec fiches représente ${fmt((100 * quais.stats.SiAlors.p50) / quais.stats.GoDense.p50, 1)} % de la médiane du témoin Go à clés denses. Le lecteur Go de SiAlors prépare le même programme pour la même machine. Les identifiants atypiques et les groupes manquants peuvent réactiver le chemin général. Ce gain est propre au travail mesuré.</p>
 <h3>Et si presque tout arrive au même quai&nbsp;?</h3>
 <p>On garde les mêmes programmes et les mêmes vérifications. On déplace les numéros au-dessus de neuf millions, puis on les choisit au hasard parmi près d’un milliard de valeurs. Enfin, on dirige 9&nbsp;300 colis sur 10&nbsp;000 au même quai. Un numéro en double doit toujours interrompre le calcul.</p>
 ${tableau(
   "Médiane en ms par lot de 10 000 colis · 90 lots par situation",
-  ["Dev.7", "Dev.8", "Go · table", "Go · fenêtre"],
+  ["Dev.8", "Dev.9", "Go · table", "Go · fenêtre"],
   [
     ["decalage", "Numéros décalés"],
     ["disperses", "Numéros dispersés"],
     ["pointe", "93 % au même quai"],
   ].map(([k, nom]) => [
     nom,
-    ...["Dev7", "SiAlors", "Go", "GoDense"].map((m) =>
+    ...["Dev8", "SiAlors", "Go", "GoDense"].map((m) =>
       fmt(profils[k].stats[m].p50 / 1e6, 3),
     ),
   ]),
@@ -226,12 +227,12 @@ ${tableau(
 <p>Dix mille colis ont chacun un identifiant en texte. En plus des totaux, chaque lot restitue les décisions de vérification et toutes les lignes conservées, dans l’ordre de chaque destination. Pour les tarifs en JSON, le contrôle porte sur chaque réponse relue.</p>
 ${tableau(
   "Médiane en ms · 60 lots par situation",
-  ["Dev.7", "Dev.8", "Sans optimisation", "Go"],
+  ["Dev.8", "Dev.9", "Sans optimisation", "Go"],
   destinations.cas.map((c, i) => [
     ["Huit groupes", "Cinq villes absentes", "Pointe sur Lyon", "Tarifs JSON"][
       i
     ],
-    ...["Dev7", "SiAlors", "Reference", "Go"].map((k) =>
+    ...["Dev8", "SiAlors", "Reference", "Go"].map((k) =>
       c.stats[k] ? fmt(c.stats[k].p50 / 1e6, 3) : "Indisponible",
     ),
   ]),
@@ -242,15 +243,15 @@ ${tableau(
 <p>Sur une session déjà ouverte, le premier message signale un nom inconnu. Le suivant confirme la correction. La mesure inclut l’échange avec l’éditeur. Les lignes et les colonnes sont vérifiées séparément.</p>
 ${tableau(
   "Médianes en µs sur 40 sessions · éditeur siac",
-  ["Erreur dev.7", "Erreur dev.8", "Correction dev.7", "Correction dev.8"],
+  ["Erreur dev.8", "Erreur dev.9", "Correction dev.8", "Correction dev.9"],
   editeurs.cas.map((c) => [
     c.nom,
     ...["diagnostic", "correction"].flatMap((k) =>
-      ["siac-dev7", "siac-dev8"].map((m) => fmt(c.stats[m][k].p50 / 1000, 1)),
+      ["siac-dev8", "siac-dev9"].map((m) => fmt(c.stats[m][k].p50 / 1000, 1)),
     ),
   ]),
 )}
-<p>À la seconde série, le premier diagnostic de <code>siac</code> est plus lent qu’en dev.7 sur ${autresSessions.cas.filter((c) => c.stats["siac-dev8"].diagnostic.p50 > c.stats["siac-dev7"].diagnostic.p50).length} des ${autresSessions.cas.length} programmes. Les relevés donnent les positions et les temps des deux éditeurs.</p>
+<p>À la seconde série, le premier diagnostic de <code>siac</code> est plus lent qu’en dev.8 sur ${autresSessions.cas.filter((c) => c.stats["siac-dev9"].diagnostic.p50 > c.stats["siac-dev8"].diagnostic.p50).length} des ${autresSessions.cas.length} programmes. Les relevés donnent les positions et les temps des deux éditeurs.</p>
 <p><a href="/editeurs-v2.json" download>Première série des éditeurs</a> · <a href="/editeurs-confirmation-v2.json" download>Seconde série des éditeurs</a></p>
 <h3>Et pour compiler un fichier ou conserver un message&nbsp;?</h3>
 <p>Deux compilateurs reçoivent exactement le même texte SiAlors. Le premier est écrit en SiAlors, le second en Go. Les deux vérifient le programme et le préparent pour la même machine d’exécution. Le tableau compte les fichiers sur lesquels le premier met moins de temps.</p>
@@ -271,27 +272,27 @@ ${tableau(
   ["SiAlors / s", "Go / s", "P99 SiAlors", "P99 Go"],
   [continu, vagues, continuBis, vaguesBis, controleContinu, controleVagues].map((t, j) => [
     ["Continu · 1", "Rafales · 1", "Continu · 2", "Rafales · 2", "Continu · contrôle", "Rafales · contrôle"][j],
-    ...["Dev8", "GoMultiple"].map((k) => fmt(mediane(t, k, "debit"), 0)),
-    ...["Dev8", "GoMultiple"].map(
+    ...["Dev9", "GoMultiple"].map((k) => fmt(mediane(t, k, "debit"), 0)),
+    ...["Dev9", "GoMultiple"].map(
       (k) => fmt(mediane(t, k, "p99Ns") / 1e6, 3) + " ms",
     ),
   ]),
 )}
 <p>Pour le stockage, un débit plus haut et un délai plus bas sont préférables. Chaque P99 est la médiane des P99 de 24 passages en continu ou 12 en rafales. Go conserve la clé et le message. SiAlors conserve aussi l’état et le résultat. Ces essais historiques sur un seul Mac ne sollicitent pas la consignation des avis.</p>
-<details class="explication09"><summary>Le débit change-t-il par rapport à la dev.7&nbsp;?</summary>
+<details class="explication09"><summary>Le débit change-t-il par rapport à la dev.8&nbsp;?</summary>
 ${tableau(
   "Reçus par seconde et médianes des P99 · éditions testées dans les mêmes conditions",
-  ["Dev.7 / s", "Dev.8 / s", "P99 dev.7", "P99 dev.8"],
+  ["Dev.8 / s", "Dev.9 / s", "P99 dev.8", "P99 dev.9"],
   [continu, vagues, continuBis, vaguesBis, controleContinu, controleVagues].map((t, j) => [
     ["Continu · 1", "Rafales · 1", "Continu · 2", "Rafales · 2", "Continu · contrôle", "Rafales · contrôle"][j],
-    ...["Dev7", "Dev8"].map((k) => fmt(mediane(t, k, "debit"), 0)),
-    ...["Dev7", "Dev8"].map(
+    ...["Dev8", "Dev9"].map((k) => fmt(mediane(t, k, "debit"), 0)),
+    ...["Dev8", "Dev9"].map(
       (k) => fmt(mediane(t, k, "p99Ns") / 1e6, 3) + " ms",
     ),
   ]),
 )}
-<p>En continu, le débit de la dev.8 varie de ${ecartDebit(continu)} puis de ${ecartDebit(continuBis)} par rapport à la dev.7. En rafales, la variation atteint ${ecartDebit(vagues)} puis ${ecartDebit(vaguesBis)}. Chaque campagne garde aussi les valeurs pour chaque passage. La charge du poste varie et ces durées ne garantissent aucun délai en production.</p>
-<p>Un troisième essai sans autre banc en parallèle donne ${ecartDebit(controleContinu)} en continu et ${ecartDebit(controleVagues)} en rafales. En continu, le P99 augmente dans les trois séries. En rafales, il augmente dans les deux premières et baisse dans le contrôle. Ces observations varient avec la charge du Mac.</p>
+<p>En continu, le débit de la dev.9 varie de ${ecartDebit(continu)} puis de ${ecartDebit(continuBis)} par rapport à la dev.8. En rafales, la variation atteint ${ecartDebit(vagues)} puis ${ecartDebit(vaguesBis)}. Chaque campagne garde aussi les valeurs pour chaque passage. La charge du poste varie et ces durées ne garantissent aucun délai en production.</p>
+<p>Un troisième essai de contrôle donne ${ecartDebit(controleContinu)} en continu et ${ecartDebit(controleVagues)} en rafales. Le P99 augmente par rapport à la dev.8 dans ${plusLong(continu,continuBis,controleContinu)} des trois séries en continu et dans ${plusLong(vagues,vaguesBis,controleVagues)} des trois séries en rafales. Ces observations varient avec la charge du Mac.</p>
 <p><a href="/continu-controle-v2.json" download>Contrôle en continu</a> · <a href="/rafales-controle-v2.json" download>Contrôle en rafales</a></p>
 <p><a href="/continu-confirmation-v2.json" download>Seconde série continue</a> · <a href="/rafales-confirmation-v2.json" download>Seconde série en rafales</a></p>
 </details>
@@ -406,9 +407,9 @@ ${tableau(
 // fixe. La réduction sur deux sous-ensembles ne décrit pas chaque dossier.
 const suivi = lire("vigilance");
 const classement = lire("classement");
-const autreClassement = lire("dev.8-confirmation/classement");
+const autreClassement = lire("dev.9-confirmation/classement");
 const tempsIA = lire("vigilance-temps");
-const autreTemps = lire("dev.8-confirmation/vigilance-temps");
+const autreTemps = lire("dev.9-confirmation/vigilance-temps");
 const { calculs, global: totalIA } = suivi.controle;
 const rupture = calculs.Rupture;
 const fixe = rupture.sansAlerteDev3;
@@ -444,14 +445,14 @@ export const mesuresIA = `<section class="bande-texte r2-mesures" id="vigilance"
 <p class="eyebrow">IA locale · ${version}</p>
 <h2>Quelles erreurs passent sans alerte ?</h2>
 <p>Sur 1 000 ruptures inédites, l’erreur moyenne des prévisions sans alerte passe de <strong>${fmt(fixe.reference)} à ${fmt(rupture.sansAlerteDev6.erreur)} unité</strong>. Les demandes de relecture passent de ${rupture.aRelireDev3} à ${rupture.aRelireDev6}. Sur les 6 000 séries, elles passent de ${fmt(totalIA.aRelireDev3,0)} à ${totalIA.aRelireDev6}.</p>
-<p>La baisse de ${fmt(suivi.objectif.reduction)} % dépasse l’objectif de 50 % défini avant le tirage. Les groupes changent. La dev.3 laisse passer ${fixe.n} ruptures et la dev.8 en laisse passer ${rupture.sansAlerteDev6.n}. Un seul dossier appartient aux deux groupes. Si l’on reprend exactement les ${fixe.n} de la dev.3, l’erreur descend à ${fmt(fixe.erreur)} unités, soit ${fmt(100*(1-fixe.erreur/fixe.reference),1)} % de moins. La dev.8 demande de relire ${rupture.nouvellesAlertes} de ces dossiers.</p>
+<p>La baisse de ${fmt(suivi.objectif.reduction)} % dépasse l’objectif de 50 % défini avant le tirage. Les groupes changent. La dev.3 laisse passer ${fixe.n} ruptures et la dev.9 en laisse passer ${rupture.sansAlerteDev6.n}. Un seul dossier appartient aux deux groupes. Si l’on reprend exactement les ${fixe.n} de la dev.3, l’erreur descend à ${fmt(fixe.erreur)} unités, soit ${fmt(100*(1-fixe.erreur/fixe.reference),1)} % de moins. La dev.9 demande de relire ${rupture.nouvellesAlertes} de ces dossiers.</p>
 <p><strong>En cas de rupture déjà confirmée, le dernier relevé reste le meilleur repère sur ce lot.</strong> Toutes ruptures confondues, son erreur vaut ${fmt(rupture.tous.dernier,3)} unités, contre ${fmt(rupture.tous.erreur,3)} pour SiAlors. Au premier écart, vérifiez le comptage et attendez une confirmation avant toute conséquence. <a href="/vigilance">Essayer avec les demandes de retour</a></p>
-${tableau("Erreur absolue moyenne sur toutes les cibles · 1 000 par profil",["Dev.3","Dev.8","Dernier","Médiane","À relire dev.8"],Object.entries(calculs).map(([n,r])=>[n,...["reference","erreur","dernier","mediane"].map(k=>fmt(r.tous[k],3)),r.aRelireDev6]))}
+${tableau("Erreur absolue moyenne sur toutes les cibles · 1 000 par profil",["Dev.3","Dev.9","Dernier","Médiane","À relire dev.9"],Object.entries(calculs).map(([n,r])=>[n,...["reference","erreur","dernier","mediane"].map(k=>fmt(r.tous[k],3)),r.aRelireDev6]))}
 <details class="explication09"><summary>Combien de séries passent sans alerte ?</summary>
-${tableau("Effectifs et erreur moyenne sur les seuls cas sans alerte",["Cas dev.3","Erreur dev.3","Cas dev.8","Erreur dev.8"],Object.entries(calculs).map(([n,r])=>[n,...perimetre(r,3),...perimetre(r,6)]))}
-<p>Les cycles gardent une erreur de ${fmt(calculs.Cycle.tous.erreur,3)} sans relecture. Pour les pointes isolées, la médiane est meilleure. La dev.8 fait vérifier ${calculs["Pointes isolées"].aRelireDev6} pointes, une de plus que la dev.3. Le lot historique de 3 000 séries reste <a href="/ia#previsions-v2">consultable à part</a>.</p>
-${tableau("Ruptures · durée connue seulement après le test",["Effectif","Dev.3","Dev.8","Dernier","À relire dev.8"],recentes.map((r,i)=>[(i+1)+(i?" relevés":" relevé"),r.tous.n,fmt(r.tous.reference,3),fmt(r.tous.erreur,3),fmt(r.tous.dernier,3),r.aRelireDev6]))}
-<p>Au premier relevé, l’erreur augmente et chaque dossier est signalé. Des histoires identiques peuvent avoir deux suites. Sur 1 000 paires supplémentaires, le pic retombe une fois et le volume reste doublé l’autre fois. La dev.8 alerte sur les 2 000 séries, dont les 1 000 pointes sans rupture durable.</p>
+${tableau("Effectifs et erreur moyenne sur les seuls cas sans alerte",["Cas dev.3","Erreur dev.3","Cas dev.9","Erreur dev.9"],Object.entries(calculs).map(([n,r])=>[n,...perimetre(r,3),...perimetre(r,6)]))}
+<p>Les cycles gardent une erreur de ${fmt(calculs.Cycle.tous.erreur,3)} sans relecture. Pour les pointes isolées, la médiane est meilleure. La dev.9 fait vérifier ${calculs["Pointes isolées"].aRelireDev6} pointes, une de plus que la dev.3. Le lot historique de 3 000 séries reste <a href="/ia#previsions-v2">consultable à part</a>.</p>
+${tableau("Ruptures · durée connue seulement après le test",["Effectif","Dev.3","Dev.9","Dernier","À relire dev.9"],recentes.map((r,i)=>[(i+1)+(i?" relevés":" relevé"),r.tous.n,fmt(r.tous.reference,3),fmt(r.tous.erreur,3),fmt(r.tous.dernier,3),r.aRelireDev6]))}
+<p>Au premier relevé, l’erreur augmente et chaque dossier est signalé. Des histoires identiques peuvent avoir deux suites. Sur 1 000 paires supplémentaires, le pic retombe une fois et le volume reste doublé l’autre fois. La dev.9 alerte sur les 2 000 séries, dont les 1 000 pointes sans rupture durable.</p>
 <p>Chaque série présente 23 relevés et cache le 24ᵉ. Les réglages ont été figés avant le tirage de la graine ${suivi.graine}. Ces données sont fictives. <a href="/vigilance-v2.json" download>Toutes les cibles, méthodes et alertes</a></p></details>
 <h3>Que laisse passer le classement ?</h3>
 <p>Sur 100 nouvelles réclamations, le réglage prudent propose ${confirmationIA.justes} destinations correctes et laisse ${confirmationIA.relectures} messages à relire. Le second modèle prudent obtient seul les mêmes comptes. Le contrôle supplémentaire permet de vérifier la concordance, les versions et le visa. Les deux modèles partagent des exemples, leurs erreurs peuvent donc se ressembler.</p>
@@ -476,7 +477,7 @@ ${tableau("SiAlors · millisecondes par lot",["P95 · 1","P95 · 2","P99 · 1","
 
 // Les trois scénarios purs, les requêtes SQL et les restaurations ont des
 // unités et des périmètres différents. Ne jamais les additionner.
-const seriesDonnees = ["", "dev.8-confirmation/"].map(prefixe=>({
+const seriesDonnees = ["", "dev.9-confirmation/"].map(prefixe=>({
  calcul:lire(prefixe+"donnees"),
  requetes:lire(prefixe+"requetes"),
  copies:lire(prefixe+"restauration"),
@@ -507,7 +508,7 @@ for (const jeu of seriesDonnees){
 }
 const tempsSQL=(jeu,n,k,stat="p50")=>fmt(jeu.requetes.pilotes[n].mesures[k][stat]/1e6,3)
 const bornesCopie=(mesures,prop)=>[Math.min,Math.max].map(fn=>fmt(fn(...mesures.map(x=>x[prop]))/1e6,2)).join(" à ")
-const autresReprises=Object.values(lire("dev.8-controle/reprises"))
+const autresReprises=Object.values(lire("dev.9-controle/reprises"))
 if(autresReprises.length!==2 || autresReprises.some(serie=>serie.restauration.length!==4 || serie["reprise-linux"].length!==2))
   throw Error("Contrôle des reprises incomplet")
 const autresTemps=pilote=>bornesCopie(autresReprises.flatMap(s=>pilote?s.restauration.filter(c=>c.pilote===pilote):s["reprise-linux"]),"restaurationNS")
@@ -529,7 +530,7 @@ ${tableSQL("p95","Recherche · P95 en ms sur 60 lectures par case")}
 ${tableau("Médianes en ms sur 120 passages par langage et par campagne",equipes,seriesDonnees.flatMap(({calcul},i)=>Object.entries(nomsDonnees).map(([id,nom])=>[nom+" · "+(i+1),...equipes.map(n=>fmt(calcul.cas[id].stats[n].p50/1e6,3))])))}
 <p>Le témoin Go direct est plus rapide que SiAlors dans ${Object.keys(nomsDonnees).filter(id=>seriesDonnees.every(({calcul})=>calcul.cas[id].stats.Go.p50<calcul.cas[id].stats.SiAlors.p50)).length} des trois scénarios sur les deux campagnes. <a href="/comparer?mesure=donnees-periode#mesures">Comparer médiane et P95</a></p>
 <h3>Que retrouve-t-on après une interruption&nbsp;?</h3>
-<p>Une base de la dev.7 reçoit deux dossiers. Après la migration, 56 écritures viennent les compléter. Sur la copie restaurée, les deux outils relisent 28 dossiers, 28 décisions, 28 événements et 60 reçus. Le retour à la dev.7 préserve les lignes et met les valeurs des trois champs retirés à part.</p>
+<p>Une base de la dev.8 reçoit deux dossiers. Après la migration, 56 écritures viennent les compléter. Sur la copie restaurée, les deux outils relisent 28 dossiers, 28 décisions, 28 événements et 60 reçus. Le retour à la dev.8 préserve les lignes et met les valeurs des trois champs retirés à part.</p>
 ${tableau("Copie locale · plage observée en ms sur quatre essais par pilote",["Essai","Application","Restauration","Retour"],pilotesDonnees.map(n=>[n,...["essaiNS","applicationNS","restaurationNS","retourNS"].map(k=>bornesCopie(seriesDonnees.flatMap(s=>s.copies.filter(v=>v.pilote===n)),k))]))}
 <p>La restauration va de la copie SQLite ou de l’import PostgreSQL dans une base vide à la première lecture HTTP vérifiée. Elle inclut le contrôle des empreintes et le démarrage. Le temps de créer la sauvegarde, de la transférer et de décider du retour est exclu.</p>
 <p>La copie SQLite du Mac a aussi été relue par deux machines virtuelles Linux hors réseau. Entre la copie en mémoire et la première action vérifiée, nous avons relevé ${bornesCopie(seriesDonnees.flatMap(s=>s.invites),"restaurationNS")} ms sur les quatre redémarrages. Cette mesure exclut le démarrage de la machine virtuelle et le transport HTTP. Ces petits lots ne prédisent pas le délai sur une base de production.</p>
@@ -543,17 +544,17 @@ ${Object.entries({donnees:"Calcul des règles",requetes:"Requêtes SQL",restaura
 // Ils restent hors de la fenêtre du débit. Le P99 de bout en bout porte sur le lot entier.
 const reseaux = [
   ["sialors",lire("relais")],
-  ["siac",lire("dev.8-confirmation/relais")],
-  ["Connexion courte",lire("dev.8-controle/relais")],
+  ["siac",lire("dev.9-confirmation/relais")],
+  ["Connexion courte",lire("dev.9-controle/relais")],
 ];
 const reseauxFixes = [
-  ["sialors",lire("dev.8-fixe/relais")],
-  ["siac",lire("dev.8-fixe/dev.8-confirmation/relais")],
-  ["Connexion courte",lire("dev.8-fixe/dev.8-controle/relais")],
+  ["sialors",lire("dev.9-fixe/relais")],
+  ["siac",lire("dev.9-fixe/dev.9-confirmation/relais")],
+  ["Connexion courte",lire("dev.9-fixe/dev.9-controle/relais")],
 ];
 const repetitionsSiac = [
-  ["Fixe", lire("dev.8-repetition/fixe/relais"), reseauxFixes[1][1]],
-  ["Alternance", lire("dev.8-repetition/alternance/relais"), reseaux[1][1]],
+  ["Fixe", lire("dev.9-repetition/fixe/relais"), reseauxFixes[1][1]],
+  ["Alternance", lire("dev.9-repetition/alternance/relais"), reseaux[1][1]],
 ];
 for(const [,bis,initial] of repetitionsSiac){
   if (bis.profil.moteurLinux!==initial.profil.moteurLinux || bis.profil.programme!==initial.profil.programme ||
@@ -561,7 +562,7 @@ for(const [,bis,initial] of repetitionsSiac){
       bis.controles.effetsDistants!==10000 || bis.controles.conflits!==10000 || bis.controles.effetsLocaux!==10000)
     throw Error("Répétition siac différente");
 }
-const calculsRelais = [lire("decisions-relais"),lire("dev.8-confirmation/decisions-relais")];
+const calculsRelais = [lire("decisions-relais"),lire("dev.9-confirmation/decisions-relais")];
 for(const serie of [reseaux,reseauxFixes]) for(const [nom,d] of serie) {
   const c=d.controles;
   const fixe=serie===reseauxFixes;
@@ -599,7 +600,7 @@ ${tableau("Service et récepteur HTTPS",["Dépôts/s","P99 dépôt · ms","Livra
 ${tableau("Hôte fixe pendant les dépôts",["Dépôts/s","P99 dépôt · ms","Livraisons/s","P99 livraison · s"],reseauxFixes.map(([n,{charge:c,controles:r}])=>[n,fmt(c.depotsParSeconde,1),fmt(c.p99Ms,1),fmt(c.livraisonsParSeconde,1),fmt(r.file.p99LivraisonMs/1000,3)]))}
 <p><a href="/relais-fixe-v2.json" download>Service sialors</a> · <a href="/relais-fixe-confirmation-v2.json" download>Service siac</a> · <a href="/relais-fixe-controle-v2.json" download>Connexions courtes</a></p></details>
 <h3>Un délai qui varie d’un essai à l’autre</h3>
-<p>Sur hôte fixe, le P99 du dépôt avec siac a dépassé 250&nbsp;ms. Nous avons répété les deux essais dans l’ordre inverse, avec les mêmes entrées et le même exécutable. Le pic initial ne s’est pas reproduit. Ces mesures ne donnent aucune borne de temps pour une autre installation.</p>
+<p>Sur hôte fixe, le P99 du dépôt avec siac passe de ${fmt(reseauxFixes[1][1].charge.p99Ms,1)} à ${fmt(repetitionsSiac[0][1].charge.p99Ms,1)}&nbsp;ms lors du second passage. Nous avons répété les deux essais dans l’ordre inverse, avec les mêmes entrées et le même exécutable. Ces mesures ne donnent aucune borne de temps pour une autre installation.</p>
 ${tableau("Répétitions siac · P99 du dépôt et débit",["P99 initial · ms","P99 répété · ms","Dépôts/s initial","Dépôts/s répété"],repetitionsSiac.map(([nom,bis,initial])=>[nom,...[initial,bis].map(d=>fmt(d.charge.p99Ms,1)),...[initial,bis].map(d=>fmt(d.charge.depotsParSeconde,1))]))}
 <p><a href="/relais-siac-fixe-v2.json" download>Répétition à hôte fixe</a> · <a href="/relais-siac-alternance-v2.json" download>Répétition avec alternance</a></p>
 <details class="explication09"><summary>Que se passe-t-il sans garantie&nbsp;?</summary>
@@ -613,3 +614,60 @@ ${tableau("Médiane de 120 passages · millisecondes par lot",equipes,tempsRelai
 <p><a href="/decisions-relais-v2.json" download>Calcul 1</a> · <a href="/decisions-relais-confirmation-v2.json" download>Calcul 2</a></p></details>
 <div class="actions">${action("/relais","Simuler la panne","textlink")}${action("/comparer?mesure=relais-transmission#mesures","Comparer les langages","textlink")}</div>
 </section>`;
+
+// Les preuves publiées contiennent les profils et les empreintes. Les
+// distributions de poste et leurs clés privées restent hors du site.
+const applications = [lire("applications"),lire("dev.9-confirmation/applications")];
+const voie = lire("conduite"), calculsNatifs = lire("calculs"), machines = lire("postes"), empreintesPaquets=lire("paquets");
+const situationsAutonomie = [lire("decisions-distribution"),lire("dev.9-confirmation/decisions-distribution")];
+for (const x of [...applications,voie,machines,empreintesPaquets,...situationsAutonomie]) {
+  if (x.version!==version) throw Error("Version des mesures de la compilation");
+}
+const nomsApplications = {energie:"Solaire",conduite:"Trajet",ondes:"Ondes"};
+const plateformes = {"darwin-arm64":"Mac · puce Apple","linux-arm64":"Linux ARM64 · invité","linux-amd64":"Linux x86-64 · invité"};
+const colonnesInstallation=Object.entries(plateformes).map(([id,nom])=>{
+  const [a,b]=machines.postes[id],p=empreintesPaquets.postes[id];
+  if(![a,b].every(x=>x.plateforme===id && x.version===version && x.archive===p.archive && x.recuRestaure &&
+       x.amorce===p.pieces["bin/siac"] && x.ligneCorrigee===6 && x.tests===5 && x.droits===2) ||
+       a.calcul!==b.calcul || a.sortie!==b.sortie)throw Error("Parcours non vérifié pour "+nom);
+  return [nom,fmt(p.octets/1048576,1),fmt(a.premierProjetNs/1e9,2),fmt(b.premierProjetNs/1e9,2),fmt(a.octets,0)];
+});
+function tableauApplications(i){
+ const d=applications[i];
+ return tableau("Médianes sur le Mac · série "+(i+1), ["Taille · octets","Construction · ms","Lancement · ms","P95 lancement · ms"],
+ Object.entries(nomsApplications).flatMap(([id,nom])=>["compiler","natif"].map(mode=>{
+   const x=d.cas[id], y=x[mode];
+   if(x.sortie!==applications[0].cas[id].sortie || y.executable!==applications[0].cas[id][mode].executable ||
+     y.construction.length!==d.constructions+d.chauffe || y.lancement.length!==d.lancements+d.chauffe)
+     throw Error("Données d’application incohérentes · "+id);
+   return [nom+(mode==="compiler"?" · SIA2":" · natif"),fmt(y.octets,0),fmt(y.constructionNS.p50/1e6,2),fmt(y.lancementNS.p50/1e6,3),fmt(y.lancementNS.p95/1e6,3)];
+ })));
+}
+const dureeCircuit = (i)=>fmt(voie.scenarios[i].tours/5,1);
+const tempsInstallation = Object.entries({piste:"Voie",cible:"Compilation",restaurer:"Relevés"}).flatMap(([id,nom])=>
+ situationsAutonomie.map((x,i)=>{
+    const d=x.cas[id], temoin=situationsAutonomie[0].cas[id];
+    if (d.dossiers!==10000 || d.entrees!==temoin.entrees || d.reponses!==temoin.reponses) throw Error("Deux séries différentes pour "+id);
+    return [nom+" · "+(i+1),...equipes.map(l=>fmt(d.stats[l].p50/1e6,3))];
+ }));
+export const mesuresAutonomie=`<section class="bande-texte r2-mesures" id="autonomie">
+<p class="eyebrow">Applications · ${version}</p><h2>Que gagne-t-on en compilant un calcul ?</h2>
+<p>Nous avons construit les mêmes programmes avec <code>siac compiler</code> et <code>siac natif</code>. Le premier livre la machine SiAlors avec le calcul. Le second passe par le compilateur C du Mac. Chaque lancement est vérifié en comparant la sortie entière après le chronométrage.</p>
+${tableauApplications(0)}
+<p>Pour chaque cible, deux passages de chauffe précèdent 12 constructions et 60 lancements. Le temps de lancement inclut le démarrage du processus, le calcul et toute sa sortie. Le P95 indique la durée au-dessous de laquelle se trouvent au moins 95 % des mesures. L’ordre change à chaque passage. Les exécutables sont destinés au même système et au même processeur.</p>
+<details class="explication09"><summary>Comparer la deuxième série en inversant l’ordre</summary>${tableauApplications(1)}
+<p>Les durées changent avec les autres tâches du Mac. Il faut aussi tenir compte du temps de construction si l’application n’est exécutée qu’une fois. Le compilateur du système est nécessaire pour construire la cible native.</p></details>
+<h3>Que calcule le circuit ?</h3>
+<p>Dans l’<a href="/?programme=conduite#comprendre">exemple de conduite</a>, la valeur 46 donne ${dureeCircuit(46)} secondes simulées, dont 2,6 à l’arrêt au feu. Avec 0, le trajet dure ${dureeCircuit(0)} secondes. Les ${voie.scenarios.length} réglages produisent ${fmt(voie.scenarios.reduce((n,s)=>n+s.tours,0),0)} positions contrôlées sur le circuit fictif. Ces durées décrivent le monde simulé, indépendamment du temps de calcul.</p>
+<p>Le contrôle complet confronte ${calculsNatifs.programmes} programmes, dont ${calculsNatifs.refus} refus attendus, et ${calculsNatifs.comparaisons} réponses avec leurs budgets. Les services et les modèles d’IA gardent la machine SiAlors. <a href="/formation?aide=technique#calcul-natif">Lire les limites de compilation</a>.</p>
+<h3>Sur quels postes le parcours fonctionne-t-il ?</h3>
+${tableau("Archives privées · deux extractions et essais par cible",["Archive · Mio","Projet 1 · s","Projet 2 · s","Trajet natif · octets"],colonnesInstallation)}
+<p>Le chronomètre démarre à la vérification des fichiers extraits et s’arrête à la construction du premier projet après une erreur volontaire, sa correction, deux droits et cinq tests. Il exclut le téléchargement et la décompression. Chaque poste a ensuite retrouvé le reçu de test avec la dev.8 sur une copie séparée.</p>
+<p>Les invités Alpine tournent en émulation sur le Mac. Leurs temps ne permettent pas de comparer des ordinateurs. Le Mac utilise un profil vierge sur la machine de développement. Les essais sont automatisés. Aucune personne ni équipe pilote n’a encore évalué ce parcours. La signature des paquets est locale. Les archives d’essai restent privées.</p>
+<details class="explication09"><summary>Isoler trois décisions dans quatre langages</summary>
+${tableau("10 000 lignes · médiane de 120 passages en ms",equipes,tempsInstallation)}
+<p>Les deux séries reprennent les mêmes entrées fictives dans un ordre fixé. Chaque ligne et chaque décision sont relues après mesure, y compris quand aucune modification n’est proposée. Le calcul exclut la compilation, la lecture des fichiers et l’ouverture d’un service. <a href="/comparer?mesure=distribution-piste#mesures">Comparer le changement de voie</a>.</p></details>
+<details class="explication09"><summary>Consulter les relevés</summary>
+<p><a href="/applications-v2.json" download>Applications 1</a> · <a href="/applications-confirmation-v2.json" download>Applications 2</a> · <a href="/conduite-v2.json" download>Trajets</a> · <a href="/calculs-v2.json" download>Calculs et refus</a></p>
+<p><a href="/postes-v2.json" download>Essais des postes</a> · <a href="/paquets-v2.json" download>Empreintes des paquets</a> · <a href="/decisions-distribution-v2.json" download>Règles 1</a> · <a href="/decisions-distribution-confirmation-v2.json" download>Règles 2</a></p></details>
+<div class="actions">${action("/formation#etape-51","Compiler un calcul")}${action("/installer","Préparer le poste","textlink")}</div></section>`;

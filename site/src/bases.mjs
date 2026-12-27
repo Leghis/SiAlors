@@ -41,22 +41,32 @@ const projet = (
   preuve,
   controle,
 });
-export const finsChapitres = [5, 10, 14, 18, 23, 29, 37, 45];
-export const chapitresRegles = [
-  "Prendre une décision",
-  "Vérifier une règle",
-  "Classer des messages",
+// Les identifiants des exercices restent fixes même si on déplace une frontière.
+// [dernière activité, titre, niveau, objectif, prérequis conseillé]
+export const parcoursProgrammes = [
+  [5,"Les premières lignes","Découverte","Afficher un message, donner un nom à une valeur, la modifier et choisir entre deux réponses."],
+  [10,"Boucles et conditions","Découverte","Parcourir plusieurs valeurs et repérer la dernière exécution d’une boucle.", "etape-4"],
+  [14,"Fonctions et tests","Découverte","Recevoir un entier, effectuer un calcul exact et vérifier les cas limites avec un test.", "etape-8"],
+  [18,"Fiches et données JSON","Pratique","Lire une fiche, repérer une valeur manquante et vérifier la forme d’un message.", "etape-11"],
+  [23,"Textes et collections","Pratique","Décomposer un texte, compter les occurrences et vérifier un aller-retour de compression.", "etape-15"],
+  [29,"Types et précision","Pratique","Distinguer une unité, une absence, une mesure exacte et une date civile.", "etape-16"],
+  [33,"Calcul et parallélisme","Pratique","Réutiliser une fonction avec plusieurs types et répartir un calcul indépendant.", "etape-12"],
+  [37,"IA locale et évaluation","Pratique","Séparer une observation de l’historique, interpréter une prévision et tester une régression.", "etape-16"],
+  [42,"Fichiers, API et données","Avancé","Déclarer les accès d’un programme avant de connecter une application à des données.", "etape-17"],
+  [45,"Reprise d’un service","Avancé","Distinguer un dépôt, son reçu et la confirmation de livraison du message.", "etape-41"],
+  [50,"Simuler un trajet","Projet","Passer d’un pas de temps à une trajectoire et vérifier les décisions sur une route fictive.", "etape-13"],
+  [54,"Compiler et distribuer","Projet","Isoler le calcul, mesurer son coût et préparer une application utilisable sur un autre poste.", "etape-37"],
 ];
-export const chapitres = [
-  "Les premières lignes",
-  "Répéter et choisir",
-  "Réutiliser un calcul",
-  "Organiser les données",
-  "Textes et collections",
-  "Types et précision",
-  "Calcul, IA et tests",
-  "Fichiers et réseau",
+export const parcoursRegles = [
+  [5,"Conditions et calculs","Découverte","Relier les informations d’un dossier à la décision attendue."],
+  [11,"Fonctions et refus","Pratique","Réutiliser une règle, distinguer un refus d’une erreur et vérifier ses exemples.", "lecon-4"],
+  [14,"Droits et échéances","Pratique","Protéger un export et traiter les limites d’un calendrier.", "lecon-9"],
+  [20,"IA, agents et étapes","Avancé","Combiner un classement et plusieurs étapes sans accorder automatiquement le droit d’agir.", "lecon-11"],
+  [24,"Relecture des modèles","Avancé","Repérer une exclusion, une contradiction ou un seuil qui laisse passer trop d’erreurs.", "lecon-16"],
 ];
+export const finsChapitres = parcoursProgrammes.map(x=>x[0]);
+export const chapitresRegles = parcoursRegles.map(x=>x[1]);
+export const chapitres = parcoursProgrammes.map(x=>x[1]);
 export const bases = [
   exemple(
     "Afficher un message",
@@ -220,7 +230,7 @@ fin`,
   ),
   exemple(
     "Créer une fonction",
-    "Une fonction permet de réutiliser un calcul. Ici, elle reçoit un nombre entier, donc sans virgule. Le mot « retourner » donne le résultat du calcul.",
+    "Une fonction permet de réutiliser un calcul. Chaque paramètre a un nom suivi de son type. Ici, « entier » indique un nombre sans virgule. Le type après la parenthèse décrit la réponse. Le mot « retourner » donne le résultat du calcul.",
     "À 12 images par seconde, combien d’images faut-il pour 3 secondes de film ? Corrigez le calcul.",
     `fonction images(nombre : entier) : entier
   retourner nombre + 12
@@ -258,7 +268,7 @@ fin`,
   ),
   exemple(
     "Diviser sans arrondir",
-    "Le signe / demande un résultat exact. La fonction « quotient » garde la partie entière. Le symbole % donne le reste.",
+    "Entre deux entiers, le signe / exige une division sans reste. La fonction « quotient » garde la partie entière. Le symbole % donne le reste.",
     "Pour 17 images, affichez le nombre de secondes complètes, puis le nombre d’images restantes. Essayez la division avant de la corriger.",
     `programme dureeFilm
   afficher 17 / 12
@@ -292,7 +302,7 @@ fin`,
   ),
   exemple(
     "Consulter une station météo",
-    "Un dictionnaire associe une clé à une valeur. Ici, la clé est le nom de la station. La fonction « chercher » renvoie une option, qui contient la température si la station existe et reste vide sinon.",
+    "Un dictionnaire associe une clé à une valeur. Ici, la clé est le nom de la station. « chercher » renvoie une option, une valeur qui peut manquer. « ou_sinon » donne la réponse de remplacement.",
     "Demandez la température mesurée par la station « lac ». Si le nom est absent du dictionnaire, « ou_sinon » fournit la valeur 0.",
     `programme meteo
   variable stations = dictionnaire(texte, entier)
@@ -326,7 +336,7 @@ fin`,
   ),
   exemple(
     "Lire une réponse JSON",
-    "Le format JSON permet à deux applications d’échanger des données. Le module « json » vérifie que les champs reçus correspondent à votre structure. Un résultat peut contenir une valeur ou expliquer un échec.",
+    "Le format JSON permet à deux applications d’échanger des données. La ligne « utiliser json » donne accès au module de lecture. « json.decoder » vérifie les champs reçus. Un résultat peut contenir une valeur ou expliquer un échec.",
     "La température arrive sous forme de texte. Corrigez le nombre entre guillemets dans le message. Les barres inverses servent à écrire des guillemets à l’intérieur du texte.",
     String.raw`utiliser json
 structure Mesure

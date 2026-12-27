@@ -1,3 +1,4 @@
+import { parcoursRegles } from "./bases.mjs";
 import { aides } from "./pedagogie.mjs";
 import { expliquerLignes, exemplesRegles } from "./lecture-cours.mjs";
 import { lecons, programme } from "./lecons.mjs";
@@ -101,8 +102,15 @@ export function charger(n) {
   lireRegle.open = false;
   q("#pas-regle").replaceChildren();
   q("#sens-regle").textContent = exemplesRegles[n];
+  const [, chapitre, niveau] = parcoursRegles.find(([fin]) => index < fin);
   q("#rang").textContent =
-    "Les règles · Leçon " + (index + 1) + " / " + lecons.length;
+    niveau +
+    " · " +
+    chapitre +
+    " · Leçon " +
+    (index + 1) +
+    " / " +
+    lecons.length;
   q("#objectif").textContent = l.titre;
   q("#notion").textContent = aides[index][1];
   q(".exercice .indice").open = false;
@@ -199,6 +207,7 @@ q("#corriger").onclick = () => {
         faits.add(index);
         try {
           localStorage.setItem(cle, JSON.stringify([...faits]));
+          localStorage.setItem("sialors.section", "regles");
         } catch {}
         progression();
         statut("2/2 situations réussies. Leçon validée.", "ok");

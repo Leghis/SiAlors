@@ -39,8 +39,23 @@ function transmission([confirme,enCours,contact,dedoublonne,autorise]){
  if(!autorise)return choix(9,"Suspendre")
  return contact?choix(10,"Renvoyer avec la même clé"):choix(11,"Envoyer")
 }
+function piste([rouge,travaux,libre]){
+ if(rouge)return choix(5,"Attendre")
+ if(!travaux)return choix(6)
+ return libre?choix(8,"Se déporter"):choix(7,"Laisser passer")
+}
+function cible([valide,acces,compatible,compilateur]){
+ if(!valide)return choix(6,"?")
+ if(acces||!compatible)return choix(7,"SIA2")
+ return compilateur?choix(9):choix(8,"Source C")
+}
+function restaurer([copie,lisible,attendu,relu]){
+ if(!copie)return choix(6,"Conserver le poste")
+ if(!lisible)return choix(7,"?")
+ return relu===attendu?choix(9):choix(8,"Revoir le lot")
+}
 const lot=JSON.parse(readFileSync(0,"utf8"))
-const operation={echeancier,periode,rapprochement,depot,reservation,transmission}[process.argv[2]]
+const operation={echeancier,periode,rapprochement,depot,reservation,transmission,piste,cible,restaurer}[process.argv[2]]
 for(let j=0;j<Number(process.argv[3]);j++){
  const depart=process.hrtime.bigint(),reponses=lot.map(operation)
  const ns=process.hrtime.bigint()-depart

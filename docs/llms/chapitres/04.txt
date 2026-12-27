@@ -43,7 +43,7 @@ Les deux workflows ont le même nom d’agent, la même liste ordonnée de class
 
 ## Reçus et changements de règle · Dev.5
 
-Une boutique accepte les retours jusqu’au trentième jour. Elle veut vérifier les achats dès 100 €, au lieu de vérifier seulement ceux qui dépassent 100 €. L’[atelier des reçus](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/README.md?v=2.0.0-dev.8) présente les dossiers un par un. Voici la comparaison reproductible dans le terminal.
+Une boutique accepte les retours jusqu’au trentième jour. Elle veut vérifier les achats dès 100 €, au lieu de vérifier seulement ceux qui dépassent 100 €. L’[atelier des reçus](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/avis/README.md?v=2.0.0-dev.9) présente les dossiers un par un. Voici la comparaison reproductible dans le terminal.
 
 ```sh
 ./bin/siac avis comparer exemples/avis/regle.sialors exemples/avis/inclusive.sialors exemples/avis/retours.csv

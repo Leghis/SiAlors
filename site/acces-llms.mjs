@@ -12,6 +12,7 @@ const flux = [
   "expeditions",
 ];
 const anciens = new Map([
+  ["/calcul-natif.md", "/llms/calcul-natif.txt"],
   ["/projets/services/relais/principal.sialors", "/exemples/station-relais.sialors"],
   ["/projets/tri/boutique.sialors", "/boutique-modele.sialors"],
   [
@@ -150,6 +151,26 @@ Ces essais locaux ne garantissent ni un débit en production ni un audit indépe
       },
     );
   }
+  // La fiche d’origine contient des liens destinés au dépôt. Garder les
+  // libellés des sources techniques et servir le programme et le cours en texte.
+  const guideCalcul = lire("docs/calcul-natif.md").replace(
+    /\[([^\]\n]+)\]\(([^()\s]+)\)/g,
+    (_, titre, lien) => {
+      if (lien === "../exemples/panorama/conduite.sialors")
+        return "[" + titre + "](" + base + "/llms/panorama/conduite.sialors)";
+      if (lien === base+"/formation#etape-54") {
+        const chapitre = local("llms/cours/12.txt");
+        if (!chapitre.includes("Livrer un calcul testé")) throw Error("Chapitre de compilation manquant");
+        return "[" + titre + "](" + base + "/llms/cours/12.txt)";
+      }
+      if (["../site/src/conduite.mjs","../programme/cible_c.go",
+        "https://gcc.gnu.org/onlinedocs/gcc/_005f_005fint128.html",
+        "../scripts/cible_c.py", "../banc/distribution/conduite.py",
+        "../banc/distribution/mesurer.py"].includes(lien)) return titre;
+      throw Error("Lien du calcul natif à vérifier · " + lien);
+    },
+  );
+  ecrire("/llms/calcul-natif.txt",guideCalcul);
   const texte = publier(source, "/llms/grammaire.txt");
   ecrire("/llms/langage.txt", texte);
   ecrire("/langage.txt", publier(local("langage.txt"), "/grammaire.txt"));
@@ -239,6 +260,7 @@ export function annoncer(dist, base, ressources) {
     "/llms/flux/*",
     "/llms/exemples/*",
     "/llms/modeles.txt",
+    "/llms/calcul-natif.txt",
     "/llms/qualification.txt",
     "/exemples09/messagerie.sialors",
     "/exemples09/approbation.sialors",

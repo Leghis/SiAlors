@@ -1,6 +1,12 @@
-# Architecture de SiAlors · 2.0.0-dev.8
+# Architecture de SiAlors · 2.0.0-dev.9
 
-[Périmètre des six chantiers](docs/architecture-2.0.md) · [Essai sur une application locale](projets/services/retours/README.md) · [Bilan](docs/bilan-2.0-dev.8.md)
+[Périmètre des six chantiers](docs/architecture-2.0.md) · [Essai sur une application locale](projets/services/retours/README.md) · [Bilan](docs/bilan-2.0-dev.9.md)
+
+## Deux modes de construction
+
+La [dev.9](docs/architecture-2.0-dev.9.md) part des instructions typées après liaison. Le [générateur C](programme/cible_c.go) limite à la fois les types et les opérations. Il crée ses propres identifiants, encode les constantes et ajoute les routines de [calcul, comptage et restitution](programme/cible/socle.h). Dans le navigateur ou l’extension, le travail s’arrête au texte. Dans le terminal, la commande explicite de [construction native](cmd/sialors/cible_c.go) invoque le compilateur système dans un répertoire temporaire, sans option choisie par le projet. Le [contrat de la cible](docs/calcul-natif.md) précise les différences avec SIA2.
+
+L’[installateur](cmd/installer/main.go) vérifie le manifeste fermé de l’édition puis relit chaque binaire lors de son installation. Un verrou local et un changement de lien par renommage isolent l’activation. Le [parcours d’essai](cmd/installer/essai.go) utilise une base jetable, une adresse de boucle locale et une copie distincte pour relire le reçu avec la version précédente. La signature locale ne protège pas contre le remplacement simultané de l’archive et de la clé de confiance.
 
 ## Du dépôt à la confirmation
 
@@ -119,4 +125,4 @@ Les noms courts d’une même cellule désignent des fichiers du premier répert
 
 ## Se repérer dans les preuves
 
-Voir [la grammaire du premier parcours](docs/grammaire-2.0.0-dev.8.ebnf), [la référence](docs/langage.md), [les arbitrages](docs/decisions-rapports-rc8.md), [la conception de la RC8](docs/architecture-1.0.1-rc.8.md) et [la qualification](docs/qualification.md). Le passage à une syntaxe ou un format incompatible demande une proposition qui décrit le problème, la migration, les refus, le coût et les tests de parité.
+Voir [la grammaire du premier parcours](docs/grammaire-2.0.0-dev.9.ebnf), [la référence](docs/langage.md), [les arbitrages](docs/decisions-rapports-rc8.md), [la conception de la RC8](docs/architecture-1.0.1-rc.8.md) et [la qualification](docs/qualification.md). Le passage à une syntaxe ou un format incompatible demande une proposition qui décrit le problème, la migration, les refus, le coût et les tests de parité.

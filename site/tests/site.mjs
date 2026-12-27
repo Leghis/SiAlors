@@ -28,8 +28,11 @@ const donnees = Object.entries(
 const relais = Object.entries(
   JSON.parse(readFileSync("../docs/mesures/decisions-relais-v2.json", "utf8")).cas,
 ).map(([id, c]) => ({ ...c, id: "relais-" + id, lots: 120 }));
-const comparaisons = [...releves.cas, ...colis.cas, ...avis, ...ia, ...donnees, ...relais];
-assert.equal(comparaisons.length, 36);
+const distribution = Object.entries(
+  JSON.parse(readFileSync("../docs/mesures/decisions-distribution-v2.json","utf8")).cas,
+).map(([id,c])=>({...c,id:"distribution-"+id,lots:120}));
+const comparaisons = [...releves.cas, ...colis.cas, ...avis, ...ia, ...donnees, ...relais, ...distribution];
+assert.equal(comparaisons.length, 39);
 
 // Les programmes affichés dans la comparaison sont également exécutables
 // par le même moteur que la formation. Vérifier les deux branches en Wasm.
@@ -141,7 +144,7 @@ try {
     await image("accueil");
     await click('a[href="#comprendre"]');
     assert.equal(await p.locator("#exemples article").count(), 12);
-    for (const [nom, resultat] of [["rosace", "160 points"],["energie", "177 kWh"],["velos","27 locations"],["signal","Déclaration valide"]]) {
+    for (const [nom, resultat] of [["conduite", "Laisser passer"],["rosace", "160 points"],["energie", "177 kWh"],["velos","27 locations"],["signal","Déclaration valide"]]) {
       await click('[data-essai="'+nom+'"]');
       assert.equal((await p.inputValue("#direct-code")).trim(), readFileSync("../exemples/panorama/"+nom+".sialors","utf8").trim());
       await click("#direct-executer");
@@ -295,11 +298,11 @@ try {
     await verifier();
     if (w === 1440) {
       await p.evaluate(() => {
-        localStorage.setItem("sialors.bases.1", "[0,1,1,3,45,-1]");
+        localStorage.setItem("sialors.bases.1", "[0,1,1,3,54,-1]");
         localStorage.setItem("sialors.appris.04", "[0,2,35]");
       });
       await voir("/formation");
-      assert.equal(await p.innerText("#score-total"), "5 / 69");
+      assert.equal(await p.innerText("#score-total"), "5 / 78");
       await click("#continuer");
       await p.waitForURL("**/formation#etape-3");
       await p.keyboard.press("/");
@@ -328,7 +331,7 @@ try {
     console.log(
       nav,
       w,
-      "px · navigation, 4 programmes, recherche, formation, export, 14 langages et 36 mesures",
+      "px · navigation, 5 programmes, recherche, formation, export, 14 langages et 39 mesures",
     );
   }
   assert.deepEqual(erreurs, []);

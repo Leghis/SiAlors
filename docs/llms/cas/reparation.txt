@@ -1,6 +1,6 @@
 # Un centime de trop sur un devis
 
-Commerce et opérations · SiAlors 2.0.0-dev.8 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.9 · Dossiers fictifs
 
 Un réparateur ajoute 2,50 € de frais par intervention payante. Une ligne à zéro est couverte par la garantie. Faut-il demander l’accord du client ?
 
@@ -10,7 +10,7 @@ La fonction facturable écarte les lignes gratuites. La fonction avec_frais ajou
 
 Avec 20 €, 0 € et 30 €, seuls deux frais s’appliquent. Le total vaut 22,50 € + 32,50 €, soit 55 €. À 54,99 € de plafond, un centime suffit à demander l’accord.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reparation/regle.sialors?v=2.0.0-dev.8) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reparation/lot.csv?v=2.0.0-dev.8)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reparation/regle.sialors?v=2.0.0-dev.9) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/reparation/lot.csv?v=2.0.0-dev.9)
 
 ## Comment lire la décision
 

@@ -2,7 +2,7 @@
 
 SiAlors est un langage de programmation en français, créé par passion pour les langages et leur fonctionnement. Pour le découvrir, choisissez un exemple qui vous intrigue, changez une ligne et observez son effet. Le typage est statique et la syntaxe se lit dans les exemples ci-dessous.
 
-**Version d’essai 2.0.0-dev.8** · [Programmer dans le navigateur](https://sialors.ayinamaerik.workers.dev/#comprendre) · [Formation](https://sialors.ayinamaerik.workers.dev/formation) · [Référence](docs/langage.md) · [Journal](https://sialors.ayinamaerik.workers.dev/formation?aide=changelog) · [Documentation pour les assistants](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.txt?v=2.0.0-dev.8)
+**Version d’essai 2.0.0-dev.9** · [Programmer dans le navigateur](https://sialors.ayinamaerik.workers.dev/#comprendre) · [Formation](https://sialors.ayinamaerik.workers.dev/formation) · [Référence](docs/langage.md) · [Journal](https://sialors.ayinamaerik.workers.dev/formation?aide=changelog) · [Documentation pour les assistants](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.txt?v=2.0.0-dev.9)
 
 ```sialors
 fonction saluer(nom : texte) : texte
@@ -24,6 +24,7 @@ La fonction reçoit et renvoie du texte. La ligne 6 affiche « Bonjour SiAlors �
 
 | Domaine | Notions et exemples à essayer |
 | --- | --- |
+| Simulation | [Conduite autonome sur un circuit fictif](https://sialors.ayinamaerik.workers.dev/?programme=conduite#comprendre) · [Lire le programme](exemples/panorama/conduite.sialors) |
 | Algorithmes | [Une rosace en 160 points](https://sialors.ayinamaerik.workers.dev/?programme=rosace#comprendre) · [Parcours d’un graphe avec un cycle](projets/programmes/trajet/principal.sialors) |
 | Données | [Séries de mesures](https://sialors.ayinamaerik.workers.dev/?programme=energie#comprendre) · [Structures, options et variantes](https://sialors.ayinamaerik.workers.dev/formation#etape-24) · [Dates et durées](projets/programmes/calendrier/principal.sialors) |
 | Fichiers et modules | [Décoder du JSON](https://sialors.ayinamaerik.workers.dev/formation#etape-17) · [Lire un fichier](https://sialors.ayinamaerik.workers.dev/formation#etape-38) · [Bibliothèque de collections](programme/standard/series.sialors) |
@@ -37,7 +38,7 @@ La fonction reçoit et renvoie du texte. La ligne 6 affiche « Bonjour SiAlors �
 
 ## Découvrir le langage dans le navigateur
 
-Les [24 exemples interactifs](https://sialors.ayinamaerik.workers.dev/#comprendre) se modifient directement dans la page. [La formation](https://sialors.ayinamaerik.workers.dev/formation) propose 45 exercices de programmation et 24 exercices de règles. Les suggestions arrivent dès la première lettre. Ctrl + Espace affiche la liste à la demande. Appuyez sur Entrée pour insérer un modèle, Tab pour passer d’une valeur à l’autre et Échap pour fermer la liste.
+Les [25 exemples interactifs](https://sialors.ayinamaerik.workers.dev/#comprendre) se modifient directement dans la page. [La formation](https://sialors.ayinamaerik.workers.dev/formation) propose 54 exercices de programmation et 24 exercices de règles. Les suggestions arrivent dès la première lettre. Ctrl + Espace affiche la liste à la demande. Appuyez sur Entrée pour insérer un modèle, Tab pour passer d’une valeur à l’autre et Échap pour fermer la liste.
 
 Le navigateur utilise WebAssembly. Il exécute les programmes sans accès à la machine et vérifie les droits des autres projets. Ouvrir un port ou une base et accéder aux fichiers demandent le terminal et les autorisations correspondantes. Le classifieur et les prévisions intégrés fonctionnent localement, sans service d’inférence. [Comparer les scénarios, les limites et les erreurs](https://sialors.ayinamaerik.workers.dev/comparer).
 
@@ -45,6 +46,7 @@ Le navigateur utilise WebAssembly. Il exécute les programmes sans accès à la 
 
 | Programme | Une ligne à changer | Conséquence observable |
 | --- | --- | --- |
+| [Partir au vert](https://sialors.ayinamaerik.workers.dev/?programme=conduite#comprendre) | À la ligne 2, remplacer 46 par 0 | Le trajet passe de 34 à 23,4 secondes. La voiture bleue arrive à un autre moment. |
 | [Faire émerger une île](https://sialors.ayinamaerik.workers.dev/?programme=relief#comprendre) | Passer la mer de 5 à 10 | 99 des 361 parcelles restent émergées, contre 251 au départ. |
 | [Changer de métro](https://sialors.ayinamaerik.workers.dev/?programme=metro#comprendre) | Réduire les travaux de 12 à 2 minutes | Le meilleur itinéraire passe de 14 à 9 minutes. |
 | [Dessiner un arbre](https://sialors.ayinamaerik.workers.dev/?programme=canopee#comprendre) | Passer de 8 à 6 étages | Il reste 63 branches sur les 255 initiales. |
@@ -52,9 +54,15 @@ Le navigateur utilise WebAssembly. Il exécute les programmes sans accès à la 
 | [Tester une anomalie](https://sialors.ayinamaerik.workers.dev/?programme=sonar#comprendre) | Remplacer la mesure de 60 par 20 | L’alerte disparaît. Le calcul ne dit pas ce qui a causé l’écart. |
 | [Examiner un mois](https://sialors.ayinamaerik.workers.dev/?programme=fevrier#comprendre) | Remplacer l’année 2028 par 2100 | Février perd un jour. 2100 est un multiple de 100, mais pas de 400. |
 
-Retrouvez [les fichiers source de la galerie](exemples/panorama/) ou [sa description en texte](docs/llms/panorama.txt). Sur Mac, le lanceur `Essayer SiAlors.command` propose six démonstrations. Pour les essais des éditions précédentes, utilisez `--historique`.
+Retrouvez [les fichiers source de la galerie](exemples/panorama/) ou [sa description en texte](docs/llms/panorama.txt). Sur Mac, le lanceur `Essayer SiAlors.command` propose sept démonstrations. Pour les essais des éditions précédentes, utilisez `--historique`.
 
 ## Dans cette édition
+
+[Le circuit](exemples/panorama/conduite.sialors) montre comment écrire une simulation. Toutes les 200 millisecondes simulées, SiAlors lit l’état du feu et la position d’une autre voiture, choisit une manœuvre et met à jour la vitesse. Sur la page d’accueil, posez le curseur sur « Trafic » puis cliquez sur « Voir la ligne ». Les courbes, la distance et le dessin sont calculés à partir de la sortie du programme. Les positions sont fictives. Il n’y a ni caméra, ni modèle de perception, ni commande de véhicule.
+
+La commande [`natif`](docs/calcul-natif.md) construit une application sans machine Go embarquée pour un premier ensemble de calculs purs. Les programmes liés à des règles ou à des services, les modèles et les pilotes gardent SIA2. [L’extension pour Visual Studio Code](editeur/vscode/README.md) propose des complétions dès la première lettre, des diagnostics et un lancement local dans WebAssembly. Les [paquets d’essai pour Mac et Linux](docs/installation.md) restent privés. Le dépôt contient les sources, les instructions de construction et les relevés.
+
+### Exemple de service à plusieurs hôtes
 
 Une station a transmis un relevé. La connexion tombe avant la réponse. [Rejouez la scène](https://sialors.ayinamaerik.workers.dev/formation?projet=relais), puis, dans la règle Dépôt, cochez « Clé déjà connue », puis activez et désactivez « Même contenu ». Vous verrez pourquoi le service renvoie le reçu initial dans un cas et refuse la nouvelle mesure dans l’autre.
 
@@ -85,8 +93,8 @@ Depuis la dev.7, `sialors creer nom` et `siac creer nom` créent un programme sa
 | --- | --- |
 | Créer un programme | `demarrage`, `trajet`, `calendrier`, `parallele`, `devis` |
 | Créer un client ou un service | `echo`, `client`, `messagerie`, `envois`, `achats`, `boutique`, `retours`, `echeances`, `relais` |
-| Vérifier les résultats | [Bilan de l’édition](docs/bilan-2.0-dev.8.md) · [Comparatif reproductible](banc/README.md) · [Campagnes de mesures](docs/mesures) |
-| Comprendre le moteur | [Architecture](ARCHITECTURE.md) · [Choix de la dev.8](docs/architecture-2.0-dev.8.md) · [Feuille de route](docs/feuille-de-route.md) |
+| Vérifier les résultats | [Bilan de l’édition](docs/bilan-2.0-dev.9.md) · [Comparatif reproductible](banc/README.md) · [Campagnes de mesures](docs/mesures) |
+| Comprendre le moteur | [Architecture](ARCHITECTURE.md) · [Choix de la dev.9](docs/architecture-2.0-dev.9.md) · [Feuille de route](docs/feuille-de-route.md) |
 | Utiliser l’archive Mac distribuée séparément | [Installation et vérifications](docs/installation.md) |
 
 ## Où commencer
@@ -95,23 +103,34 @@ Pour apprendre, suivez le premier exercice. Pour découvrir l’implémentation,
 
 ### Documentation pour les assistants
 
-Si un lecteur ne peut pas ouvrir le domaine du site, donnez-lui [le sommaire en texte brut sur GitHub](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.txt?v=2.0.0-dev.8). Il permet de retrouver les règles, les données fictives et les explications sans ouvrir une page interactive. Gardez le numéro de version dans les liens pour éviter de relire une copie en cache de l’édition précédente.
+Si un lecteur ne peut pas ouvrir le domaine du site, donnez-lui [le sommaire en texte brut sur GitHub](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.txt?v=2.0.0-dev.9). Il permet de retrouver les règles, les données fictives et les explications sans ouvrir une page interactive. Gardez le numéro de version dans les liens pour éviter de relire une copie en cache de l’édition précédente.
 
-- [Référence complète](https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt?v=2.0.0-dev.8) ou [quatorze chapitres de 12 Kio au plus](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres.txt?v=2.0.0-dev.8).
-- [Cours pas à pas en onze chapitres](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/formation.txt?v=2.0.0-dev.8) et [les 24 programmes de la galerie](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/panorama.txt?v=2.0.0-dev.8).
-- [Guide autonome et vingt-trois exemples](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt?v=2.0.0-dev.8) et [sommaire JSON](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.json?v=2.0.0-dev.8) avec les lignes et les empreintes.
-- [Les 37 situations expliquées](docs/llms/cas) dont [les tickets en attente](docs/llms/cas/support.txt) et [la revue des achats](docs/llms/cas/achats.txt). Chaque fiche relie trois décisions à leurs conditions et indique les deux commandes à essayer.
+- [Référence complète](https://raw.githubusercontent.com/Leghis/SiAlors/main/langage.txt?v=2.0.0-dev.9) ou [chapitres de 12 Kio au plus](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/chapitres.txt?v=2.0.0-dev.9).
+- [Cours pas à pas en dix-sept chapitres](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/formation.txt?v=2.0.0-dev.9) et [les 25 programmes de la galerie](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/panorama.txt?v=2.0.0-dev.9).
+- [Guide autonome et vingt-trois exemples](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms-full.txt?v=2.0.0-dev.9) et [sommaire JSON](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.json?v=2.0.0-dev.9) avec les lignes et les empreintes.
+- [Les 40 situations expliquées](docs/llms/cas) dont [les tickets en attente](docs/llms/cas/support.txt) et [la revue des achats](docs/llms/cas/achats.txt). Chaque fiche relie trois décisions à leurs conditions et indique les deux commandes à essayer.
 - [Index LLM](https://sialors.ayinamaerik.workers.dev/llms.txt), [référence par chapitres](https://sialors.ayinamaerik.workers.dev/llms/chapitres.txt), [guide autonome](https://sialors.ayinamaerik.workers.dev/llms-full.txt) et [sommaire JSON](https://sialors.ayinamaerik.workers.dev/llms.json). Dans la distribution, les mêmes ressources se trouvent dans `site/dist`. L’index indique toujours la version exacte des ateliers concernés.
 
 ## Écrire du code hors connexion
 
-Après `make site`, lancez `cd site && node hors-ligne.mjs ../bin/editeur.html --editeur`. Ouvrez `bin/editeur.html` dans un navigateur récent. Le fichier réunit les 24 exemples, l’éditeur et le moteur WebAssembly. Essayez de modifier la hauteur de la mer dans [l’île](exemples/panorama/relief.sialors) ou la règle de [l’automate cellulaire](exemples/panorama/cellules.sialors). Les images représentent les nombres renvoyés par le programme.
+Après `make site`, lancez `cd site && node hors-ligne.mjs ../bin/editeur.html --editeur`. Ouvrez `bin/editeur.html` dans un navigateur récent. Le fichier réunit les 25 exemples, l’éditeur et le moteur WebAssembly. Essayez de modifier la hauteur de la mer dans [l’île](exemples/panorama/relief.sialors) ou la règle de [l’automate cellulaire](exemples/panorama/cellules.sialors). Les images représentent les nombres renvoyés par le programme.
 
 Pour un projet, ouvrez `principal.sialors` avec ses modules. Chaque fichier reste en mémoire dans son onglet. L’autocomplétion tient compte des changements dans les modules. Utilisez Ctrl ou ⌘ + S pour télécharger une copie du fichier actif avant de fermer la page. Les limites de chargement sont de huit modules, 32 Kio par fichier et 256 Kio au total.
 
 ## Exercices et archive Mac
 
-Une fois le site construit, `cd site && npm run archive` prépare une archive pour navigateur avec `Editeur.html` et six ateliers utilisables hors connexion. `Relais.html` simule une panne puis permet de rapprocher les reçus. `Echeances.html` propose une coupure avant ou après validation, un filtre et un calendrier. L’archive Mac privée contient `Avis.html` pour relire et simuler les décisions. Son fichier `Atelier.html` contient les six exercices du cours et la machine WebAssembly. Ouvrez-le localement dans un navigateur récent. Convertissez une masse en texte et observez pourquoi l’addition s’arrête. À la sixième étape, corrigez une confusion entre grammes et centimes dans le module, puis téléchargez le prix en JSON. `Retours.html` conserve le premier atelier sur la règle de retour et `Comparatif.html` les mesures détaillées. [Décisions sur les types et les collections](docs/types-2.0-dev.2.md) · [Bilan de la dev.1](docs/bilan-2.0-dev.1.md).
+Une fois le site construit, `cd site && npm run archive` prépare un dossier portable. Lancez le site local pour retrouver les **78 activités de formation** avec leur plan. Vous pouvez aussi ouvrir directement `Editeur.html`, les six ateliers autonomes ou `Essai.html` dans un navigateur récent. Cette dernière page sert à comparer deux manières de résoudre le même exercice. Le [guide de l’essai facultatif](distribution/guide-essai.md) précise ce que contient le relevé local.
+
+| À essayer | Archive du site | Archive complète pour Mac |
+| --- | --- | --- |
+| Construire un type et télécharger le tarif en JSON en six étapes | `Colis.html` | `Atelier.html` |
+| Repérer l’effet d’un centime sur une règle | `Remboursement.html` | `Retours.html` |
+| Comparer les résultats de deux versions du programme | `Avis.html` | `Avis.html` |
+| Examiner une prévision et un avis du modèle | `Vigilance.html` | `Vigilance.html` |
+| Simuler une coupure avant ou après validation | `Echeances.html` | `Echeances.html` |
+| Retrouver un reçu sur un second hôte | `Relais.html` | `Relais.html` |
+
+Dans l’archive Mac privée, `Comparatif.html` présente les mesures détaillées. Voir aussi les [décisions sur les types et les collections](docs/types-2.0-dev.2.md) et le [bilan de la dev.1](docs/bilan-2.0-dev.1.md).
 
 Depuis le dossier extrait sur un Mac avec puce Apple, les commandes suivantes n’ouvrent aucun accès réseau. Pour comparer les deux lecteurs, remplacez `siac` par `sialors`.
 
@@ -136,7 +155,22 @@ Depuis le dossier extrait sur un Mac avec puce Apple, les commandes suivantes n�
 - **Enregistrer.** Les tables prennent des décimaux et des valeurs facultatives. Les API permettent une adresse par référence et les méthodes GET, POST, PUT, PATCH et DELETE. Toute écriture exige un rôle, une transaction et une clé de reprise.
 - **Prévoir.** `ia.tendance` estime une prochaine période. `ia.arbitrer` permet d’organiser une relecture. La précision dépend de l’historique, y compris quand la charge change brusquement.
 
-Les programmes fournis dans le dossier [exemples](exemples/) utilisent des données fictives. Les [37 situations de la formation](https://sialors.ayinamaerik.workers.dev/formation?exemple=liste) proposent 111 essais. Pour reprendre un ancien projet, consultez les [parcours et exemples des séries 0.x et 1.0](docs/parcours-historiques.md).
+Les programmes fournis dans le dossier [exemples](exemples/) utilisent des données fictives. Les [40 situations de la formation](https://sialors.ayinamaerik.workers.dev/formation?exemple=liste) proposent 120 essais. Pour reprendre un ancien projet, consultez les [parcours et exemples des séries 0.x et 1.0](docs/parcours-historiques.md).
+
+## Construire une application de calcul
+
+Depuis la racine du dépôt après `make executable`, avec des noms de sortie libres et un compilateur système Clang ou GCC compatible, comparez les deux constructions sur le même trajet.
+
+```sh
+./bin/siac compiler exemples/panorama/conduite.sialors bin/circuit-sia2
+./bin/siac emettre-c exemples/panorama/conduite.sialors bin/circuit.c
+./bin/siac natif exemples/panorama/conduite.sialors bin/circuit
+./bin/circuit-sia2 > bin/trajet-sia2.txt
+./bin/circuit > bin/trajet-natif.txt
+cmp bin/trajet-sia2.txt bin/trajet-natif.txt
+```
+
+Pour tester l’extension sans registre externe, utilisez `make extension` et choisissez `bin/SiAlors.vsix` dans la commande d’installation depuis un fichier VSIX. La [formation](https://sialors.ayinamaerik.workers.dev/formation#etape-51) guide la construction pas à pas.
 
 ## Exemples de règles à simuler
 

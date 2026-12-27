@@ -1,0 +1,312 @@
+# SiAlors 2.0.0-dev.9 · 16 · IA, agents et étapes
+
+Avancé · Combiner un classement et plusieurs étapes sans accorder automatiquement le droit d’agir. Revoir /formation#lecon-11
+
+## Règle 15 · Classer un message
+
+Chaque ligne classe associe une phrase à un sujet. Le modèle apprend quels mots apparaissent le plus souvent avec chaque sujet. La fonction classer lui donne un message et un seuil.
+
+L’équipe a fixé un seuil de 80. Une phrase sous ce seuil doit rester à relire. Modifiez le dernier nombre dans l’appel au modèle.
+
+Partie à modifier
+
+```text
+classer(accueil, message, 60)
+```
+
+Indice · Avec 60, « colis » suffit. Remplacez cette valeur par 80.
+
+Corrigé
+
+```sialors
+modèle accueil
+  classe livraison "colis livraison retard"
+  classe livraison "commande colis suivi"
+  classe facture "facture paiement montant"
+  classe facture "facture paiement reçu"
+fin
+règle tri
+  entrée message : texte
+  soit motif = classer(accueil, message, 80)
+  si motif = inconnu alors vérifier
+  si motif = livraison alors proposer "Logistique"
+  sinon proposer "Facturation"
+fin
+
+exemple "Un seul indice"
+  avec message = "colis"
+  alors vérifier
+fin
+
+exemple "Deux indices"
+  avec message = "colis en retard"
+  alors proposer "Logistique"
+fin
+```
+
+« colis » obtient 75 et devient inconnu. Avec « retard », le score atteint 86 et la règle propose la logistique.
+
+Un seul mot laisse la demande incertaine. L’expression « colis en retard » apporte assez d’indices pour proposer la logistique dans ce modèle.
+
+/formation#lecon-15
+
+## Règle 16 · Interpréter le score
+
+score_ia donne un entier de 0 à 100. Une égalité donne zéro. Un score élevé peut accompagner une erreur, notamment quand un message contient une négation.
+
+Un score strictement inférieur à 75 demande une relecture. Lisez le score calculé pour chaque phrase au lieu de donner une note fixe.
+
+Partie à modifier
+
+```text
+75
+```
+
+Indice · Appelez score_ia avec le nom du modèle accueil, puis le texte message.
+
+Corrigé
+
+```sialors
+modèle accueil
+  classe livraison "colis livraison retard"
+  classe livraison "commande colis suivi"
+  classe facture "facture paiement montant"
+  classe facture "facture paiement reçu"
+fin
+règle tri
+  entrée message : texte
+  soit score = score_ia(accueil, message)
+  si score < 75 alors vérifier
+  sinon conserver
+fin
+
+exemple "Deux sujets à égalité"
+  avec message = "colis facture"
+  alors vérifier
+fin
+
+exemple "À la limite"
+  avec message = "colis"
+  alors conserver
+fin
+```
+
+« colis » atteint exactement 75. « colis facture » laisse le modèle à égalité. Faites varier ces phrases sur la page IA.
+
+Un score sert à évaluer une proposition. Une demande qui mélange colis et facture exige de conserver le doute.
+
+/formation#lecon-16
+
+## Règle 17 · Enchaîner deux étapes
+
+Un workflow est une suite d’étapes. Chaque étape donne un nom à son résultat. La suivante peut utiliser ce nom pour continuer le calcul.
+
+Une palette commence à quatre cartons pleins. Utilisez le nombre de cartons calculé à la première étape. Toutes les pièces de cet exercice remplissent des cartons entiers.
+
+Partie à modifier
+
+```text
+pieces >= 4
+```
+
+Indice · La palette dépend du nombre de cartons, pas du nombre de pièces. Gardez le signe >= pour inclure le quatrième carton.
+
+Corrigé
+
+```sialors
+workflow emballage
+  entrée pieces : entier
+  entrée capacite : entier
+  étape cartons = pieces / capacite
+  étape palette = cartons >= 4
+  si palette alors proposer "Palette"
+  sinon conserver
+fin
+
+exemple "Trois cartons"
+  avec pieces = 30, capacite = 10
+  alors conserver
+fin
+
+exemple "Quatre cartons"
+  avec pieces = 40, capacite = 10
+  alors proposer "Palette"
+fin
+```
+
+30 pièces à 10 par carton donnent 3 cartons. Avec 40 pièces, on atteint la limite de 4.
+
+Trente pièces remplissent trois cartons de dix. Quarante en remplissent quatre. Le nombre de cartons calculé par la première étape détermine la suivante.
+
+/formation#lecon-17
+
+## Règle 18 · Choisir un outil
+
+Lisez le code en trois temps. Les deux fonctions calculent un délai. Le modèle choisit un sujet. L’agent associe ce sujet à une fonction. Une fonction appelée par un agent est un outil. Le modèle reconnaît le sujet. La ligne outil indique quel calcul effectuer pour ce sujet. Le texte reçu reste une donnée.
+
+Un colis bénéficie de 48 heures. Une facture doit être revue dès 24 heures. Corrigez le nom de la fonction que l’agent doit appeler pour une facture.
+
+Partie à modifier
+
+```text
+suivi
+```
+
+Indice · Regardez les deux fonctions du haut. Laquelle retire 24 heures ? Écrivez seulement son nom.
+
+Corrigé
+
+```sialors
+fonction suivi(h : entier) : entier = h - 48
+fonction comptes(h : entier) : entier = h - 24
+modèle sujet
+  classe livraison "colis livraison retard"
+  classe livraison "commande colis suivi"
+  classe facture "facture paiement montant"
+  classe facture "facture paiement reçu"
+fin
+agent accueil
+  modèle sujet seuil 80
+  outil livraison = suivi
+  outil facture = comptes
+fin
+workflow reclamation
+  entrée message : texte
+  entrée heures : entier
+  exiger heures >= 0 sinon erreur DELAI "Durée négative."
+  étape ecart = confier(accueil, message, heures)
+  étape hors_delai = ecart >= 0
+  si hors_delai alors proposer "Ouvrir un dossier"
+  sinon conserver
+fin
+
+exemple "Colis après 30 heures"
+  avec message = "colis retard", heures = 30
+  alors conserver
+fin
+
+exemple "Facture après 30 heures"
+  avec message = "montant paiement", heures = 30
+  alors proposer "Ouvrir un dossier"
+fin
+```
+
+Après 30 heures, l’écart vaut 6 pour une facture et −18 pour un colis. La même règle décide à partir du signe du résultat.
+
+Le premier texte relève du transport. Seul le texte sur le montant et le paiement doit déclencher la demande destinée aux comptes.
+
+/formation#lecon-18
+
+## Règle 19 · S’arrêter en cas de doute
+
+Le score du modèle peut être insuffisant. Dans ce cas, confier arrête les étapes et rend vérifier. Le programme ne choisit aucun outil par défaut.
+
+« colis » seul vaut 75 sur 100. L’équipe demande une relecture en dessous de 80. Relevez le seuil de l’agent pour appliquer cette consigne.
+
+Partie à modifier
+
+```text
+60
+```
+
+Indice · La limite voulue est 80. Changez uniquement le nombre de la ligne modèle sujet seuil.
+
+Corrigé
+
+```sialors
+fonction suivi(h : entier) : entier = h - 48
+fonction comptes(h : entier) : entier = h - 24
+modèle sujet
+  classe livraison "colis livraison retard"
+  classe livraison "commande colis suivi"
+  classe facture "facture paiement montant"
+  classe facture "facture paiement reçu"
+fin
+agent accueil
+  modèle sujet seuil 80
+  outil livraison = suivi
+  outil facture = comptes
+fin
+workflow reclamation
+  entrée message : texte
+  entrée heures : entier
+  exiger heures >= 0 sinon erreur DELAI "Durée négative."
+  étape ecart = confier(accueil, message, heures)
+  étape hors_delai = ecart >= 0
+  si hors_delai alors proposer "Ouvrir un dossier"
+  sinon conserver
+fin
+
+exemple "Mot isolé"
+  avec message = "colis", heures = 60
+  alors vérifier
+fin
+
+exemple "Facture après 30 heures"
+  avec message = "montant paiement", heures = 30
+  alors proposer "Ouvrir un dossier"
+fin
+```
+
+Un indice faible impose une relecture, même après 60 heures. Un message classé avec un score de 86 permet au calcul de continuer.
+
+Un message ancien reste incertain si son sujet manque de précision. Le seuil s’applique au score du modèle et le délai s’applique au message.
+
+/formation#lecon-19
+
+## Règle 20 · Suspendre une proposition
+
+La réponse vérifier a deux causes possibles. L’agent peut manquer d’indices ou le programme peut avoir besoin d’une autorisation que l’application n’a pas encore fournie.
+
+Le délai est dépassé. Faites dépendre la proposition du droit escalade. Le navigateur teste votre programme sans ce droit.
+
+Partie à modifier
+
+```text
+proposer "Ouvrir un dossier"
+```
+
+Indice · Gardez le libellé et ajoutez requiert suivi de la capacité escalade après les guillemets.
+
+Corrigé
+
+```sialors
+fonction suivi(h : entier) : entier = h - 48
+fonction comptes(h : entier) : entier = h - 24
+modèle sujet
+  classe livraison "colis livraison retard"
+  classe livraison "commande colis suivi"
+  classe facture "facture paiement montant"
+  classe facture "facture paiement reçu"
+fin
+agent accueil
+  modèle sujet seuil 80
+  outil livraison = suivi
+  outil facture = comptes
+fin
+workflow reclamation
+  entrée message : texte
+  entrée heures : entier
+  exiger heures >= 0 sinon erreur DELAI "Durée négative."
+  étape ecart = confier(accueil, message, heures)
+  étape hors_delai = ecart >= 0
+  si hors_delai alors proposer "Ouvrir un dossier" requiert escalade
+  sinon conserver
+fin
+
+exemple "Facture après 30 heures"
+  avec message = "montant paiement", heures = 30
+  alors vérifier
+fin
+
+exemple "Colis après 30 heures"
+  avec message = "colis retard", heures = 30
+  alors conserver
+fin
+```
+
+Le dossier en retard attend l’accord d’une personne habilitée. Dans le projet guidé sur les agents, modifiez la révision après l’accord pour vérifier qu’il devient inutilisable sur la nouvelle version.
+
+La proposition d’ouverture d’un dossier exige un droit. En son absence, le moteur demande une vérification même si le classement correspond.
+
+/formation#lecon-20

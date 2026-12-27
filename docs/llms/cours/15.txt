@@ -1,0 +1,129 @@
+# SiAlors 2.0.0-dev.9 · 15 · Droits et échéances
+
+Pratique · Protéger un export et traiter les limites d’un calendrier. Revoir /formation#lecon-9
+
+## Règle 12 · Protéger un export
+
+Commencez par lire les conditions dans l’ordre. La règle s’arrête si des données restent visibles. Pour un extrait masqué, elle regarde ensuite le nombre de lignes.
+
+Un fichier masqué de 100 lignes ou plus doit être relu. Protégez la proposition avec la capacité partage. Le moteur travaille ici sans autorisation.
+
+Partie à modifier
+
+```text
+proposer "Relecture du fichier"
+```
+
+Indice · Conservez la proposition et ajoutez la permission requise après ses guillemets. Le nom du droit est partage.
+
+Corrigé
+
+```sialors
+règle extrait
+  entrée masque : booléen
+  entrée lignes : entier
+  si non masque alors vérifier
+  si lignes >= 100 alors proposer "Relecture du fichier" requiert partage
+  sinon conserver
+fin
+
+exemple "Accord absent"
+  avec masque = vrai, lignes = 100
+  alors vérifier
+fin
+
+exemple "Sous le seuil"
+  avec masque = vrai, lignes = 99
+  alors conserver
+fin
+```
+
+Le gros export masqué requiert un contrôle. Le petit export est conservé. Dans une application, un accord peut aussi être limité à une seule version du fichier.
+
+Cent lignes masquées atteignent la limite. Sans droit de partage, le moteur demande une relecture. À 99 lignes, la règle conserve la situation.
+
+/formation#lecon-12
+
+## Règle 13 · Compter les jours
+
+Le mot soit nomme ici une durée calculée. Une fonction est un calcul auquel on donne des valeurs entre parenthèses. jours_entre soustrait la première date de la seconde. L’ordre compte.
+
+Proposez une prolongation après cinq jours de prêt. Retrouvez le nombre de jours du départ au retour. Le premier jour vaut zéro.
+
+Partie à modifier
+
+```text
+jours_entre(retour, depart)
+```
+
+Indice · Mettez depart avant la virgule et retour après.
+
+Corrigé
+
+```sialors
+règle prêt
+  entrée depart : date
+  entrée retour : date
+  soit duree = jours_entre(depart, retour)
+  si duree > 5 alors proposer "Prolongation"
+  sinon conserver
+fin
+
+exemple "Cinq jours"
+  avec depart = "2028-02-27", retour = "2028-03-03"
+  alors conserver
+fin
+
+exemple "Six jours"
+  avec depart = "2028-02-27", retour = "2028-03-04"
+  alors proposer "Prolongation"
+fin
+```
+
+Le mois de février 2028 a 29 jours. Du 27 février au 3 mars, cinq jours s’écoulent.
+
+Le calendrier tient compte du 29 février 2028. Entre le 27 février et le 3 mars, cinq jours se sont écoulés. Le 4 mars donne six jours.
+
+/formation#lecon-13
+
+## Règle 14 · Calculer une échéance
+
+ajouter_jours renvoie une nouvelle date. Donnez d’abord la date connue, puis le nombre de jours à ajouter.
+
+Une visite impose une vérification dès le soixantième jour après la révision. Calculez la date de cette limite.
+
+Partie à modifier
+
+```text
+ajouter_jours(revision, 59)
+```
+
+Indice · Le lendemain vaut 1. La limite vaut donc 60.
+
+Corrigé
+
+```sialors
+règle visite
+  entrée revision : date
+  entrée controle : date
+  soit limite = ajouter_jours(revision, 60)
+  si controle >= $limite alors vérifier
+  sinon conserver
+fin
+
+exemple "La veille"
+  avec revision = "2028-01-01", controle = "2028-02-29"
+  alors conserver
+fin
+
+exemple "Jour inclus"
+  avec revision = "2028-01-01", controle = "2028-03-01"
+  alors vérifier
+fin
+```
+
+Le contrôle est demandé le jour même de la limite grâce à >=.
+
+Soixante jours après le 1er janvier 2028, nous arrivons au 1er mars. Le 29 février précède l’échéance d’un jour.
+
+/formation#lecon-14

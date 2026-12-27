@@ -1,0 +1,242 @@
+{
+  "A": {
+    "reprise-linux": [
+      {
+        "architecture": "arm64",
+        "avis": 28,
+        "dossiers": 28,
+        "ecritures": 56,
+        "evenements": 28,
+        "noyau": "ebf299aa6829b15166008db24b076ac0a8b3e778c72ed66be488742aaf05d741",
+        "octets": 225280,
+        "recus": 60,
+        "restaurationNS": 432428000
+      },
+      {
+        "architecture": "amd64",
+        "avis": 28,
+        "dossiers": 28,
+        "ecritures": 56,
+        "evenements": 28,
+        "noyau": "8ce908a8cb28d55adcacacf8a16609fa400e07a8826f0084ae5b13b8cb91b9ab",
+        "octets": 225280,
+        "recus": 60,
+        "restaurationNS": 1519884080
+      }
+    ],
+    "restauration": [
+      {
+        "aExaminer": 28,
+        "applicationNS": 20306792,
+        "ecritures": 56,
+        "essaiNS": 16791541,
+        "lignes": {
+          "metier_commandes": 2,
+          "metier_dossiers": 28,
+          "sa_avis": 28,
+          "sa_capacite": 1,
+          "sa_messages": 28,
+          "sa_politiques": 1,
+          "sa_requetes": 60
+        },
+        "octets": 225280,
+        "origine": "2.0.0-dev.8",
+        "outil": "sialors",
+        "pilote": "SQLite",
+        "restaurationNS": 53707791,
+        "retourNS": 25477833,
+        "sauvegardeNS": 20045875,
+        "version": "2.0.0-dev.9"
+      },
+      {
+        "aExaminer": 28,
+        "applicationNS": 16716083,
+        "ecritures": 56,
+        "essaiNS": 32400000,
+        "lignes": {
+          "metier_commandes": 2,
+          "metier_dossiers": 28,
+          "sa_avis": 28,
+          "sa_capacite": 1,
+          "sa_messages": 28,
+          "sa_politiques": 1,
+          "sa_requetes": 60
+        },
+        "octets": 225280,
+        "origine": "2.0.0-dev.8",
+        "outil": "siac",
+        "pilote": "SQLite",
+        "restaurationNS": 30952125,
+        "retourNS": 17267083,
+        "sauvegardeNS": 17616084,
+        "version": "2.0.0-dev.9"
+      },
+      {
+        "aExaminer": 28,
+        "applicationNS": 37279417,
+        "ecritures": 56,
+        "essaiNS": 41114083,
+        "lignes": {
+          "metier_commandes": 2,
+          "metier_dossiers": 28,
+          "sa_avis": 28,
+          "sa_capacite": 1,
+          "sa_messages": 28,
+          "sa_politiques": 1,
+          "sa_requetes": 60
+        },
+        "octets": 95584,
+        "origine": "2.0.0-dev.8",
+        "outil": "sialors",
+        "pilote": "PostgreSQL",
+        "restaurationNS": 294246209,
+        "retourNS": 35784000,
+        "sauvegardeNS": 383639417,
+        "version": "2.0.0-dev.9"
+      },
+      {
+        "aExaminer": 28,
+        "applicationNS": 37216542,
+        "ecritures": 56,
+        "essaiNS": 21952292,
+        "lignes": {
+          "metier_commandes": 2,
+          "metier_dossiers": 28,
+          "sa_avis": 28,
+          "sa_capacite": 1,
+          "sa_messages": 28,
+          "sa_politiques": 1,
+          "sa_requetes": 60
+        },
+        "octets": 95584,
+        "origine": "2.0.0-dev.8",
+        "outil": "siac",
+        "pilote": "PostgreSQL",
+        "restaurationNS": 72094750,
+        "retourNS": 25452208,
+        "sauvegardeNS": 41715833,
+        "version": "2.0.0-dev.9"
+      }
+    ]
+  },
+  "B": {
+    "reprise-linux": [
+      {
+        "architecture": "arm64",
+        "avis": 28,
+        "dossiers": 28,
+        "ecritures": 56,
+        "evenements": 28,
+        "noyau": "ebf299aa6829b15166008db24b076ac0a8b3e778c72ed66be488742aaf05d741",
+        "octets": 225280,
+        "recus": 60,
+        "restaurationNS": 284922000
+      },
+      {
+        "architecture": "amd64",
+        "avis": 28,
+        "dossiers": 28,
+        "ecritures": 56,
+        "evenements": 28,
+        "noyau": "8ce908a8cb28d55adcacacf8a16609fa400e07a8826f0084ae5b13b8cb91b9ab",
+        "octets": 225280,
+        "recus": 60,
+        "restaurationNS": 415157000
+      }
+    ],
+    "restauration": [
+      {
+        "aExaminer": 28,
+        "applicationNS": 21442292,
+        "ecritures": 56,
+        "essaiNS": 21709208,
+        "lignes": {
+          "metier_commandes": 2,
+          "metier_dossiers": 28,
+          "sa_avis": 28,
+          "sa_capacite": 1,
+          "sa_messages": 28,
+          "sa_politiques": 1,
+          "sa_requetes": 60
+        },
+        "octets": 225280,
+        "origine": "2.0.0-dev.8",
+        "outil": "sialors",
+        "pilote": "SQLite",
+        "restaurationNS": 47809375,
+        "retourNS": 46890208,
+        "sauvegardeNS": 23610500,
+        "version": "2.0.0-dev.9"
+      },
+      {
+        "aExaminer": 28,
+        "applicationNS": 17877417,
+        "ecritures": 56,
+        "essaiNS": 26154167,
+        "lignes": {
+          "metier_commandes": 2,
+          "metier_dossiers": 28,
+          "sa_avis": 28,
+          "sa_capacite": 1,
+          "sa_messages": 28,
+          "sa_politiques": 1,
+          "sa_requetes": 60
+        },
+        "octets": 225280,
+        "origine": "2.0.0-dev.8",
+        "outil": "siac",
+        "pilote": "SQLite",
+        "restaurationNS": 50932500,
+        "retourNS": 26767459,
+        "sauvegardeNS": 29876417,
+        "version": "2.0.0-dev.9"
+      },
+      {
+        "aExaminer": 28,
+        "applicationNS": 72224292,
+        "ecritures": 56,
+        "essaiNS": 39621208,
+        "lignes": {
+          "metier_commandes": 2,
+          "metier_dossiers": 28,
+          "sa_avis": 28,
+          "sa_capacite": 1,
+          "sa_messages": 28,
+          "sa_politiques": 1,
+          "sa_requetes": 60
+        },
+        "octets": 95584,
+        "origine": "2.0.0-dev.8",
+        "outil": "sialors",
+        "pilote": "PostgreSQL",
+        "restaurationNS": 130403584,
+        "retourNS": 38596166,
+        "sauvegardeNS": 108303500,
+        "version": "2.0.0-dev.9"
+      },
+      {
+        "aExaminer": 28,
+        "applicationNS": 46203208,
+        "ecritures": 56,
+        "essaiNS": 27375625,
+        "lignes": {
+          "metier_commandes": 2,
+          "metier_dossiers": 28,
+          "sa_avis": 28,
+          "sa_capacite": 1,
+          "sa_messages": 28,
+          "sa_politiques": 1,
+          "sa_requetes": 60
+        },
+        "octets": 95584,
+        "origine": "2.0.0-dev.8",
+        "outil": "siac",
+        "pilote": "PostgreSQL",
+        "restaurationNS": 107181750,
+        "retourNS": 39957333,
+        "sauvegardeNS": 66268708,
+        "version": "2.0.0-dev.9"
+      }
+    ]
+  }
+}

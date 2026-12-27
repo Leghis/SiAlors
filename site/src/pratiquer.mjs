@@ -379,7 +379,7 @@ fin`,
 
   exercice(
     "Déclarer la lecture d’un fichier",
-    "Un programme précise le fichier qu’il veut lire. Le vérificateur compare son contenu aux droits demandés. Le navigateur peut faire ce contrôle sans ouvrir votre disque.",
+    "Un programme précise le fichier qu’il veut lire. Le vérificateur compare les accès écrits dans le code aux droits déclarés. Le navigateur peut faire ce contrôle sans ouvrir votre disque.",
     "La lecture porte sur mesures.txt. Corrigez la déclaration de droit, puis vérifiez le programme.",
     `utiliser fichiers
 programme sismographe
@@ -572,6 +572,193 @@ fin`,
     "Le navigateur vérifie les droits sans ouvrir la base ni le réseau. Pour comprendre la perte d’une réponse, simulez la panne de la station.",
     ["9444", "9445", "base:BASE_PRIVEE\nconnexion:https://10.0.2.56:9445/bulletins\nécoute:https://127.0.0.1:9443"],
     { verifier:true, lien:"/formation?projet=relais",action:"Suivre un bulletin sur deux hôtes" },
+  ),
+  exercice(
+    "Passer du temps à la distance",
+    "Une simulation avance par petits pas de durée fixe. Ici, cinq pas font une seconde. La vitesse est exprimée en centimètres par pas. Ajouter une vitesse à chaque tour donne la nouvelle position.",
+    "Le mobile avance de 140 cm par pas. Affichez sa position après une seconde. Attention à la dernière borne de l’intervalle.",
+    `programme piste
+  soit avance = 140
+  variable position = 0
+  pour chaque tour dans intervalle(0, 5)
+    position devient position + avance
+  fin
+  afficher position
+fin`,
+    ["intervalle(0, 5)", "intervalle(0, 4)"],
+    "700",
+    "Avec 5 comme seconde borne, la boucle parcourt 0, 1, 2, 3 puis 4.",
+    "Cinq déplacements de 140 cm donnent 700 cm, soit sept mètres. Dans la simulation complète, la vitesse change selon la situation.",
+    ["avance = 140", "avance = 80", "400"],
+  ),
+  exercice(
+    "Choisir une manœuvre",
+    "Une fonction peut s’arrêter dès son premier retourner. Il faut alors examiner d’abord la situation prioritaire. Sur notre piste fictive, le feu rouge prime sur la disponibilité de la voie.",
+    "La voie est libre mais le feu est rouge. Corrigez la première condition pour que le mobile attende. Gardez le test du passage au vert.",
+    `fonction choix(rouge : booléen, libre : booléen) : texte
+  si rouge alors
+    retourner "attendre"
+  fin
+  si libre alors
+    retourner "passer"
+  fin
+  retourner "patienter"
+fin
+programme piste
+  afficher choix(vrai, vrai)
+fin
+test "Voie libre au vert"
+  vérifier choix(faux, vrai) = "passer"
+fin`,
+    ["si rouge alors", "si non rouge alors"],
+    "attendre",
+    "Le paramètre rouge suffit à décider si la première branche doit être prise.",
+    "Le premier retour évite d’interpréter une voie libre comme une autorisation. L’autre essai place un voisin sur cette voie, au vert.",
+    ["afficher choix(vrai, vrai)", "afficher choix(faux, faux)", "patienter"],
+    { tests: 1 },
+  ),
+  exercice(
+    "Trouver une limite de passage",
+    "Pour comparer deux positions sur un axe, on soustrait celle du véhicule suivi à celle du véhicule observé. La différence est positive quand le voisin est devant. Les distances sont celles d’un jeu de données fictif.",
+    "Dans cet exercice, la voie n’est considérée libre que pour un écart strictement supérieur à 1 400 cm devant ou à 2 600 cm derrière. Corrigez la première comparaison.",
+    `fonction libre(ecart : entier) : booléen
+  retourner ecart > 1400 ou ecart < -2600
+fin
+programme piste
+  afficher libre(10400 - 9000)
+fin
+test "Derrière"
+  vérifier libre(-2601)
+  vérifier non libre(-2600)
+fin`,
+    ["ecart > 1400", "ecart >= 1400"],
+    "faux",
+    "Le signe > exclut la borne. Le signe >= l’accepte.",
+    "La différence vaut exactement 1 400. Une seule unité supplémentaire change la réponse. Ces seuils servent à apprendre les comparaisons.",
+    ["10400 - 9000", "10401 - 9000", "vrai"],
+    { tests: 1 },
+  ),
+  exercice(
+    "Tracer un déplacement latéral",
+    "La position latérale passe de 175 à −175 cm en seize pas. La courbe démarre et finit en douceur. Pour conserver des entiers, on effectue tout le produit avant d’utiliser quotient.",
+    "Retrouvez le milieu entre les deux voies à mi-parcours. Le déplacement doit être nul au début et atteindre 350 cm au dernier pas.",
+    `fonction cote(pas : entier) : entier
+  vérifier pas >= 0 et pas <= 16
+  soit parcours = 350 * pas * pas * (48 - 2 * pas)
+  retourner 175 - quotient(parcours, 4096)
+fin
+programme piste
+  afficher cote(8)
+fin
+test "Aux extrémités"
+  vérifier cote(0) = 175
+  vérifier cote(16) = -175
+fin`,
+    ["parcours, 4096", "parcours, 2048"],
+    "0",
+    "Au pas 16, le facteur 16 × 16 × (48 − 32) vaut 4 096. Divisez par ce facteur.",
+    "Au huitième pas, la moitié du déplacement est faite. Le mobile passe entre les voies. Les deux tests vérifient les extrémités.",
+    ["afficher cote(8)", "afficher cote(12)", "-120"],
+    { tests: 1 },
+  ),
+  exercice(
+    "Mesurer un arrêt",
+    "Une mesure n’est utile qu’avec son unité. Comptez les instants où la vitesse vaut zéro. Chaque observation représente 200 millisecondes. Le produit donne la durée de l’arrêt.",
+    "Trois observations consécutives indiquent une vitesse nulle. N’ajoutez au compteur que les vitesses nulles et affichez la durée totale en millisecondes.",
+    `programme arret
+  soit vitesses = [24, 12, 0, 0, 0, 8, 16]
+  variable pauses = 0
+  pour chaque vitesse dans vitesses
+    si vitesse = 0 alors
+      pauses devient pauses + 1
+    fin
+  fin
+  afficher pauses * 200
+fin`,
+    ["si vitesse = 0", "si vitesse > 0"],
+    "600",
+    "Pour reconnaître un arrêt, comparez la vitesse à zéro avec le signe =.",
+    "Les trois valeurs nulles forment un seul arrêt de 600 ms. Dans le trajet complet, choisissez Feu, faites avancer le curseur puis trouvez la ligne qui choisit la manœuvre.",
+    ["0, 0, 0", "0, 0, 8", "400"],
+    { lien:"/?programme=conduite#comprendre", action:"Suivre le trajet complet" },
+  ),
+  exercice(
+    "Séparer le calcul de la lecture",
+    "Une fonction pure reçoit tout ce qui lui est nécessaire dans ses paramètres. Pour tester un calcul sans lire un capteur, on lui fournit des valeurs fictives. L’acquisition des mesures reste à la charge de l’application.",
+    "La fonction doit calculer une différence pour n’importe quelle première mesure. Remplacez la constante par le paramètre debut.",
+    `fonction variation(debut : entier, dernier : entier) : entier
+  retourner dernier - debut
+fin
+programme mesure
+  afficher variation(18, 24)
+fin
+test "Baisse"
+  vérifier variation(8, 3) = -5
+fin`,
+    ["dernier - debut", "dernier - 12"],
+    "6",
+    "La seconde mesure peut être inférieure à la première. Le test vérifie ce cas.",
+    "La même fonction peut être testée puis intégrée à un service. Sa version autonome de calcul n’a besoin d’aucun droit sur le système.",
+    ["variation(18, 24)", "variation(24, 18)", "-6"],
+    { tests: 1 },
+  ),
+  exercice(
+    "Préserver la précision",
+    "La division de deux entiers doit tomber juste. Lorsque la valeur finale est fractionnaire et représentable au millionième, on peut choisir deux opérandes décimaux. Les deux modes d’exécution conservent cette règle.",
+    "Trois quarts d’une heure de studio sont utilisés. Obtenez une fraction exacte de l’heure en remplaçant les deux entiers par des décimaux.",
+    `programme studio
+  afficher 3.0 / 4.0
+fin`,
+    ["3.0 / 4.0","3 / 4"],
+    "0.750000",
+    "Ajoutez .0 après chaque nombre. Le point est le séparateur des décimaux dans le code.",
+    "0,75 est représentable exactement. Avec 1.0 / 3.0, le programme signale un calcul inexact. Aucun des deux modes ne choisit un arrondi.",
+    ["3.0 / 4.0","1.0 / 8.0","0.125000"],
+  ),
+  exercice(
+    "Borner le travail",
+    "Chaque passage dans une boucle consomme une partie du budget d’opérations. Deux intervalles imbriqués multiplient le nombre de passages. Le compteur ci-dessous mesure les cases visitées. Une case peut exiger plusieurs opérations du moteur.",
+    "La grille a 8 colonnes et 6 lignes. Parcourez toutes les cases, sans ajouter une ligne de trop.",
+    `programme mosaique
+  soit colonnes = 8
+  soit lignes = 6
+  variable cases = 0
+  pour chaque y dans intervalle(0, lignes)
+    pour chaque x dans intervalle(0, colonnes)
+      cases devient cases + 1
+    fin
+  fin
+  afficher cases
+fin`,
+    ["intervalle(0, lignes)", "intervalle(0, lignes + 1)"],
+    "48",
+    "L’intervalle de 0 à lignes exclut la borne lignes.",
+    "Le bloc intérieur s’exécute 48 fois. Au terminal, siac --json executer mosaique.sialors donne le coût complet, avec les deux boucles et l’affichage.",
+    ["colonnes = 8", "colonnes = 10", "60"],
+  ),
+  exercice(
+    "Livrer un calcul testé",
+    "Une même source peut devenir une application SIA2 ou un programme natif de calcul. Dans le second cas, SiAlors contrôle les opérations utilisées, lance les tests et produit un source C. Le compilateur C de l’ordinateur termine la construction.",
+    "Un rang contient huit places. Prévoyez un rang supplémentaire si des personnes restent debout. Conservez les tests, essayez une autre entrée puis exportez le calcul.",
+    `fonction rangs(nombre : entier) : entier
+  vérifier nombre >= 0 et nombre <= 8000
+  retourner quotient(nombre + 7, 8)
+fin
+programme salle
+  afficher rangs(17)
+fin
+test "Rang plein"
+  vérifier rangs(16) = 2
+fin
+test "Une place en plus"
+  vérifier rangs(9) = 2
+fin`,
+    ["nombre + 7","nombre + 6"],
+    "3",
+    "Avec 17 personnes, on veut trois rangs. Le premier nombre dont le quotient par 8 vaut 3 est 24.",
+    "Le navigateur a exécuté le programme avec WebAssembly. Vous pouvez télécharger les sources et construire le même calcul sur votre poste. Les services et leurs pilotes continuent d’utiliser SIA2.",
+    ["rangs(17)","rangs(16)","2"],
+    { tests: 2 },
   ),
 ];
 

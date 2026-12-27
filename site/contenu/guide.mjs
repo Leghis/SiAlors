@@ -19,6 +19,9 @@ export const guideBody = `<section class="guide"><div class="guidebody">
   afficher "Bonjour"
 fin</code></pre>
 <div class="actions">${action("/formation#etape-1","Modifier le message")}${action("/installer","Installer SiAlors","textlink")}</div>
+<details class="aide-longue"><summary>Comment lancer ce fichier en dehors du navigateur ?</summary>
+<p>Enregistrez les trois lignes dans <code>bonjour.sialors</code>. Depuis un dossier neuf, <code>siac executer bonjour.sialors</code> écrit Bonjour. Pour obtenir un fichier à relancer avec <code>./bonjour</code>, utilisez <code>siac compiler bonjour.sialors bonjour</code>. Le compilateur et la machine sont déjà dans le paquet de poste.</p>
+<p>Pour un calcul compatible, <code>siac natif bonjour.sialors salut</code> construit aussi un programme sans machine SiAlors embarquée. <a class="textlink" href="/formation?aide=technique#calcul-natif">Lire les prérequis et les limites</a>.</p></details>
 <h3>Nommer une valeur et s’en servir</h3><p>La ligne ci-dessous se place entre <code>programme</code> et <code>fin</code>. Touchez chaque élément pour en lire le sens.</p>
 ${lire}
 <pre><code>programme horloge

@@ -1,0 +1,940 @@
+{
+  "version": "2.0.0-dev.9",
+  "source": "73c0236f25f3025c561c6bdc0ba7267d60c6a4389345eea361de9cbcac56bf07",
+  "scenarios": [
+    {
+      "attente": 0,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13676,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Avancer": 57,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "3036b50251b6bf38b4ebc2b85ef0cd9c7c17515be791cb97a1587aeaa303735a"
+    },
+    {
+      "attente": 1,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13675,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 1,
+        "Avancer": 56,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "7148f432d5a71229198239efd9244bac2efac4f1af78bdc011327aa91056dcef"
+    },
+    {
+      "attente": 2,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13674,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 2,
+        "Avancer": 55,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "ca87b3289a9138e05cbae7c23a46da4ecec7c80c0fb05690f23e457ee4fde31a"
+    },
+    {
+      "attente": 3,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13673,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 3,
+        "Avancer": 54,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "80cacf58375b41ebf7ba8d470d4ebc28ae247e757568d63dc1e3de7df3de89ff"
+    },
+    {
+      "attente": 4,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13672,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 4,
+        "Avancer": 53,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "4f3b1ef020b7290a8cd229c7442aa6d960633b49c2ffc00d02b78be0ddfd61d9"
+    },
+    {
+      "attente": 5,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13671,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 5,
+        "Avancer": 52,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "b3f8c6cf3fef99f19a1957209be173abf3251d1ce4e6d85dbd022aa279c574a1"
+    },
+    {
+      "attente": 6,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13670,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 6,
+        "Avancer": 51,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "8bd860a6c4fb0b231fc68c3eb780dcd52c2904fdaf1dfec850bad631f7a984d1"
+    },
+    {
+      "attente": 7,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13669,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 7,
+        "Avancer": 50,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "67b1005e54818fd08b98d8ba55e665e1b6660afbe3c48a44222513577c8bedd7"
+    },
+    {
+      "attente": 8,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13668,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 8,
+        "Avancer": 49,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "c05e5cb6f475164e8d8695268334e1b900c75ad0704e65f82c628f32b18bf556"
+    },
+    {
+      "attente": 9,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13667,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 9,
+        "Avancer": 48,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "16bd5461d7fd69cdca5da5f3450dee4146a27cea10b7f04e8ceb5184a917b660"
+    },
+    {
+      "attente": 10,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13666,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 10,
+        "Avancer": 47,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "b1790796f295320923e8f53a5f23d25a564778fc5ef8d55250939b2305135b91"
+    },
+    {
+      "attente": 11,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13665,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 11,
+        "Avancer": 46,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "96fca771c24064f76d2feb0a4221f4a33895f1b2596bfff35eb910679c9840d5"
+    },
+    {
+      "attente": 12,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13664,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 12,
+        "Avancer": 45,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "0d58fad608d8a328e8492b8747bec5d6145e52443109e362ad5cb841a3a0d77b"
+    },
+    {
+      "attente": 13,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13663,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 13,
+        "Avancer": 44,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "8c240449db9a239092bf58051bb3bc2416d827def6609034f0fc988b726c82c4"
+    },
+    {
+      "attente": 14,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13662,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 14,
+        "Avancer": 43,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "6e3cff381f53f8a932e1919006aa93461c97d542504f1586b9a51d09481abaac"
+    },
+    {
+      "attente": 15,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13661,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 15,
+        "Avancer": 42,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "069433115dfe8a429586ea342a980297f60d8f75fc3cd4b65f231fe169f920fb"
+    },
+    {
+      "attente": 16,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13660,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 16,
+        "Avancer": 41,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "312f879c4ed05f87098932618f72a5d18ef39f5e0af1e2a5d02574f68d9dc857"
+    },
+    {
+      "attente": 17,
+      "tours": 117,
+      "positionCm": 21372,
+      "operations": 13659,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Avancer": 40,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "ca7c3eafc3d7343437df3c4aa39cf79b464ae7c7969a50694c0e3f1718b27d10"
+    },
+    {
+      "attente": 18,
+      "tours": 117,
+      "positionCm": 21356,
+      "operations": 13678,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 1,
+        "Avancer": 39,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "b9bd247409d70fe4038017355d268c3061c36bbd78fafe2200a586acb7308589"
+    },
+    {
+      "attente": 19,
+      "tours": 117,
+      "positionCm": 21312,
+      "operations": 13687,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 2,
+        "Avancer": 38,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "8021903aee54edd9991c6121eba160e516d1469903525c0b9b381eb9269ae971"
+    },
+    {
+      "attente": 20,
+      "tours": 118,
+      "positionCm": 21436,
+      "operations": 13824,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 3,
+        "Avancer": 38,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "8dd7a03dee3a6bdbb44398542ecaba20996449abc092e4f9900fc4cd9d304f5f"
+    },
+    {
+      "attente": 21,
+      "tours": 118,
+      "positionCm": 21332,
+      "operations": 13837,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 4,
+        "Avancer": 37,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "504795792f1ea684c970d7ae7f72a26efd32d1f3297f525ad02f6f92e1c95c07"
+    },
+    {
+      "attente": 22,
+      "tours": 119,
+      "positionCm": 21396,
+      "operations": 13966,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 5,
+        "Avancer": 37,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "de890d8af9aea6713fda6ad0b3abbe4d1ca361cc62ee87ef4dd90132b46d6dbe"
+    },
+    {
+      "attente": 23,
+      "tours": 120,
+      "positionCm": 21432,
+      "operations": 14085,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 6,
+        "Avancer": 37,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "d986dd6c7b5573940cf6fa1ea1486555d29d73e661d52bb36a46fcb3b751d3a2"
+    },
+    {
+      "attente": 24,
+      "tours": 121,
+      "positionCm": 21436,
+      "operations": 14214,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 7,
+        "Avancer": 37,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "aa9675d84b5179e0e0320259ff329055ca15c30b65d12f0c2e2ba5a83b850166"
+    },
+    {
+      "attente": 25,
+      "tours": 122,
+      "positionCm": 21412,
+      "operations": 14333,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 8,
+        "Avancer": 37,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "1c44294c3e19e0a815e791eff69eaf5bcc8f2816637939fbc7d7a0770709012c"
+    },
+    {
+      "attente": 26,
+      "tours": 123,
+      "positionCm": 21356,
+      "operations": 14458,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 9,
+        "Avancer": 37,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "eac2b525e844809ce3d891096aacdd6c4f063a7038427342aa34036fcb3ab867"
+    },
+    {
+      "attente": 27,
+      "tours": 125,
+      "positionCm": 21472,
+      "operations": 14687,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 10,
+        "Avancer": 38,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "523b633cdd4c4a1e0dee9650323c9adf87934d815a4f71a1c3884daa9e590c54"
+    },
+    {
+      "attente": 28,
+      "tours": 126,
+      "positionCm": 21356,
+      "operations": 14812,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 11,
+        "Avancer": 38,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "02959adf30e3d0593529c53af231ac32281c139cdbd14d5b739a35495b85b01a"
+    },
+    {
+      "attente": 29,
+      "tours": 128,
+      "positionCm": 21412,
+      "operations": 15041,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 12,
+        "Avancer": 39,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "21128835222d39e10d1cff78f4405f9f01371611640aa57d20021f54d1023016"
+    },
+    {
+      "attente": 30,
+      "tours": 130,
+      "positionCm": 21436,
+      "operations": 15276,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 13,
+        "Avancer": 40,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "6cd415a1321a208b7990b8ed7e04a5524e9972fb0787616b8e9cb3e37f3a510a"
+    },
+    {
+      "attente": 31,
+      "tours": 132,
+      "positionCm": 21432,
+      "operations": 15501,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 14,
+        "Avancer": 41,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "dd836e18549fbc3a09bf785b0d8d40f454ca9f663aae86c7db032b1a46db85eb"
+    },
+    {
+      "attente": 32,
+      "tours": 134,
+      "positionCm": 21396,
+      "operations": 15736,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 15,
+        "Avancer": 42,
+        "Changer de voie": 16,
+        "Longer les travaux": 11,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "ff0912a0111ebb57b801f73496f3fb39670c07c2c3d97ebb5514a2ff54eceee3"
+    },
+    {
+      "attente": 33,
+      "tours": 171,
+      "positionCm": 21500,
+      "operations": 20486,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Avancer": 44,
+        "Laisser passer": 31,
+        "Changer de voie": 16,
+        "Longer les travaux": 14,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "2287fa21c914865ba151236dbaae2341bcc61315a81f9c639672e3a4c9bf32e8"
+    },
+    {
+      "attente": 34,
+      "tours": 170,
+      "positionCm": 21308,
+      "operations": 20349,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 1,
+        "Avancer": 44,
+        "Laisser passer": 29,
+        "Changer de voie": 16,
+        "Longer les travaux": 14,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "292ebb41093bc6a3ec6387491df57f283864f67ab9455492ac2cc3cc033a8628"
+    },
+    {
+      "attente": 35,
+      "tours": 170,
+      "positionCm": 21308,
+      "operations": 20337,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 2,
+        "Avancer": 44,
+        "Laisser passer": 28,
+        "Changer de voie": 16,
+        "Longer les travaux": 14,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "3f74adecf65ee7abc316aeb653f14faf5d41372a79d2dfe6416c15f59402d7ff"
+    },
+    {
+      "attente": 36,
+      "tours": 170,
+      "positionCm": 21308,
+      "operations": 20325,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 3,
+        "Avancer": 44,
+        "Laisser passer": 27,
+        "Changer de voie": 16,
+        "Longer les travaux": 14,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "277f307f32871a3b5c72616d3d9121eddb1bb4fc47399808e3f0c9d9f024af3c"
+    },
+    {
+      "attente": 37,
+      "tours": 170,
+      "positionCm": 21308,
+      "operations": 20313,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 4,
+        "Avancer": 44,
+        "Laisser passer": 26,
+        "Changer de voie": 16,
+        "Longer les travaux": 14,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "0998170edd3f4c639a35a36294a9c581050a3fb4a965e6a2e63b35fff6d882ac"
+    },
+    {
+      "attente": 38,
+      "tours": 170,
+      "positionCm": 21308,
+      "operations": 20301,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 5,
+        "Avancer": 44,
+        "Laisser passer": 25,
+        "Changer de voie": 16,
+        "Longer les travaux": 14,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "d0a39a0166fe4d1d8c642884e2a3f86c0c7dbcac5d5b9ffea20b7327de5f9dcc"
+    },
+    {
+      "attente": 39,
+      "tours": 170,
+      "positionCm": 21308,
+      "operations": 20289,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 6,
+        "Avancer": 44,
+        "Laisser passer": 24,
+        "Changer de voie": 16,
+        "Longer les travaux": 14,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "44988899abb0c4f48c960a704db5e19afde428849e2a5926a3776a351cf74bc0"
+    },
+    {
+      "attente": 40,
+      "tours": 170,
+      "positionCm": 21308,
+      "operations": 20277,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 7,
+        "Avancer": 44,
+        "Laisser passer": 23,
+        "Changer de voie": 16,
+        "Longer les travaux": 14,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "a44c9d671d2f6b3386ab20a84fe7beee6eb07305c3df2b353d8527819a914149"
+    },
+    {
+      "attente": 41,
+      "tours": 170,
+      "positionCm": 21308,
+      "operations": 20265,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 8,
+        "Avancer": 44,
+        "Laisser passer": 22,
+        "Changer de voie": 16,
+        "Longer les travaux": 14,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "64873f63867688f6f3bc8f76910b34a799f927982f3902825e9034faa916e4ff"
+    },
+    {
+      "attente": 42,
+      "tours": 170,
+      "positionCm": 21308,
+      "operations": 20253,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 9,
+        "Avancer": 44,
+        "Laisser passer": 21,
+        "Changer de voie": 16,
+        "Longer les travaux": 14,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "a49f53bf5d3380a8862c0584a119c6f62f40da2ad0f631d0718d16ce49bf93c6"
+    },
+    {
+      "attente": 43,
+      "tours": 170,
+      "positionCm": 21308,
+      "operations": 20241,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 10,
+        "Avancer": 44,
+        "Laisser passer": 20,
+        "Changer de voie": 16,
+        "Longer les travaux": 14,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "c5d55fa3240a9a643538f8273bfa9151ebbb5aed689519bd59ad84fc739417ce"
+    },
+    {
+      "attente": 44,
+      "tours": 170,
+      "positionCm": 21308,
+      "operations": 20229,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 11,
+        "Avancer": 44,
+        "Laisser passer": 19,
+        "Changer de voie": 16,
+        "Longer les travaux": 14,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "5177aca733631b2ef8827bcdef14d7dbd019c8670a6e3b2b603d13bbbe736131"
+    },
+    {
+      "attente": 45,
+      "tours": 170,
+      "positionCm": 21308,
+      "operations": 20217,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 12,
+        "Avancer": 44,
+        "Laisser passer": 18,
+        "Changer de voie": 16,
+        "Longer les travaux": 14,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "7b1e6364de7223984067140c2b0fbb8c619da5416833f3cba1db9c2100988972"
+    },
+    {
+      "attente": 46,
+      "tours": 170,
+      "positionCm": 21500,
+      "operations": 20179,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 13,
+        "Avancer": 45,
+        "Laisser passer": 17,
+        "Changer de voie": 16,
+        "Longer les travaux": 13,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "5e5f3c1456b648e24e97ecf4a489f350ce2ddd89d7d95acc221d7057dd5c0a3c"
+    },
+    {
+      "attente": 47,
+      "tours": 168,
+      "positionCm": 21364,
+      "operations": 19941,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 14,
+        "Avancer": 44,
+        "Laisser passer": 16,
+        "Changer de voie": 16,
+        "Longer les travaux": 12,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "3499e2279535db03678d8740c2ea6572d2bd026ce9e05101374dbdd020c4bd84"
+    },
+    {
+      "attente": 48,
+      "tours": 167,
+      "positionCm": 21400,
+      "operations": 19783,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 15,
+        "Avancer": 45,
+        "Laisser passer": 15,
+        "Changer de voie": 16,
+        "Longer les travaux": 10,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "b853d2dfaece7b5b30480031eee3d998673a791ffdf6c7585c7a26701ca43975"
+    },
+    {
+      "attente": 49,
+      "tours": 164,
+      "positionCm": 21380,
+      "operations": 19386,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 16,
+        "Avancer": 45,
+        "Laisser passer": 13,
+        "Changer de voie": 16,
+        "Longer les travaux": 8,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "4857a5176ec58501a21f5de90aea6f76cc8f2616760cf9fa0715afe4e0cf7d2d"
+    },
+    {
+      "attente": 50,
+      "tours": 163,
+      "positionCm": 21324,
+      "operations": 19266,
+      "memoireLogique": 5248,
+      "decisions": {
+        "Surveiller le feu": 17,
+        "Freiner au rouge": 16,
+        "Attendre le vert": 17,
+        "Avancer": 44,
+        "Laisser passer": 12,
+        "Changer de voie": 16,
+        "Longer les travaux": 8,
+        "Revenir à droite": 16,
+        "Rejoindre le terminus": 16,
+        "Au terminus": 1
+      },
+      "trace": "308e6db51848d20be1936675081fcc0776ce0204286be45072bdb38d00536156"
+    }
+  ]
+}

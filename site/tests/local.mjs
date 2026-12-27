@@ -1,5 +1,8 @@
 import { strict as assert } from "node:assert";
 import { readFileSync, mkdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { lancerNavigateur } from "./ouvrir.mjs";
@@ -68,7 +71,7 @@ try {
         });
     };
     if (w === 320) await p.click("#theme");
-    assert.equal(await p.locator("#projet-local option").count(), 25);
+    assert.equal(await p.locator("#projet-local option").count(), 26);
     assert.equal(await run(), "Bonjour SiAlors");
     for (const sel of [".sa-completer", ".sa-auto-code"]) {
       const bouton = p.locator("#aide-locale " + sel);
@@ -97,7 +100,41 @@ try {
     await ed.press("Escape");
     await automatique.click();
     assert.equal(await automatique.getAttribute("aria-checked"), "true");
-    await p.selectOption("#projet-local", "8");
+    await p.selectOption("#projet-local", "1");
+    const trajet = await run();
+    assert.match(trajet, /Au terminus$/);
+    await p.press("#position-dessin", "End");
+    assert.equal(await status.innerText(), "Au terminus");
+    await p.press("#position-dessin", "Home");
+    assert.equal(await p.inputValue("#position-dessin"), "1");
+    await capture("trajet");
+    const [c] = await Promise.all([
+      p.waitForEvent("download"),
+      p.click("#natif-local"),
+    ]);
+    assert.equal(c.suggestedFilename(), "calcul.c");
+    const dir = mkdtempSync(resolve(tmpdir(), "sa-editeur-c-"));
+    try {
+      writeFileSync(resolve(dir, "programme.sialors"), await ed.inputValue());
+      const options = { cwd: dir, encoding: "utf8", timeout: 65000 };
+      const cli = resolve("../bin/siac");
+      execFileSync(
+        cli,
+        ["emettre-c", "programme.sialors", "temoin.c"],
+        options,
+      );
+      assert.deepEqual(
+        readFileSync(await c.path()),
+        readFileSync(resolve(dir, "temoin.c")),
+      );
+      if (w === 1360) {
+        execFileSync(cli, ["natif", "programme.sialors", "temoin"], options);
+        assert.equal(execFileSync("./temoin", [], options).trim(), trajet);
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+    await p.selectOption("#projet-local", "9");
     await run();
     await p.waitForSelector("#dessin-local svg");
     await capture("ile");
@@ -208,19 +245,22 @@ try {
         "Ouverture refusée",
     );
     assert.equal(await ed.inputValue(), principal.replace("aire", "doubler"));
-    await p.selectOption("#projet-local", "4");
+    await p.selectOption("#projet-local", "5");
     assert.match(await run(true), /9080/);
+    await p.click("#natif-local");
+    await p.waitForSelector("#stop-local", { state: "hidden" });
+    assert.match(await p.innerText("#detail-local"), /native/);
     await run();
     assert.match(await p.innerText("#detail-local"), /ports/);
-    await p.selectOption("#projet-local", "26");
+    await p.selectOption("#projet-local", "27");
     assert.equal(await run(), "8");
     await p.reload();
-    assert.equal(await p.locator("#projet-local option").count(), 25);
+    assert.equal(await p.locator("#projet-local option").count(), 26);
     await p.close();
     console.log(
       nav,
       w,
-      "éditeur autonome, 24 exemples, dessin, deux fichiers importés, calcul, suggestions, erreur, refus, export et fermeture sans réseau.",
+      "éditeur autonome, 25 exemples, dessin, deux fichiers importés, calcul, suggestions, erreur, refus, export et fermeture sans réseau.",
     );
   }
   assert.deepEqual(incidents, []);

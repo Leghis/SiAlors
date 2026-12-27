@@ -1,345 +1,195 @@
-# SiAlors 2.0.0-dev.8 · 10 · Vérifier une règle
+# SiAlors 2.0.0-dev.9 · 10 · Reprise d’un service
 
-## Règle 9 · Protéger une proposition
+Avancé · Distinguer un dépôt, son reçu et la confirmation de livraison du message. Revoir /formation#etape-41
 
-Une capacité est le nom donné à une permission. Le logiciel qui utilise SiAlors décide de l’accorder. Sans elle, le résultat d’une proposition protégée devient « vérifier ».
+## Programme 43 · Retrouver le reçu d’un dépôt
 
-proposer prépare une réponse à valider. Ici, une capacité est une permission. Le message externe avec pièce jointe exige la permission diffusion_externe. Complétez la décision avec requiert diffusion_externe. Ici, le moteur n’a reçu aucun droit.
+Une station peut présenter deux fois la même clé après une coupure. L’accès est déjà contrôlé ici. Si la clé est connue, comparez le contenu avant de rendre le reçu existant.
 
-Partie à modifier
+Pour une clé connue et un contenu identique, affichez « même reçu ». Un contenu différent doit produire « conflit ».
 
-```text
-proposer "Relecture"
-```
-
-Indice · Après le nom de la proposition, ajoutez requiert puis le nom diffusion_externe.
-
-Corrigé
-
-```sialors
-règle leçon_9
-  entrée externe : booléen
-  entrée fichiers : entier
-  si externe et fichiers > 0 alors proposer "Relecture" requiert diffusion_externe
-  sinon conserver
-fin
-
-exemple "Situation 1"
-  avec externe = vrai, fichiers = 1
-  alors vérifier
-fin
-
-exemple "Situation 2"
-  avec externe = faux, fichiers = 1
-  alors conserver
-fin
-```
-
-Un fichier externe déclenche un contrôle sans autorisation. Une pièce interne ne suit pas cette branche.
-
-Un fichier destiné à une personne extérieure exige le droit de diffusion. Si le droit manque, le moteur demande une relecture. Un fichier interne reste inchangé.
-
-/formation#lecon-9
-
-## Règle 10 · Lire une date
-
-Le type date oblige à fournir un jour qui existe. Écrivez une année, un mois puis un jour. Dans la règle, les guillemets encadrent la date.
-
-Repérez les contrats à relire au plus tard le 31 mars 2027. Incluez le dernier jour du trimestre. La date s’écrit entre guillemets, année en premier.
-
-Partie à modifier
+Point de départ à modifier
 
 ```text
-expiration < "2027-03-31"
+fonction deposer(connue : booléen, identique : booléen) : texte
+  si non connue alors
+    retourner "nouveau dépôt"
+  fin
+  si non identique alors
+    retourner "même reçu"
+  fin
+  retourner "conflit"
+fin
+
+programme station
+  afficher deposer(vrai, vrai)
+fin
 ```
 
-Indice · Le signe < s’arrête la veille de la limite. Ajoutez = pour inclure le dernier jour du mois.
+Indice · La ligne 5 doit accepter un contenu identique. Retirez la négation.
 
-Corrigé
+Une solution
 
 ```sialors
-règle trimestre
-  entrée expiration : date
-  si expiration <= "2027-03-31" alors vérifier
-  sinon conserver
+fonction deposer(connue : booléen, identique : booléen) : texte
+  si non connue alors
+    retourner "nouveau dépôt"
+  fin
+  si identique alors
+    retourner "même reçu"
+  fin
+  retourner "conflit"
 fin
 
-exemple "Dernier jour"
-  avec expiration = "2027-03-31"
-  alors vérifier
-fin
-
-exemple "Lendemain"
-  avec expiration = "2027-04-01"
-  alors conserver
+programme station
+  afficher deposer(vrai, vrai)
 fin
 ```
 
-Le dernier jour du trimestre est inclus. Le lendemain appartient déjà au trimestre suivant.
-
-Le 31 mars est inclus dans la période. Le 1er avril vient après. La comparaison porte sur des jours civils.
-
-/formation#lecon-10
-
-## Règle 11 · Tester un refus
-
-Une précondition est un contrôle obligatoire au début de la règle. Avec exiger, le calcul s’arrête si cette condition est fausse. Un code nomme la cause de l’arrêt.
-
-L’atelier contrôle 200 pièces. Exigez que le nombre de pièces défectueuses ne dépasse pas le total, avec le code COMPTAGE. Le second test attend précisément cette erreur.
-
-Partie à modifier
+Résultat attendu
 
 ```text
-defauts >= 0
+même reçu
 ```
 
-Indice · Vérifiez deux limites avec et. Les défauts doivent être au moins zéro et au plus $total.
+Ici la fonction décrit le choix. Dans le service réel, la clé est limitée au titulaire et à sa route. Le conflit correspond à une réponse HTTP 409.
 
-Corrigé
-
-```sialors
-règle refus
-  entrée total : entier
-  entrée defauts : entier
-  exiger defauts >= 0 et defauts <= $total sinon erreur COMPTAGE "Revoir la saisie."
-  si defauts > 0 alors vérifier
-  sinon conserver
-fin
-
-exemple "Lot entier"
-  avec total = 200, defauts = 200
-  alors vérifier
-fin
-
-exemple "Impossible"
-  avec total = 200, defauts = 201
-  alors erreur COMPTAGE
-fin
-```
-
-Une erreur peut être la bonne réponse. Le test attend COMPTAGE et échoue si le programme accepte une saisie impossible.
-
-200 défauts pour 200 unités est possible. Le nombre 201 est incompatible avec ce total. Le refus COMPTAGE précède l’évaluation du taux.
-
-/formation#lecon-11
-
-## Règle 12 · Protéger un export
-
-Commencez par lire les conditions dans l’ordre. La règle s’arrête si des données restent visibles. Pour un extrait masqué, elle regarde ensuite le nombre de lignes.
-
-Un fichier masqué de 100 lignes ou plus doit être relu. Protégez la proposition avec la capacité partage. Le moteur travaille ici sans autorisation.
-
-Partie à modifier
+Autre essai · Dans la solution, remplacez "deposer(vrai, vrai)" par "deposer(vrai, faux)".
 
 ```text
-proposer "Relecture du fichier"
+conflit
 ```
 
-Indice · Conservez la proposition et ajoutez la permission requise après ses guillemets. Le nom du droit est partage.
+/formation#etape-43
 
-Corrigé
+## Programme 44 · Fixer la fin d’une réservation
 
-```sialors
-règle extrait
-  entrée masque : booléen
-  entrée lignes : entier
-  si non masque alors vérifier
-  si lignes >= 100 alors proposer "Relecture du fichier" requiert partage
-  sinon conserver
-fin
+Un hôte a le droit de terminer un travail pendant une durée appelée bail. Une autre machine peut le reprendre à l’échéance. Le numéro de génération augmente à chaque réservation.
 
-exemple "Accord absent"
-  avec masque = vrai, lignes = 100
-  alors vérifier
-fin
+À 1 500 ms, affichez « expiré ». Avant la limite, le numéro de la réservation doit encore être celui du travail en cours.
 
-exemple "Sous le seuil"
-  avec masque = vrai, lignes = 99
-  alors conserver
-fin
-```
-
-Le gros export masqué requiert un contrôle. Le petit export est conservé. Dans une application, un accord peut aussi être limité à une seule version du fichier.
-
-Cent lignes masquées atteignent la limite. Sans droit de partage, le moteur demande une relecture. À 99 lignes, la règle conserve la situation.
-
-/formation#lecon-12
-
-## Règle 13 · Compter les jours
-
-Le mot soit nomme ici une durée calculée. Une fonction est un calcul auquel on donne des valeurs entre parenthèses. jours_entre soustrait la première date de la seconde. L’ordre compte.
-
-Proposez une prolongation après cinq jours de prêt. Retrouvez le nombre de jours du départ au retour. Le premier jour vaut zéro.
-
-Partie à modifier
+Point de départ à modifier
 
 ```text
-jours_entre(retour, depart)
+fonction etat(numero : entier, generation : entier, instant : entier) : texte
+  si numero != generation alors
+    retourner "ancienne réponse"
+  fin
+  si instant > 1500 alors
+    retourner "expiré"
+  fin
+  retourner "valide"
+fin
+
+programme calcul
+  afficher etat(1, 1, 1500)
+fin
 ```
 
-Indice · Mettez depart avant la virgule et retour après.
+Indice · Incluez l’instant exact de l’échéance dans le cas expiré.
 
-Corrigé
+Une solution
 
 ```sialors
-règle prêt
-  entrée depart : date
-  entrée retour : date
-  soit duree = jours_entre(depart, retour)
-  si duree > 5 alors proposer "Prolongation"
-  sinon conserver
+fonction etat(numero : entier, generation : entier, instant : entier) : texte
+  si numero != generation alors
+    retourner "ancienne réponse"
+  fin
+  si instant >= 1500 alors
+    retourner "expiré"
+  fin
+  retourner "valide"
 fin
 
-exemple "Cinq jours"
-  avec depart = "2028-02-27", retour = "2028-03-03"
-  alors conserver
-fin
-
-exemple "Six jours"
-  avec depart = "2028-02-27", retour = "2028-03-04"
-  alors proposer "Prolongation"
+programme calcul
+  afficher etat(1, 1, 1500)
 fin
 ```
 
-Le mois de février 2028 a 29 jours. Du 27 février au 3 mars, cinq jours s’écoulent.
-
-Le calendrier tient compte du 29 février 2028. Entre le 27 février et le 3 mars, cinq jours se sont écoulés. Le 4 mars donne six jours.
-
-/formation#lecon-13
-
-## Règle 14 · Calculer une échéance
-
-ajouter_jours renvoie une nouvelle date. Donnez d’abord la date connue, puis le nombre de jours à ajouter.
-
-Une visite impose une vérification dès le soixantième jour après la révision. Calculez la date de cette limite.
-
-Partie à modifier
+Résultat attendu
 
 ```text
-ajouter_jours(revision, 59)
+expiré
 ```
 
-Indice · Le lendemain vaut 1. La limite vaut donc 60.
+Une ancienne réponse reste invalide même si le bail suivant dure encore. Sur les hôtes privés, PostgreSQL fournit l’heure et arbitre les réservations.
 
-Corrigé
-
-```sialors
-règle visite
-  entrée revision : date
-  entrée controle : date
-  soit limite = ajouter_jours(revision, 60)
-  si controle >= $limite alors vérifier
-  sinon conserver
-fin
-
-exemple "La veille"
-  avec revision = "2028-01-01", controle = "2028-02-29"
-  alors conserver
-fin
-
-exemple "Jour inclus"
-  avec revision = "2028-01-01", controle = "2028-03-01"
-  alors vérifier
-fin
-```
-
-Le contrôle est demandé le jour même de la limite grâce à >=.
-
-Soixante jours après le 1er janvier 2028, nous arrivons au 1er mars. Le 29 février précède l’échéance d’un jour.
-
-/formation#lecon-14
-
-## Règle 15 · Classer un message
-
-Chaque ligne classe associe une phrase à un sujet. Le modèle apprend quels mots apparaissent le plus souvent avec chaque sujet. La fonction classer lui donne un message et un seuil.
-
-L’équipe a fixé un seuil de 80. Une phrase sous ce seuil doit rester à relire. Modifiez le dernier nombre dans l’appel au modèle.
-
-Partie à modifier
+Autre essai · Dans la solution, remplacez "etat(1, 1, 1500)" par "etat(1, 2, 1510)".
 
 ```text
-classer(accueil, message, 60)
+ancienne réponse
 ```
 
-Indice · Avec 60, « colis » suffit. Remplacez cette valeur par 80.
+/formation#etape-44
 
-Corrigé
+## Programme 45 · Déclarer la livraison d’un bulletin
 
-```sialors
-modèle accueil
-  classe livraison "colis livraison retard"
-  classe livraison "commande colis suivi"
-  classe facture "facture paiement montant"
-  classe facture "facture paiement reçu"
-fin
-règle tri
-  entrée message : texte
-  soit motif = classer(accueil, message, 80)
-  si motif = inconnu alors vérifier
-  si motif = livraison alors proposer "Logistique"
-  sinon proposer "Facturation"
-fin
+Une file persistante garde les messages à traiter. Son destinataire HTTPS doit figurer dans les permissions. Le mot dédupliquer suppose que ce destinataire reconnaît la clé de livraison.
 
-exemple "Un seul indice"
-  avec message = "colis"
-  alors vérifier
-fin
+Corrigez l’adresse pour terminer par /bulletins au pluriel. Vérifiez les trois permissions. Le port de la station reste 9443.
 
-exemple "Deux indices"
-  avec message = "colis en retard"
-  alors proposer "Logistique"
-fin
-```
-
-« colis » obtient 75 et devient inconnu. Avec « retard », le score atteint 86 et la règle propose la logistique.
-
-Un seul mot laisse la demande incertaine. L’expression « colis en retard » apporte assez d’indices pour proposer la logistique dans ce modèle.
-
-/formation#lecon-15
-
-## Règle 16 · Interpréter le score
-
-score_ia donne un entier de 0 à 100. Une égalité donne zéro. Un score élevé peut accompagner une erreur, notamment quand un message contient une négation.
-
-Un score strictement inférieur à 75 demande une relecture. Lisez le score calculé pour chaque phrase au lieu de donner une note fixe.
-
-Partie à modifier
+Point de départ à modifier
 
 ```text
-75
+fonction preparer(x : texte) : texte = x
+file bulletins de texte
+  conserver sur disque
+  réessayer 3 fois
+  livrer "https://10.0.2.56:9444/bulletin" dédupliquer
+  à chaque avis appeler preparer(avis)
+fin
+
+action envoyer() : booléen requiert observation
+  route POST "/releves" en transaction
+  retourner bulletins.envoyer("S17")
+fin
+
+service station
+  écouter https "127.0.0.1:9443"
+  base postgres "BASE_PRIVEE"
+fin
 ```
 
-Indice · Appelez score_ia avec le nom du modèle accueil, puis le texte message.
+Indice · Modifiez uniquement le chemin entre les guillemets de la ligne 5.
 
-Corrigé
+Une solution
 
 ```sialors
-modèle accueil
-  classe livraison "colis livraison retard"
-  classe livraison "commande colis suivi"
-  classe facture "facture paiement montant"
-  classe facture "facture paiement reçu"
-fin
-règle tri
-  entrée message : texte
-  soit score = score_ia(accueil, message)
-  si score < 75 alors vérifier
-  sinon conserver
+fonction preparer(x : texte) : texte = x
+file bulletins de texte
+  conserver sur disque
+  réessayer 3 fois
+  livrer "https://10.0.2.56:9444/bulletins" dédupliquer
+  à chaque avis appeler preparer(avis)
 fin
 
-exemple "Deux sujets à égalité"
-  avec message = "colis facture"
-  alors vérifier
+action envoyer() : booléen requiert observation
+  route POST "/releves" en transaction
+  retourner bulletins.envoyer("S17")
 fin
 
-exemple "À la limite"
-  avec message = "colis"
-  alors conserver
+service station
+  écouter https "127.0.0.1:9443"
+  base postgres "BASE_PRIVEE"
 fin
 ```
 
-« colis » atteint exactement 75. « colis facture » laisse le modèle à égalité. Faites varier ces phrases sur la page IA.
+Droits à vérifier au terminal
 
-Un score sert à évaluer une proposition. Une demande qui mélange colis et facture exige de conserver le doute.
+```text
+base:BASE_PRIVEE
+connexion:https://10.0.2.56:9444/bulletins
+écoute:https://127.0.0.1:9443
+```
 
-/formation#lecon-16
+Le navigateur vérifie les droits sans ouvrir la base ni le réseau. Pour comprendre la perte d’une réponse, simulez la panne de la station.
+
+Autre essai · Dans la solution, remplacez "9444" par "9445".
+
+```text
+base:BASE_PRIVEE
+connexion:https://10.0.2.56:9445/bulletins
+écoute:https://127.0.0.1:9443
+```
+
+/formation#etape-45

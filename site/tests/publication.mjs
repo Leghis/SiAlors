@@ -163,6 +163,41 @@ try {
       }
     } else if(nom!=="envois")assert.equal(contrat.paths["/_avis/{regle}/{reference}/simuler"].post["x-lecture-seule"],true);
   }
+  // Relier la démonstration, les relevés des postes et le code réellement servi.
+  const mesure = (nom) => JSON.parse(lirePublic(nom + "-v2.json"));
+  const piste = mesure("conduite"), controlesCalcul = mesure("calculs");
+  assert.equal(piste.version, version);
+  assert.equal(piste.source,sha(lirePublic("llms/panorama/conduite.sialors")));
+  assert.equal(piste.scenarios.length,51);
+  assert.equal(piste.scenarios.reduce((n, s) => n + s.tours, 0),6999);
+  assert.equal(piste.scenarios[46].tours,170);
+  assert.equal(piste.scenarios[0].tours,117);
+  assert.equal(controlesCalcul.programmes,46);
+  assert.equal(controlesCalcul.comparaisons,226);
+  const paquets = mesure("paquets"), postes = mesure("postes");
+  for (const d of [paquets,postes]) assert.equal(d.version,version);
+  for (const plateforme of ["darwin-arm64","linux-amd64","linux-arm64"]) {
+    const p = paquets.postes[plateforme];
+    const essais = postes.postes[plateforme];
+    assert.equal(essais.length,2);
+    assert.equal(p.pieces["conduite.sialors"],piste.source);
+    assert.ok(!manifest["/"+p.fichier]);
+    assert.ok(essais.every(x=> x.plateforme === plateforme && x.archive===p.archive &&
+      x.amorce===p.pieces["bin/siac"] && x.recuRestaure && x.tests===5 && x.droits===2));
+    assert.equal(essais[0].calcul,essais[1].calcul);
+    if (plateforme.startsWith("linux-")) assert.equal(essais[0].comparaisons,controlesCalcul.comparaisons);
+  }
+  for (const suffixe of ["","-confirmation"]) {
+    const a=mesure("applications"+suffixe),d=mesure("decisions-distribution"+suffixe);
+    assert.equal(a.version,version);
+    assert.equal(d.version,version);
+    assert.equal(a.cas.conduite.natif.executable,postes.postes["darwin-arm64"][0].calcul);
+    for (const nom of ["piste","cible","restaurer"]) {
+      assert.equal(d.cas[nom].dossiers,10000);
+      assert.deepEqual(Object.keys(d.cas[nom].stats).sort(),["Go","JavaScript","Python","SiAlors"]);
+    }
+  }
+  console.log("Le trajet, les deux cibles, leurs trois règles et les six parcours de poste concordent.");
   for(const nom of ["avis","avis-confirmation"]){
     const releve=JSON.parse(lirePublic(nom+"-v2.json"));
     assert.equal(releve.moteur,version);
@@ -171,7 +206,7 @@ try {
   for (const [nom, tours] of [["continu", 24], ["rafales", 12]]) {
     const serie = JSON.parse(lirePublic(nom + "-controle-v2.json"));
     assert.equal(serie.version, "SiAlors " + version);
-    for (const pilote of ["Dev7", "Dev8", "GoMultiple"]) {
+    for (const pilote of ["Dev8", "Dev9", "GoMultiple"]) {
       assert.equal(serie.cas[pilote].length, tours);
       assert.ok(serie.cas[pilote].every(x => x.verifies === 10000 && x.conflits === 0));
     }

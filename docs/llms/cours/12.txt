@@ -1,0 +1,211 @@
+# SiAlors 2.0.0-dev.9 · 12 · Compiler et distribuer
+
+Projet · Isoler le calcul, mesurer son coût et préparer une application utilisable sur un autre poste. Revoir /formation#etape-37
+
+## Programme 51 · Séparer le calcul de la lecture
+
+Une fonction pure reçoit tout ce qui lui est nécessaire dans ses paramètres. Pour tester un calcul sans lire un capteur, on lui fournit des valeurs fictives. L’acquisition des mesures reste à la charge de l’application.
+
+La fonction doit calculer une différence pour n’importe quelle première mesure. Remplacez la constante par le paramètre debut.
+
+Point de départ à modifier
+
+```text
+fonction variation(debut : entier, dernier : entier) : entier
+  retourner dernier - 12
+fin
+programme mesure
+  afficher variation(18, 24)
+fin
+test "Baisse"
+  vérifier variation(8, 3) = -5
+fin
+```
+
+Indice · La seconde mesure peut être inférieure à la première. Le test vérifie ce cas.
+
+Une solution
+
+```sialors
+fonction variation(debut : entier, dernier : entier) : entier
+  retourner dernier - debut
+fin
+programme mesure
+  afficher variation(18, 24)
+fin
+test "Baisse"
+  vérifier variation(8, 3) = -5
+fin
+```
+
+Résultat attendu
+
+```text
+6
+```
+
+La même fonction peut être testée puis intégrée à un service. Sa version autonome de calcul n’a besoin d’aucun droit sur le système.
+
+Autre essai · Dans la solution, remplacez "variation(18, 24)" par "variation(24, 18)".
+
+```text
+-6
+```
+
+/formation#etape-51
+
+## Programme 52 · Préserver la précision
+
+La division de deux entiers doit tomber juste. Lorsque la valeur finale est fractionnaire et représentable au millionième, on peut choisir deux opérandes décimaux. Les deux modes d’exécution conservent cette règle.
+
+Trois quarts d’une heure de studio sont utilisés. Obtenez une fraction exacte de l’heure en remplaçant les deux entiers par des décimaux.
+
+Point de départ à modifier
+
+```text
+programme studio
+  afficher 3 / 4
+fin
+```
+
+Indice · Ajoutez .0 après chaque nombre. Le point est le séparateur des décimaux dans le code.
+
+Une solution
+
+```sialors
+programme studio
+  afficher 3.0 / 4.0
+fin
+```
+
+Résultat attendu
+
+```text
+0.750000
+```
+
+0,75 est représentable exactement. Avec 1.0 / 3.0, le programme signale un calcul inexact. Aucun des deux modes ne choisit un arrondi.
+
+Autre essai · Dans la solution, remplacez "3.0 / 4.0" par "1.0 / 8.0".
+
+```text
+0.125000
+```
+
+/formation#etape-52
+
+## Programme 53 · Borner le travail
+
+Chaque passage dans une boucle consomme une partie du budget d’opérations. Deux intervalles imbriqués multiplient le nombre de passages. Le compteur ci-dessous mesure les cases visitées. Une case peut exiger plusieurs opérations du moteur.
+
+La grille a 8 colonnes et 6 lignes. Parcourez toutes les cases, sans ajouter une ligne de trop.
+
+Point de départ à modifier
+
+```text
+programme mosaique
+  soit colonnes = 8
+  soit lignes = 6
+  variable cases = 0
+  pour chaque y dans intervalle(0, lignes + 1)
+    pour chaque x dans intervalle(0, colonnes)
+      cases devient cases + 1
+    fin
+  fin
+  afficher cases
+fin
+```
+
+Indice · L’intervalle de 0 à lignes exclut la borne lignes.
+
+Une solution
+
+```sialors
+programme mosaique
+  soit colonnes = 8
+  soit lignes = 6
+  variable cases = 0
+  pour chaque y dans intervalle(0, lignes)
+    pour chaque x dans intervalle(0, colonnes)
+      cases devient cases + 1
+    fin
+  fin
+  afficher cases
+fin
+```
+
+Résultat attendu
+
+```text
+48
+```
+
+Le bloc intérieur s’exécute 48 fois. Au terminal, siac --json executer mosaique.sialors donne le coût complet, avec les deux boucles et l’affichage.
+
+Autre essai · Dans la solution, remplacez "colonnes = 8" par "colonnes = 10".
+
+```text
+60
+```
+
+/formation#etape-53
+
+## Programme 54 · Livrer un calcul testé
+
+Une même source peut devenir une application SIA2 ou un programme natif de calcul. Dans le second cas, SiAlors contrôle les opérations utilisées, lance les tests et produit un source C. Le compilateur C de l’ordinateur termine la construction.
+
+Un rang contient huit places. Prévoyez un rang supplémentaire si des personnes restent debout. Conservez les tests, essayez une autre entrée puis exportez le calcul.
+
+Point de départ à modifier
+
+```text
+fonction rangs(nombre : entier) : entier
+  vérifier nombre >= 0 et nombre <= 8000
+  retourner quotient(nombre + 6, 8)
+fin
+programme salle
+  afficher rangs(17)
+fin
+test "Rang plein"
+  vérifier rangs(16) = 2
+fin
+test "Une place en plus"
+  vérifier rangs(9) = 2
+fin
+```
+
+Indice · Avec 17 personnes, on veut trois rangs. Le premier nombre dont le quotient par 8 vaut 3 est 24.
+
+Une solution
+
+```sialors
+fonction rangs(nombre : entier) : entier
+  vérifier nombre >= 0 et nombre <= 8000
+  retourner quotient(nombre + 7, 8)
+fin
+programme salle
+  afficher rangs(17)
+fin
+test "Rang plein"
+  vérifier rangs(16) = 2
+fin
+test "Une place en plus"
+  vérifier rangs(9) = 2
+fin
+```
+
+Résultat attendu
+
+```text
+3
+```
+
+Le navigateur a exécuté le programme avec WebAssembly. Vous pouvez télécharger les sources et construire le même calcul sur votre poste. Les services et leurs pilotes continuent d’utiliser SIA2.
+
+Autre essai · Dans la solution, remplacez "rangs(17)" par "rangs(16)".
+
+```text
+2
+```
+
+/formation#etape-54

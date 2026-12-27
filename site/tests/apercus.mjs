@@ -33,8 +33,8 @@ try {
   const formats = await p.evaluate(() =>
     [...document.querySelectorAll("#taille option")].map((o) => o.value),
   );
-  assert.equal(choix.length, 30);
-  for (const nom of ["panne", "orion", "reservation", "incertitude"])
+  assert.equal(choix.length, 34);
+  for (const nom of ["conduite","travaux","vert","calcul","panne", "orion", "reservation", "incertitude"])
     assert.ok(choix.includes(nom), nom);
   assert.equal(formats.length, 5);
   const verifiees = [];

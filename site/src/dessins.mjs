@@ -1,5 +1,6 @@
 // Le programme produit toutes les données. Ces tracés se limitent à leur mise
 // en forme. Si le format change après une édition, la sortie reste du texte.
+import { sceneConduite } from "./conduite.mjs";
 // Les valeurs et les libellés sont ajoutés comme données, jamais comme du HTML.
 const ns = "http://www.w3.org/2000/svg";
 const creme = "#fff8e5",
@@ -95,6 +96,7 @@ function dessin() {
 export function illustrer(nom, texte, etape = Infinity, petit = false) {
   if (typeof texte !== "string" || !texte.trim() || texte.length > 32768)
     return;
+  if (nom === "conduite") return sceneConduite(texte, etape, petit);
   const champs = texte.trim().split("\n");
   const v = champs.map((s) => (/^-?\d+$/.test(s) ? Number(s) : NaN));
   const { svg, rond, caseP, trait, ligne, poly, courbe, mot, etoile } =
@@ -215,10 +217,15 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
       d.forEach((s, i) => {
         if (s) courbe(s, couleurs[i], petit ? 4.3 : 2.85);
       });
-      return resultat(nombre(coords.length) + " points calculés");
+      return resultat(
+        nombre(coords.length) + " points calculés",
+        nombre(Math.min(coords.length, n * 50)) +
+          " placés dans l’ordre de calcul.",
+      );
     }
     case "relief": {
       if (v.length !== 361 || !entiers(v, -100, 100)) return;
+      const n = pas(19, "Rangées de terrain");
       const sommet = Math.max(0, ...v),
         k = 137 / Math.max(25, sommet),
         j = 10;
@@ -226,7 +233,7 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
         220 + (x - y) * j,
         17 + (x + y) * 4.68 + sommet * k - h * k,
       ];
-      for (let y = 0; y < 19; y++)
+      for (let y = 0; y < n; y++)
         for (let x = 0; x < 19; x++) {
           const z = v[y * 19 + x],
             h = Math.max(z, 0);
@@ -261,7 +268,7 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
           mur(
             d,
             c,
-            y === 18
+            y === n - 1
               ? 8 + h * k
               : (h - Math.max(0, v[(y + 1) * 19 + x])) * k + 0.3,
             z > 0 ? "#428365" : "#215465",
@@ -293,26 +300,41 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
             );
           }
         }
+      const sol = v.slice(0, n * 19).filter((h) => h > 0).length;
+      if (!petit) {
+        mot(24, 36, "Terres", 16, mousse, "start");
+        mot(24, 65, sol, 25, creme, "start");
+        mot(416, 36, "Eau", 16, bleu, "end");
+        mot(416, 65, n * 19 - sol, 25, creme, "end");
+        caseP(39, 335, 362, 7, bleu, 3);
+        if (sol) caseP(39, 335, (362 * sol) / (n * 19), 7, mousse, 3);
+      }
       return resultat(
-        v.filter((n) => n > 0).length + " parcelles émergées",
-        "Grille de 19 × 19 · vue en perspective isométrique",
+        sol + (sol === 1 ? " parcelle émergée" : " parcelles émergées"),
+        n +
+          (n === 1 ? " rangée" : " rangées") +
+          " de 19 · " +
+          nombre(Math.round((sol * 1000) / (n * 19)) / 10) +
+          " % des parcelles au-dessus de l’eau.",
       );
     }
     case "ondes": {
       if (v.length !== 55 * 39 || !entiers(v, -100000, 100000)) return;
+      const n = pas(39, "Rangées du motif");
       const palette = [
-        "#1c5f67",
-        "#2f8990",
-        "#60c1b4",
-        "#a8e0c6",
-        "#fff0c4",
-        "#ffb06d",
-        "#eb7046",
-        "#b7524a",
+        "#23667c",
+        "#328fa1",
+        "#63bfc9",
+        "#a1dfd1",
+        "#fff5d0",
+        "#ffcd96",
+        "#ff9f62",
+        "#ed7049",
+        "#c35042",
       ];
       const d = palette.map(() => ""),
         limite = Math.max(1, ...v.map(Math.abs));
-      for (let i = 0; i < v.length; i++) {
+      for (let i = 0; i < n * 55; i++) {
         const niveau = Math.round(
           (0.5 + 0.5 * Math.sign(v[i]) * Math.sqrt(Math.abs(v[i]) / limite)) *
             (palette.length - 1),
@@ -321,15 +343,25 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
           "M" +
           (14 + (i % 55) * 7.5) +
           " " +
-          (27 + Math.floor(i / 55) * 7.5) +
+          (14 + Math.floor(i / 55) * 7.5) +
           "h.1";
       }
       d.forEach((s, i) => {
         if (s) courbe(s, palette[i], 7.1);
       });
+      if (!petit) {
+        mot(102, 333, "Négatif", 16, bleu, "end");
+        for (const [i, c] of palette.entries())
+          caseP(116 + 23 * i, 319, 21, 15, c, 2);
+        mot(336, 333, "Positif", 16, peche, "start");
+      }
       return resultat(
-        nombre(v.length) + " points d’interférence",
-        "La couleur indique le signe et l’intensité du produit.",
+        nombre(n * 55) + " points d’interférence",
+        "Échelle de −" +
+          nombre(limite) +
+          " à +" +
+          nombre(limite) +
+          " · Le centre clair indique une valeur proche de zéro.",
       );
     }
     case "cellules": {
@@ -425,6 +457,12 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
         return;
       const k = 21,
         chemin = v.slice(225);
+      if (
+        chemin[0] !== 224 ||
+        chemin.at(-1) !== 0 ||
+        chemin.some((x, i) => i > 0 && chemin[i - 1] - x !== v[chemin[i - 1]])
+      )
+        return;
       const xy = (i) => [73 + (i % 15) * k, 28 + Math.floor(i / 15) * k];
       caseP(58, 13, 324, 324, "#0b3029", 8);
       for (let i = 0; i < 225; i++) {
@@ -438,64 +476,86 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
       }
       const n = pas(chemin.length, "Positions");
       ligne(chemin.slice(0, n).map(xy), orange, 5);
-      rond(...xy(0), 6, or);
+      rond(...xy(224), 5, peche);
+      rond(...xy(0), 8, or);
       rond(...xy(chemin[n - 1]), 7, creme, {
         stroke: orange,
         "stroke-width": 3,
       });
       return resultat(
-        chemin.length - 1 + " déplacements",
+        n - 1 + (n === 2 ? " déplacement" : " déplacements"),
         "Du coin inférieur droit jusqu’à la sortie en jaune.",
       );
     }
     case "metro": {
       if (
-        v.length < 3 ||
-        v.length > 9 ||
+        v.length < 24 ||
+        v.length > 28 ||
         !entiers(v, 0, 10000) ||
-        !entiers(v.slice(1), 0, 5)
+        !entiers(v.slice(22), 0, 5)
       )
         return;
       const arrets = [
-        [45, 177],
-        [141, 81],
-        [286, 81],
-        [137, 269],
-        [307, 269],
-        [395, 181],
+        [42, 177],
+        [140, 76],
+        [292, 76],
+        [132, 273],
+        [296, 273],
+        [394, 179],
       ];
-      const parcours = v.slice(1).reverse();
       const noms = ["Parc", "Atelier", "Jardin", "Canal", "Quai", "Phare"];
+      const arcs = tuiles(v.slice(0, 21), 3);
+      const parcours = v.slice(22).reverse(),
+        duree = v[21];
+      if (
+        arcs.some(([x, y, t]) => x > 5 || y > 5 || t > 99) ||
+        parcours[0] !== 0 ||
+        parcours.at(-1) !== 5
+      )
+        return;
+      const cumuls = [0];
+      for (let j = 1; j < parcours.length; j++) {
+        const arc = arcs.find(
+          ([u, v]) => u === parcours[j - 1] && v === parcours[j],
+        );
+        if (!arc) return;
+        cumuls.push(cumuls.at(-1) + arc[2]);
+      }
+      if (cumuls.at(-1) !== duree) return;
+      const n = pas(parcours.length, "Stations"),
+        visite = parcours.slice(0, n);
       for (let x = 20; x < 440; x += 26)
         for (let y = 15; y < 350; y += 26) rond(x, y, 1, "#508371");
-      courbe("M280 -10C100 142 368 210 195 360", "#26666a", 36);
-      courbe("M280 -10C100 142 368 210 195 360", "#388584", 2);
-      for (const l of [
-        [0, 1, 2, 5],
-        [0, 3, 4, 5],
-        [1, 4],
-      ])
-        ligne(
-          l.map((i) => arrets[i]),
-          gris,
-          7,
-        );
+      courbe("M266 -10C98 142 368 210 195 360", "#26666a", 36);
+      courbe("M266 -10C98 142 368 210 195 360", "#388584", 2);
+      for (const [u, w] of arcs) ligne([arrets[u], arrets[w]], gris, 6);
       ligne(
-        parcours.map((i) => arrets[i]),
+        visite.map((i) => arrets[i]),
         orange,
-        10,
+        9,
       );
-      arrets.forEach(([x, y], i) => {
-        rond(x, y, 12, pin, {
-          stroke: parcours.includes(i) ? creme : gris,
-          "stroke-width": 4,
+      for (const [u, w, t] of arcs) {
+        const x = (arrets[u][0] + arrets[w][0]) / 2,
+          y = (arrets[u][1] + arrets[w][1]) / 2;
+        const active =
+          visite.includes(u) && visite[visite.indexOf(u) + 1] === w;
+        rond(x, y, 14, pin, {
+          stroke: active ? peche : gris,
+          "stroke-width": 1.8,
         });
-        if (parcours.includes(i)) rond(x, y, 5, or);
-        mot(x, y + (y < 180 ? -23 : 38), noms[i], 18, creme);
+        mot(x, y + 5, t, 15, active ? peche : creme);
+      }
+      arrets.forEach(([x, y], i) => {
+        rond(x, y, 11, pin, {
+          stroke: visite.includes(i) ? creme : gris,
+          "stroke-width": 3.8,
+        });
+        if (visite.includes(i)) rond(x, y, 5, or);
+        mot(x, y + (y < 178 ? -23 : 38), noms[i], 18, creme);
       });
       return resultat(
-        v[0] + " minutes",
-        parcours.map((i) => noms[i]).join(" → "),
+        cumuls[n - 1] + (cumuls[n - 1] === 1 ? " minute" : " minutes"),
+        visite.map((i) => noms[i]).join(" → "),
       );
     }
     case "tri": {
@@ -517,10 +577,35 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
         )
       )
         return;
+      if (etats.length > etats[0].length) return;
       const n = pas(etats.length, "Étapes"),
         val = etats[n - 1],
         maximum = Math.max(1, ...etats.flat()),
         k = 394 / val.length;
+      // Retrouver la dernière insertion à partir des deux listes réelles.
+      const origine = n - 1,
+        avant = etats[Math.max(0, n - 2)];
+      let place = origine;
+      if (n > 1) {
+        while (
+          place > 0 &&
+          avant[place - 1] === val[place] &&
+          val[place] !== avant[origine]
+        )
+          place--;
+        const attendu = avant.slice();
+        attendu.splice(place, 0, ...attendu.splice(origine, 1));
+        if (attendu.some((x, j) => x !== val[j])) return;
+        const px = (j) => 23 + k * (j + 0.5);
+        const debut = px(origine),
+          fin = px(place);
+        if (place !== origine) {
+          trait(debut, 29, fin, 29, peche, 2.8);
+          rond(debut, 29, 4, peche);
+          trait(fin + 6, 23, fin, 29, peche, 2.8);
+          trait(fin + 6, 35, fin, 29, peche, 2.8);
+        } else rond(fin, 29, 5, peche);
+      }
       const y = (t) => 296 - (225 * t) / maximum;
       for (let i = 0; i < 4; i++)
         trait(19, 296 - i * 75, 420, 296 - i * 75, gris, 1, {
@@ -534,23 +619,35 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
           296 - b,
           k * 0.7,
           b,
-          i === n - 1 ? orange : i < n ? mousse : "#4e9282",
+          i === place ? orange : i < n ? mousse : "#4e9282",
           k * 0.16,
         );
         if (val.length <= 15 && maximum <= 999)
-          mot(x, 284 - b, t, 17, i === n - 1 ? peche : creme);
+          mot(x, 284 - b, t, 17, i === place ? peche : creme);
       });
       trait(24, 310, 21 + k * n, 310, or, 3);
       return resultat(
         n === 1
           ? "Liste de départ"
-          : n === etats.length
+          : n === etats.length &&
+              (val.every((t, i) => !i || val[i - 1] <= t) ||
+                val.every((t, i) => !i || val[i - 1] >= t))
             ? "Liste triée"
             : "Insertion " + (n - 1),
         n +
           " sur " +
           etats.length +
-          " · La ligne souligne la partie déjà traitée.",
+          " · " +
+          (n === 1
+            ? "La première valeur est déjà à sa place."
+            : place === origine
+              ? val[place] + " reste à la même place."
+              : val[place] +
+                " passe de la position " +
+                (origine + 1) +
+                " à la position " +
+                (place + 1) +
+                "."),
       );
     }
     case "robot": {
@@ -569,7 +666,8 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
         t = Math.min(...ys) - 1,
         w = Math.max(...xs) - l + 2,
         h = Math.max(...ys) - t + 2;
-      const k = Math.min(45, 398 / w, 312 / h);
+      if (w * h > 900) return;
+      const k = Math.min(42, 380 / w, 294 / h);
       const xy = ([x, y]) => [
         220 + (x - l - w / 2 + 0.5) * k,
         175 + (y - t - h / 2 + 0.5) * k,
@@ -587,6 +685,18 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
           );
         }
       const trace = trajet.slice(0, n).map(xy);
+      const [gx, gy] = trace[0];
+      rond(gx, gy, 0.29 * k, pin, {
+        stroke: mousse,
+        "stroke-width": Math.max(1, k * 0.045),
+      });
+      if (k > 18) {
+        const [nx, ny] = xy([w + l - 1, t]);
+        mot(nx, ny - 2, "N", 17, creme);
+        trait(nx, ny + 2, nx, ny + 16, mousse, 2);
+        trait(nx - 4, ny + 8, nx, ny + 2, mousse, 2);
+        trait(nx + 4, ny + 8, nx, ny + 2, mousse, 2);
+      }
       ligne(trace, or, k * 0.16);
       for (const p of trace) rond(...p, k * 0.105, peche);
       const [x, y] = trace.at(-1);
@@ -611,46 +721,73 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
         return;
       const traj = tuiles(v, 2),
         n = pas(traj.length, "Positions");
-      const xmax = Math.max(...traj.map((p) => p[0]), 1),
-        ymax = Math.max(...traj.map((p) => p[1]), 1);
-      const k = Math.min(383 / xmax, 230 / ymax);
-      const p = traj.map(([x, y]) => [28 + x * k, 287 - y * k]);
-      for (let i = 0; i < 65; i++)
+      // Les deux expériences partagent leurs règles graduées. Une modification
+      // plus grande étend les deux axes uniformément, toujours en mètres.
+      const xmax = Math.max(...traj.map((t) => t[0] / 200)),
+        ymax = Math.max(...traj.map((t) => t[1] / 200));
+      const unite = Math.max(1, Math.ceil(Math.max(xmax / 175, ymax / 85)));
+      const k = 2.17 / unite;
+      const p = traj.map(([x, y]) => [30 + (x * k) / 200, 279 - (y * k) / 200]);
+      for (let i = 0; i < 54; i++)
         rond(
-          18 + ((i * 179) % 400),
-          12 + ((i * i * 31) % 201),
-          i % 11 === 0 ? 2 : 1,
+          20 + ((i * 179) % 400),
+          16 + ((i * i * 31) % 194),
+          i % 11 === 0 ? 1.7 : 0.93,
           mousse,
           { opacity: 0.55 },
         );
-      rond(354, 65, 45, or);
-      rond(337, 52, 7, "#efad53");
-      rond(373, 78, 11, "#efad53");
+      rond(363, 58, 38, or);
+      for (const [x, y, r] of [
+        [353, 41, 6],
+        [378, 52, 9],
+        [345, 71, 8],
+        [368, 80, 6],
+      ])
+        rond(x, y, r, "#ecae54");
       poly(
         [
-          [8, 299],
-          [75, 238],
-          [103, 253],
-          [156, 218],
-          [239, 278],
-          [284, 260],
-          [358, 286],
-          [431, 244],
-          [431, 314],
-          [8, 314],
+          [6, 285],
+          [69, 235],
+          [112, 256],
+          [169, 222],
+          [244, 271],
+          [289, 259],
+          [358, 285],
+          [430, 231],
+          [430, 297],
+          [6, 297],
         ],
-        "#286453",
+        "#246759",
       );
-      trait(15, 299, 425, 299, mousse, 2);
+      for (let j = 0; j < 5; j++) {
+        const x = 30 + j * k * 40 * unite;
+        trait(x, 84, x, 295, "#487c70", 1.2, { "stroke-dasharray": "2 7" });
+        mot(x, 318, 40 * j * unite, 16, mousse);
+        trait(x, 282, x, 292, creme, 1.8);
+      }
+      mot(412, 318, "m", 16, peche);
+      trait(15, 286, 426, 286, mousse, 1.9);
       ligne(p, gris, 2, { "stroke-dasharray": "4 6" });
-      ligne(p.slice(0, n), peche, 4);
+      ligne(p.slice(0, n), peche, 3.8);
       const [x, y] = p[n - 1];
-      rond(x, y, 11, orange, { stroke: creme, "stroke-width": 3 });
+      trait(x, y, x, 283, or, 1.7, { "stroke-dasharray": "4 5" });
+      const h = traj[n - 1][1] / 200;
+      mot(26, 40, "Altitude", 16, mousse, "start");
+      mot(26, 69, nombre(h) + " m", 25, creme, "start", 680);
+      const [xa, ya] = p[traj.findIndex((t) => t[1] / 200 === ymax)];
+      if (n === traj.length && ya > 102) {
+        mot(xa, ya - 18, nombre(ymax) + " m", 16, peche);
+        rond(xa, ya, 4, or);
+      }
+      rond(x, y, 14, orange, { opacity: 0.25 });
+      rond(x, y, 8.5, orange, { stroke: creme, "stroke-width": 2.4 });
       return resultat(
         nombre(traj[n - 1][0] / 200) + " m parcourus",
         "Hauteur · " +
-          nombre(traj[n - 1][1] / 200) +
-          " m. Le dessin s’adapte à la portée.",
+          nombre(h) +
+          " m. Sommet de la trajectoire à " +
+          nombre(ymax) +
+          " m.",
       );
     }
     case "meteo": {
@@ -768,7 +905,20 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
         mot(x + w / 2, 216 - h, nombre(n) + " o", 22);
         mot(x + w / 2, 273, i ? "Compressé" : "Original", 19);
       }
-      mot(220, 307, "Taille en octets", 14, mousse);
+      const ratio = v[0] ? (v[1] - v[0]) / v[0] : null;
+      const difference =
+        ratio === null
+          ? "Taille en octets"
+          : new Intl.NumberFormat("fr-FR", {
+              style: "percent",
+              maximumFractionDigits: 1,
+              signDisplay: "exceptZero",
+            }).format(ratio) + " après compression";
+      caseP(77, 295, 286, 38, ratio > 0 ? "#683627" : "#165344", 18);
+      mot(220, 320, difference, 16, ratio > 0 ? peche : mousse);
+      trait(192, 143, 228, 143, peche, 2.2);
+      trait(221, 136, 228, 143, peche, 2.2);
+      trait(221, 150, 228, 143, peche, 2.2);
       return resultat(
         nombre(Math.abs(v[0] - v[1])) +
           (v[0] >= v[1] ? " octets gagnés" : " octets en plus"),
@@ -785,14 +935,28 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
         !entiers(distances, 0, 99999)
       )
         return;
-      const r = 149 / Math.max(1, ...distances);
+      const borne = Math.max(60, Math.ceil(Math.max(...distances) / 10) * 10);
+      const r = 148 / borne;
+      const ref = distances.slice(0, -1),
+        bas = Math.min(...ref),
+        haut = Math.max(...ref);
+      rond(220, 175, ((bas + haut) * r) / 2, "none", {
+        stroke: vert,
+        "stroke-width": Math.max(2, (haut - bas) * r),
+        opacity: 0.3,
+      });
+      mot(22, 34, "0 – " + borne, 16, mousse, "start");
+      mot(22, 316, "Repères", 15, mousse, "start");
+      mot(22, 337, bas + " à " + haut, 17, creme, "start");
       for (let i = 1; i <= 5; i++)
         rond(220, 175, i * 30, "none", {
           stroke: gris,
           "stroke-width": 1,
           "stroke-dasharray": i === 5 ? "none" : "3 5",
         });
+      const n = pas(distances.length, "Échos");
       const orig = -tau / 8;
+      const angle = orig + (n * tau) / distances.length;
       for (let j = 0; j < 16; j++)
         trait(
           220,
@@ -803,11 +967,11 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
           { opacity: 0.44 },
         );
       for (let i = 0; i < 22; i++)
-        trait(220, 175, ...polaire(220, 175, 148, orig - i * 0.015), vert, 3, {
+        trait(220, 175, ...polaire(220, 175, 148, angle - i * 0.015), vert, 3, {
           opacity: (22 - i) / 90,
         });
-      distances.forEach((d, i) => {
-        const dernier = i === distances.length - 1;
+      distances.slice(0, n).forEach((d, i) => {
+        const dernier = i === n - 1;
         const [x, y] = polaire(
           220,
           175,
@@ -815,16 +979,40 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
           orig + ((i + 1) * tau) / distances.length,
         );
         if (dernier) {
-          const c = alerte === "vrai" ? orange : or;
+          const c =
+            n < distances.length ? mousse : alerte === "vrai" ? orange : or;
           trait(220, 175, x, y, c, 1.65);
           rond(x, y, 15, "none", { stroke: c, "stroke-width": 2 });
-          mot(x + 24, y - 12, d, 21, c, "start");
+          const droite = x <= 330 || (n === distances.length && d <= 9999);
+          mot(
+            x + (droite ? 22 : -22),
+            Math.max(24, y - 12),
+            d,
+            21,
+            c,
+            droite ? "start" : "end",
+          );
         }
         rond(x, y, dernier ? 7 : 4, dernier ? creme : mousse);
       });
+      if (n < distances.length)
+        return resultat(
+          "Écho " + n + " · " + distances[n - 1],
+          "Mesure de référence " +
+            n +
+            " sur " +
+            (distances.length - 1) +
+            ". Le dernier écho sera comparé à ces repères.",
+        );
       return resultat(
-        alerte === "vrai" ? "Écart à examiner" : "Dans la plage habituelle",
-        "Dernière mesure · " + distances.at(-1) + " sur l’axe orange ou jaune.",
+        alerte === "vrai" ? "Écart à examiner" : "Aucun écart signalé",
+        "Dernier écho à " +
+          distances.at(-1) +
+          " · Les précédents vont de " +
+          bas +
+          " à " +
+          haut +
+          ".",
       );
     }
     case "ciel": {
@@ -949,6 +1137,13 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
         ["ciel", bleu],
         ["jade", vert],
       ]);
+      const plus = Math.max(...effectifs);
+      const premiers = effectifs.flatMap((n, i) =>
+        n === plus ? [champs[i * 2]] : [],
+      );
+      const enTete = premiers.length > 1 ? "À égalité" : "En tête";
+      if (!petit && premiers.join(" et ").length <= 22)
+        mot(220, 38, enTete + " · " + premiers.join(" et "), 18, creme);
       let x = 32;
       for (const [i, n] of effectifs.entries()) {
         const terme = champs[2 * i],
@@ -956,6 +1151,7 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
         if (!/^[\p{L}’-]{1,16}$/u.test(terme)) return;
         const couleur =
           tons.get(terme.toLowerCase()) || gamme[i % gamme.length];
+        if (n === plus && k > 10) trait(x + 4, 53, x + k - 4, 53, creme, 3.6);
         caseP(x + 1, 65, Math.max(0.5, k - 2), 174, couleur, 3);
         if (k >= 23) mot(x + k / 2, 163, n, Math.min(42, k * 0.56), pin);
         x += k;
@@ -965,33 +1161,85 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
         mot(u + 12, t, terme.slice(0, 9), 15, creme, "start");
       }
       return resultat(
-        total + " mots · " + effectifs.length + " couleurs",
+        total +
+          (total === 1 ? " mot · " : " mots · ") +
+          effectifs.length +
+          (effectifs.length === 1 ? " couleur" : " couleurs"),
         effectifs.map((n, i) => champs[2 * i] + " × " + n).join(" · "),
       );
     }
     case "parallele": {
-      if (v.length !== 5 || !entiers(v, 0, 1000000)) return;
-      const k = 105 / Math.max(1, ...v.slice(0, 4).map(Math.sqrt));
-      for (let i = 0; i < 4; i++) {
-        const x = 119 + (i % 2) * 198,
-          y = 95 + Math.floor(i / 2) * 152,
-          c = [mousse, peche, bleu, or][i],
-          w = k * Math.sqrt(v[i]);
-        caseP(x - w / 2, y - w / 2, w, w, c, 5);
-        if (w >= 26) mot(x, y + 6, v[i], Math.min(20, w * 0.42), pin);
-        else mot(x, y - 18, v[i], 15, creme);
-        trait(
-          x + w * 0.47,
-          y + w * 0.47,
-          x + w * 0.47 + 8,
-          y + w * 0.47 + 8,
-          c,
-          1.5,
-        );
+      const limite = v[0],
+        surfaces = v.slice(1, -1),
+        somme = v.at(-1);
+      if (
+        v.length !== 6 ||
+        !entiers(v, 0, 1000000) ||
+        limite < 1 ||
+        limite > 32 ||
+        surfaces.reduce((a, b) => a + b, 0) !== somme
+      )
+        return;
+      const k = 76 / Math.max(1, ...surfaces.map(Math.sqrt));
+      const n = pas(3, "Répartition, calcul, addition");
+      const tons = [mousse, peche, bleu, or];
+      caseP(84, 12, 272, 47, "#175545", 22);
+      mot(
+        220,
+        42,
+        limite === 1
+          ? "Un calcul à la fois"
+          : "Jusqu’à " + limite + " calculs à la fois",
+        17,
+        creme,
+      );
+      for (const [j, t] of surfaces.entries()) {
+        const cx = 61 + j * 106,
+          w = Math.sqrt(t) * k,
+          c = tons[j];
+        courbe(`M220 60 V67 Q220 75 ${cx} 83 V95`, c, 2.1);
+        rond(cx, 96, 3.4, c);
+        if (n >= 2) {
+          caseP(cx - w / 2, 148 - w / 2, w, w, c, 5);
+          const cote = Math.sqrt(t);
+          if (Number.isInteger(cote) && cote > 1 && cote <= 12)
+            for (let i = 1; i < cote; i++) {
+              const x = cx - w / 2 + i * k,
+                y = 148 - w / 2 + i * k;
+              trait(x, 148 - w / 2, x, 148 + w / 2, pin, 0.86, {
+                opacity: 0.31,
+              });
+              trait(cx - w / 2, y, cx + w / 2, y, pin, 0.86, { opacity: 0.31 });
+            }
+          mot(
+            cx,
+            214,
+            Number.isInteger(cote) ? cote + "² = " + t : t,
+            t > 999 ? 13 : 17,
+            c,
+          );
+        } else mot(cx, 155, "n° " + (j + 1), 18, c);
+        if (n === 3) {
+          courbe(`M${cx} 227V234Q${cx} 244 220 254V267`, c, 2.1);
+          rond(cx, 228, 3.6, c);
+        }
+      }
+      if (n === 3) {
+        caseP(125, 268, 190, 66, creme, 14);
+        mot(220, 310, "Σ  " + nombre(somme), 30, pin, "middle", 710);
       }
       return resultat(
-        nombre(v.at(-1)) + " unités de surface",
-        v.slice(0, 4).join(" + ") + " · La taille des carrés suit leur aire.",
+        n === 1
+          ? "Quatre entrées"
+          : n === 2
+            ? "Surfaces calculées"
+            : nombre(somme) + " unités de surface",
+        n === 1
+          ? "Chaque côté est confié à la même fonction."
+          : n === 2
+            ? "Lecture dans l’ordre initial."
+            : surfaces.join(" + ") +
+              " · Les tailles indiquent les aires, pas les durées.",
       );
     }
     case "signal":
@@ -1012,6 +1260,65 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
         ...ports.map((x) => [x[1].toUpperCase(), x[2]]),
         ...(base ? [["SQLite", base.slice(0, 16)]] : []),
       ];
+      if (reseau.length > 3 || base?.length > 16) return;
+      const n = pas(reseau.length, "Permissions");
+      if (
+        nom === "signal" &&
+        ports.length === 1 &&
+        ports[0][1] === "http" &&
+        base
+      ) {
+        // Un récepteur avec l’adresse sur son cadran. Le socle représente
+        // le stockage déclaré séparément, sans simuler un échange réseau.
+        const port = ports[0][2];
+        trait(89, 92, 271, 20, creme, 5);
+        trait(145, 70, 271, 20, gris, 3);
+        rond(271, 20, 5, or);
+        caseP(40, 85, 360, 179, "#1c6658", 22);
+        caseP(36, 78, 366, 176, "#ffb57d", 22);
+        caseP(53, 98, 136, 136, "#123f36", 68);
+        for (let i = -6; i <= 6; i++) {
+          const w = Math.sqrt(56 ** 2 - (8 * i) ** 2);
+          trait(121 - w, 166 + i * 8, 121 + w, 166 + i * 8, "#47876f", 3.3);
+        }
+        rond(121, 166, 17, pin);
+        rond(121, 166, 8, or);
+        caseP(207, 96, 175, 83, pin, 9);
+        mot(294, 121, "HTTP · Local", 16, mousse);
+        mot(294, 160, port, 34, creme);
+        for (let j = 0; j < 10; j++)
+          trait(
+            212 + j * 12,
+            198,
+            212 + j * 12,
+            198 + (j % 3 === 0 ? 10 : 5),
+            pin,
+            2,
+          );
+        trait(212, 226, 314, 226, pin, 2);
+        trait(255, 216, 255, 233, pin, 4);
+        rond(356, 215, 21, creme, { stroke: pin, "stroke-width": 3 });
+        trait(356, 215, 366, 204, pin, 3.5);
+        const c = n === 1 ? gris : mousse;
+        trait(220, 264, 220, 288, c, 2, { "stroke-dasharray": "4 5" });
+        caseP(81, 287, 278, 46, "#114b40", 21, {
+          stroke: c,
+          "stroke-width": 1.4,
+        });
+        mot(
+          220,
+          316,
+          n === 1 ? "…" : "SQLite · " + base,
+          base.length > 11 ? 15 : 18,
+          c,
+        );
+        return resultat(
+          "Déclaration valide",
+          n === 1
+            ? "127.0.0.1 · écoute HTTP sur le port " + port + " demandée"
+            : "2 droits demandés · aucun port ouvert",
+        );
+      }
       caseP(22, 122, 140, 106, "#23584b", 15, {
         stroke: gris,
         "stroke-width": 1.5,
@@ -1022,10 +1329,19 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
         rond(63, y, 4, or);
         trait(80, y, 117, y, mousse, 3);
       }
+      mot(92, 104, "Machine locale", 17, creme);
       mot(92, 256, "127.0.0.1", 18, mousse);
+      const textes = {
+        HTTP: "Requêtes",
+        TCP: "Flux",
+        UDP: "Datagrammes",
+        SQLite: "Stockage",
+      };
+      const actifs = reseau.slice(0, n);
+      const selection = actifs.at(-1);
       for (const [i, [type, port]] of reseau.entries()) {
-        const y = 175 + (i - (reseau.length - 1) / 2) * 104,
-          c = [peche, mousse, bleu][i];
+        const y = 175 + (i - (reseau.length - 1) / 2) * 111,
+          c = i >= n ? gris : [peche, mousse, bleu][i];
         courbe(`M163 175C217 175 207 ${y} 260 ${y}`, c, 2.5, "none", {
           "stroke-dasharray": "5 6",
         });
@@ -1035,18 +1351,29 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
           stroke: c,
           "stroke-width": 1.5,
         });
-        mot(342, y - 7, type, 16, c);
-        mot(342, y + 20, port, port.length > 11 ? 14 : 20, creme);
+        if (i < n) {
+          mot(342, y - 17, type, 15, c);
+          mot(342, y + 6, port, port.length > 11 ? 13 : 20, creme);
+          mot(342, y + 28, textes[type], 14, c);
+          if (i + 1 === n)
+            rond(238, y + (y > 175 ? -3 : 3), 6, c, {
+              stroke: pin,
+              "stroke-width": 2,
+            });
+        } else mot(342, y + 7, "…", 20, mousse);
       }
       return resultat(
         "Déclaration valide",
-        "Droits demandés · aucun port ouvert",
+        (n < reseau.length
+          ? textes[selection[0]] + " · " + selection[1]
+          : n + " droits demandés") + " · aucun port ouvert",
       );
     }
     case "energie": {
       if (v.length < 2 || v.length > 30 || !entiers(v, 0, 999999)) return;
+      if (v.some((x, i) => i && x < v[i - 1])) return;
       const k = 360 / v.length,
-        h = 172 / Math.max(1, ...v);
+        h = 172 / Math.max(200, ...v);
       rond(90, 72, 29, or);
       for (let i = 0; i < 12; i++)
         trait(
@@ -1071,7 +1398,11 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
       });
       return resultat(
         nombre(v[n - 1]) + " kWh en " + n + (n > 1 ? " jours" : " jour"),
-        "Production cumulée",
+        "Production cumulée · Jour " +
+          n +
+          " : " +
+          nombre(v[n - 1] - (v[n - 2] || 0)) +
+          " kWh ajoutés.",
       );
     }
     case "velos": {
@@ -1093,7 +1424,8 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
         return;
       const k = 343 / valeurs.length,
         h = 171 / Math.max(1, ...valeurs, prevision.valeur);
-      const p = valeurs.map((v, i) => [46 + k * i, 276 - h * v]);
+      const n = pas(valeurs.length + 1, "Jours");
+      const p = valeurs.slice(0, n).map((v, i) => [46 + k * i, 276 - h * v]);
       const proj = [389, 276 - h * prevision.valeur];
       for (const x of [73, 145])
         rond(x, 107, 27, "none", { stroke: mousse, "stroke-width": 4 });
@@ -1127,10 +1459,22 @@ export function illustrer(nom, texte, etape = Infinity, petit = false) {
       poly([[46, 277], ...p, [p.at(-1)[0], 277]], "#195342");
       ligne(p, mousse, 3.2);
       for (const a of p) rond(...a, 4.5, mousse);
+      mot(43, 311, "Observations", 16, mousse, "start");
+      if (n <= valeurs.length) {
+        rond(...p.at(-1), 9, "none", { stroke: creme, "stroke-width": 2 });
+        mot(395, 311, "Jour " + n, 16, creme, "end");
+        return resultat(
+          "Jour " + n + " · " + nombre(valeurs[n - 1]) + " locations",
+          "Relevé " +
+            n +
+            " sur " +
+            valeurs.length +
+            " · La prévision suit le dernier relevé.",
+        );
+      }
       ligne([p.at(-1), proj], orange, 3, { "stroke-dasharray": "4 5" });
       rond(...proj, 7, orange, { stroke: creme, "stroke-width": 2 });
-      mot(proj[0], proj[1] - 19, prevision.valeur, 21, peche);
-      mot(43, 311, "Observations", 16, mousse, "start");
+      mot(proj[0] + 14, proj[1] - 19, prevision.valeur, 21, peche, "end");
       mot(390, 311, "Prévision", 16, peche, "end");
       return resultat(
         nombre(prevision.valeur) + " locations prévues",

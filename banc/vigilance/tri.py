@@ -95,7 +95,7 @@ def compter(lignes, k):
 
 
 def verifier(lot, nom, config):
-    assert lot["version"] == "2.0.0-dev.8" and lot["jeu"] == nom
+    assert lot["version"] == "2.0.0-dev.9" and lot["jeu"] == nom
     assert lot["politique"] == "reclamations-" + str(1 + VARIANTES.index(config))
     assert lot["preparationNS"] > 0 and lot["local"] != lot["second"]
     lignes = lot["details"]
@@ -148,7 +148,7 @@ def campagne(sortie, controle):
     resultat = (
         json.loads(sortie.read_text())
         if controle
-        else {"version": "2.0.0-dev.8", "unite": "ns", "chauffe": 4, "mesures": 40}
+        else {"version": "2.0.0-dev.9", "unite": "ns", "chauffe": 4, "mesures": 40}
     )
     for nom in LOTS:
         lot = resultat.setdefault(nom, {})

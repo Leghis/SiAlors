@@ -500,6 +500,57 @@ supplement.push({
 // Les mêmes règles alimentent le banc de mesure et la formation.
 const controles = [
   [
+    "piste",
+    "La voie en travaux",
+    [
+      "Science et technique",
+      "Faut-il changer de voie ?",
+      "Sur le circuit fictif de l’accueil, le véhicule arrive près d’un feu et d’un chantier. La voiture bleue peut l’empêcher de se déporter.",
+      "L’absence de voisin ne suffit pas à décider. Il faut aussi connaître le feu et la disponibilité de la voie actuelle.",
+      "La ligne 5 vérifie le feu avant d’examiner les travaux. La ligne 7 tient compte du voisin.",
+      "Quand le passage se libère, la ligne 8 propose de se déporter. Sans travaux, la ligne 6 conserve la voie.",
+      "Les trois observations sont fictives. Le calcul n’analyse aucune image et ne commande pas de véhicule.",
+      "Dans le trajet animé, partez au vert et repérez la première manœuvre différente.",
+    ],
+    ["Attendre", "Conserver", "Se déporter"],
+    ["Le feu reste prioritaire même si la voie voisine est libre.", "La voie actuelle est ouverte. La voiture peut garder sa trajectoire.", "Le feu est vert et le véhicule voisin a déjà dépassé la zone."],
+    [0, 1, 3], null,
+  ],
+  [
+    "cible",
+    "Le choix du compilateur",
+    [
+      "Développement",
+      "Comment préparer ce programme ?",
+      "Une équipe souhaite livrer une application de calcul. Un autre de ses projets a besoin d’accéder à un fichier.",
+      "Les deux programmes sont valides mais ne dépendent pas des mêmes ressources.",
+      "La première condition contrôle les tests. Les droits et les opérations déterminent ensuite si le programme doit garder la machine SIA2.",
+      "La ligne 8 propose un source C si le compilateur système manque. La ligne 9 conserve la construction native prévue quand toutes les conditions sont réunies.",
+      "Cette règle lit quatre indicateurs fictifs. Seul l’examen réel du programme par le compilateur détermine sa compatibilité.",
+      "Essayez la même commande sur un calcul et sur un service.",
+    ],
+    ["SIA2", "Source C", "Conserver"],
+    ["Un droit est nécessaire. Le lanceur SIA2 pourra le contrôler.", "Les tests passent et le calcul est compatible. Le source C peut être compilé sur un autre poste.", "Tous les contrôles sont favorables. La cible native est conservée."],
+    [1, 2, 3], null,
+  ],
+  [
+    "restaurer",
+    "La copie de l’observatoire",
+    [
+      "Données",
+      "Les observations sont-elles revenues ?",
+      "Un observatoire veut vérifier ses relevés après un changement de version. Il prépare une copie séparée de ses observations.",
+      "L’existence du fichier ne suffit pas à établir que le logiciel précédent saura le lire.",
+      "Le programme vérifie d’abord la disponibilité et la lecture de la copie. La ligne 8 compare ensuite deux compteurs.",
+      "Avec neuf relevés sur dix, la ligne 8 propose une revue. Avec dix, la ligne 9 laisse le lot en place.",
+      "Deux lots de même longueur peuvent différer. Une restauration réelle doit également comparer les données et les reçus.",
+      "Ajoutez une observation supplémentaire et vérifiez quelle ligne la signale.",
+    ],
+    ["À vérifier", "Revoir le lot", "Conserver"],
+    ["La copie existe mais la lecture a échoué. Une personne doit vérifier la cause.", "Une mesure manque dans la copie relue. Il faut examiner le lot.", "Les volumes concordent. L’étape suivante consiste à relire les valeurs."],
+    [1, 2, 3], null,
+  ],
+  [
     "reserve",
     "Réserve de stock",
     [

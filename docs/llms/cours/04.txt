@@ -1,8 +1,10 @@
-# SiAlors 2.0.0-dev.8 · 04 · Organiser les données
+# SiAlors 2.0.0-dev.9 · 04 · Fiches et données JSON
+
+Pratique · Lire une fiche, repérer une valeur manquante et vérifier la forme d’un message. Revoir /formation#etape-11
 
 ## Programme 15 · Consulter une station météo
 
-Un dictionnaire associe une clé à une valeur. Ici, la clé est le nom de la station. La fonction « chercher » renvoie une option, qui contient la température si la station existe et reste vide sinon.
+Un dictionnaire associe une clé à une valeur. Ici, la clé est le nom de la station. « chercher » renvoie une option, une valeur qui peut manquer. « ou_sinon » donne la réponse de remplacement.
 
 Demandez la température mesurée par la station « lac ». Si le nom est absent du dictionnaire, « ou_sinon » fournit la valeur 0.
 
@@ -98,7 +100,7 @@ Autre essai · Dans la solution, remplacez "\"Lac\", 6" par "\"Lac\", 8".
 
 ## Programme 17 · Lire une réponse JSON
 
-Le format JSON permet à deux applications d’échanger des données. Le module « json » vérifie que les champs reçus correspondent à votre structure. Un résultat peut contenir une valeur ou expliquer un échec.
+Le format JSON permet à deux applications d’échanger des données. La ligne « utiliser json » donne accès au module de lecture. « json.decoder » vérifie les champs reçus. Un résultat peut contenir une valeur ou expliquer un échec.
 
 La température arrive sous forme de texte. Corrigez le nombre entre guillemets dans le message. Les barres inverses servent à écrire des guillemets à l’intérieur du texte.
 

@@ -90,6 +90,8 @@ programme calcul
 fin
 ```
 
+Depuis la dev.9, un calcul pur dispose aussi de deux commandes. `siac emettre-c calcul.sialors calcul.c` émet un source C11. `siac natif calcul.sialors calcul` le compile sur le poste avec `/usr/bin/cc` et produit un exécutable sans la machine SIA2. Les deux commandes valident le périmètre et les tests avant d’écrire une nouvelle sortie. Elles existent aussi avec `sialors`. Les entiers, décimaux exacts, booléens, textes, listes simples, intervalles, conditions, boucles et fonctions sont couverts dans les [limites de la cible](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/calcul-natif.txt?v=2.0.0-dev.9). Les services, les modèles, les règles liées, les droits et les pilotes demandent toujours SIA2. L’exécutable natif accepte `--json` et `--budget N`, avec N compris entre 1 et 10 000 000. WebAssembly peut émettre le texte du calcul, sans lancer de compilateur système.
+
 `./bin/siac instructions calcul.sialors` affiche les instructions symboliques SIA2. `./bin/siac compiler calcul.sialors calcul` crée un fichier autonome. `./calcul` affiche 33. Pour un service, passez les autorisations habituelles au démarrage, depuis le dossier qui contient la base. Les tests intégrés doivent réussir avant la création d’un exécutable.
 
 Une règle devient aussi un programme autonome. Les modules sont recherchés dans son dossier. Les capacités s’accordent à chaque appel. Le programme produit du JSON. `--trace` ajoute les étapes et l’empreinte du plan compilé. Cette empreinte est distincte de celle du texte original.
@@ -102,7 +104,7 @@ Une règle devient aussi un programme autonome. Les modules sont recherchés dan
 ./relais --trace "incident=ordinateur écran" heures=48
 ```
 
-La première commande d’achat rend `vérifier`, la deuxième propose une revue. Le relais s’interrompt pour relecture faute d’information. Le terminal `sialors` conserve la voie de développement en Go, notamment pour le débogage, les comparaisons et la reprise durable. `sialors construire` utilise SIA2. Un plan embarqué réalise une décision locale à chaque appel. Le journal de reprise, les connexions et les pilotes système sont fournis séparément par l’hôte. Le compilateur écrit en SiAlors se reconstruit avec `siac` installé, sans kit Go. La machine, le contrôle des types, les opérations natives et les pilotes sont encore en Go. Les limites de temps, de mémoire et d’image peuvent refuser une source volumineuse même valide. Consultez la [qualification de la 1.0](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/qualification.txt?v=2.0.0-dev.8).
+La première commande d’achat rend `vérifier`, la deuxième propose une revue. Le relais s’interrompt pour relecture faute d’information. Le terminal `sialors` conserve la voie de développement en Go, notamment pour le débogage, les comparaisons et la reprise durable. `sialors construire` utilise SIA2. Un plan embarqué réalise une décision locale à chaque appel. Le journal de reprise, les connexions et les pilotes système sont fournis séparément par l’hôte. Le compilateur écrit en SiAlors se reconstruit avec `siac` installé, sans kit Go. La machine, le contrôle des types, les opérations natives et les pilotes sont encore en Go. Les limites de temps, de mémoire et d’image peuvent refuser une source volumineuse même valide. Consultez la [qualification de la 1.0](https://raw.githubusercontent.com/Leghis/SiAlors/main/docs/llms/qualification.txt?v=2.0.0-dev.9).
 
 ### Reprise depuis la 0.9
 

@@ -1,0 +1,40 @@
+{
+  "aarch64": {
+    "main/aarch64/APKINDEX.tar.gz": "658e65a92f10e2f010e32505fa0ec2a96a5a5efcef6176bbacb3b4956665e133",
+    "main/aarch64/binutils-2.44-r3.apk": "4e08a500a402ffef9bc9bd4adf4fea5ff72446767b59f0177df6de46708a3b52",
+    "main/aarch64/gcc-14.2.0-r6.apk": "0224b985a055ef90324dee9a65c5683f28499f0798db23cae90b40ebba620772",
+    "main/aarch64/gmp-6.3.0-r3.apk": "0d2eb1079b1b5692e9e6652ff0e269caeb9c812f483e34c88d461c03bcf75460",
+    "main/aarch64/isl26-0.26-r1.apk": "1283f7ec497ea57044a8ca0a55baf687ed8e36467ba91d9c2f3ee8df7de38c23",
+    "main/aarch64/jansson-2.14.1-r0.apk": "f57c3bceb823add72ee0ccbf17aa7fc98596ff9eb0c11d0e5a2c28260ea87dcd",
+    "main/aarch64/libatomic-14.2.0-r6.apk": "7b4427d24bf2e3418a1a3ea97eef81aedbe7aa060ad186ad5387b3a597931c4e",
+    "main/aarch64/libgcc-14.2.0-r6.apk": "ba1835eec3ad8a120efd3d5020e561d53553a0513763a08f509e3ce6d4baa9ca",
+    "main/aarch64/libgomp-14.2.0-r6.apk": "97a2f9a89d8b3cc7714e1d5a0ab2e01bce711e8a3b330db36b5f876d9aa4ec8c",
+    "main/aarch64/libstdc++-14.2.0-r6.apk": "0d2f054057a4f932e985a129eccb79908b40964185139a0a609aed3032aba064",
+    "main/aarch64/mpc1-1.3.1-r1.apk": "20dca4b0a808aef7d5d9e59eaa1dea59b929f65b103107a1396acab81c2ad278",
+    "main/aarch64/mpfr4-4.2.1_p1-r0.apk": "258d57fa9c59eee21110a2d3f44a96f893a132e77febb7a5c0abca8512c6fc30",
+    "main/aarch64/musl-1.2.5-r13.apk": "d616c430bcbe0bf452b7f6ea2669f2cad14e85644a7599f4f495115d021742ef",
+    "main/aarch64/musl-dev-1.2.5-r13.apk": "9d100736f645f15c01da723c9bafd8a843ae847ef4334aa4c0f53405dcfa4dff",
+    "main/aarch64/zlib-1.4-r0.apk": "279972bab4f817182d9617984880bc29471f1d3016f92265be10d71e6f95ca74",
+    "main/aarch64/zstd-libs-1.6.0-r1.apk": "0d614fab1cf67b1a1258c979a6d3e9875084731ada7bfd499090f083ca506bed",
+    "releases/aarch64/alpine-minirootfs-3.22.8-aarch64.tar.gz": "36091efacd083c1cf5a8c837272530bff4fc72db1fbfdef559f52de0d890bca4"
+  },
+  "x86_64": {
+    "main/x86_64/APKINDEX.tar.gz": "1c2d9307f964326041596ef400a27047d6fa1f55e344de530be1043e90b51155",
+    "main/x86_64/binutils-2.44-r3.apk": "d12005fc43aa4e818ce240dcdd5ae90a42a5a4b3ea6937800c7b0a5b877190aa",
+    "main/x86_64/gcc-14.2.0-r6.apk": "4fd10bd05784f596e5ff0adc724a94b71380fac0ac276bd257dd861e8b5822e6",
+    "main/x86_64/gmp-6.3.0-r3.apk": "d3f987ae3836ac7774324bff443dd49d03b846209660729d0c30dfff5546e138",
+    "main/x86_64/isl26-0.26-r1.apk": "ecd11e4446097ff62b49e6ab8f552b438a304634a8f8e2db713fcbbe62f04c61",
+    "main/x86_64/jansson-2.14.1-r0.apk": "7fde81421482507163410715a7ef7d7df6a091870edab855c24e8f6fc84e3e2d",
+    "main/x86_64/libatomic-14.2.0-r6.apk": "e9a884f8a63f614b722dd5191ede154a6b6b81d99457af610bc6f544a6d2d7bc",
+    "main/x86_64/libgcc-14.2.0-r6.apk": "04f3467bc967e705221a843fe4d3de5850db826e571686e0c0ed453d38cb5c59",
+    "main/x86_64/libgomp-14.2.0-r6.apk": "026e5c9d0bab7e82c42fa11b96ed95e66d2549bd5de5c869c18a3600c2e3aa02",
+    "main/x86_64/libstdc++-14.2.0-r6.apk": "939f7c99898f3e8154207a17f4acbe8bc40437e1bb1b43f5525620ca9e452a2e",
+    "main/x86_64/mpc1-1.3.1-r1.apk": "bfc0d8bd7e3b8de2fdfcf4977437281e58147cc568194cb82ba887bd190376e6",
+    "main/x86_64/mpfr4-4.2.1_p1-r0.apk": "33f2f274333164dfc25a0002ca58bb99f6d26843d5486c03e3fa207e5432ac59",
+    "main/x86_64/musl-1.2.5-r13.apk": "359890bc7c4dc5fee7a85192de60a471c987e4664767288578beca60a44db2c8",
+    "main/x86_64/musl-dev-1.2.5-r13.apk": "2ca496dd68c0b340b50cf9940bc2f3312eac8b56ec2d3284a621be6f0c09ffb1",
+    "main/x86_64/zlib-1.4-r0.apk": "a271d6491037f7037010ac98b40f7d2b81c733f425b20294ee771b6ed7571038",
+    "main/x86_64/zstd-libs-1.6.0-r1.apk": "104620bbdad7095d3849b79c6b3acdff656c4699b83a6fba79adbe26e1cc65b6",
+    "releases/x86_64/alpine-minirootfs-3.22.8-x86_64.tar.gz": "2d7f46af9b7e86ad64ebeba3fe9b75b62dd5b259e708afb2ab21268f627696e5"
+  }
+}

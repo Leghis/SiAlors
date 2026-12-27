@@ -166,8 +166,11 @@ def verifier_depot():
     )
     for c in depot["chapitres"]:
         assert reference.splitlines()[c["ligne"] - 1].startswith("#")
-    assert len(depot["formation"]) == len(index["formation"]) == 11
-    assert sum(chapitre["exercices"] for chapitre in depot["formation"]) == 69
+    assert len(depot["formation"]) == len(index["formation"]) == 17
+    assert sum(chapitre["exercices"] for chapitre in depot["formation"]) == 78
+    assert sum(chapitre["exercices"] for chapitre in depot["formation"][:12]) == 54
+    assert sum(chapitre["exercices"] for chapitre in depot["formation"][12:]) == 24
+    assert len(depot["galerie"]) == 25 and depot["galerie"][0]["nom"] == "conduite"
     for a, b in zip(index["formation"], depot["formation"], strict=True):
         assert a["titre"] == b["titre"] and a["exercices"] == b["exercices"]
         assert lire_brut(b["url"]) == (site / a["url"].split("://")[1].split("/", 1)[1]).read_bytes()
@@ -179,7 +182,7 @@ def verifier_depot():
         for chemin, res in depot["parcours"].items()
         if chemin.startswith("/formation?exemple=")
     ]
-    assert len(fiches) == 37
+    assert len(fiches) == 40
 
     def executer(outil, *args):
         exe = racine / "bin" / outil

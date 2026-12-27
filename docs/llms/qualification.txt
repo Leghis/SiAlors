@@ -11,5 +11,5 @@ encore davantage. Sur les dossiers métier à quatre processeurs logiques,
 SiAlors est devant le programme Go spécialisé sur 15 médianes sur 16.
 Ces essais locaux ne garantissent ni un débit en production ni un audit indépendant.
 
-- [Sommaire et versions](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.json?v=2.0.0-dev.8)
-- [Protocole des comparaisons](https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/README.md?v=2.0.0-dev.8)
+- [Sommaire et versions](https://raw.githubusercontent.com/Leghis/SiAlors/main/llms.json?v=2.0.0-dev.9)
+- [Protocole des comparaisons](https://raw.githubusercontent.com/Leghis/SiAlors/main/banc/README.md?v=2.0.0-dev.9)

@@ -110,6 +110,7 @@ try {
   await navigateur.close();
   for (const [test, nom] of [
     ["local", "Editeur"],
+    ["essai", "Essai"],
     ["retours", "Remboursement"],
     ["types", "Colis"],
     ["avis", "Avis"],

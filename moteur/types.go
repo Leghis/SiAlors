@@ -13,7 +13,7 @@ import (
 )
 
 const (
-	Version       = "2.0.0-dev.8"
+	Version       = "2.0.0-dev.9"
 	MaxSource     = 64 * 1024
 	MaxLigne      = 2048
 	MaxValeur     = 1024

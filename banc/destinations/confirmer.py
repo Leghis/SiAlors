@@ -1,7 +1,7 @@
 """Confirmer les mesures sur les mêmes colis et les mêmes requêtes LSP.
 
 Sans argument, recalcule les empreintes et les statistiques du second passage.
-Avec le dossier de mesure dev.7, rejoue les quatre profils et les deux éditeurs.
+Avec le dossier de mesure dev.8, rejoue les quatre profils et les deux éditeurs.
 La première campagne n’est jamais remplacée.
 """
 import json
@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 ICI = Path(__file__).resolve().parent
 ROOT = ICI.parents[1]
 DONNEES = ROOT / "docs/mesures"
-SECONDE = DONNEES / "dev.8-confirmation"
+SECONDE = DONNEES / "dev.9-confirmation"
 NOMS = ("destinations-v2.json", "editeurs-v2.json")
 
 
@@ -39,7 +39,7 @@ def campagne(reference=None):
         editeurs(fichier=SECONDE/NOMS[1])
         comparer(SECONDE)
     else:
-        for d, v in [(ROOT, "2.0.0-dev.8"), (reference, "2.0.0-dev.7")]:
+        for d, v in [(ROOT, "2.0.0-dev.9"), (reference, "2.0.0-dev.8")]:
             assert subprocess.check_output([d/"bin/siac","version"], text=True).strip() == "SiAlors "+v+" · SIA2"
         with TemporaryDirectory(dir=DONNEES) as t:
             dossier = Path(t)

@@ -1,0 +1,25 @@
+règle cible
+  entrée valide : booléen
+  entrée acces : booléen
+  entrée compatible : booléen
+  entrée compilateur : booléen
+  si non valide alors vérifier
+  si acces ou non compatible alors proposer "SIA2"
+  si non compilateur alors proposer "Source C"
+  sinon conserver
+fin
+
+exemple "Un droit est demandé"
+  avec valide = vrai, acces = vrai, compatible = vrai, compilateur = vrai
+  alors proposer "SIA2"
+fin
+
+exemple "Pas de compilateur ici"
+  avec valide = vrai, acces = faux, compatible = vrai, compilateur = faux
+  alors proposer "Source C"
+fin
+
+exemple "La cible choisie convient"
+  avec valide = vrai, acces = faux, compatible = vrai, compilateur = vrai
+  alors conserver
+fin

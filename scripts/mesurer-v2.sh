@@ -1,10 +1,10 @@
 #!/bin/sh
-# Depuis un dossier de mesure de la 2.0 et une copie de référence Dev7.
+# Depuis un dossier de mesure de la 2.0 et une copie de référence Dev8.
 set -eu
 cd "$(dirname "$0")/.."
-ref=$(cd "${1:?Dossier de mesure Dev7 requis}" && pwd)
+ref=$(cd "${1:?Dossier de mesure Dev8 requis}" && pwd)
 test "$ref" != "$PWD"
-test "$("$ref/bin/siac" version)" = 'SiAlors 2.0.0-dev.7 · SIA2'
+test "$("$ref/bin/siac" version)" = 'SiAlors 2.0.0-dev.8 · SIA2'
 make executable
 for cible in mesurer:banc mesurer-services:banc/services mesurer-flux:banc/flux; do
   go build -trimpath -o "bin/${cible%:*}" "./${cible#*:}"

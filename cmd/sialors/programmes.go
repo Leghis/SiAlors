@@ -30,6 +30,8 @@ const aideProgrammes = `SiAlors · Développer un programme en français
   sialors deboguer mon-projet --ligne 6
   sialors profiler mon-projet
   sialors construire mon-projet ./bonjour
+  sialors natif mon-projet ./calcul
+  sialors emettre-c mon-projet ./calcul.c
   sialors formater mon-projet
   sialors verrouiller mon-projet
   sialors publier mesures.sialors 1.0.0 mesures.paquet
@@ -68,6 +70,9 @@ Les options --lire NOM, --ecrire NOM, --dossier NOM, --env NOM, --horloge,
 --hasard et --arguments accordent un accès déclaré. --budget N abaisse la
 limite. Après --, les mots sont les arguments du programme.
 Un exécutable autonome lit dans son dossier de lancement.
+Pour les calculs sans droits, natif produit un exécutable sans machine Go
+avec /usr/bin/cc (Clang ou GCC). emettre-c écrit le source seul.
+Les services, données persistantes et modèles IA restent sur SIA2.
 La bibliothèque locale contient series, calculs, textes, fichiers, temps,
 json, maths, compression, taches, réseau et ia. Les calculs n’accordent aucun droit.
 Exemple
@@ -80,7 +85,7 @@ Exemple
 
 func commandeProgramme(args []string) bool {
 	switch args[0] {
-	case "cle", "lancer", "administrer", "migration", "messages", "sauvegarder", "reprendre", "confirmer", "creer", "créer", "executer", "exécuter", "deboguer", "déboguer", "profiler", "formater", "verrouiller", "construire", "publier", "ajouter", "editeur", "éditeur", "documentation", "doc":
+	case "natif", "emettre-c", "cle", "lancer", "administrer", "migration", "messages", "sauvegarder", "reprendre", "confirmer", "creer", "créer", "executer", "exécuter", "deboguer", "déboguer", "profiler", "formater", "verrouiller", "construire", "publier", "ajouter", "editeur", "éditeur", "documentation", "doc":
 		return true
 	case "permissions", "tester", "verifier", "vérifier":
 		if len(args) != 2 {
@@ -176,7 +181,7 @@ func piloter(args []string, out, errout io.Writer, structure bool) int {
 	}
 	// Conserver la voie historique pour les commandes de développement.
 	// La construction distribuable utilise exclusivement SIA2, sans repli.
-	if op != "construire" {
+	if op != "construire" && op != "natif" && op != "emettre-c" {
 		q, e := projetLocal(path)
 		if e != nil {
 			return fail(programme.NommerDiagnostic(e, filepath.Base(path)))

@@ -1,0 +1,77 @@
+(* SiAlors 2.0.0-dev.9. Sous-ensemble des premiers programmes.
+   Une instruction par ligne. Les commentaires commencent par # hors des
+   chaînes. Les fins de ligne et l'indentation sont omises dans ce schéma.
+   La grammaire complète exécutable est compilateur/independant.sialors. *)
+fichier = unite | module ;
+module = "module", nom, { ["privé"], (nominal | variante | structure | fonction) }, "fin" ;
+unite = { import }, { nominal | variante | structure | fonction }, programme, { test } ;
+import = "utiliser", nom ;
+nominal = "type", nom_type, "=", scalaire ;
+scalaire = "entier" | "texte" | "booléen" | "décimal" | "flottant" | "octets" | "date" | "durée" ;
+nom_type = ? nom commençant par une majuscule ? ;
+variante = "variante", nom_type, "=", choix, "ou", choix, { "ou", choix } ;
+choix = nom_type, [ "(", type, ")" ] ;
+structure = "structure", nom, [parametres_type], champ, { champ }, "fin" ;
+champ = "champ", nom, ":", type ;
+type = "entier" | "texte" | "booléen" | "décimal" | "flottant" | "octets" | "date" | "durée" | lettre_type | nom, [".", nom], ["(", type, {",", type}, ")"]
+     | "fonction", "(", type, {",", type}, ")"
+     | ("liste" | "option" | "ensemble"), "(", type, ")"
+     | ("dictionnaire" | "résultat"), "(", type, ",", type, ")" ;
+lettre_type = ? une lettre majuscule de A à Z déclarée dans la signature courante ? ;
+parametre_type = ? lettre majuscule distincte de A à Z ?, [":", ("clé" | "nombre" | "ordonné")] ;
+parametres_type = "[", parametre_type, {",", parametre_type}, "]" ;
+fonction = "fonction", nom, [parametres_type], "(", [param, {",", param}], ")", ":", type,
+           ("=", expr | bloc, "fin") ;
+param = nom, ":", type ;
+programme = "programme", nom, { permission }, bloc, "fin" ;
+permission = "requiert", ("arguments" | "horloge" | "hasard"
+           | ("lecture" | "écriture" | "connexion" | "environnement"), chaine) ;
+test = "test", chaine, bloc, "fin" ;
+bloc = { instruction } ;
+instruction = ("soit" | "variable"), nom, [":", type], "=", expr
+    | nom, ["[", expr, "]"], "devient", expr
+    | ("afficher" | "retourner"), expr
+    | "vérifier", expr, ["sinon", chaine]
+    | "ajouter", expr, "à", nom, ["[", expr, "]"]
+    | "si", expr, "alors", bloc, ["sinon", bloc], "fin"
+    | "pour", "chaque", nom, "dans", expr, bloc, "fin"
+    | "tant", "que", expr, bloc, "fin"
+    | "selon", expr, branche, {branche}, ["sinon", bloc], "fin" ;
+(* Sans sinon, tous les cas d’une variante doivent être couverts. *)
+branche = "cas", (motif | expr), "alors", bloc ;
+motif = [nom, "."], nom_type, "(", [nom], ")" ;
+expr = conjonction, {"ou", conjonction} ;
+conjonction = comparaison, {"et", comparaison} ;
+comparaison = somme, [("=" | "!=" | "<" | ">" | "<=" | ">="), somme] ;
+somme = produit, {("+" | "-"), produit} ;
+produit = valeur, {("*" | "/" | "%"), valeur} ;
+valeur = ["-" | "non"], atome, {"[", expr, "]" | ".", nom} ;
+atome = chaine | nombre | "vrai" | "faux" | "(", expr, ")"
+     | "[", expr, {",", expr}, "]"
+     | nom, [".", nom], ["(", [arguments], ")"]
+     | ("liste" | "ensemble" | "option"), "(", type, ")"
+     | "dictionnaire", "(", type, ",", type, ")" ;
+nom = ? lettre latine ou _, puis lettres latines, chiffres ASCII ou _ hors mots réservés ? ;
+chaine = ? texte entre guillemets doubles, échappements vérifiés par le lecteur ? ;
+nombre = chiffre, {chiffre}, [".", chiffre, {chiffre}] ;
+chiffre = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+
+(* Les noms sont réservés aux structures. Ni doublon ni mélange. *)
+arguments = expr, {",", expr} | champ_nomme, {",", champ_nomme} ;
+champ_nomme = nom, ":", expr ;
+
+
+(* La référence à une fonction générique est un nom ordinaire. Sa signature
+   se déduit de la signature attendue et des arguments de cet appel.
+   json.decoderType attend un littéral de chaîne suivant le schéma ci-dessous.
+   Les fonctions et les cycles sont interdits dans ce contrat. *)
+type_json = ("entier" | "décimal" | "texte" | "booléen")
+          | ("liste" | "option"), "(", type_json, ")"
+          | [nom, "."], nom, ["(", type_json, {",", type_json}, ")"] ;
+
+(* Deux cas particuliers de l’appel qualifié dans atome.
+   Le type des faits doit correspondre exactement aux entrées de la règle.
+   consigner exige une action d’écriture protégée en transaction.
+   La référence est un texte. Les accords ne font pas partie des faits. *)
+avis_pur = nom, ".", "decider", "(", expr, ")" ;
+avis_conserve = nom, ".", "consigner", "(", expr, ",", expr, ")" ;

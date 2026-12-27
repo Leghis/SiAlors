@@ -1,0 +1,5 @@
+id,copie,lisible,attendu,relu
+R1,vrai,faux,10,0
+R2,vrai,vrai,10,9
+R3,vrai,vrai,10,10
+R4,faux,faux,10,0

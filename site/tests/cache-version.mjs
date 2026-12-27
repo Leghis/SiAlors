@@ -38,6 +38,11 @@ for (const nom of readdirSync("dist", {
   routes.set("/" + path.replace(/(index)?\.html$/, ""), path);
 }
 const parametres = [
+  "/?programme=conduite",
+  "/?programme=metro",
+  "/formation?aide=technique",
+  "/formation?exemple=piste",
+  "/comparer?mesure=distribution-piste",
   "/formation?aide=changelog",
   "/formation?aide=guide",
   "/formation?projet=avis",
@@ -54,7 +59,7 @@ const parametres = [
 ];
 const nb = routes.size;
 assert.ok(nb > 0);
-for (const p of parametres) routes.set(p, p.split("?")[0].slice(1) + ".html");
+for (const p of parametres) routes.set(p, (p.split("?")[0].slice(1) || "index") + ".html");
 const lire = async (url, etag) =>
   fetch(new URL(url, base), {
     headers: { "If-None-Match": etag, "Accept-Encoding": "identity" },

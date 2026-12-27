@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { local } from "../serveur.mjs";
 import { lancerNavigateur, ouvrir } from "./ouvrir.mjs";
+import { version } from "../contenu/edition.mjs";
 import { sourcesRelais } from "../contenu/relais.mjs";
 
 const fichier = process.argv[2],
@@ -109,7 +110,7 @@ try {
         const suivi = JSON.parse(data);
         await piece.delete();
         assert.equal(suivi.simulation, true);
-        assert.match(suivi.edition, /^SiAlors 2\.0\.0-dev\.8/);
+        assert.equal(suivi.edition, "SiAlors " + version);
         assert.equal(suivi.deduplication, etat === "tardif");
         assert.equal(suivi.etapes.length, nb);
         assert.equal(suivi.etapes.at(-1).etat, etat);

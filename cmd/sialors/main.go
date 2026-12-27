@@ -22,6 +22,8 @@ const aide = `SiAlors · langage de programmation en français
   sialors tester mon-projet
   sialors executer mon-projet
   sialors construire mon-projet ./bonjour
+  sialors natif mon-projet ./calcul
+  sialors emettre-c mon-projet ./calcul.c
   sialors creer calcul parallele
   sialors creer reseau echo
 

@@ -1,6 +1,6 @@
 # Comparer quatre implémentations
 
-**Édition 2.0.0-dev.8.** [Mesurer un service à deux hôtes](relais/README.md) · [Rejouer les campagnes](#reprise-et-livraison--200-dev8) · [Lire le bilan](../docs/bilan-2.0-dev.8.md)
+**Édition 2.0.0-dev.9.** [Installer et compiler](distribution/README.md) · [Mesurer un service à deux hôtes](relais/README.md) · [Rejouer les campagnes](#autonomie-et-distribution--200-dev9) · [Lire le bilan](../docs/bilan-2.0-dev.9.md)
 
 À la racine du projet, `make comparer` compile le moteur et le témoin Go puis exécute les témoins Python et JavaScript. Les résultats et les CSV synthétiques sont recréés dans `banc/` sans modifier les données publiées. L’ensemble des résultats de référence est dans [comparatif.json](../docs/mesures/comparatif.json).
 
@@ -552,3 +552,38 @@ Le [bilan](../docs/bilan-2.0-dev.8.md) distingue les résultats de l’édition 
 python3 -B banc/relais/bilan.py bin/comparatif.html docs/bilan-2.0-dev.8.md
 node banc/destinations/imprimer.mjs bin/comparatif.html bin/bilan.pdf
 ```
+
+## Autonomie et distribution · 2.0.0-dev.9
+
+La dernière [campagne de poste](distribution/README.md) ajoute trois scénarios dans les quatre langages et deux comparaisons entre application SIA2 et application native. Les règles de piste, de cible et de restauration prennent chacune 10 000 entrées fictives. Un choix de voie mesuré isolément ne chronomètre ni le parcours complet ni son affichage. Les résultats antérieurs sont [archivés](../docs/mesures/dev.8/). Leurs confirmations conservent le préfixe de leur édition.
+
+Pour reprendre les mesures historiques, préparer deux copies privées indépendantes, sans versions de développement concurrentes dans le même dossier. La référence correspond à `26731d71c3ed199dd2c6afdda0d8c994f597cf13`. Construire les deux commandes dans chaque copie. Les commandes suivantes remplacent les relevés de la copie de travail. Utiliser un rôle et une base PostgreSQL jetables pour `SIALORS_PG_ESSAI` et les noyaux dans `NOYAUX`. Les variables désignent des chemins absolus.
+
+```sh
+essai=$(mktemp -d)
+make executable
+(cd "$REF" && make executable)
+make vigilance
+./scripts/mesurer-v2.sh "$REF"
+make avis
+python3 -B banc/destinations/confirmer.py "$REF"
+python3 -B banc/services/rafales.py "$REF/bin/siac" --confirmation
+python3 -B banc/services/rafales.py "$REF/bin/siac" --continu --confirmation
+python3 -B banc/flux/latences.py "$REF/bin/mesurer-flux" --confirmation
+make decisions-distribution
+python3 -B banc/services/rafales.py "$REF/bin/siac" --controle
+python3 -B banc/services/rafales.py "$REF/bin/siac" --continu --controle
+make requetes
+python3 -B scripts/mesurer-reprises.py "$REF" "$NOYAUX" "$essai/reprises"
+cp -R "$essai/reprises/." docs/mesures/
+make donnees
+```
+
+Appliquer ensuite les [trois profils et les deux répétitions du relais](relais/README.md) en conservant le même dossier `essai`. Copier `releves/.` dans `docs/mesures/`, `fixe/.` dans `docs/mesures/dev.9-fixe/` et `bis/.` dans `docs/mesures/dev.9-repetition/`. Enfin lancer `make decisions-relais`, la [campagne de distribution](distribution/README.md) et les commandes suivantes.
+
+```sh
+python3 -B scripts/preuves-v2.py
+python3 -B banc/destinations/confirmer.py
+```
+
+Les deux campagnes de stockage et le contrôle conservent leurs rangs. Le protocole de vigilance relit la référence gelée et vérifie son contenu avant de l’attribuer à la version précédente. Aucune réponse attendue n’est fournie au moteur. Les 18 jeux de flux, les 16 jeux historiques et les cas récents sont présentés séparément. Les temps locaux varient avec la charge et l’émulation. Certains essais ont partagé la machine avec les contrôles du site. Signaler chaque ralentissement répété, même si la tendance globale est favorable.

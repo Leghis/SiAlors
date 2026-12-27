@@ -147,7 +147,13 @@ fin</textarea><div class="barre08"><button id="compiler10" type="button" class="
 <div><pre><code>./bin/siac reconstruire compilateur/independant.sialors C1
 ./C1 reconstruire compilateur/independant.sialors C2
 cmp C1 C2</code></pre><p>Depuis le dossier extrait sur Mac, <code>cmp</code> reste silencieux si les deux fichiers sont identiques. Utilisez des noms de sortie libres.</p></div></section>
-<section class="limits"><div><h3>Ce que vous pouvez livrer</h3><p>Sur Mac, <code>siac compiler projets/services/boutique boutique</code> produit une application avec les instructions du service. Les données et les autorisations restent à fournir séparément.</p></div><div><h3>Ce qui reste en Go</h3><p>La machine vérifie les types et les droits, relie les modules puis exécute les instructions. Elle est fournie avec l’application. Installer le kit Go n’est pas nécessaire pour reconstruire le compilateur ou lancer le programme.</p><a class="textlink" href="/performances#duel-interne">Voir les temps de compilation</a></div></section>
+<section class="bande-texte"><p class="eyebrow">Du programme à l’application</p><h2>Que contiendra le fichier livré ?</h2>
+<p>Essayez le circuit de l’accueil. La première commande vérifie le programme puis le livre avec sa machine. La seconde traduit le calcul en C et lance le compilateur du poste. Le même trajet est calculé dans les deux cas. Le dessin reste dans le navigateur.</p>
+<pre><code>./bin/siac compiler exemples/panorama/conduite.sialors trajet-sia2
+./bin/siac natif exemples/panorama/conduite.sialors trajet
+./trajet --json</code></pre>
+<p>Dans un dossier neuf, choisissez des sorties libres. Sans compilateur C, la commande <code>emettre-c</code> permet déjà de relire la traduction. <a class="textlink" href="/formation#etape-54">Exporter un calcul qui a passé ses tests</a>.</p></section>
+<section class="limits"><div><h3>Ce que vous pouvez livrer</h3><p>Sur les postes testés, <code>siac compiler projets/services/boutique boutique</code> produit une application avec les instructions du service. Les données et les autorisations restent à fournir séparément.</p></div><div><h3>Ce qui reste en Go</h3><p>La machine vérifie les types et les droits, relie les modules puis exécute les instructions. Elle est fournie avec les applications SIA2 et reste nécessaire aux services. Installer le kit Go n’est pas nécessaire pour reconstruire le compilateur ou lancer le programme.</p><a class="textlink" href="/performances#duel-interne">Voir les temps de compilation</a></div></section>
 ${exercices("compilateur")}${suite("/services", "Créer une application")}</article>`;
 const premiers = mesure("phases").cas;
 const i = mesure("intelligence"),

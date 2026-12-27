@@ -80,7 +80,9 @@ self.onmessage = async ({ data }) => {
       self.postMessage({
         id: data.id,
         resultat: JSON.parse(
-          data.modules !== undefined || data.verifier === true
+          data.natif===true
+            ? self.sialorsProgramme(data.programme,data.modules??{},false,"emettre-c")
+            : data.modules !== undefined || data.verifier === true
             ? self.sialorsProgramme(data.programme, data.modules ?? {}, data.verifier === true)
             : typeof data.regle === "string"
               ? self.sialorsProgramme(data.programme, data.regle)

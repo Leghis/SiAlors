@@ -13,7 +13,7 @@ func installerProgramme() {
 	js.Global().Set("sialorsProgramme", js.FuncOf(func(_ js.Value, args []js.Value) any {
 		reponse := func(v any) string { b, _ := json.Marshal(v); return string(b) }
 		erreur := func(v any) string { return reponse(programme.RapportErreur(v)) }
-		if len(args) < 1 || len(args) > 3 || args[0].Type() != js.TypeString {
+		if len(args) < 1 || len(args) > 4 || args[0].Type() != js.TypeString {
 			return erreur("un programme attendu")
 		}
 		s := args[0].String()
@@ -55,8 +55,8 @@ func installerProgramme() {
 				return erreur("Fichiers ouverts invalides.")
 			}
 		}
-		verifier := len(args) == 3 && args[2].Type() == js.TypeBoolean && args[2].Bool()
-		if len(args) == 3 && args[2].Type() != js.TypeBoolean {
+		verifier := len(args) >= 3 && args[2].Type() == js.TypeBoolean && args[2].Bool()
+		if len(args) >= 3 && args[2].Type() != js.TypeBoolean {
 			return erreur("Mode de vérification invalide.")
 		}
 		lire := func(n string) (string, error) {
@@ -69,6 +69,16 @@ func installerProgramme() {
 		p, _, e := traduireProjetWeb(s, lire)
 		if e != nil {
 			return erreur(e)
+		}
+		if len(args) == 4 {
+			if args[3].Type() != js.TypeString || args[3].String() != "emettre-c" || verifier {
+				return erreur("Cible de calcul invalide.")
+			}
+			code, err := p.SourceC()
+			if err != nil {
+				return erreur(err)
+			}
+			return reponse(map[string]any{"sourceC": code, "nom": p.Nom()})
 		}
 		if verifier {
 			return reponse(map[string]any{"valide": true, "nom": p.Nom(), "service": p.Service != nil, "droits": p.Droits})

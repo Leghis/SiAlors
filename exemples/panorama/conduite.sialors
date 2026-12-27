@@ -1,0 +1,93 @@
+programme conduite
+  soit attente = 46
+  soit chantier = 13200
+  soit feu = 5200
+  soit arrivee = 21800
+  variable position = 0
+  variable vitesse = 140
+  variable ecart = 0
+  vérifier attente >= 0 et attente <= 50
+
+  afficher feu
+  afficher chantier
+  afficher arrivee
+
+  # Un tour dure 0,2 s. Les positions sont en centimètres.
+  variable tour = 0
+  variable fini = faux
+  tant que non fini et tour < 190
+    soit rouge = tour < attente
+    soit voisin = 180 * tour - 5000
+    soit libre = voisin > position + 1400 ou voisin < position - 2600
+    variable cible = arrivee
+    variable choix = "Avancer"
+
+    si rouge alors
+      cible devient feu
+      choix devient "Surveiller le feu"
+    sinon
+      si position >= chantier - 4200 et position < chantier + 1200 alors
+        si ecart = 0 et non libre alors
+          cible devient chantier - 1800
+          choix devient "Laisser passer"
+        sinon
+          si ecart < 16 alors
+            ecart devient ecart + 1
+            choix devient "Changer de voie"
+          sinon
+            choix devient "Longer les travaux"
+          fin
+        fin
+      sinon
+        si ecart > 0 alors
+          ecart devient ecart - 1
+          choix devient "Revenir à droite"
+        fin
+      fin
+    fin
+
+    soit marge = cible - position - 500
+    soit freinage = quotient(vitesse * (vitesse - 12), 24)
+    si marge <= freinage alors
+      vitesse devient vitesse - 12
+      si vitesse < 0 alors
+        vitesse devient 0
+      fin
+      si cible = feu alors
+        choix devient "Freiner au rouge"
+      fin
+      si cible = arrivee alors
+        choix devient "Rejoindre le terminus"
+      fin
+    sinon
+      si vitesse < 200 alors
+        vitesse devient vitesse + 8
+        si vitesse > 200 alors
+          vitesse devient 200
+        fin
+      fin
+    fin
+    position devient position + vitesse
+    soit lateral = 175 - quotient(350 * ecart * ecart * (48 - 2 * ecart), 4096)
+    vérifier non rouge ou position + 220 < feu
+    vérifier position < chantier - 240 ou position > chantier + 980 ou lateral < -80
+    vérifier lateral >= 20 ou voisin < position - 470 ou voisin > position + 470
+    si vitesse = 0 et cible = feu alors
+      choix devient "Attendre le vert"
+    fin
+    si vitesse = 0 et cible = arrivee alors
+      choix devient "Au terminus"
+      fini devient vrai
+    fin
+    afficher position
+    afficher lateral
+    afficher vitesse
+    afficher voisin
+    afficher rouge
+    afficher choix
+    tour devient tour + 1
+  fin
+  # Le centre de la voiture s’arrête entre 2,2 et 5 m avant la ligne.
+  vérifier fini et vitesse = 0 et ecart = 0
+  vérifier position >= arrivee - 500 et position + 220 < arrivee
+fin

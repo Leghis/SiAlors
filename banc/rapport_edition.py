@@ -1,6 +1,7 @@
 """Comparatifs autonomes et bilans imprimables des éditions de SiAlors."""
 
 import base64
+from datetime import date
 from html import escape
 from pathlib import Path
 
@@ -28,9 +29,11 @@ def balise(x):
 
 
 class Rapport:
-    def __init__(self, version, numero, liens):
+    def __init__(self, version, numero, liens, edition=date(2026, 12, 26)):
+        self.edition = edition
+        mois = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()[edition.month - 1]
         self.version, self.numero, self.liens = version, numero, liens
-        self.md = [f"# SiAlors {self.version} · Bilan de la tâche {self.numero} du 26 décembre 2026"]
+        self.md = [f"# SiAlors {self.version} · Bilan de la tâche {self.numero} du {edition.day} {mois} {edition.year}"]
         self.sections = []
         self.corps = []
 
@@ -124,7 +127,7 @@ class Rapport:
                     + "</nav>"
                 )
             pages.append(f"""<section id="p{j}"><header><a aria-label="Revenir au sommaire" href="#p1">{logo}{logo2}</a>
-              <span>{self.version} &nbsp; / &nbsp; 26.12.2026</span></header><article>
+              <span>{self.version} &nbsp; / &nbsp; {self.edition:%d.%m.%Y}</span></header><article>
               <div class="rubrique">{balise(rubrique)}</div><{ent}>{balise(titre)}</{ent}>
               {"".join(corps)}</article><footer><a href="#p1">SiAlors &nbsp; / &nbsp; Tâche {self.numero} sur 6</a>
               <span>Version d’essai {self.version}</span><b>{j:02} &nbsp; / &nbsp; {total:02}</b></footer></section>""")

@@ -72,19 +72,19 @@ if __name__ == "__main__":
     essais = args.reseau
     dossier = essais or MESURES
     moteur = verifier(dossier, fixe=args.client_fixe)
-    assert verifier(dossier/"dev.8-controle", courtes=True, fixe=args.client_fixe) == moteur
-    assert verifier(dossier/"dev.8-confirmation", sia2=True, fixe=args.client_fixe) != moteur
+    assert verifier(dossier/"dev.9-controle", courtes=True, fixe=args.client_fixe) == moteur
+    assert verifier(dossier/"dev.9-confirmation", sia2=True, fixe=args.client_fixe) != moteur
     print("Relais · trois séries de 10 000 reçus, deux lecteurs et contrôle des liaisons vérifiés.")
     if essais is None:
         assert not args.client_fixe
-        profils = MESURES/"dev.8-fixe"
+        profils = MESURES/"dev.9-fixe"
         assert verifier(profils, fixe=True) == moteur
-        assert verifier(profils/"dev.8-controle", courtes=True, fixe=True) == moteur
-        assert verifier(profils/"dev.8-confirmation", sia2=True, fixe=True) == verifier(MESURES/"dev.8-confirmation", sia2=True)
+        assert verifier(profils/"dev.9-controle", courtes=True, fixe=True) == moteur
+        assert verifier(profils/"dev.9-confirmation", sia2=True, fixe=True) == verifier(MESURES/"dev.9-confirmation", sia2=True)
         print("Même programme et mêmes moteurs sur les trois contrôles à hôte fixe.")
-        repete = MESURES/"dev.8-repetition"
-        assert verifier(repete/"fixe", sia2=True, fixe=True) == verifier(repete/"alternance", sia2=True) == verifier(MESURES/"dev.8-confirmation", sia2=True)
+        repete = MESURES/"dev.9-repetition"
+        assert verifier(repete/"fixe", sia2=True, fixe=True) == verifier(repete/"alternance", sia2=True) == verifier(MESURES/"dev.9-confirmation", sia2=True)
         print("Deux répétitions siac à ordre inversé vérifiées.")
-        for dossier in (MESURES, MESURES/"dev.8-confirmation"):
+        for dossier in (MESURES, MESURES/"dev.9-confirmation"):
             lancer(dossier/"decisions-relais-v2.json", True)
         print("Deux campagnes de 30 000 décisions par langage vérifiées.")

@@ -2,7 +2,7 @@ import {
   bases,
   chapitres,
   finsChapitres,
-  chapitresRegles,
+  parcoursProgrammes, parcoursRegles,
 } from "../src/bases.mjs";
 import { lecons } from "../src/lecons.mjs";
 import { e } from "./outils.mjs";
@@ -12,9 +12,12 @@ import { readFileSync } from "node:fs";
 const nombres = (n) => String(n).padStart(2, "0");
 const section = (nom, numero, debut, fin, regles = false) => {
   const cours = regles ? lecons : bases;
+  const [, , niveau, objectif, avant] = (regles?parcoursRegles:parcoursProgrammes).find(x=>x[0]===fin);
+  const lien=avant?avant.split("-"):null;
+  const intitulé=lien?(lien[0]==="etape"?bases:lecons)[Number(lien[1])-1].titre:null;
   return `<details class="chapitre" name="chapitre" ${numero === 1 ? "open" : ""}>
  <summary><span>${nombres(numero)}</span>${nom}${icone("chevron", 17)}</summary>
- <div>${cours
+ <div><p class="objectif-cours"><strong>${niveau}</strong><span class="reussites"></span><br>${objectif}${lien?` <a class="prerequis" href="#${avant}">Revoir « ${e(intitulé)} »</a>`:""}</p>${cours
    .slice(debut, fin)
    .map((x, k) => {
      const i = debut + k;
@@ -38,7 +41,7 @@ ${finsChapitres
 <div id="cours-index">
 <div class="etiquette-plan">Les règles <span id="avance">0 / ${lecons.length}</span></div>
 <a class="passage" href="#depart">${icone("livre", 18)} Une question pour débuter</a>
-${chapitresRegles.map((nom, i) => section(nom, chapitres.length + i + 1, 8 * i, 8 * (i + 1), true)).join("")}
+${parcoursRegles.map(([fin,nom], i) => section(nom, chapitres.length + i + 1, parcoursRegles[i-1]?.[0]??0, fin, true)).join("")}
 </div>
 <div class="etiquette-plan">Mise en pratique</div>
 <a class="passage" href="#exemple-libre">${icone("code", 18)} Écrire un test</a>
@@ -56,8 +59,8 @@ const ecrire = `<article class="lecon" data-seance="etape">
 <h2 tabindex="-1" id="but-base">${premier.titre}</h2>
 <p class="explication" id="notion-base">${premier.notion}</p>
 <details class="explication-code chemin-depart" id="parcours-intro"><summary>Choisir mon parcours</summary>
-<p>Avancez dans l’ordre ou choisissez un point de départ. Chaque exercice se fait dans le navigateur, sans installation. <a class="textlink" href="/formation.txt">Lire les 11 chapitres en texte simple</a></p>
-<div><a href="#etape-1">Découvrir les bases</a><a href="#etape-11">Créer une fonction</a><a href="#etape-19">Traiter des textes</a><a href="#etape-24">Comprendre les types</a><a href="#etape-32">Tracer une figure</a><a href="#etape-34">Essayer l’IA locale</a><a href="#etape-38">Fichiers et réseau</a><a href="#lecon-1">Écrire des règles</a><a href="#projets">Construire un projet</a></div>
+<p>Deux parcours partent de zéro. Dans « Programmes », commencez par afficher un message, puis apprenez à calculer, tester et construire une application. Dans « Les règles », partez d’une condition et examinez peu à peu les choix d’un modèle ou d’un agent. Vous pouvez suivre les deux dans l’ordre ou commencer par celui qui vous intéresse. Les exercices se font dans le navigateur. <a class="textlink" href="/formation.txt">Lire les ${parcoursRegles.length+chapitres.length} chapitres en texte simple</a></p>
+<div><a href="#etape-1">Découvrir les bases</a><a href="#etape-11">Créer une fonction</a><a href="#etape-19">Traiter des textes</a><a href="#etape-24">Comprendre les types</a><a href="#etape-32">Tracer une figure</a><a href="#etape-34">Essayer l’IA locale</a><a href="#etape-38">Fichiers et réseau</a><a href="#etape-46">Simuler un trajet</a><a href="#etape-51">Compiler et distribuer</a><a href="#lecon-1">Écrire des règles</a><a href="#projets">Construire un projet</a></div>
 <p>Les propositions apparaissent dès la première lettre ou après un point. Ctrl + Espace ouvre aussi la liste. Entrée insère le choix et Échap ferme la liste.</p></details>
 <div class="consigne-cours"><h3>À vous</h3><p id="defi-base">${premier.consigne}</p></div>
 <div class="carnet">
@@ -78,6 +81,14 @@ const ecrire = `<article class="lecon" data-seance="etape">
 <ol id="pas-base"></ol></details>
 <div class="cas-cours" id="variation-base" hidden><button id="autre-base" type="button">Simuler une autre entrée</button><p id="detail-variation" role="status"></p></div>
 <a id="lien-base" class="texte-action" hidden></a>
+<details class="explication-code chemin-depart" id="export-base" hidden>
+ <summary>Construire le calcul sur mon ordinateur</summary>
+ <p>Téléchargez le programme que vous venez de tester. Le navigateur peut aussi en produire le source C. Il n’installe rien et ne lance aucun exécutable sur votre poste.</p>
+ <div><button type="button" id="export-si">Programme SiAlors</button><button type="button" id="export-c">Source C</button></div>
+ <p id="etat-export" role="status"></p>
+ <p>Sur votre poste, ouvrez le dossier du téléchargement dans un terminal. Avec SiAlors, lancez <code>siac natif calcul.sialors ./calcul</code>. Avec le source C seul, utilisez <code>cc -std=c11 -O2 calcul.c -o calcul</code>. Utilisez un nouveau dossier pour chaque essai.</p>
+ <p>Sur Mac ou Linux, <code>./calcul --json</code> affiche le résultat, les opérations et la mémoire logique. Les services et les programmes avec permissions demandent la compilation SIA2. <a href="/formation?aide=technique#calcul-natif">Voir les limites et les prérequis</a></p>
+</details>
 <div class="suite-lecon"><button class="texte-action" id="avant-base">${icone("retour")} Précédent</button>${suivant("apres-base", "Étape suivante")}</div>
 </article>`;
 
@@ -87,7 +98,7 @@ const prevoir = `<section data-seance="depart" class="lecon premier-pas" hidden>
 <img src="/trajet-560.webp" srcset="/trajet-560.webp 560w, /trajet-1140.webp 1140w" alt="Un train à quai près d’une horloge." width="1140" height="760" loading="lazy">
 <div class="prediction" role="group" aria-label="Faut-il signaler le trajet ?"><button type="button" data-reponse="oui" class="discret" aria-pressed="false">Oui</button><button type="button" data-reponse="non" class="discret" aria-pressed="false">Non</button></div>
 <p class="retour-base" id="raison-trajet" aria-live="polite">Choisissez une réponse. Vous pouvez réessayer.</p>
-<div class="suite-lecon"><a href="#etape-45" class="texte-action">${icone("retour")} Précédent</a><a href="#lecon-1" class="bouton">Écrire la condition ${icone("suivant")}</a></div></section>`;
+<div class="suite-lecon"><a href="#etape-${bases.length}" class="texte-action">${icone("retour")} Précédent</a><a href="#lecon-1" class="bouton">Écrire la condition ${icone("suivant")}</a></div></section>`;
 
 const decider = `<article class="lecon exercice" id="exercice" data-seance="lecon" hidden>
 <p class="notation" id="rang"></p><h2 id="objectif" tabindex="-1"></h2>
@@ -232,7 +243,7 @@ const projet = ([url, nom, t, cle], i) =>
 const pratiquer = `<section class="lecon" data-seance="projets" hidden>
 <p class="notation">Mise en pratique</p><h2 tabindex="-1">Choisissez un projet</h2><p class="explication">Démarrez par un exemple court ou assemblez plusieurs fichiers dans un atelier. Tout se fait ici avec des données fictives.</p>
 <details class="explication-code chemin-depart" open><summary>Explorer par domaine</summary>
-<div><a href="/?programme=rosace#comprendre">Dessiner par le calcul</a><a href="#etape-18">Compter des pixels</a><a href="#etape-23">Compresser un texte</a><a href="#etape-33">Répartir un calcul</a><a href="#etape-35">Détecter une anomalie</a><a href="#etape-36">Classer des messages</a><a href="#etape-39">Préparer un client TCP</a><a href="#etape-41">Déclarer une API HTTP</a><a href="#etape-42">Stocker des données</a><a href="#etape-43">Retrouver un reçu</a><a href="#etape-45">Livrer un bulletin</a></div>
+<div><a href="/?programme=conduite#comprendre">Simuler la conduite autonome</a><a href="#etape-54">Fabriquer une application</a><a href="/?programme=rosace#comprendre">Dessiner par le calcul</a><a href="#etape-18">Compter des pixels</a><a href="#etape-23">Compresser un texte</a><a href="#etape-33">Répartir un calcul</a><a href="#etape-35">Détecter une anomalie</a><a href="#etape-36">Classer des messages</a><a href="#etape-39">Préparer un client TCP</a><a href="#etape-41">Déclarer une API HTTP</a><a href="#etape-42">Stocker des données</a><a href="#etape-43">Retrouver un reçu</a><a href="#etape-45">Livrer un bulletin</a></div>
 <p>Les exercices de réseau et de stockage vérifient les déclarations et les permissions. Pour démarrer un serveur, passez dans le terminal.</p></details>
 <div class="liste-projets">${niveaux
   .map(

@@ -3,6 +3,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { lexique } from "./vocabulaire.mjs";
 import { editeurLocal } from "./contenu/local.mjs";
 import { panorama } from "./contenu/panorama.mjs";
+import {pageEssai,supportEssai} from "./contenu/essai.mjs";
+const kit=process.argv[3]==="--essai";
 const libre = process.argv[3] === "--editeur";
 import { gzipSync } from "node:zlib";
 import { essai, garantie, retour } from "./contenu/retours.mjs";
@@ -36,15 +38,16 @@ const pret=(async()=>{
  go.run(wasm.instance).catch(()=>self.close())
 })()
 self.onmessage=async({data})=>{
- try{await pret;self.postMessage({id:data.id,resultat:JSON.parse(typeof data.source==='string'?self.sialors(data.source,data.csv,data.base||'',''):data.vigilance?self.sialorsVigilance(JSON.stringify(data.vigilance)):data.avis?self.sialorsAvis(JSON.stringify(data.avis)):data.modules!==undefined||data.verifier===true?self.sialorsProgramme(data.programme,data.modules??{},data.verifier===true):typeof data.regle==="string"?self.sialorsProgramme(data.programme,data.regle):self.sialorsProgramme(data.programme))})}
+ try{await pret;self.postMessage({id:data.id,resultat:JSON.parse(typeof data.source==='string'?self.sialors(data.source,data.csv,data.base||'',''):data.vigilance?self.sialorsVigilance(JSON.stringify(data.vigilance)):data.avis?self.sialorsAvis(JSON.stringify(data.avis)):data.natif===true?self.sialorsProgramme(data.programme,data.modules??{},false,"emettre-c"):data.modules!==undefined||data.verifier===true?self.sialorsProgramme(data.programme,data.modules??{},data.verifier===true):typeof data.regle==="string"?self.sialorsProgramme(data.programme,data.regle):self.sialorsProgramme(data.programme))})}
  catch{self.postMessage({id:data.id,resultat:{erreur:"Chargement local impossible."}})}
 }`;
-const pilote = texte(libre ? "src/local.mjs" : relais ? "src/relais.mjs" : echeances ? "src/echeances.mjs" : vigilance ? "src/vigilance.mjs" : avis ? "src/avis.mjs" : types ? "src/types.mjs" : "src/retours.mjs")
+const pilote = texte(kit ? "src/essai.mjs" : libre ? "src/local.mjs" : relais ? "src/relais.mjs" : echeances ? "src/echeances.mjs" : vigilance ? "src/vigilance.mjs" : avis ? "src/avis.mjs" : types ? "src/types.mjs" : "src/retours.mjs")
   .replace(/^import .*$/gm, "")
   .replace('new Worker("/calcul.mjs")', "new Worker(adresse)");
 if (!pilote.includes("new Worker(adresse)"))
   throw Error("Worker autonome absent");
-const code = `const sourcesRelais=${JSON.stringify(relais ? sourcesRelais : {})}
+const code = `const versionEssai=${JSON.stringify(version)},supportEssai=${JSON.stringify(kit?supportEssai:{})}
+const sourcesRelais=${JSON.stringify(relais ? sourcesRelais : {})}
 const sourcesEcheances=${JSON.stringify(echeances ? sourcesEcheances : {})}
 const sourcesVigilance=${JSON.stringify(vigilance ? sourcesVigilance : {})}
 const situationsAvis=${JSON.stringify(avis ? situationsAvis : {})}
@@ -61,7 +64,7 @@ ${texte("src/edition-code.mjs")
 ${libre?`const modelesLocaux=${JSON.stringify(panorama)};
 const departLocal=${JSON.stringify(texte("../projets/programmes/demarrage/principal.sialors").trimEnd())};
 const dessinerLocal=(()=>{
-${texte("src/dessins.mjs").replace(/^export /gm,"")}
+${[texte("src/conduite.mjs"), texte("src/dessins.mjs")].map(s=>s.replace(/^import .*$/gm, "").replace(/^export /gm,"")).join("\n")}
 return illustrer;
 })();`:""}
 ${pilote}`;
@@ -73,7 +76,7 @@ const couleurs = css.slice(
 const html = `<!doctype html><html lang="fr" data-theme="clair"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
-<title>${libre?"Éditeur local":relais?"Un relevé, deux hôtes":echeances ? "Après la coupure" : vigilance ? "Prévoir les retours et superviser un agent" : avis ? "Expliquer un changement de règle" : types ? "Du colis au tarif" : "Un centime de plus"} · SiAlors ${version}</title>
+<title>${kit?"Essai personnel":libre?"Éditeur local":relais?"Un relevé, deux hôtes":echeances ? "Après la coupure" : vigilance ? "Prévoir les retours et superviser un agent" : avis ? "Expliquer un changement de règle" : types ? "Du colis au tarif" : "Un centime de plus"} · SiAlors ${version}</title>
 <style>
 ${font("DM", "dm-sans")}${font("Plex", "plex-mono")}
 *{box-sizing:border-box}
@@ -95,9 +98,10 @@ ${avis ? texte("src/avis.css") : ""}
 ${vigilance ? texte("src/vigilance.css") : ""}
 ${echeances ? texte("src/echeances.css") : ""}
 ${relais ? texte("src/relais.css") : ""}
+${kit ? texte("src/essai.css") : ""}
 </style></head>
 <body><header class="wrap"><strong>SiAlors<span style="color:#ff5b2b">.</span></strong><em>Aperçu hors ligne · ${version}</em><button type="button" id="theme">Thème sombre</button></header>
-<main>${libre ? editeurLocal : relais ? pageRelais : echeances ? pageEcheances : vigilance ? pageVigilance : avis ? pageAvis : types ? atelierTypes : retour}</main>
+<main>${kit ? pageEssai : libre ? editeurLocal : relais ? pageRelais : echeances ? pageEcheances : vigilance ? pageVigilance : avis ? pageAvis : types ? atelierTypes : retour}</main>
 <script>document.getElementById("theme").onclick=function(){const sombre=document.documentElement.dataset.theme==="clair";document.documentElement.dataset.theme=sombre?"sombre":"clair";this.textContent=sombre?"Thème clair":"Thème sombre"}</script>
 <script type="module">${code.replace(/<\/script/gi, "<\\/script")}</script></body></html>`;
 writeFileSync(process.argv[2] || "../bin/atelier.html", html);

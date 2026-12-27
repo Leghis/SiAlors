@@ -225,7 +225,7 @@ func (p *Pilote) transition(op string, d Dossier, acteur string, res Bilan, lien
 	// peuvent transférer le reçu. Un échec d'authentification reste définitif.
 	// La réservation du nom de visa exclut une validation tardive en parallèle.
 	if res.Supervision == nil && errors.Is(e, ErrPortee) && cap != "" {
-		for _, version := range []string{"2.0.0-dev.7", "2.0.0-dev.6", "2.0.0-dev.5", "2.0.0-dev.4", "2.0.0-dev.3", "2.0.0-dev.2", "2.0.0-dev.1", "1.0.1-rc.8", "1.0.1-rc.7", "1.0.1-rc.6", "1.0.1-rc.5", "1.0.1-rc.4", "1.0.1-rc.3", "1.0.1-rc.2", "1.0.1-rc.1", "1.0.0", "0.9.0"} {
+		for _, version := range []string{"2.0.0-dev.8", "2.0.0-dev.7", "2.0.0-dev.6", "2.0.0-dev.5", "2.0.0-dev.4", "2.0.0-dev.3", "2.0.0-dev.2", "2.0.0-dev.1", "1.0.1-rc.8", "1.0.1-rc.7", "1.0.1-rc.6", "1.0.1-rc.5", "1.0.1-rc.4", "1.0.1-rc.3", "1.0.1-rc.2", "1.0.1-rc.1", "1.0.0", "0.9.0"} {
 			ancien, err := json.Marshal(struct {
 				Version, Programme string
 				Dossier            Dossier

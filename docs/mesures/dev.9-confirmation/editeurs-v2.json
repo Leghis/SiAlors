@@ -1,0 +1,3383 @@
+{
+  "versions": [
+    "2.0.0-dev.8",
+    "2.0.0-dev.9"
+  ],
+  "unite": "ns",
+  "ordre": [
+    [
+      "sialors-dev8",
+      "siac-dev8",
+      "sialors-dev9",
+      "siac-dev9"
+    ],
+    [
+      "siac-dev8",
+      "sialors-dev9",
+      "siac-dev9",
+      "sialors-dev8"
+    ],
+    [
+      "sialors-dev9",
+      "siac-dev9",
+      "sialors-dev8",
+      "siac-dev8"
+    ],
+    [
+      "siac-dev9",
+      "sialors-dev8",
+      "siac-dev8",
+      "sialors-dev9"
+    ],
+    [
+      "siac-dev9",
+      "sialors-dev9",
+      "siac-dev8",
+      "sialors-dev8"
+    ],
+    [
+      "sialors-dev9",
+      "siac-dev8",
+      "sialors-dev8",
+      "siac-dev9"
+    ],
+    [
+      "siac-dev8",
+      "sialors-dev8",
+      "siac-dev9",
+      "sialors-dev9"
+    ],
+    [
+      "sialors-dev8",
+      "siac-dev9",
+      "sialors-dev9",
+      "siac-dev8"
+    ],
+    [
+      "sialors-dev8",
+      "siac-dev8",
+      "sialors-dev9",
+      "siac-dev9"
+    ],
+    [
+      "siac-dev8",
+      "sialors-dev9",
+      "siac-dev9",
+      "sialors-dev8"
+    ],
+    [
+      "sialors-dev9",
+      "siac-dev9",
+      "sialors-dev8",
+      "siac-dev8"
+    ],
+    [
+      "siac-dev9",
+      "sialors-dev8",
+      "siac-dev8",
+      "sialors-dev9"
+    ],
+    [
+      "siac-dev9",
+      "sialors-dev9",
+      "siac-dev8",
+      "sialors-dev8"
+    ],
+    [
+      "sialors-dev9",
+      "siac-dev8",
+      "sialors-dev8",
+      "siac-dev9"
+    ],
+    [
+      "siac-dev8",
+      "sialors-dev8",
+      "siac-dev9",
+      "sialors-dev9"
+    ],
+    [
+      "sialors-dev8",
+      "siac-dev9",
+      "sialors-dev9",
+      "siac-dev8"
+    ],
+    [
+      "sialors-dev8",
+      "siac-dev8",
+      "sialors-dev9",
+      "siac-dev9"
+    ],
+    [
+      "siac-dev8",
+      "sialors-dev9",
+      "siac-dev9",
+      "sialors-dev8"
+    ],
+    [
+      "sialors-dev9",
+      "siac-dev9",
+      "sialors-dev8",
+      "siac-dev8"
+    ],
+    [
+      "siac-dev9",
+      "sialors-dev8",
+      "siac-dev8",
+      "sialors-dev9"
+    ],
+    [
+      "siac-dev9",
+      "sialors-dev9",
+      "siac-dev8",
+      "sialors-dev8"
+    ],
+    [
+      "sialors-dev9",
+      "siac-dev8",
+      "sialors-dev8",
+      "siac-dev9"
+    ],
+    [
+      "siac-dev8",
+      "sialors-dev8",
+      "siac-dev9",
+      "sialors-dev9"
+    ],
+    [
+      "sialors-dev8",
+      "siac-dev9",
+      "sialors-dev9",
+      "siac-dev8"
+    ],
+    [
+      "sialors-dev8",
+      "siac-dev8",
+      "sialors-dev9",
+      "siac-dev9"
+    ],
+    [
+      "siac-dev8",
+      "sialors-dev9",
+      "siac-dev9",
+      "sialors-dev8"
+    ],
+    [
+      "sialors-dev9",
+      "siac-dev9",
+      "sialors-dev8",
+      "siac-dev8"
+    ],
+    [
+      "siac-dev9",
+      "sialors-dev8",
+      "siac-dev8",
+      "sialors-dev9"
+    ],
+    [
+      "siac-dev9",
+      "sialors-dev9",
+      "siac-dev8",
+      "sialors-dev8"
+    ],
+    [
+      "sialors-dev9",
+      "siac-dev8",
+      "sialors-dev8",
+      "siac-dev9"
+    ],
+    [
+      "siac-dev8",
+      "sialors-dev8",
+      "siac-dev9",
+      "sialors-dev9"
+    ],
+    [
+      "sialors-dev8",
+      "siac-dev9",
+      "sialors-dev9",
+      "siac-dev8"
+    ],
+    [
+      "sialors-dev8",
+      "siac-dev8",
+      "sialors-dev9",
+      "siac-dev9"
+    ],
+    [
+      "siac-dev8",
+      "sialors-dev9",
+      "siac-dev9",
+      "sialors-dev8"
+    ],
+    [
+      "sialors-dev9",
+      "siac-dev9",
+      "sialors-dev8",
+      "siac-dev8"
+    ],
+    [
+      "siac-dev9",
+      "sialors-dev8",
+      "siac-dev8",
+      "sialors-dev9"
+    ],
+    [
+      "siac-dev9",
+      "sialors-dev9",
+      "siac-dev8",
+      "sialors-dev8"
+    ],
+    [
+      "sialors-dev9",
+      "siac-dev8",
+      "sialors-dev8",
+      "siac-dev9"
+    ],
+    [
+      "siac-dev8",
+      "sialors-dev8",
+      "siac-dev9",
+      "sialors-dev9"
+    ],
+    [
+      "sialors-dev8",
+      "siac-dev9",
+      "sialors-dev9",
+      "siac-dev8"
+    ]
+  ],
+  "cas": [
+    {
+      "nom": "tri",
+      "ligne": 12,
+      "colonne": 6,
+      "reperes": {
+        "sialors-dev8": [
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          }
+        ],
+        "siac-dev8": [
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          }
+        ],
+        "sialors-dev9": [
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          }
+        ],
+        "siac-dev9": [
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          },
+          {
+            "line": 11,
+            "character": 5
+          }
+        ]
+      },
+      "mesures": {
+        "sialors-dev8": {
+          "diagnostic": [
+            2184500,
+            193209,
+            137625,
+            1141625,
+            439083,
+            247875,
+            264458,
+            139917,
+            184625,
+            250708,
+            217458,
+            617583,
+            298584,
+            717042,
+            267542,
+            320833,
+            289209,
+            503209,
+            158375,
+            1453541,
+            287375,
+            228125,
+            2726292,
+            410833,
+            1327000,
+            1867750,
+            122000,
+            352291,
+            214583,
+            254916,
+            255000,
+            237417,
+            181792,
+            231167,
+            285750,
+            246417,
+            223250,
+            236708,
+            225666,
+            124292
+          ],
+          "correction": [
+            86833,
+            44584,
+            200792,
+            1816416,
+            233875,
+            76208,
+            89458,
+            56584,
+            85583,
+            86958,
+            72208,
+            74625,
+            109708,
+            310125,
+            85708,
+            52042,
+            90459,
+            77667,
+            113750,
+            624292,
+            124292,
+            54125,
+            296542,
+            139083,
+            122625,
+            150208,
+            41292,
+            95958,
+            75500,
+            95834,
+            81166,
+            129000,
+            66125,
+            95042,
+            92625,
+            78417,
+            114458,
+            123708,
+            81000,
+            42166
+          ]
+        },
+        "siac-dev8": {
+          "diagnostic": [
+            676208,
+            178417,
+            511583,
+            407458,
+            183000,
+            171708,
+            202625,
+            166667,
+            142750,
+            154000,
+            431000,
+            543750,
+            723459,
+            2863875,
+            452167,
+            183083,
+            180750,
+            3674000,
+            819500,
+            141333,
+            709709,
+            150625,
+            238458,
+            572959,
+            196125,
+            247708,
+            309916,
+            172167,
+            238208,
+            302292,
+            1131875,
+            378583,
+            223709,
+            128791,
+            181083,
+            165500,
+            153750,
+            122208,
+            125792,
+            111083
+          ],
+          "correction": [
+            74042,
+            43041,
+            82583,
+            119291,
+            72084,
+            62000,
+            56125,
+            71459,
+            56292,
+            68375,
+            86542,
+            52000,
+            64291,
+            2138292,
+            2709042,
+            91666,
+            83084,
+            446834,
+            124834,
+            49167,
+            1380958,
+            75750,
+            65875,
+            647500,
+            78958,
+            189958,
+            81584,
+            143083,
+            80125,
+            104708,
+            166416,
+            60167,
+            66833,
+            76000,
+            55333,
+            44208,
+            46542,
+            41709,
+            42875,
+            35292
+          ]
+        },
+        "sialors-dev9": {
+          "diagnostic": [
+            2187750,
+            239458,
+            235917,
+            190667,
+            145209,
+            163667,
+            201375,
+            142625,
+            469167,
+            191250,
+            164791,
+            627250,
+            183208,
+            224834,
+            159167,
+            246583,
+            300667,
+            235667,
+            1620750,
+            288208,
+            287833,
+            300417,
+            338166,
+            201000,
+            125292,
+            1214584,
+            230875,
+            1319042,
+            162250,
+            205167,
+            1080333,
+            218792,
+            403042,
+            305041,
+            629709,
+            176833,
+            414167,
+            109250,
+            145083,
+            133542
+          ],
+          "correction": [
+            117792,
+            89750,
+            176833,
+            78542,
+            113625,
+            107750,
+            71584,
+            127959,
+            1555291,
+            52000,
+            93375,
+            87833,
+            79250,
+            637250,
+            67083,
+            101917,
+            100375,
+            66916,
+            143250,
+            158416,
+            351834,
+            166208,
+            194250,
+            51750,
+            40292,
+            86750,
+            71959,
+            117792,
+            49709,
+            66083,
+            1149292,
+            101542,
+            280083,
+            202958,
+            145667,
+            45334,
+            97833,
+            58667,
+            43542,
+            68291
+          ]
+        },
+        "siac-dev9": {
+          "diagnostic": [
+            1921167,
+            251000,
+            219334,
+            250459,
+            4239083,
+            235125,
+            155583,
+            138292,
+            228041,
+            228292,
+            209750,
+            450917,
+            145375,
+            730916,
+            326625,
+            191792,
+            973042,
+            663667,
+            211250,
+            319375,
+            1124250,
+            1147834,
+            693125,
+            537542,
+            3204458,
+            121125,
+            210292,
+            168958,
+            252333,
+            489208,
+            153375,
+            163958,
+            235375,
+            145667,
+            248417,
+            129917,
+            252208,
+            235458,
+            117292,
+            162250
+          ],
+          "correction": [
+            55041,
+            56208,
+            63042,
+            106833,
+            191208,
+            68417,
+            85083,
+            64083,
+            68542,
+            65041,
+            71167,
+            65750,
+            62708,
+            905875,
+            168667,
+            48000,
+            131583,
+            72292,
+            255958,
+            208875,
+            964500,
+            3843875,
+            209292,
+            72750,
+            3056584,
+            35167,
+            59000,
+            47208,
+            82333,
+            70417,
+            42875,
+            56000,
+            73625,
+            106625,
+            76917,
+            58708,
+            81625,
+            74083,
+            36667,
+            80916
+          ]
+        }
+      },
+      "stats": {
+        "sialors-dev8": {
+          "diagnostic": {
+            "p50": 254958.0,
+            "p95": 1867750
+          },
+          "correction": {
+            "p50": 89958.5,
+            "p95": 310125
+          }
+        },
+        "siac-dev8": {
+          "diagnostic": {
+            "p50": 213167.0,
+            "p95": 1131875
+          },
+          "correction": {
+            "p50": 74896.0,
+            "p95": 1380958
+          }
+        },
+        "sialors-dev9": {
+          "diagnostic": {
+            "p50": 233271.0,
+            "p95": 1319042
+          },
+          "correction": {
+            "p50": 99104.0,
+            "p95": 637250
+          }
+        },
+        "siac-dev9": {
+          "diagnostic": {
+            "p50": 235416.5,
+            "p95": 1921167
+          },
+          "correction": {
+            "p50": 72521.0,
+            "p95": 964500
+          }
+        }
+      },
+      "requetes": "5d511d000e53835bfc84582972de9676fcb704ae06c05ef4f8d1fed8026a7653"
+    },
+    {
+      "nom": "relais",
+      "ligne": 30,
+      "colonne": 6,
+      "reperes": {
+        "sialors-dev8": [
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          }
+        ],
+        "siac-dev8": [
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          }
+        ],
+        "sialors-dev9": [
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          }
+        ],
+        "siac-dev9": [
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          },
+          {
+            "line": 29,
+            "character": 5
+          }
+        ]
+      },
+      "mesures": {
+        "sialors-dev8": {
+          "diagnostic": [
+            1271958,
+            511292,
+            429916,
+            513959,
+            330125,
+            146750,
+            285333,
+            241166,
+            238792,
+            208500,
+            139667,
+            167917,
+            166750,
+            151750,
+            188125,
+            146625,
+            144625,
+            141375,
+            163708,
+            168042,
+            262667,
+            138542,
+            234208,
+            242542,
+            158708,
+            3273375,
+            576167,
+            273875,
+            158541,
+            161459,
+            231167,
+            152708,
+            193500,
+            204917,
+            162541,
+            409750,
+            180458,
+            215416,
+            220042,
+            213000
+          ],
+          "correction": [
+            74875,
+            448750,
+            148583,
+            1344459,
+            198083,
+            47375,
+            101083,
+            76041,
+            74875,
+            86667,
+            50625,
+            70500,
+            61333,
+            52167,
+            120333,
+            52292,
+            98500,
+            73084,
+            115583,
+            48250,
+            71625,
+            49292,
+            79667,
+            79708,
+            69084,
+            271875,
+            1222791,
+            73916,
+            51750,
+            55334,
+            96291,
+            53041,
+            66375,
+            57250,
+            69500,
+            111625,
+            68625,
+            204125,
+            114083,
+            60250
+          ]
+        },
+        "siac-dev8": {
+          "diagnostic": [
+            192541,
+            153291,
+            610250,
+            142709,
+            293166,
+            565375,
+            182042,
+            235583,
+            217042,
+            252542,
+            148834,
+            160208,
+            145417,
+            146292,
+            140375,
+            180625,
+            180875,
+            221375,
+            147000,
+            161958,
+            172042,
+            142708,
+            149958,
+            157250,
+            146875,
+            255625,
+            735166,
+            1117583,
+            182084,
+            153542,
+            146167,
+            192292,
+            192000,
+            160417,
+            144250,
+            165291,
+            150958,
+            171083,
+            182250,
+            130583
+          ],
+          "correction": [
+            69417,
+            52708,
+            203667,
+            49166,
+            108083,
+            96083,
+            67708,
+            82500,
+            85209,
+            114417,
+            75166,
+            68958,
+            127791,
+            51000,
+            48000,
+            76667,
+            82375,
+            91208,
+            48083,
+            109166,
+            69667,
+            49584,
+            49625,
+            72166,
+            49250,
+            68042,
+            58333,
+            661125,
+            51709,
+            51375,
+            48792,
+            57833,
+            93542,
+            50750,
+            46750,
+            48417,
+            52083,
+            49667,
+            75833,
+            44542
+          ]
+        },
+        "sialors-dev9": {
+          "diagnostic": [
+            1868667,
+            164500,
+            701458,
+            1157167,
+            182542,
+            202625,
+            216167,
+            159583,
+            155541,
+            159333,
+            147291,
+            235750,
+            155959,
+            244292,
+            164791,
+            271875,
+            170209,
+            171833,
+            173792,
+            180500,
+            179916,
+            151708,
+            177834,
+            168250,
+            143541,
+            290750,
+            406625,
+            494333,
+            208666,
+            162125,
+            161667,
+            212583,
+            241542,
+            154292,
+            192875,
+            166625,
+            177667,
+            133708,
+            212125,
+            169625
+          ],
+          "correction": [
+            124083,
+            95417,
+            192375,
+            974625,
+            71541,
+            52791,
+            110291,
+            71458,
+            54500,
+            61292,
+            53667,
+            59958,
+            51916,
+            89833,
+            71958,
+            87500,
+            71708,
+            74875,
+            70875,
+            134750,
+            82875,
+            70750,
+            105000,
+            51833,
+            52084,
+            81291,
+            109458,
+            170125,
+            104250,
+            61333,
+            48042,
+            70416,
+            72125,
+            61375,
+            64959,
+            70083,
+            58083,
+            50000,
+            59792,
+            49667
+          ]
+        },
+        "siac-dev9": {
+          "diagnostic": [
+            237542,
+            947875,
+            234417,
+            1792584,
+            188667,
+            555250,
+            215500,
+            142084,
+            159625,
+            139333,
+            142291,
+            145667,
+            211125,
+            156000,
+            272291,
+            201500,
+            172125,
+            187125,
+            167916,
+            151542,
+            185917,
+            144583,
+            152583,
+            157459,
+            181958,
+            3623625,
+            2354750,
+            395500,
+            3476167,
+            138375,
+            154041,
+            155958,
+            165833,
+            190333,
+            587875,
+            150334,
+            159334,
+            202792,
+            142667,
+            137792
+          ],
+          "correction": [
+            69083,
+            241375,
+            352750,
+            1835709,
+            59209,
+            443958,
+            79166,
+            77834,
+            50625,
+            47375,
+            48417,
+            47542,
+            77334,
+            79958,
+            79291,
+            109125,
+            112458,
+            99375,
+            48416,
+            49750,
+            53833,
+            48959,
+            50959,
+            48375,
+            95000,
+            1492791,
+            267500,
+            140333,
+            1017834,
+            45625,
+            89250,
+            54500,
+            67416,
+            50541,
+            66458,
+            47416,
+            48166,
+            56000,
+            50500,
+            62250
+          ]
+        }
+      },
+      "stats": {
+        "sialors-dev8": {
+          "diagnostic": {
+            "p50": 206708.5,
+            "p95": 576167
+          },
+          "correction": {
+            "p50": 74395.5,
+            "p95": 448750
+          }
+        },
+        "siac-dev8": {
+          "diagnostic": {
+            "p50": 168187.0,
+            "p95": 610250
+          },
+          "correction": {
+            "p50": 67875.0,
+            "p95": 127791
+          }
+        },
+        "sialors-dev9": {
+          "diagnostic": {
+            "p50": 177750.5,
+            "p95": 701458
+          },
+          "correction": {
+            "p50": 71166.5,
+            "p95": 170125
+          }
+        },
+        "siac-dev9": {
+          "diagnostic": {
+            "p50": 177041.5,
+            "p95": 2354750
+          },
+          "correction": {
+            "p50": 66937.0,
+            "p95": 1017834
+          }
+        }
+      },
+      "requetes": "0f97159744ffa9a2587de8082179a3d2e2b5d9b0f665a9c74b79928826ddd238"
+    },
+    {
+      "nom": "colisage",
+      "ligne": 4,
+      "colonne": 10,
+      "reperes": {
+        "sialors-dev8": [
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          }
+        ],
+        "siac-dev8": [
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          }
+        ],
+        "sialors-dev9": [
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          }
+        ],
+        "siac-dev9": [
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          },
+          {
+            "line": 3,
+            "character": 9
+          }
+        ]
+      },
+      "mesures": {
+        "sialors-dev8": {
+          "diagnostic": [
+            103500,
+            107333,
+            165291,
+            179458,
+            137750,
+            126333,
+            139042,
+            132083,
+            101458,
+            167417,
+            156375,
+            129125,
+            170792,
+            152500,
+            133208,
+            196667,
+            195458,
+            408333,
+            242083,
+            177375,
+            262625,
+            187083,
+            223125,
+            106917,
+            128708,
+            163375,
+            106709,
+            128583,
+            185667,
+            186458,
+            149708,
+            135958,
+            230083,
+            124500,
+            196417,
+            108083,
+            190167,
+            109083,
+            149542,
+            113459
+          ],
+          "correction": [
+            48792,
+            48375,
+            70333,
+            65542,
+            93958,
+            72792,
+            119625,
+            85541,
+            49209,
+            79208,
+            72167,
+            87333,
+            105459,
+            62083,
+            59500,
+            123708,
+            90583,
+            297375,
+            57958,
+            66375,
+            97083,
+            114583,
+            75042,
+            53000,
+            64917,
+            96500,
+            72959,
+            106083,
+            154791,
+            92334,
+            95542,
+            86333,
+            82833,
+            60792,
+            114166,
+            145375,
+            71042,
+            64250,
+            71042,
+            81334
+          ]
+        },
+        "siac-dev8": {
+          "diagnostic": [
+            200875,
+            182208,
+            103042,
+            300417,
+            134250,
+            102167,
+            127542,
+            140459,
+            118375,
+            112417,
+            103625,
+            118292,
+            100417,
+            112833,
+            113125,
+            98334,
+            161125,
+            272708,
+            178959,
+            275625,
+            283750,
+            125750,
+            94875,
+            157708,
+            114125,
+            187083,
+            105791,
+            320333,
+            121042,
+            168750,
+            142375,
+            132500,
+            155583,
+            158000,
+            439750,
+            231875,
+            130459,
+            255625,
+            256667,
+            119209
+          ],
+          "correction": [
+            104666,
+            63917,
+            39000,
+            64417,
+            81709,
+            39708,
+            69916,
+            57666,
+            41333,
+            43500,
+            41000,
+            40958,
+            37209,
+            42000,
+            42833,
+            38000,
+            112250,
+            179125,
+            50333,
+            95334,
+            234042,
+            46958,
+            36917,
+            59417,
+            41500,
+            59292,
+            41792,
+            93250,
+            56000,
+            109625,
+            183250,
+            107584,
+            57750,
+            66542,
+            108041,
+            69750,
+            57875,
+            97416,
+            100417,
+            69792
+          ]
+        },
+        "sialors-dev9": {
+          "diagnostic": [
+            132208,
+            105125,
+            110000,
+            109458,
+            100500,
+            106583,
+            101084,
+            133250,
+            184708,
+            134708,
+            162500,
+            110917,
+            91708,
+            176417,
+            203667,
+            176416,
+            168125,
+            158875,
+            198208,
+            133875,
+            150167,
+            174750,
+            126000,
+            183875,
+            138334,
+            130292,
+            181042,
+            198917,
+            249958,
+            167625,
+            126041,
+            156375,
+            184291,
+            147208,
+            173250,
+            154167,
+            141208,
+            222875,
+            138416,
+            169583
+          ],
+          "correction": [
+            51500,
+            49000,
+            56584,
+            53000,
+            46708,
+            46125,
+            69667,
+            82791,
+            135917,
+            120125,
+            171333,
+            51125,
+            42542,
+            58750,
+            53041,
+            95042,
+            71333,
+            72167,
+            95583,
+            62708,
+            108208,
+            103375,
+            70083,
+            67917,
+            74875,
+            82125,
+            72250,
+            89541,
+            106625,
+            115042,
+            111541,
+            71375,
+            82292,
+            55667,
+            120333,
+            59000,
+            81292,
+            137875,
+            69542,
+            73083
+          ]
+        },
+        "siac-dev9": {
+          "diagnostic": [
+            112458,
+            100084,
+            121542,
+            95542,
+            103042,
+            101667,
+            147208,
+            128000,
+            130583,
+            141417,
+            110750,
+            237958,
+            110208,
+            104333,
+            124584,
+            104625,
+            120666,
+            169916,
+            177667,
+            249416,
+            106208,
+            132166,
+            110833,
+            113666,
+            152416,
+            128959,
+            256917,
+            152459,
+            123708,
+            138917,
+            134500,
+            116083,
+            328750,
+            121875,
+            212125,
+            505709,
+            303458,
+            130666,
+            128875,
+            139625
+          ],
+          "correction": [
+            41875,
+            41500,
+            50333,
+            36417,
+            40042,
+            36834,
+            56959,
+            60458,
+            56875,
+            107167,
+            37750,
+            70833,
+            140250,
+            40208,
+            42125,
+            38875,
+            141208,
+            63542,
+            238291,
+            87750,
+            40250,
+            58709,
+            40375,
+            44167,
+            84209,
+            59875,
+            174250,
+            69709,
+            111708,
+            83166,
+            56500,
+            56000,
+            127791,
+            136833,
+            85083,
+            208875,
+            92125,
+            58875,
+            95041,
+            64042
+          ]
+        }
+      },
+      "stats": {
+        "sialors-dev8": {
+          "diagnostic": {
+            "p50": 151104.0,
+            "p95": 242083
+          },
+          "correction": {
+            "p50": 80271.0,
+            "p95": 145375
+          }
+        },
+        "siac-dev8": {
+          "diagnostic": {
+            "p50": 137354.5,
+            "p95": 300417
+          },
+          "correction": {
+            "p50": 59354.5,
+            "p95": 179125
+          }
+        },
+        "sialors-dev9": {
+          "diagnostic": {
+            "p50": 152167.0,
+            "p95": 203667
+          },
+          "correction": {
+            "p50": 72208.5,
+            "p95": 135917
+          }
+        },
+        "siac-dev9": {
+          "diagnostic": {
+            "p50": 128917.0,
+            "p95": 303458
+          },
+          "correction": {
+            "p50": 60166.5,
+            "p95": 174250
+          }
+        }
+      },
+      "requetes": "3a67c355bc3d240058e57288fd86ed2f0e2d331c35e43ccd44e93efa79e6b0b8"
+    }
+  ]
+}

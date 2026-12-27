@@ -4,8 +4,8 @@ programme triangle
   variable etat = 17
   variable x = 500
   variable y = 433
-  pour chaque pas dans intervalle(0, 1800)
-    etat devient (etat * 127 + 43) % 8191
+  pour chaque pas dans intervalle(0, 3600)
+    etat devient (etat * 48271) % 2147483647
     soit i = etat % 3
     x devient quotient(x + sommetsX[i], 2)
     y devient quotient(y + sommetsY[i], 2)

@@ -1,0 +1,56 @@
+# Les observations sont-elles revenues ?
+
+Données · SiAlors 2.0.0-dev.9 · Dossiers fictifs
+
+Un observatoire veut vérifier ses relevés après un changement de version. Il prépare une copie séparée de ses observations.
+
+L’existence du fichier ne suffit pas à établir que le logiciel précédent saura le lire.
+
+Le programme vérifie d’abord la disponibilité et la lecture de la copie. La ligne 8 compare ensuite deux compteurs.
+
+Avec neuf relevés sur dix, la ligne 8 propose une revue. Avec dix, la ligne 9 laisse le lot en place.
+
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/restaurer/regle.sialors?v=2.0.0-dev.9) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/restaurer/lot.csv?v=2.0.0-dev.9)
+
+## Comment lire la décision
+
+### À vérifier · ligne 7
+
+Une copie de dix relevés existe. Impossible d’en lire le contenu.
+
+`copie = vrai, lisible = faux, attendu = 10, relu = 0`
+
+`si non lisible alors vérifier`
+
+La copie existe mais la lecture a échoué. Une personne doit vérifier la cause.
+
+### Revoir le lot · ligne 8
+
+Neuf observations ont été relues sur les dix attendues.
+
+`copie = vrai, lisible = vrai, attendu = 10, relu = 9`
+
+`si relu != $attendu alors proposer "Revoir le lot"`
+
+Une mesure manque dans la copie relue. Il faut examiner le lot.
+
+### Conserver · ligne 9
+
+Les dix observations sont présentes et lisibles.
+
+`copie = vrai, lisible = vrai, attendu = 10, relu = 10`
+
+`sinon conserver`
+
+Les volumes concordent. L’étape suivante consiste à relire les valeurs.
+
+## Limite et exercice
+
+Deux lots de même longueur peuvent différer. Une restauration réelle doit également comparer les données et les reçus.
+
+Ajoutez une observation supplémentaire et vérifiez quelle ligne la signale.
+
+```sh
+./bin/siac tester exemples/restaurer/regle.sialors
+./bin/siac simuler exemples/restaurer/regle.sialors exemples/restaurer/lot.csv
+```

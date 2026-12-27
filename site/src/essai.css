@@ -1,0 +1,223 @@
+.kit {
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+  overflow-wrap: anywhere;
+}
+.kit h2 {
+  font-weight: 560;
+  line-height: 1.08;
+  margin: 1rem 0;
+  font-size: clamp(1.8rem, 3.5vw, 2.65rem);
+}
+.kit .r2-intro h1 {
+  font-size: clamp(3rem, 7vw, 6rem);
+}
+.kit-choix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 4vw, 4rem);
+}
+.kit-choix section,
+#k-resume {
+  border-top: 2px solid var(--ink);
+  padding-block: 1.5rem;
+}
+.kit p {
+  max-width: 74ch;
+}
+.kit-choix p:last-of-type {
+  margin-bottom: 1.45rem;
+}
+#k-accueil > p:last-child {
+  font-size: 1rem;
+  color: var(--mute);
+}
+.kit [hidden] {
+  display: none !important;
+}
+.kit label {
+  display: block;
+  font-weight: 600;
+  margin: 1.25rem 0 0.5rem;
+}
+.kit input,
+.kit select {
+  height: 3rem;
+  border: 1px solid var(--mute);
+  padding: 0 0.7rem;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 0.5rem;
+  font: inherit;
+  max-width: 100%;
+  display: block;
+}
+.kit :is(input, select):focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 4px;
+}
+.kit button:not(.r2-code *) {
+  padding: 0.78rem 1.2rem;
+  border: 1px solid var(--ink);
+  border-radius: 3rem;
+  background: var(--ink);
+  color: var(--paper);
+  margin-top: 1rem;
+  line-height: 1.25;
+}
+.kit :is(#k-effacer, #k-passer, #k-aide):not(.r2-code *) {
+  background: var(--paper);
+  color: var(--ink);
+}
+.kit button:not(.r2-code *):hover {
+  background: var(--pale);
+  color: var(--ink);
+}
+.kit button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.kit-tete,
+.kit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  justify-content: space-between;
+}
+.kit-tete p {
+  max-width: min(100%, 72ch);
+  margin: 0;
+}
+.kit-tete output {
+  font: 1.28rem var(--mono);
+  color: var(--rust);
+  font-variant-numeric: tabular-nums;
+}
+.kit-actions {
+  justify-content: start;
+}
+.kit-formule {
+  color: var(--mute);
+  font-size: 1rem;
+}
+#k-etat:not(:empty),
+#k-indice {
+  padding: 1rem 1.2rem;
+  background: var(--pale);
+  border-left: 4px solid var(--rust);
+  max-width: none;
+  margin: 1rem 0;
+}
+#k-revue summary {
+  color: var(--rust);
+}
+#k-revue pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 0.91rem/1.62 var(--mono);
+  border-top: 1px solid var(--line);
+  padding-block: 1rem;
+}
+.kit-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-block: 1.4rem;
+  line-height: 1.35;
+  text-align: left;
+}
+.kit-table caption {
+  text-align: left;
+  margin-bottom: 0.55rem;
+  color: var(--mute);
+}
+.kit-table th {
+  background: var(--pale);
+  font-size: 0.96rem;
+}
+.kit-table :is(td, th) {
+  padding: 0.8rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.kit-table select {
+  font-size: 0.95rem;
+}
+@media (max-width: 980px) {
+  .kit-choix {
+    grid-template-columns: 1fr;
+  }
+  .kit-table,
+  .kit-table tr,
+  .kit-table tbody {
+    display: block;
+  }
+  .kit-table tr {
+    border-top: 1px solid var(--ink);
+    padding-block: 0.55rem;
+  }
+  .kit-table th {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .kit-table td {
+    display: grid;
+    grid-template-columns: minmax(6rem, 1fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 0.5rem;
+    border: 0;
+    padding: 0.25rem;
+  }
+  .kit-table td::before {
+    content: attr(data-titre);
+    font-size: 0.91rem;
+    color: var(--mute);
+  }
+  .kit-table select {
+    padding: 0 0.3rem;
+  }
+}
+@media (max-width: 520px) {
+  .kit-actions {
+    gap: 0.15rem;
+  }
+  .kit button:not(.r2-code *) {
+    width: 100%;
+  }
+  .kit select {
+    font-size: 1rem;
+    width: 100%;
+  }
+  .kit .r2-ed {
+    height: 22rem;
+    --num: 2.15rem;
+  }
+}
+
+.kit button:not(.r2-code *) {
+  font-size: 1rem;
+}
+.kit .kit-assiste {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1rem;
+  font-weight: 440;
+}
+.kit .kit-assiste input {
+  width: 1.3rem;
+  height: 1.3rem;
+  flex-shrink: 0;
+  accent-color: var(--rust);
+}
+@media (max-width: 980px) {
+  .kit-table caption {
+    display: block;
+    width: 100%;
+  }
+  .kit-table thead {
+    display: block;
+    height: 0;
+  }
+}

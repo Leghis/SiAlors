@@ -1,0 +1,193 @@
+{
+  "programmes": 46,
+  "calculs": 24,
+  "refus": 22,
+  "comparaisons": 226,
+  "cas": {
+    "conduite": {
+      "sourceC": "b6cca3db176ba175bea547466e55370ad49a1dd3368c09cccbf7be5eb45d309e",
+      "reponse": "a93475424f07e81f8b1fc03a7e852701e5f48487e1a6719504a08b357a8c35e9"
+    },
+    "energie": {
+      "sourceC": "f9fbb182a4d4a87d1cf7ab18a87210ebe4087c470006cc4a8412605ade77657f",
+      "reponse": "e0d2fbe3470b1bcf9442b7a5b48d9be497fe964557acdd1b7c41499e571bc220"
+    },
+    "ondes": {
+      "sourceC": "243aad1c56607ff32af9785f8e3999645df96eeafba7627ace42f3fd5184df48",
+      "reponse": "7ae7c094845cf1e65e61eb7817d37f5608dded802939c0c4b8cf6a4b395c3990"
+    },
+    "relief": {
+      "sourceC": "98a6ab6017aaa9004e8d2ffdfa98d397c5a69b14e0ff88f6b79cdadc2a4b23a3",
+      "reponse": "b72ee230d6840911c47fea3e4db0f0065def3b3f29318ee74d2bac45dda7a800"
+    },
+    "rosace": {
+      "sourceC": "e6c149082dd4dd5d371a6dc1745e0ccce3749b882f3a9d18226c28f860ac0b92",
+      "reponse": "bf51757ca91c3d3513ebabac31d0ef502146c9d7cffd00b1e02c7c5e02904698"
+    },
+    "tournesol": {
+      "sourceC": "fcfd79b5b3b3668f62314e97b2d0502c4c8223d2b3c8a1ae4b06ee9094655a98",
+      "reponse": "5801ad0a3a9683d7eadd9a3c4c25991e1b331c31a54f22bb59ad8a4f0b1261cf"
+    },
+    "trajectoire": {
+      "sourceC": "c314f422e02f360abb994a891d6d93eb7c4483836928c03fd13111236f347db4",
+      "reponse": "9c5ab7740ec52dcdd725f18c01fb420f3f524f52a98279889930366323526853"
+    },
+    "triangle": {
+      "sourceC": "c571a88312b60190ab9f3bdcdf65ff3953e45a494d4fc8448b81914a50f8c0c1",
+      "reponse": "69a914d9565dde63ab1e8029a3bec90871c298e471dfe30cad0f623b7f165433"
+    },
+    "voie_libre": {
+      "sourceC": "a56fe79892daceb3565fc4bc8d5a7f5949ef87b961cb1454c9487adb56996fc2",
+      "reponse": "97eaf2bcf0df32960117306767f75d2a9db1498adf78d17d498eb91a40f655b8"
+    },
+    "saluer": {
+      "sourceC": "87d0ff880a1deefe57fa816a8da0f9dc6dffe57ce46396446394288c7139eeb1",
+      "reponse": "14ac8831ff9ce7e325ce864ab73bcb9aa646378d50f9329c7fd6d24c1beef1d1"
+    },
+    "recursion": {
+      "sourceC": "394e899f00ca85973756fc8cbe11997164f9c23d10e863de84edf9af6d955a7a",
+      "reponse": "f108781777d7cd53d11b2689b0c772b76848cf76379d24ae6a372b32698f819c"
+    },
+    "tests": {
+      "sourceC": "fe179d17ce72055b21c23af67a6ed14c6e91dffb320941b23080ef4fdf475dc4",
+      "reponse": "8451911c7e104872b43b12f76d53b43ee0e27019012e663c771db8c7f5a620d8"
+    },
+    "ordre": {
+      "sourceC": "7fd7d20cf34c145158730678ddc6c91e9a9a7cf9ff1f3b94b51a30a9f803872e",
+      "reponse": "3126fff1850aec113e95c1036a243c75425d92fc19ada13eb9fecdb7977f32c9"
+    },
+    "listes": {
+      "sourceC": "46f3ae603bfe2fef348a4d3a08670b6c36a5a1acec522e1bc7b04db94474fec9",
+      "reponse": "51beb1437d2bd888975f2e09011e7637b73629150fbbbef070187f0e43b66c16"
+    },
+    "exact": {
+      "sourceC": "894b81fb7d9235ab76a176390ef6bbae56c29bfbbc864553ea1478b2260ebf3d",
+      "reponse": "836a3e134ba9d9d10dee2a4e5dea6e96105461a95f8c77918948193af969a703"
+    },
+    "bornes": {
+      "sourceC": "483ad7b4946b01d40ccfa18d16b51632855e1dfc0097c128c639313835e4390f",
+      "reponse": "d3a25d887b9f0e4e929e7ac124ac6be2ca99a05a347a0a042219bc6f3b395385"
+    },
+    "conditions": {
+      "sourceC": "886ac05482ac7bdff4d8e485f87db36ce379d75e0d9b9254ebdfcefbfba53235",
+      "reponse": "b6d76eef8556820075c1e37ee956a6fb6fed7d36cfb95788337a5b4483a147ef"
+    },
+    "extremes": {
+      "sourceC": "86cd3546f6c94935a02d9dd70f9ad0fe6464bbb4f12fbd46439e2b2590141d8e",
+      "reponse": "2a310797f775dc1cdeafeb01d6066445e0ed984ed5af8565f0181e3d70b095c0"
+    },
+    "vide": {
+      "sourceC": "0f3b7914066c0fa7d9589b8b1551d3aac2fd4c3b6f0e9f4f53eebe65ffb4c949",
+      "reponse": "4cdc5046825480d55009d729c8c77f96437913bb7b0660bd78c1f9b8bfbe3545"
+    },
+    "unicode": {
+      "sourceC": "b4903c0beaed72767d9ea3aee22662d84c249f8e02775c5eb97b94c8190a9f3b",
+      "reponse": "d3714b31601a053df9d9e174b94ee6157b457999fe1406020405c7d5a2a841d3"
+    },
+    "expressions0": {
+      "sourceC": "0faaa72879fc60fa1c2059b0edefc1aba5b189c24f4bf992046933e853285b66",
+      "reponse": "9b0c32b97561ebbfebc41687776e9d1051cc82d3217ff3bca76f943b5bfe98c5"
+    },
+    "expressions1": {
+      "sourceC": "f4daa4104e46e335ad1e5add6fa767d94e0c70e2a9739a7f59f202d12e566b2a",
+      "reponse": "29fdbd0741d8f574eb13f2c9e69103dda8968048eb598b49d7659c7bfcf8a8c9"
+    },
+    "expressions2": {
+      "sourceC": "6afc0cf0eeeec1cf46657f03e409942fdb91fef83a8086d573bdc90ffa1a83d4",
+      "reponse": "4568dab46cac0dc6e2c9a9ad28cf10d74deece5e05de4257440d4b58b79a3ec2"
+    },
+    "expressions3": {
+      "sourceC": "239b2de7e7678690af3d8d2cb36b07b3c4a2ba89c4f348b1dc82a8761b55a289",
+      "reponse": "2209b8c1db1a9146875701192bc1bd0c83553ab351212a0f0675ce18dc85f169"
+    },
+    "addition": {
+      "sourceC": "e5cfe49adf660a2522a014db0757593df2ea90a5519b16af53be629e682b104a",
+      "reponse": "9da1f547d471723ea10ace820febeb86946f2e8505926bdd7bb8f073da242e69"
+    },
+    "produit": {
+      "sourceC": "e8c91ebd486d9c6c28b98c8e180ae0f31a078f0f406c8148af2dd1391386287e",
+      "reponse": "9da1f547d471723ea10ace820febeb86946f2e8505926bdd7bb8f073da242e69"
+    },
+    "soustraction": {
+      "sourceC": "d4f623421e8e6dd2976b4ed5bfb61d7879252dbc5ef82a9b6778c78bacb29d4a",
+      "reponse": "9da1f547d471723ea10ace820febeb86946f2e8505926bdd7bb8f073da242e69"
+    },
+    "oppose": {
+      "sourceC": "7abd7d68b748a968c34735b6e024ead2ef900406a490af4ec8d4cca7fa33d53d",
+      "reponse": "b07fa2cbcd2b4da1cf8659a955fd547a14a6cb9e4292c03637b15eda85d8d81b"
+    },
+    "zero": {
+      "sourceC": "b73fcd58757d64d44c3f96be829a106a887e750e30b1dfdffb70ba3aa73af328",
+      "reponse": "787f397ce4a68bc4f075b741ca2e2cc13db2602a39de17c115c514baac634705"
+    },
+    "reste": {
+      "sourceC": "b16065120ef4b5f3794713d7acb99ebc50920d3584788b9a37ba46548c98df52",
+      "reponse": "787f397ce4a68bc4f075b741ca2e2cc13db2602a39de17c115c514baac634705"
+    },
+    "minimum": {
+      "sourceC": "c8664e3161b4c031ea2600b7795c6a78ceb1f23be7b824ce9fcf58b5c5fb27a0",
+      "reponse": "9da1f547d471723ea10ace820febeb86946f2e8505926bdd7bb8f073da242e69"
+    },
+    "quotient": {
+      "sourceC": "a8496e6f16ea0ae99f9fb35445a6bf6f84f13346a23e706ab0d8183640ea88a9",
+      "reponse": "b07fa2cbcd2b4da1cf8659a955fd547a14a6cb9e4292c03637b15eda85d8d81b"
+    },
+    "entier": {
+      "sourceC": "e9c1cd43b19bc3bd038fee4aee9cbf54464ffaf556d8ed79def69cb08b792346",
+      "reponse": "58dcc7ee17be0c8837a8470ce990292c97c59c1387ac0800d874907a39f6d083"
+    },
+    "fraction": {
+      "sourceC": "57670d441f2ed96e60eaef7a88bd3ac13c7c82a381aa4c9044ad2f8d50ed11cb",
+      "reponse": "16e950dd5777434ed67880f2712cd9ea573dcd1fba45a6eb4fcd4ada2c82fe8e"
+    },
+    "million": {
+      "sourceC": "a90e25c41b1962b0d9fcb86e444a2d929d2e1d6c42a0eea78b31ec31b2f567a2",
+      "reponse": "16e950dd5777434ed67880f2712cd9ea573dcd1fba45a6eb4fcd4ada2c82fe8e"
+    },
+    "centimes": {
+      "sourceC": "e0d5f6da0c68d5a0c38d109810c7d70d290247b03ae68df4bb3f01410e63d20e",
+      "reponse": "16e950dd5777434ed67880f2712cd9ea573dcd1fba45a6eb4fcd4ada2c82fe8e"
+    },
+    "tropgrand": {
+      "sourceC": "175046fff52247c4ec6e1d49d05005acdbe926d6814b371fc29e322139aeab2f",
+      "reponse": "9da1f547d471723ea10ace820febeb86946f2e8505926bdd7bb8f073da242e69"
+    },
+    "indice": {
+      "sourceC": "881025167e0bebee2ba0261b2b67398708f30c06f36867f72f081cd38b423a7f",
+      "reponse": "d7111c01acf4802657219a492e0f08ebd8a5b537344c5ff3de4ad65ae75dee2f"
+    },
+    "intervalle": {
+      "sourceC": "3ae153d4bf7db8e4904d592a8bd6f57c085734ad1199975c449e4181cef064f7",
+      "reponse": "e60b9f3e4a326dbc18b8fe841c9897e7e710fcae0817790ecdbe8d96cb7e8d84"
+    },
+    "collection": {
+      "sourceC": "0ebc83f062a9bc6e4bc3d5cf4cfd22c034072897f59f3629be1652974b08f9aa",
+      "reponse": "e60b9f3e4a326dbc18b8fe841c9897e7e710fcae0817790ecdbe8d96cb7e8d84"
+    },
+    "verifier": {
+      "sourceC": "94eb67e0e778f27d61189c2f918c1d230ab57957f0e5debd329c06e665d756b3",
+      "reponse": "3fb964cfe27959da7f49ea5b80963b3d8ef6b614d375a2e30c2e23c72ce38fc3"
+    },
+    "profondeur": {
+      "sourceC": "f42c22500e0553fa1d282b7c907d7ea1a87c0720ec8dfcc275e9137281db587c",
+      "reponse": "0325016da36b763405c54cf7295d954e0dc96384fe0d35a56869d3bd08776db0"
+    },
+    "volume": {
+      "sourceC": "6decd4fea97383eef7bd172f35d7eb61b0d70d9921e07b8468116fe3a8aa3ac5",
+      "reponse": "7b311193332e49dd22eb7e81accb0ae60cad468ffb986d0a08aef77942ef9658"
+    },
+    "memoire": {
+      "sourceC": "72f0a8b436190511ab9ededfd370a21b44eb82b3f9fa82cb88a0088fc59065d7",
+      "reponse": "c18169c422bd0c2102f838fdb918954c96e3f3ed7d2db4de6ec57182d5dc887e"
+    },
+    "temps": {
+      "sourceC": "29f2ac68b6f82fcf882a3ac4f9aa2d9b044a3e956e3e85d9283a3f818930fb7f",
+      "reponse": "85af6c9312a49d27066edaaf42225bc0f307e60de76101a5421b53f54e6eb65d"
+    },
+    "borne": {
+      "sourceC": "e0ee6bc767af9952b0cdfc429c8aa469b421814dce9d74d21b090ac2e5f284f5",
+      "reponse": "c3ea6f274a51528ba24b1473655cdae6fbec364c75df1815c715c2fbe65f2ac4"
+    }
+  },
+  "horsCible": 19
+}

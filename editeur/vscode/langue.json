@@ -1,0 +1,55 @@
+{
+  "comments": {
+    "lineComment": "#"
+  },
+  "brackets": [
+    [
+      "(",
+      ")"
+    ],
+    [
+      "[",
+      "]"
+    ]
+  ],
+  "autoClosingPairs": [
+    {
+      "open": "[",
+      "close": "]"
+    },
+    {
+      "open": "(",
+      "close": ")"
+    },
+    {
+      "open": "\"",
+      "close": "\"",
+      "notIn": [
+        "string",
+        "comment"
+      ]
+    }
+  ],
+  "surroundingPairs": [
+    [
+      "(",
+      ")"
+    ],
+    [
+      "[",
+      "]"
+    ],
+    [
+      "\"",
+      "\""
+    ]
+  ],
+  "wordPattern": {
+    "pattern": "[\\p{L}_][\\p{L}\\p{N}_\\p{M}]*|[0-9.]+",
+    "flags": "u"
+  },
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(?:(?:programme|module|service|règle|structure|test|tant que|pour chaque|selon|action|file)\\b|fonction\\b(?!.*=)|(?:si|cas)\\s+.*\\balors\\s*$|sinon\\s*$)",
+    "decreaseIndentPattern": "^\\s*(?:fin|sinon|cas)\\b"
+  }
+}

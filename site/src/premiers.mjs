@@ -1,4 +1,4 @@
-import { bases, autreEssai, chapitres, finsChapitres } from "./bases.mjs";
+import { bases, autreEssai, parcoursProgrammes } from "./bases.mjs";
 import { autreVersion } from "./pratiquer.mjs";
 import { expliquerLignes } from "./lecture-cours.mjs";
 const $ = (id) => document.getElementById(id);
@@ -59,6 +59,9 @@ export const progression = () => {
   document.dispatchEvent(new Event("progression-cours"));
 };
 function sortie(titre, info, etat = "pret") {
+  $("export-base").hidden = num < 45 || !["ok", "solution"].includes(etat);
+  $("export-base").open = false;
+  $("etat-export").textContent = "";
   $("ligne-base").hidden = true;
   $("modifier-message").hidden = etat !== "essai";
   if (etat !== "pret") document.dispatchEvent(new Event("sortie-cours"));
@@ -72,7 +75,7 @@ export function arret() {
   travail?.terminate();
   travail = null;
   $("lancer-base").disabled = false;
-  $("autre-base").disabled = false;
+  $("autre-base").disabled = $("export-c").disabled = false;
 }
 function modifier() {
   arret();
@@ -90,12 +93,9 @@ export function choisir(n) {
   aide = false;
   champ.readOnly = false;
   const x = bases[n];
+  const [, chapitre, niveau] = parcoursProgrammes.find(([fin]) => n < fin);
   $("chap-base").textContent =
-    chapitres[finsChapitres.findIndex((fin) => n < fin)] +
-    " · " +
-    (n + 1) +
-    " / " +
-    bases.length;
+    niveau + " · " + chapitre + " · " + (n + 1) + " / " + bases.length;
   $("lancer-base").lastChild.textContent = x.verifier
     ? " Vérifier les droits"
     : " Exécuter";
@@ -244,8 +244,12 @@ function lancer() {
         );
         return;
       }
-      if (x.controle && !controle) {
-        controle = autreEssai(x, s);
+      // Le deuxième cas porte sur le code saisi. Une écriture différente
+      // peut ne pas offrir le point de remplacement du modèle. Dans ce cas,
+      // garder le retour principal et identifier la solution de référence.
+      const variantes = varier(x, s);
+      if ((x.controle || variantes) && !controle) {
+        controle = x.controle ? autreEssai(x, s) : variantes;
         if (!controle[0]) {
           arret();
           sortie(
@@ -255,18 +259,24 @@ function lancer() {
           );
           return;
         }
-        travail.postMessage({ id, programme: controle[0] });
+        travail.postMessage({
+          id,
+          programme: controle[0],
+          verifier: !!x.verifier,
+        });
         return;
       }
       arret();
       sortie(x.sortie, x.preuve, aide ? "solution" : "ok");
       variation.hidden = false;
-      $("detail-variation").textContent =
-        "Le second essai utilise la solution de référence avec une donnée différente. Votre code reste dans l’éditeur.";
+      $("detail-variation").textContent = variantes
+        ? "Comparez les résultats de votre programme sur deux entrées. Votre code reste dans l’éditeur."
+        : "La seconde entrée sera appliquée à la solution de référence. Votre code reste dans l’éditeur.";
       if (!aide) {
         faits.add(num);
         try {
           localStorage.setItem(cle, JSON.stringify([...faits]));
+          localStorage.setItem("sialors.section", "programmes");
         } catch {}
         progression();
       } else {
@@ -325,9 +335,22 @@ $("reset-base").onclick = () => {
   champ.focus();
 };
 
+function varier(x, source) {
+  const [a] = x.variante;
+  if (
+    !source.includes(a) ||
+    source.split(a).length !== x.solution.split(a).length
+  )
+    return null;
+  // Éviter une substitution partielle dans une écriture libre ou un commentaire.
+  if (source !== x.solution && (source.includes("#") || /^\d+$/.test(a)))
+    return null;
+  return autreVersion(x, source);
+}
 $("autre-base").onclick = () => {
   const x = bases[num],
-    [programme, attendu] = autreVersion(x, x.solution);
+    variationEleve = varier(x, champ.value),
+    [programme, attendu] = variationEleve || autreVersion(x, x.solution);
   const [depart, arrivee] = x.variante;
   arret();
   const id = version,
@@ -354,7 +377,9 @@ $("autre-base").onclick = () => {
             "Résultat inattendu. Vérifiez la version du moteur.",
         );
       fin(
-        "Dans la solution, « " +
+        (variationEleve && !aide
+          ? "Dans votre programme, « "
+          : "Dans la solution, « ") +
           depart +
           " » devient « " +
           arrivee +
@@ -367,5 +392,57 @@ $("autre-base").onclick = () => {
     travail.postMessage({ id, programme, verifier: !!x.verifier });
   } catch {
     fin("Le moteur ne s’est pas ouvert. Réessayez.");
+  }
+};
+
+function recevoir(nom, texte) {
+  const a = document.createElement("a");
+  a.download = nom;
+  a.href = URL.createObjectURL(
+    new Blob([texte], { type: "text/plain;charset=utf-8" }),
+  );
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+$("export-si").onclick = () => {
+  recevoir("calcul.sialors", champ.value.trimEnd() + "\n");
+  $("etat-export").textContent =
+    "Programme testé, enregistré sous calcul.sialors.";
+};
+$("export-c").onclick = () => {
+  arret();
+  const id = version,
+    etat = $("etat-export");
+  $("export-c").disabled = true;
+  etat.textContent = "Vérification du programme…";
+  const echec = () => {
+    if (id !== version) return;
+    arret();
+    etat.textContent = "La traduction n’a pas abouti. Relancez le calcul.";
+  };
+  try {
+    travail = new Worker("/calcul.mjs");
+    delai = setTimeout(echec, 14000);
+    travail.onerror = echec;
+    travail.onmessage = ({ data }) => {
+      if (id !== version || data.id !== id) return;
+      arret();
+      if (!data.resultat?.sourceC) {
+        etat.textContent =
+          data.resultat?.erreur ?? "Ce calcul ne peut pas être traduit.";
+        return;
+      }
+      recevoir("calcul.c", data.resultat.sourceC);
+      etat.textContent =
+        "Source C produit sur cet appareil. Compilez calcul.c dans un dossier neuf.";
+    };
+    travail.postMessage({
+      id,
+      programme: champ.value,
+      modules: {},
+      natif: true,
+    });
+  } catch {
+    echec();
   }
 };

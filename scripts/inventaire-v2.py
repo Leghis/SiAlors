@@ -1,4 +1,4 @@
-"""Calculer les empreintes de la dev.8 et les vérifier sur une copie extraite.
+"""Calculer les empreintes de la dev.9 et les vérifier sur une copie extraite.
 
 Par défaut, lecture seule. Les conclusions d’essais externes restent distinctes
 des empreintes vérifiables sans relancer ces essais sur la machine de mesure.
@@ -14,9 +14,9 @@ RACINE = Path(__file__).resolve().parents[1]
 DONNEES = RACINE / "docs/mesures"
 SORTIE = DONNEES / "distribution-v2.json"
 SITE = RACINE / "site/dist"
-VERSION = "2.0.0-dev.8"
-OUTILS = ("sialors", "siac", "siac1", "machine2")
-CONFIRMATIONS = ("destinations", "editeurs", "avis", "continu", "rafales", "latences", "classement", "vigilance-temps", "donnees", "requetes", "restauration", "reprise-linux", "relais", "decisions-relais")
+VERSION = "2.0.0-dev.9"
+OUTILS = ("sialors", "siac", "siac1", "machine2", "installer")
+CONFIRMATIONS = ("destinations", "editeurs", "avis", "continu", "rafales", "latences", "classement", "vigilance-temps", "donnees", "requetes", "restauration", "reprise-linux", "relais", "decisions-relais", "decisions-distribution", "applications")
 
 
 def somme(f):
@@ -57,14 +57,16 @@ def inventaire():
         candidat = RACINE / racine
         return somme(candidat if candidat.is_file() else RACINE / "bin" / build)
     releves = {p.name: somme(p) for p in sorted(DONNEES.glob("*-v2.json")) if p != SORTIE}
-    confirmation = {f"{nom}-v2.json": somme(DONNEES / "dev.8-confirmation" / f"{nom}-v2.json")
+    confirmation = {f"{nom}-v2.json": somme(DONNEES / "dev.9-confirmation" / f"{nom}-v2.json")
                     for nom in CONFIRMATIONS}
-    if len(releves) != 28:
-        raise ValueError("28 relevés sont attendus")
+    if len(releves) != 34:
+        raise ValueError("34 relevés sont attendus")
     return dict(version=VERSION, amorceSIA2=somme(RACINE / "compilateur/independant.sia"),
                 sourceCompilateur=somme(RACINE / "compilateur/independant.sialors"),
                 wasm=sha256(wasm).hexdigest(), inventaireOutilsDuSite=outils,
-                validations=dict(editeurLocal=atelier("Editeur.html","editeur.html"),
+                validations=dict(extension=atelier("SiAlors.vsix","SiAlors.vsix"),
+                    kit=atelier("Essai.html","essai.html"),
+                    editeurLocal=atelier("Editeur.html","editeur.html"),
                     atelierHorsLigne=atelier("Atelier.html","types.html"),
                     atelierRetours=atelier("Retours.html","atelier.html"),
                     atelierAvis=atelier("Avis.html","avis.html"),
@@ -72,11 +74,11 @@ def inventaire():
                     atelierEcheances=atelier("Echeances.html","echeances.html"),
                     atelierRelais=atelier("Relais.html","relais.html"), mesures=releves,
                     confirmationProjets=confirmation,
-                    repetitionsRelais={"relais-siac-"+mode+"-v2.json":somme(DONNEES/"dev.8-repetition"/mode/"relais-v2.json")
+                    repetitionsRelais={"relais-siac-"+mode+"-v2.json":somme(DONNEES/"dev.9-repetition"/mode/"relais-v2.json")
                                         for mode in ("fixe","alternance")},
-                    profilsFixes={"relais-fixe"+suffixe+"-v2.json":somme(DONNEES/"dev.8-fixe"/dossier/"relais-v2.json")
-                        for suffixe,dossier in (("",""),("-confirmation","dev.8-confirmation"),("-controle","dev.8-controle"))},
-                    controleStockage={f"{n}-v2.json": somme(DONNEES / "dev.8-controle" / f"{n}-v2.json")
+                    profilsFixes={"relais-fixe"+suffixe+"-v2.json":somme(DONNEES/"dev.9-fixe"/dossier/"relais-v2.json")
+                        for suffixe,dossier in (("",""),("-confirmation","dev.9-confirmation"),("-controle","dev.9-controle"))},
+                    controleStockage={f"{n}-v2.json": somme(DONNEES / "dev.9-controle" / f"{n}-v2.json")
                                       for n in ("continu", "rafales", "reprises", "relais")},
                     contrats={k:somme(DONNEES/k) for k in ("relais-openapi.json","echeances-openapi.json","envois-openapi.json","offres.json","retours-openapi.json","achats-openapi.json")},
                     fichiersSite=len(distribution)-2, site=distribution))
@@ -119,8 +121,8 @@ def verifier(d):
             raise ValueError("Exécutable différent · " + f["nom"])
     if d["validations"]["C0_C1_C2"] != d["executables"][1]["sha256"]:
         raise ValueError("La reconstruction ne porte pas sur ce binaire")
-    print(VERSION, "· quatre exécutables, amorce, compilateur, WebAssembly, outils, 28 relevés, quatorze confirmations, quatre contrôles de stockage, trois profils à hôte fixe, deux répétitions siac, cinq contrats et un exemple JSON,",
-          d["validations"]["fichiersSite"], "fichiers du site, en-têtes, redirections, éditeur et six ateliers conformes.")
+    print(VERSION, "· cinq exécutables, amorce, compilateur, WebAssembly, outils, 34 relevés, seize confirmations, quatre contrôles de stockage, trois profils à hôte fixe, deux répétitions siac, cinq contrats et un exemple JSON,",
+          d["validations"]["fichiersSite"], "fichiers du site, en-têtes, redirections, éditeur, extension, kit et six ateliers conformes.")
 
 
 if __name__ == "__main__":

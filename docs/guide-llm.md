@@ -1,6 +1,6 @@
-# SiAlors 2.0.0-dev.8 · Guide autonome pour assistants de programmation
+# SiAlors 2.0.0-dev.9 · Guide autonome pour assistants de programmation
 
-> Aperçu de développement. Moteur des ateliers du site associé · 2.0.0-dev.8. En cas d’écart, le binaire qui exécutera le fichier détermine la syntaxe disponible. Ne pas confondre édition du guide, moteur installé et qualification de production.
+> Aperçu de développement. Moteur des ateliers du site associé · 2.0.0-dev.9. En cas d’écart, le binaire qui exécutera le fichier détermine la syntaxe disponible. Ne pas confondre édition du guide, moteur installé et qualification de production.
 
 ## 01 · Choisir la version et la commande
 
@@ -10,7 +10,7 @@ Depuis la dev.7, `siac creer mon-projet` puis `siac tester mon-projet` et `siac 
 
 Depuis la racine du paquet, lancer `./bin/siac version` et `./bin/sialors --version`. Si les versions divergent, utiliser un seul paquet cohérent. Le premier chemin utilise le compilateur écrit en SiAlors. Le second sert de référence et pilote aussi les services. La machine d’exécution est commune. Aucun code Go à écrire dans un fichier .sialors.
 
-- 1.0.1-rc.8 et 2.0.0-dev.8 partagent ici bonjour, tri, relais et messagerie. Sans version connue, partir de ces fichiers.
+- 1.0.1-rc.8 et 2.0.0-dev.9 partagent ici bonjour, tri, relais et messagerie. Sans version connue, partir de ces fichiers.
 - La dev.1 ajoute notamment les arguments nommés des structures et le lien entre une règle et une application.
 - La dev.2 permet les structures à plusieurs paramètres de type, les index et les regroupements présentés dans expedition et quais.
 - La dev.3 ajoute les unités, les variantes et les contraintes de plafond et affranchissement.
@@ -19,7 +19,9 @@ Depuis la racine du paquet, lancer `./bin/siac version` et `./bin/sialors --vers
 - En dev.6, utiliser `ia.surveiller` pour distinguer le premier écart d’un nouveau niveau. `ia.confronter` vérifie deux avis datés. La commande `supervision` conserve leur version et exige un visa séparé avant l’outil.
 - En dev.7, `date` et `durée` sont typées jusqu’à la base. Utiliser `fourni` et `valide` pour un PATCH. Les migrations suivies exigent un essai sur copie.
 - En dev.8, le modèle de service `relais` installe la station de la section 26. Le fichier `relais.sialors` de la section 09 reste un exemple distinct de workflow. Les hôtes partagés utilisent la même version et le même lecteur.
-- Sauf indication contraire, les exemples ciblent 2.0.0-dev.8. Chaque bloc sialors est un fichier complet et indépendant, à enregistrer sous le nom donné dans son titre. Les chemins de projets de la référence détaillée partent de la racine du paquet.
+- En dev.9, utiliser `siac emettre-c calcul.sialors calcul.c` pour examiner le source et `siac natif calcul.sialors calcul` pour produire un exécutable de calcul sans machine Go. Utiliser des sorties neuves. La construction demande un compilateur système C11 avec entiers sur 128 bits. Les règles liées, les services, les pilotes, les modèles, les accès système, les structures, les dictionnaires et les tâches conservent `siac compiler`. Le navigateur peut émettre du texte C, sans lancer ce compilateur.
+- Le circuit de conduite autonome est une simulation fictive. En modifiant `attente` entre 0 et 50, on choisit le nombre de tours de 0,2 seconde avant le feu vert. Le programme calcule une trajectoire de 117 à 171 tours. Il n’y a ni perception réelle ni commande matérielle.
+- Sauf indication contraire, les exemples ciblent 2.0.0-dev.9. Chaque bloc sialors est un fichier complet et indépendant, à enregistrer sous le nom donné dans son titre. Les chemins de projets de la référence détaillée partent de la racine du paquet.
 
 Choisir un `programme` pour une suite d’instructions, une `règle` pour décider sur un dossier, un `workflow` pour enchaîner des étapes et un `service` pour écouter et persister. Isoler les effets externes des calculs. Ne pas coller une règle au milieu d’un programme.
 

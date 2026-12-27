@@ -3,7 +3,7 @@ import {
   bases,
   chapitres,
   finsChapitres,
-  chapitresRegles,
+  chapitresRegles, parcoursRegles, parcoursProgrammes,
 } from "./src/bases.mjs";
 import { lecons, programme } from "./src/lecons.mjs";
 import { aides } from "./src/pedagogie.mjs";
@@ -55,7 +55,7 @@ function regle(x, i) {
 export function coursTexte({ dist, base, version, ecrire }) {
   if (
     bases.length !== finsChapitres.at(-1) ||
-    lecons.length !== chapitresRegles.length * 8 ||
+    lecons.length !== parcoursRegles.at(-1)[0] ||
     lecons.length !== exemplesRegles.length ||
     lecons.length !== aides.length
   )
@@ -83,15 +83,17 @@ export function coursTexte({ dist, base, version, ecrire }) {
   mkdirSync(join(dist, "llms/cours"), { recursive: true });
   for (const [i, titre] of [...chapitres, ...chapitresRegles].entries()) {
     const r = i >= chapitres.length;
-    const debut = r ? (i - chapitres.length) * 8 : (finsChapitres[i - 1] ?? 0);
-    const fin = r ? debut + 8 : finsChapitres[i];
+    const parcours = r ? parcoursRegles : parcoursProgrammes;
+    const numero = r ? i-chapitres.length : i;
+    const debut = parcours[numero-1]?.[0]??0;
+    const [fin,,niveau,objectif,prerequis] = parcours[numero];
     const selection = (r ? lecons : bases).slice(debut, fin);
     const nom = rang(i + 1) + " · " + titre;
     const route = "/llms/cours/" + rang(i + 1) + ".txt";
     const corps = selection
       .map((x, j) => (r ? regle : exercice)(x, debut + j))
       .join("\n\n");
-    const texte = "# SiAlors " + version + " · " + nom + "\n\n" + corps + "\n";
+    const texte = "# SiAlors " + version + " · " + nom + "\n\n" + niveau + " · " + objectif + (prerequis ? " Revoir /formation#" + prerequis : "") + "\n\n" + corps + "\n";
     if (Buffer.byteLength(texte) > 12288 || texte.includes("undefined"))
       throw Error(
         "Chapitre trop long ou incomplet · " +

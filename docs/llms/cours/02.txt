@@ -1,4 +1,6 @@
-# SiAlors 2.0.0-dev.8 · 02 · Répéter et choisir
+# SiAlors 2.0.0-dev.9 · 02 · Boucles et conditions
+
+Découverte · Parcourir plusieurs valeurs et repérer la dernière exécution d’une boucle. Revoir /formation#etape-4
 
 ## Programme 6 · Lire une liste
 

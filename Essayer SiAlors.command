@@ -9,7 +9,9 @@ echo "01 · Une fonction et son test"
 ./bin/siac executer projets/programmes/demarrage
 echo
 echo "02 · Métro. Durée du trajet en minutes, puis stations de l’arrivée au départ"
-./bin/siac executer exemples/panorama/metro.sialors
+metro=$(./bin/siac executer exemples/panorama/metro.sialors)
+# Les sept premiers triplets décrivent le réseau dessiné par l’éditeur.
+printf '%s\n' "$metro" | awk 'NR > 21'
 echo
 echo "03 · Ciel ou mer. Le classifieur local propose un sujet, puis affiche son score"
 ./bin/siac executer exemples/panorama/ciel.sialors
@@ -22,6 +24,20 @@ echo "05 · Février. Jour de la semaine du 1er, nombre de jours, année"
 echo
 echo "06 · Réseau. Vérification d’un service HTTP sans ouvrir de port"
 ./bin/siac verifier exemples/panorama/signal.sialors
+echo
+echo "07 · Conduite en circuit fictif. À quel moment la consigne change-t-elle ?"
+trajet=$(./bin/siac executer exemples/panorama/conduite.sialors)
+printf '%s\n' "$trajet" | LC_ALL=C awk '
+  NR > 3 {
+    champ = (NR - 4) % 6
+    if (champ == 0) position = $1
+    if (champ == 2) vitesse = $1
+    if (champ == 5 && dernier != $0) {
+      printf "%5.1f s  %6.2f m  %4.1f km/h  %s\n", (NR - 3) / 30, position / 100, vitesse * 0.18, $0
+      dernier = $0
+    }
+  }
+'
 echo
 echo "Les programmes sont dans exemples/panorama. Essayez-les aussi dans Editeur.html."
 echo "Pour retrouver les démonstrations historiques, lancez la commande avec --historique."

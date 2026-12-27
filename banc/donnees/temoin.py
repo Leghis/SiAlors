@@ -73,9 +73,37 @@ def transmission(v):
     return choix(10, "Renvoyer avec la même clé") if contact else choix(11, "Envoyer")
 
 
+def piste(v):
+    rouge, travaux, libre = v
+    if rouge:
+        return choix(5, "Attendre")
+    if not travaux:
+        return choix(6)
+    return choix(8, "Se déporter") if libre else choix(7, "Laisser passer")
+
+
+def cible(v):
+    valide, acces, compatible, compilateur = v
+    if not valide:
+        return choix(6, "?")
+    if acces or not compatible:
+        return choix(7, "SIA2")
+    return choix(9) if compilateur else choix(8, "Source C")
+
+
+def restaurer(v):
+    copie, lisible, attendu, relu = v
+    if not copie:
+        return choix(6, "Conserver le poste")
+    if not lisible:
+        return choix(7, "?")
+    return choix(9) if relu == attendu else choix(8, "Revoir le lot")
+
+
 if __name__ == "__main__":
     calcul = {"echeancier": echeancier, "periode": periode, "rapprochement": rapprochement,
-              "depot": depot, "reservation": reservation, "transmission": transmission}[sys.argv[1]]
+              "depot": depot, "reservation": reservation, "transmission": transmission,
+              "piste": piste, "cible": cible, "restaurer": restaurer}[sys.argv[1]]
     lot = json.load(sys.stdin)
     for _ in range(int(sys.argv[2])):
         debut = time.perf_counter_ns()

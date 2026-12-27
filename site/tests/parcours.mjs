@@ -113,6 +113,17 @@ try {
     assert.equal(await p.locator(".ligne").count(), 1);
     assert.ok((await p.locator(".ligne").textContent()).includes("#44"));
     await voir("/performances");
+    assert.equal(await p.inputValue("#sujet-actif"), "autonomie");
+    const calculs = p.locator("#autonomie");
+    assert.ok(await calculs.isVisible());
+    assert.equal(await calculs.locator("table").count(), 4);
+    assert.equal(
+      await calculs.locator('a[href*="programme=conduite"]').getAttribute("href"),
+      "/?programme=conduite#comprendre",
+    );
+    await calculs.locator("details").first().locator("summary").click();
+    assert.ok(await calculs.locator("table").nth(1).isVisible());
+    await p.selectOption("#sujet-actif", "relais");
     assert.equal(await p.inputValue("#sujet-actif"), "relais");
     assert.ok(await p.locator("#relais").isVisible());
     assert.equal(await p.locator("#relais table").count(), 5);

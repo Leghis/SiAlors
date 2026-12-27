@@ -127,13 +127,25 @@ const vocabulaire = {
   "etape-43": "réseau clé dépôt reçu conflit idempotence",
   "etape-44": "fin réservation bail expiration heure génération",
   "etape-45": "file déclaration livraison bulletin HTTPS dédupliquer",
+  "etape-46": "apprendre conduite vitesse durée convertir centimètres pas simulation trajet",
+  "etape-47": "apprendre manœuvre changer voie véhicule travaux",
+  "etape-48": "limite passage seuil voie libre distance",
+  "etape-49": "écart latéral trajectoire changement voie",
+  "etape-50": "arrêt attendre rouge durée feu",
+  "etape-51": "séparer données calcul accès fichier entrant",
+  "etape-52": "précision décimal six places sans arrondi",
+  "etape-53": "limite budget opérations dépassement",
+  "etape-54": "fabriquer application exécutable compiler tester distribuer projet final",
+  "calcul-natif": "compiler compilation application autonome code source exécutable c11 c émettre emettre-c natif siac sans go gcc clang",
+  autonomie: "temps taille exécutable compilation coût lancement performances démarrage natif",
+  conduite: "simulation simulateur voiture véhicule autonome automatique route circulation conduite trafic freinage feu déport chantier travaux",
   "lecon-1": "condition règle si alors sinon",
   programmes: "essayer éditeur code écrire libre exécuter saisie autocomplétion compléter suggestions clavier tab espace ctrl",
   relais: "station météo services réseau HTTPS relais deux hôtes idempotence clé reçu file distribuée panne reprise PostgreSQL déduplication doublons bail incident livraison incertaine droits certificat TLS mTLS",
   echeances: "boutique intégrer un retour dans mon application Node.js JavaScript serveur HTTP double clic simulation SQL schéma migration sauvegarde SQLite PostgreSQL retour arrière base dossier journal reçu coupure échéance calendrier date durée option null frais décimal millionième filtrer période après index pagination titulaire",
   vigilance: "atelier vigilance rupture retours planning médiane alerte surveiller ia prévision prévisions classer classement contrôle agent visa désaccord confronter expiration droits",
   avis: "reçu preuve relire recalculer simulation simuler historique comparer comparaison décision changement seuil écart 100 euros retour support achats accords",
-  installer: "installation téléchargement mac windows linux",
+  installer: "installation téléchargement mac windows linux paquet VS Code Visual Studio Code vscode VSIX extension installateur revenir version précédente retour empreinte signature",
   ia: "intelligence artificielle ia classer message classifieur",
   agents: "agent intelligence artificielle ia workflow accord",
   automatisation: "workflow automatisation connecteur tâches calcul parallèle file messages",
@@ -210,7 +222,7 @@ export function ressources(enregistrer) {
     "/#questions",
     "limites logiciel entreprise débutant aide",
   );
-  for (const f of panorama) ajouter("exemples",f.titre,"/?programme="+f.nom+"#comprendre",["galerie",f.nom,f.onglet].join(" "));
+  for (const f of panorama) ajouter("exemples",f.titre,"/?programme="+f.nom+"#comprendre",["galerie",f.nom,f.onglet,vocabulaire[f.nom]].join(" "));
   for (const [id, nom] of Object.entries(noms))
     if (id !== "sialors")
       ajouter(
@@ -331,7 +343,7 @@ export function ressources(enregistrer) {
           groupe,
           label,
           anciens.get(id) + "#" + ancre,
-          nom + " " + ancre,
+          [nom, ancre, vocabulaire[ancre]].join(" "),
         );
       }
       // Les manipulations de l’ancienne introduction rejoignent leur sujet.

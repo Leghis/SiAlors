@@ -1,6 +1,6 @@
 # Référence SiAlors 2.0
 
-Aperçu de développement · 2.0.0-dev.8 · [Grammaire des premiers programmes](grammaire-2.0.0-dev.8.ebnf)
+Aperçu de développement · 2.0.0-dev.9 · [Grammaire des premiers programmes](grammaire-2.0.0-dev.9.ebnf)
 
 SiAlors est un langage de programmation typé en français. Il permet d’écrire des programmes, des fonctions et des modules, de travailler sur des fichiers, de traiter des collections, de programmer des clients et des services réseau, de stocker des données et de lancer des tâches en parallèle. Il propose aussi des modèles d’IA locale, des règles, des tests et des workflows. Choisissez les fonctions utiles à votre projet.
 
@@ -1371,6 +1371,8 @@ programme calcul
   afficher (7 + 4) * 3
 fin
 ```
+
+Depuis la dev.9, un calcul pur dispose aussi de deux commandes. `siac emettre-c calcul.sialors calcul.c` émet un source C11. `siac natif calcul.sialors calcul` le compile sur le poste avec `/usr/bin/cc` et produit un exécutable sans la machine SIA2. Les deux commandes valident le périmètre et les tests avant d’écrire une nouvelle sortie. Elles existent aussi avec `sialors`. Les entiers, décimaux exacts, booléens, textes, listes simples, intervalles, conditions, boucles et fonctions sont couverts dans les [limites de la cible](calcul-natif.md). Les services, les modèles, les règles liées, les droits et les pilotes demandent toujours SIA2. L’exécutable natif accepte `--json` et `--budget N`, avec N compris entre 1 et 10 000 000. WebAssembly peut émettre le texte du calcul, sans lancer de compilateur système.
 
 `./bin/siac instructions calcul.sialors` affiche les instructions symboliques SIA2. `./bin/siac compiler calcul.sialors calcul` crée un fichier autonome. `./calcul` affiche 33. Pour un service, passez les autorisations habituelles au démarrage, depuis le dossier qui contient la base. Les tests intégrés doivent réussir avant la création d’un exécutable.
 

@@ -6,6 +6,21 @@ export const edition = version.split(".").slice(0, 2).join(".");
 export const versionMesures = "1.0.1-rc.8";
 export const historique = [
   {
+    id:"2.0.0-dev.9",
+    titre:"Du calcul à l’application autonome",
+    date:"27 décembre 2026",
+    url:"/?programme=conduite#comprendre", action:"Simuler un trajet",
+    details:[
+      ["Calcul natif","La commande natif traduit les calculs compatibles en C puis construit une application sans machine Go embarquée. Avec emettre-c, vous pouvez relire le source avant de le compiler."],
+      ["Limites","Les programmes qui demandent des permissions, les services, les modèles et les pilotes gardent le mode SIA2. La construction native demande Clang ou GCC. Le navigateur peut produire le source C sur votre appareil."],
+      ["Conduite","Le premier des 25 exemples suit un véhicule sur un circuit fictif. Modifiez la durée d’un feu et observez le déplacement de la voiture voisine. Le lecteur permet de revenir à la ligne qui explique une décision."],
+      ["Formation","Le cours comporte 54 exercices de programmation et 24 leçons de règles. Les chapitres précisent le niveau, les acquis utiles et l’objectif. Les étapes 46 à 54 relient la simulation, les tests et l’export."],
+      ["Galerie","La carte du métro indique maintenant les durées de chaque liaison. Le sonar compare l’écho aux relevés précédents et l’exemple de tri montre le déplacement de la valeur insérée. La station radio possède son propre cadran."],
+      ["Comparaisons","Trois nouvelles règles suivent la voie en travaux, le choix du compilateur et la restauration de relevés. Deux séries séparent le temps de construction et le démarrage des applications."],
+      ["Prise en main","L’extension pour Visual Studio Code et les paquets d’essai pour Mac et Linux permettent de travailler sur un projet local. Le dossier de revue distingue les vérifications automatisées des essais avec des personnes."],
+    ],
+  },
+  {
     id:"2.0.0-dev.8",
     titre:"Retrouver un reçu sur un autre hôte",
     date:"26 décembre 2026",

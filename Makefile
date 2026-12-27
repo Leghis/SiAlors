@@ -94,7 +94,8 @@ traduction-native:
 	go test ./programme -count=1 -run '^Test(ImageNative|TraductionNative)'
 
 .PHONY: verifier-v2
-verifier-v2: executable
+verifier-v2: executable extension installateur
+	python3 -B scripts/cible_c.py
 	python3 -B scripts/supervision.py
 	python3 -B scripts/retours.py
 	python3 -B scripts/avis.py
@@ -114,47 +115,67 @@ verifier-v2: executable
 	cd site && node tests/vigilance.mjs && node hors-ligne.mjs ../bin/vigilance.html --vigilance && node tests/vigilance.mjs ../bin/vigilance.html
 	cd site && node tests/echeances.mjs && node hors-ligne.mjs ../bin/echeances.html --echeances && node tests/echeances.mjs ../bin/echeances.html
 	cd site && node tests/relais.mjs && node hors-ligne.mjs ../bin/relais.html --relais && node tests/relais.mjs ../bin/relais.html
+	cd site && node hors-ligne.mjs ../bin/essai.html --essai && node tests/essai.mjs ../bin/essai.html
 	cd site && node hors-ligne.mjs ../bin/editeur.html --editeur && node tests/local.mjs ../bin/editeur.html
 	cd site && npm run test:completion && node tests/completion.mjs ../bin/types.html ../bin/atelier.html ../bin/avis.html ../bin/echeances.html ../bin/relais.html
+
+.PHONY: decisions-distribution
+decisions-distribution: executable
+	go build -buildvcs=false -trimpath -o bin/donnees ./banc/donnees
+	mkdir -p docs/mesures/dev.9-confirmation
+	python3 -Bu banc/distribution/decisions.py
+	python3 -Bu banc/distribution/decisions.py --sortie docs/mesures/dev.9-confirmation/decisions-distribution-v2.json
+	python3 -B banc/distribution/decisions.py --verifier
+	python3 -B banc/distribution/decisions.py --verifier --sortie docs/mesures/dev.9-confirmation/decisions-distribution-v2.json
 
 .PHONY: decisions-relais
 decisions-relais: executable
 	go build -buildvcs=false -trimpath -o bin/donnees ./banc/donnees
-	mkdir -p docs/mesures/dev.8-confirmation
+	mkdir -p docs/mesures/dev.9-confirmation
 	python3 -Bu banc/relais/decisions.py
-	python3 -Bu banc/relais/decisions.py --sortie docs/mesures/dev.8-confirmation/decisions-relais-v2.json
+	python3 -Bu banc/relais/decisions.py --sortie docs/mesures/dev.9-confirmation/decisions-relais-v2.json
 	python3 -B banc/relais/verifier.py
 
 .PHONY: donnees requetes
 donnees: executable
 	go build -buildvcs=false -trimpath -o bin/donnees ./banc/donnees
-	mkdir -p docs/mesures/dev.8-confirmation
+	mkdir -p docs/mesures/dev.9-confirmation
 	python3 -Bu banc/donnees/mesurer.py
-	python3 -Bu banc/donnees/mesurer.py --sortie docs/mesures/dev.8-confirmation/donnees-v2.json
+	python3 -Bu banc/donnees/mesurer.py --sortie docs/mesures/dev.9-confirmation/donnees-v2.json
 	python3 -B banc/donnees/verifier.py
 
 requetes:
 	test -n "$$SIALORS_PG_ESSAI"
-	mkdir -p docs/mesures/dev.8-confirmation
+	mkdir -p docs/mesures/dev.9-confirmation
 	SIALORS_MESURES_DONNEES="$(CURDIR)/docs/mesures/requetes-v2.json" go test -count=1 -v -run '^TestChronoRequetesV2$$' ./services
-	SIALORS_MESURES_RETOUR=1 SIALORS_MESURES_DONNEES="$(CURDIR)/docs/mesures/dev.8-confirmation/requetes-v2.json" go test -count=1 -v -run '^TestChronoRequetesV2$$' ./services
+	SIALORS_MESURES_RETOUR=1 SIALORS_MESURES_DONNEES="$(CURDIR)/docs/mesures/dev.9-confirmation/requetes-v2.json" go test -count=1 -v -run '^TestChronoRequetesV2$$' ./services
 
 .PHONY: avis
 avis: executable
 	go build -buildvcs=false -trimpath -o bin/avis ./banc/avis
-	mkdir -p docs/mesures/dev.8-confirmation
+	mkdir -p docs/mesures/dev.9-confirmation
 	python3 -Bu banc/avis/mesurer.py
-	python3 -Bu banc/avis/mesurer.py --sortie docs/mesures/dev.8-confirmation/avis-v2.json
+	python3 -Bu banc/avis/mesurer.py --sortie docs/mesures/dev.9-confirmation/avis-v2.json
 	python3 -B banc/avis/mesurer.py --verifier
-	python3 -B banc/avis/mesurer.py --verifier --sortie docs/mesures/dev.8-confirmation/avis-v2.json
+	python3 -B banc/avis/mesurer.py --verifier --sortie docs/mesures/dev.9-confirmation/avis-v2.json
 
 .PHONY: vigilance
 vigilance: executable
 	go build -buildvcs=false -trimpath -o bin/vigilance ./banc/vigilance
-	mkdir -p docs/mesures/dev.8-confirmation
-	python3 -B banc/vigilance/qualifier.py
+	mkdir -p docs/mesures/dev.9-confirmation
+	python3 -B banc/vigilance/qualifier.py --reprendre
 	python3 -B banc/vigilance/tri.py
 	python3 -Bu banc/vigilance/mesurer.py
-	python3 -B banc/vigilance/tri.py --sortie docs/mesures/dev.8-confirmation/classement-v2.json
-	python3 -Bu banc/vigilance/mesurer.py --sortie docs/mesures/dev.8-confirmation/vigilance-temps-v2.json
+	python3 -B banc/vigilance/tri.py --sortie docs/mesures/dev.9-confirmation/classement-v2.json
+	python3 -Bu banc/vigilance/mesurer.py --sortie docs/mesures/dev.9-confirmation/vigilance-temps-v2.json
 	python3 -B banc/vigilance/verifier.py
+
+.PHONY: installateur
+installateur:
+	mkdir -p bin
+	go build -buildvcs=false -trimpath -ldflags="-s -w" -o bin/installer ./cmd/installer
+
+.PHONY: extension
+extension: atelier
+	mkdir -p bin
+	python3 -B scripts/extension.py bin/SiAlors.vsix

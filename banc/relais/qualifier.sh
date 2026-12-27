@@ -20,7 +20,7 @@ assert sys.flags.optimize == 0 and sys.version_info >= (3, 10)'
 travail=$(mktemp -d)
 trap 'rm -rf "$travail"' EXIT
 trap 'exit 1' HUP INT TERM
-mkdir "$sortie/dev.8-controle" "$sortie/dev.8-confirmation"
+mkdir "$sortie/dev.9-controle" "$sortie/dev.9-confirmation"
 make executable
 GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags='-s -w' -o "$travail/moteur" ./cmd/sialors
 GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -buildvcs=false -tags sia2 -trimpath -ldflags='-s -w' -o "$travail/moteur2" ./cmd/sialors
@@ -32,6 +32,6 @@ mesurer() {
   python3 -Bu banc/relais/mesurer.py --alpine "$alpine" --schemas "$@" "$destination/relais-v2.json"
 }
 mesurer "$sortie" --cli bin/sialors --moteur "$travail/moteur" "$@"
-mesurer "$sortie/dev.8-controle" --cli bin/sialors --moteur "$travail/moteur" --liaisons-courtes "$@"
-mesurer "$sortie/dev.8-confirmation" --cli bin/siac --moteur "$travail/moteur2" --sia2 "$@"
+mesurer "$sortie/dev.9-controle" --cli bin/sialors --moteur "$travail/moteur" --liaisons-courtes "$@"
+mesurer "$sortie/dev.9-confirmation" --cli bin/siac --moteur "$travail/moteur2" --sia2 "$@"
 python3 -B banc/relais/verifier.py --reseau "$sortie" "$@"

@@ -1,4 +1,6 @@
-# SiAlors 2.0.0-dev.8 · 01 · Les premières lignes
+# SiAlors 2.0.0-dev.9 · 01 · Les premières lignes
+
+Découverte · Afficher un message, donner un nom à une valeur, la modifier et choisir entre deux réponses.
 
 ## Programme 1 · Afficher un message
 

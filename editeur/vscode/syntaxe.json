@@ -1,0 +1,52 @@
+{
+  "name": "SiAlors",
+  "scopeName": "source.sialors",
+  "patterns": [
+    {
+      "name": "comment.line.number-sign.sialors",
+      "match": "#.*$"
+    },
+    {
+      "name": "string.quoted.double.sialors",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.sialors",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "constant.numeric.sialors",
+      "match": "\\b[0-9]+(?:\\.[0-9]+)?\\b"
+    },
+    {
+      "name": "constant.language.sialors",
+      "match": "\\b(vrai|faux)\\b"
+    },
+    {
+      "name": "storage.type.sialors",
+      "match": "\\b(entier|texte|décimal|booléen|flottant|liste|ensemble|dictionnaire|date|durée|option|résultat|octets)\\b"
+    },
+    {
+      "match": "\\b(programme|fonction|outil|type|variante|module|structure|service|règle|agent|modèle|action)\\s+([\\p{L}_][\\p{L}\\p{M}0-9_]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.sialors"
+        },
+        "2": {
+          "name": "entity.name.function.sialors"
+        }
+      }
+    },
+    {
+      "name": "keyword.control.sialors",
+      "match": "\\b(utiliser|privé|requiert|si|alors|sinon|fin|selon|cas|tant|que|pour|chaque|dans|de|à|soit|variable|devient|ajouter|champ|retourner|lire|afficher|sur|base|route|écouter|livrer|dédupliquer|conserver|traiter|table|file|clé|entrée|test|vérifier|proposer|demander|exception|erreur|exemple|classe|avec|ou|et|non)\\b"
+    },
+    {
+      "name": "support.function.sialors",
+      "match": "\\b[\\p{L}_][\\p{L}\\p{M}0-9_]*(?=\\()"
+    }
+  ]
+}

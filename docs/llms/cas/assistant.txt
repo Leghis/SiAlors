@@ -1,6 +1,6 @@
 # Limiter les actions proposées par un assistant
 
-IA et contenu · SiAlors 2.0.0-dev.8 · Dossiers fictifs
+IA et contenu · SiAlors 2.0.0-dev.9 · Dossiers fictifs
 
 Un assistant de gestion de projet peut rechercher une tâche ou préparer sa modification. L’équipe doit décider quand une personne intervient.
 
@@ -10,7 +10,7 @@ L’application classe l’action demandée. Une modification ou une suppression
 
 Une demande de modification exige un accord même si le modèle se dit certain. Une action inconnue appelle un contrôle.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/assistant/regle.sialors?v=2.0.0-dev.8) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/assistant/lot.csv?v=2.0.0-dev.8)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/assistant/regle.sialors?v=2.0.0-dev.9) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/assistant/lot.csv?v=2.0.0-dev.9)
 
 ## Comment lire la décision
 

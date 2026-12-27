@@ -1,8 +1,30 @@
-# Mandat de revue externe · SiAlors 1.0.1-rc.8
+# Mandat de revue externe · SiAlors 2.0.0-dev.9
 
 **État · revue à commander.** Ce document décrit ce que l’équipe de développement a vérifié et ce qui doit être évalué par un tiers indépendant. Il ne vaut ni audit tiers ni certification. Les vérifications automatisées couvrent uniquement le code et les versions examinés. Les bases de vulnérabilités évoluent.
 
-## Dossier remis au responsable de la revue
+## Dossier préparé pour une revue éventuelle
+
+**Aucun tiers sollicité.** Les paquets d’essai restent privés. L’édition de travail est 2.0.0-dev.9. Identifier le code exact par la révision de la livraison, puis conserver une copie en lecture seule du [registre de distribution](mesures/distribution-v2.json), des [signatures et empreintes](mesures/paquets-v2.json), des [essais d’installation](mesures/postes-v2.json), du [profil accepté](calcul-natif.md), des [licences](licences/) et du [protocole](../banc/distribution/README.md). Le code précédent correspond à la révision `26731d71c3ed199dd2c6afdda0d8c994f597cf13`.
+
+### Refaire la distribution
+
+1. Obtenir la révision, l’empreinte de l’archive et celle de la clé publique par un canal indépendant de l’archive. Vérifier la somme avant extraction, puis la signature du manifeste avant exécution. Répéter dans un dossier neuf avec les [instructions du paquet](../distribution/LIRE-MOI.md). Le contrôle Ed25519 atteste la concordance des octets avec cette clé d’édition. Il ne prouve aucune identité Apple. Il n’y a pas de notarisation ni de test de première ouverture sur un autre Mac.
+2. Reconstruire les outils depuis les sources séparées et la même chaîne de fabrication. Comparer le manifeste et les octets en mode `--reproduire`. Contrôler la provenance des outils, de l’amorce, de Go, des modules, de Zig et musl, des polices et du moteur WebAssembly. Le système et son compilateur C restent dans le périmètre de confiance.
+3. Relire [l’installateur](../cmd/installer/main.go). Sur des copies jetables, changer une pièce, enlever l’autorisation d’exécution, ajouter un lien, inverser la plateforme et interrompre l’activation. Exiger un refus avant changement du répertoire courant. Vérifier aussi l’absence d’écriture en dehors du dossier de l’utilisateur. Consigner toute opération laissant une copie partielle.
+4. Utiliser seulement les données fictives. Refaire le diagnostic de la ligne 6, la vérification des deux droits, les cinq tests, le verrou, la construction et le premier reçu. Sauvegarder vers un nouveau fichier, relire la même réponse avec les outils de repli puis réactiver l’édition courante. Conserver les codes de sortie et les empreintes. L’essai de reprise ne justifie aucune rétrogradation de données de production.
+
+### Examiner le calcul natif et les interfaces
+
+- Suivre le typage, la liaison, la [traduction](../programme/cible_c.go), le [support C](../programme/cible/socle.h) et la [commande](../cmd/sialors/cible_c.go). Comparer les valeurs, positions, diagnostics, compteurs et limites du [corpus](mesures/calculs-v2.json) à SIA2. Inclure décimaux, extrêmes signés, texte Unicode, dépassements, récursion, dépassement de la taille de sortie et budget juste insuffisant. Vérifier la construction avec et sans compilateur système. Vérifier qu’un fichier déjà présent à la destination reste inchangé.
+- Refaire le parcours avec un environnement de travail vide, sans Go installé pour l’utilisateur. Noter distinctement les résultats obtenus sur le Mac, dans une machine virtuelle et sur un second ordinateur éventuel. Répéter sur d’autres compilateurs avant tout élargissement de support. Vérifier que le programme final n’a besoin ni des sources ni des commandes SiAlors.
+- Relire l’extension dans un profil vierge et un dossier non approuvé. Évaluer les limites des messages, le choix des fichiers ouverts, les diagnostics périmés, l’export C et la séparation du processus de calcul. Les droits déclarés restent inactifs dans l’éditeur. Contrôler les deux pages autonomes hors réseau et les seules clés numériques ou énumérées de l’export d’essai.
+- L’essai volontaire et la revue technique sont deux évaluations distinctes. Le [kit](../distribution/guide-essai.md) est prêt. Aucun taux d’adoption ne peut être déduit des tests d’interface.
+
+### Restitution attendue
+
+Pour chaque contrôle, noter la révision, le système et les versions des outils, les commandes, le résultat attendu, le résultat observé, sa portée et les fichiers de preuve expurgés. Classer séparément les écarts reproductibles, les points non examinés et les observations sans conséquence. Un défaut de récupération des données, de respect des droits, de concordance des calculs ou d’intégrité du paquet suspend l’usage concerné. Refaire la vérification après correction avec un cas de régression.
+
+## Référence historique de la RC8
 
 - Comparer le dernier paquet à son empreinte obtenue auprès du propriétaire. Le manifeste séparé est à transmettre par un canal de confiance. Conserver les preuves et toute divergence de version. L’archive contient les sources, les licences, les mesures brutes agrégées et le manifeste `docs/mesures/distribution-sia2.json`.
 - Le compilateur candidat est dans `compilateur/independant.sialors`. La frontière de confiance comprend `programme/generation_test.go`, `programme/natif.go`, `programme/natif_gen.go`, `programme/image*.go`, `programme/traduire.go`, `programme/decisions.go`, `moteur/image.go` et les lanceurs de `cmd/sialors`. Les règles de reprise persistante sont dans `conduite`. Les pilotes de stockage et les sessions résident dans `services`.

@@ -1,332 +1,265 @@
-# SiAlors 2.0.0-dev.8 · 09 · Prendre une décision
+# SiAlors 2.0.0-dev.9 · 09 · Fichiers, API et données
 
-## Règle 1 · Écrire une condition
+Avancé · Déclarer les accès d’un programme avant de connecter une application à des données. Revoir /formation#etape-17
 
-La ligne « entrée » donne un nom à la durée du trajet. Avec « si », on pose une question. Quand la réponse est vraie, SiAlors demande une vérification. Sinon, il laisse passer le trajet.
+## Programme 38 · Déclarer la lecture d’un fichier
 
-Signalez les trajets de plus d’une heure. Retirez le signe = pour que la règle laisse passer le train à 60 minutes et le signale à 61.
+Un programme précise le fichier qu’il veut lire. Le vérificateur compare les accès écrits dans le code aux droits déclarés. Le navigateur peut faire ce contrôle sans ouvrir votre disque.
 
-Partie à modifier
+La lecture porte sur mesures.txt. Corrigez la déclaration de droit, puis vérifiez le programme.
 
-```text
-trajet >= 1 h
-```
-
-Indice · Le signe > signifie « plus que ». Le signe >= ajoute « ou autant ». À 60 minutes, le trajet dure exactement une heure.
-
-Corrigé
-
-```sialors
-règle leçon_1
-  entrée trajet : durée
-  si trajet > 1 h alors vérifier
-  sinon conserver
-fin
-
-exemple "Situation 1"
-  avec trajet = 60 min
-  alors conserver
-fin
-
-exemple "Situation 2"
-  avec trajet = 61 min
-  alors vérifier
-fin
-```
-
-À 60 minutes, la réponse est non. À 61 minutes, elle est oui. Vous venez d’écrire une condition.
-
-60 minutes représentent exactement une heure. La première situation conserve le résultat. La minute supplémentaire du second trajet fait passer à vérifier.
-
-/formation#lecon-1
-
-## Règle 2 · Combiner deux faits
-
-Un booléen vaut vrai ou faux. Le mot « et » exige que les deux conditions soient vraies. Le mot « non » inverse une réponse.
-
-Un ticket devient prioritaire après deux heures incluses, seulement si une personne n’a pas répondu. Utilisez et, puis non.
-
-Partie à modifier
+Point de départ à modifier
 
 ```text
-attente >= 2 h
+utiliser fichiers
+programme sismographe
+  requiert lecture "autre.txt"
+  soit lignes = fichiers.lignes("mesures.txt")
+  afficher taille(lignes)
+fin
 ```
 
-Indice · La durée suffit dans les deux cas. C’est la présence d’une réponse humaine qui change. Ajoutez « et non réponse ».
+Indice · Le nom entre guillemets des lignes 3 et 4 doit être identique.
 
-Corrigé
+Une solution
 
 ```sialors
-règle leçon_2
-  entrée attente : durée
-  entrée réponse : booléen
-  si attente >= 2 h et non réponse alors vérifier
-  sinon conserver
-fin
-
-exemple "Situation 1"
-  avec attente = 2 h, réponse = vrai
-  alors conserver
-fin
-
-exemple "Situation 2"
-  avec attente = 2 h, réponse = faux
-  alors vérifier
+utiliser fichiers
+programme sismographe
+  requiert lecture "mesures.txt"
+  soit lignes = fichiers.lignes("mesures.txt")
+  afficher taille(lignes)
 fin
 ```
 
-Le ticket de deux heures reste à vérifier seulement si personne n’a répondu.
-
-L’attente vaut deux heures dans les deux essais. Le premier message a déjà reçu une réponse. Le second demande une vérification. Les deux conditions doivent être vraies ensemble.
-
-/formation#lecon-2
-
-## Règle 3 · Comparer des champs
-
-Un champ est une information nommée. Ici, chaque salle possède sa propre capacité. Le signe $ précise qu’on lit un autre champ. Ici, on peut aussi écrire capacité seul. Avec un choix, utilisez $ pour distinguer un champ d’une valeur du choix.
-
-Une salle est trop petite si l’effectif dépasse sa capacité. Remplacez la constante par la valeur du champ capacité, précédée de $. Ici, écrire capacité sans $ fonctionne aussi. Le signe précise que vous lisez un autre champ.
-
-Partie à modifier
+Droits à vérifier au terminal
 
 ```text
-invités > 12
+lecture:mesures.txt
 ```
 
-Indice · Remplacez le nombre fixe 12 par $capacité. Laissez le signe > entre les deux valeurs.
+Le terminal peut maintenant demander ce seul accès avec --lire mesures.txt. Le navigateur a vérifié la déclaration sans lire le fichier.
 
-Corrigé
-
-```sialors
-règle leçon_3
-  entrée invités : entier
-  entrée capacité : entier
-  si invités > $capacité alors vérifier
-  sinon conserver
-fin
-
-exemple "Situation 1"
-  avec invités = 13, capacité = 14
-  alors conserver
-fin
-
-exemple "Situation 2"
-  avec invités = 7, capacité = 6
-  alors vérifier
-fin
-```
-
-La règle fonctionne aussi bien avec 14 places qu’avec 6. Un seul fichier couvre les deux salles.
-
-Un groupe de 13 personnes tient dans une salle de 14. Sept personnes ne tiennent pas dans une salle de six. La capacité doit provenir de chaque ligne.
-
-/formation#lecon-3
-
-## Règle 4 · Calculer un montant
-
-Un décimal représente un nombre à virgule. En SiAlors, on utilise un point dans le code. Le signe + ajoute deux montants.
-
-Ajoutez 2,50 € de frais à chaque devis. Vérifiez si le total dépasse 55 €. Les décimaux s’écrivent avec un point.
-
-Partie à modifier
+Autre essai · Dans la solution, remplacez "mesures.txt" par "serie.txt".
 
 ```text
-prix > 55
+lecture:serie.txt
 ```
 
-Indice · Ajoutez les frais avant de comparer. Le résultat qui vaut exactement 55 € reste accepté.
+/formation#etape-38
 
-Corrigé
+## Programme 39 · Préparer un client TCP
 
-```sialors
-règle leçon_4
-  entrée prix : décimal
-  si prix + 2.50 > 55 alors vérifier
-  sinon conserver
-fin
+Un client initie la connexion avec un serveur. Le protocole tcp transporte un flux ordonné. Le droit connexion précise l’adresse exacte. 127.0.0.1 désigne la machine locale.
 
-exemple "Situation 1"
-  avec prix = 52.50
-  alors conserver
-fin
+Déclarez le même port que celui de la ligne 5, puis vérifiez le droit demandé.
 
-exemple "Situation 2"
-  avec prix = 52.51
-  alors vérifier
-fin
-```
-
-52,50 € plus les frais donne 55 €. Ajouter un centime suffit à dépasser le plafond.
-
-52,50 plus 2,50 donne 55. Le premier total atteint la limite. Un centime supplémentaire la dépasse.
-
-/formation#lecon-4
-
-## Règle 5 · Additionner une liste
-
-Des crochets entourent plusieurs valeurs. taille compte les éléments. somme additionne les montants.
-
-Une liste rassemble le coût de plusieurs interventions. Utilisez somme(lignes) pour repérer les devis dont le total dépasse 50 €. La taille indique le nombre de lignes.
-
-Partie à modifier
+Point de départ à modifier
 
 ```text
-taille(lignes) > 50
+utiliser réseau
+programme client
+  requiert connexion "tcp://127.0.0.1:9082"
+  soit mesures = ["nord", "sud"]
+  soit recus = réseau.lot("tcp://127.0.0.1:9081", "lot", mesures, 2)
+  afficher taille(recus)
+fin
 ```
 
-Indice · Les deux listes contiennent deux montants. Cherchez la différence entre leur total et le seuil de 50 €. Utilisez somme(lignes).
+Indice · Une adresse autorisée pour un port ne donne aucun droit sur un autre.
 
-Corrigé
+Une solution
 
 ```sialors
-règle leçon_5
-  entrée lignes : liste(décimal)
-  si somme(lignes) > 50 alors vérifier
-  sinon conserver
-fin
-
-exemple "Situation 1"
-  avec lignes = [20.00, 30.00]
-  alors conserver
-fin
-
-exemple "Situation 2"
-  avec lignes = [10.00, 41.00]
-  alors vérifier
+utiliser réseau
+programme client
+  requiert connexion "tcp://127.0.0.1:9081"
+  soit mesures = ["nord", "sud"]
+  soit recus = réseau.lot("tcp://127.0.0.1:9081", "lot", mesures, 2)
+  afficher taille(recus)
 fin
 ```
 
-Le premier devis atteint exactement 50 €. Le second dépasse le seuil d’un euro.
-
-Les deux listes donnent 50 et 51. La somme de la liste entière est comparée au seuil de 50.
-
-/formation#lecon-5
-
-## Règle 6 · Réutiliser une fonction
-
-Une fonction est un calcul auquel on donne un nom. Un module est un fichier qui regroupe des fonctions. Le point sépare le module de la fonction.
-
-Un module regroupe des fonctions réutilisables. Celui qui se nomme frais propose la fonction ajouter. Appelez frais.ajouter(prix) avant de comparer au plafond de 40 €.
-
-Partie à modifier
+Droits à vérifier au terminal
 
 ```text
-prix > 40
+connexion:tcp://127.0.0.1:9081
 ```
 
-Indice · Écrivez frais.ajouter(prix) à la place du prix brut pour réutiliser le calcul défini au-dessus de la règle.
+La vérification associe la destination à la permission. Pour exécuter le lot sur la machine, le serveur de messagerie doit être lancé et le client autorisé.
 
-Corrigé
-
-```sialors
-module frais
-fonction ajouter(x : décimal) : décimal = x + 2.50
-fin
-utiliser frais
-règle leçon_6
-  entrée prix : décimal
-  si frais.ajouter(prix) > 40 alors vérifier
-  sinon conserver
-fin
-
-exemple "Situation 1"
-  avec prix = 37.50
-  alors conserver
-fin
-
-exemple "Situation 2"
-  avec prix = 38.00
-  alors vérifier
-fin
-```
-
-Les deux devis utilisent la même fonction. Changer ses frais en un seul endroit changera les deux calculs.
-
-Le module frais ajoute 2,50. Les totaux deviennent 40 et 40,50. Seul le second dépasse 40.
-
-/formation#lecon-6
-
-## Règle 7 · Lire une structure
-
-Une structure décrit plusieurs champs liés. Le point de article.stock signifie « le stock de cet article ». Le signe moins permet de calculer ce qui reste.
-
-Le type Article regroupe les quantités. Vérifiez la réserve si le stock après la commande tombe sous cinq. Les champs se lisent avec un point.
-
-Partie à modifier
+Autre essai · Dans la solution, remplacez "9081" par "9092".
 
 ```text
-article.stock < 5
+connexion:tcp://127.0.0.1:9092
 ```
 
-Indice · Soustrayez article.demande de article.stock, puis comparez la différence à cinq.
+/formation#etape-39
 
-Corrigé
+## Programme 40 · Distinguer un flux et un datagramme
 
-```sialors
-structure Article
-champ stock : entier
-champ demande : entier
-fin
-règle leçon_7
-  entrée article : Article
-  si article.stock - article.demande < 5 alors vérifier
-  sinon conserver
-fin
+Le serveur attend une connexion TCP pour recevoir du texte. En UDP, il traite un message d’octets indépendant. Le protocole impose ici la signature de la fonction appelée.
 
-exemple "Situation 1"
-  avec article.stock = 12, article.demande = 7
-  alors conserver
-fin
+Le serveur TCP doit écouter sur 9082 et le serveur UDP sur 9083. Corrigez le second port.
 
-exemple "Situation 2"
-  avec article.stock = 12, article.demande = 8
-  alors vérifier
-fin
-```
-
-La réserve vaut cinq dans le premier cas et quatre dans le second. Seul le second demande une vérification.
-
-Lire les deux champs d’une même fiche donne 12 − 7 = 5 puis 12 − 8 = 4. Le deuxième calcul passe sous 5.
-
-/formation#lecon-7
-
-## Règle 8 · Prévoir une erreur
-
-La forme essayer(calcul, repli) permet de choisir une valeur de secours. Le signe / divise. Une division par zéro est impossible. essayer demande un autre résultat si le calcul échoue. Une cadence normale ne peut pas être négative.
-
-Si la division exacte échoue, la mesure doit être vérifiée. Donnez à essayer le calcul et une valeur de repli négative, puis testez cette valeur.
-
-Partie à modifier
+Point de départ à modifier
 
 ```text
-pièces / heures < 0
+fonction echo(message : texte) : texte = message
+fonction renvoi(d : octets) : octets = d
+service onde
+  écouter tcp "127.0.0.1:9082" appeler echo
+  écouter udp "127.0.0.1:9085" appeler renvoi
+fin
 ```
 
-Indice · Placez la division et la valeur de secours −1 dans essayer, séparées par une virgule. Comparez le résultat à zéro.
+Indice · La ligne 5 déclare l’entrée UDP. Conservez le nom de la fonction renvoi.
 
-Corrigé
+Une solution
 
 ```sialors
-règle leçon_8
-  entrée pièces : entier
-  entrée heures : entier
-  si essayer(pièces / heures, -1) < 0 alors vérifier
-  sinon conserver
-fin
-
-exemple "Situation 1"
-  avec pièces = 44, heures = 4
-  alors conserver
-fin
-
-exemple "Situation 2"
-  avec pièces = 44, heures = 0
-  alors vérifier
+fonction echo(message : texte) : texte = message
+fonction renvoi(d : octets) : octets = d
+service onde
+  écouter tcp "127.0.0.1:9082" appeler echo
+  écouter udp "127.0.0.1:9083" appeler renvoi
 fin
 ```
 
-Le calcul donne onze quand la durée est connue. Quand elle vaut zéro, la règle repère la valeur de secours.
+Droits à vérifier au terminal
 
-44 divisé par 4 donne 11. Quand le nombre d’heures vaut zéro, essayer fournit −1 pour signaler le calcul impossible.
+```text
+écoute:tcp://127.0.0.1:9082
+écoute:udp://127.0.0.1:9083
+```
 
-/formation#lecon-8
+Les deux adresses figurent dans les droits. Le vérificateur contrôle aussi que la fonction de chaque port reçoit le bon type de donnée. Aucun port n’est ouvert ici.
+
+Autre essai · Dans la solution, remplacez "9082" par "9182".
+
+```text
+écoute:tcp://127.0.0.1:9182
+écoute:udp://127.0.0.1:9083
+```
+
+/formation#etape-40
+
+## Programme 41 · Vérifier une API HTTP
+
+Une route associe une méthode et une adresse à une action. GET permet de lire une information. Dans ce projet local, l’action publique renvoie un texte et le service déclare sa base SQLite.
+
+Faites écouter le service sur le port 9080. Vérifiez que le fichier radio.db figure toujours dans les permissions.
+
+Point de départ à modifier
+
+```text
+action lire() : texte requiert public
+  route GET "/signal"
+  retourner "Station en service"
+fin
+
+service radio
+  écouter http "127.0.0.1:9081"
+  base sqlite "radio.db"
+fin
+```
+
+Indice · Le chemin /signal est celui de la requête. Le port, lui, se trouve à la ligne 7.
+
+Une solution
+
+```sialors
+action lire() : texte requiert public
+  route GET "/signal"
+  retourner "Station en service"
+fin
+
+service radio
+  écouter http "127.0.0.1:9080"
+  base sqlite "radio.db"
+fin
+```
+
+Droits à vérifier au terminal
+
+```text
+base:radio.db
+écoute:http://127.0.0.1:9080
+```
+
+Sur le serveur démarré au terminal, GET /signal demande le texte de la ligne 3. Ici vous avez seulement vérifié le service et ses deux permissions.
+
+Autre essai · Dans la solution, remplacez "radio.db" par "onde.db".
+
+```text
+base:onde.db
+écoute:http://127.0.0.1:9080
+```
+
+/formation#etape-41
+
+## Programme 42 · Organiser des données privées
+
+Une structure décrit chaque station. La table associe les lignes à leur titulaire. La clé distingue les stations d’un même compte. Une action protégée compte uniquement les lignes visibles.
+
+Rétablissez la clé code, de type texte, pour vérifier le service qui lit la table des stations.
+
+Point de départ à modifier
+
+```text
+structure Station
+  champ code : texte
+  champ niveau : entier
+fin
+table stations de Station privée
+  clé niveau
+fin
+action nombre() : entier requiert recherche
+  route GET "/nombre"
+  retourner stations.compter()
+fin
+service releves
+  écouter http "127.0.0.1:9090"
+  base sqlite "sondes.db"
+fin
+```
+
+Indice · La clé doit désigner un champ texte. Le niveau peut être identique pour plusieurs stations.
+
+Une solution
+
+```sialors
+structure Station
+  champ code : texte
+  champ niveau : entier
+fin
+table stations de Station privée
+  clé code
+fin
+action nombre() : entier requiert recherche
+  route GET "/nombre"
+  retourner stations.compter()
+fin
+service releves
+  écouter http "127.0.0.1:9090"
+  base sqlite "sondes.db"
+fin
+```
+
+Droits à vérifier au terminal
+
+```text
+base:sondes.db
+écoute:http://127.0.0.1:9090
+```
+
+La structure, la clé, la route et les droits sont vérifiés ensemble. La base et les comptes doivent être préparés sur la machine avant toute requête.
+
+Autre essai · Dans la solution, remplacez "sondes.db" par "science.db".
+
+```text
+base:science.db
+écoute:http://127.0.0.1:9090
+```
+
+/formation#etape-42

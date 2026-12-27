@@ -112,12 +112,38 @@ function executer() {
 }
 const selection = q("#direct-selection");
 const resultatDirect = q(".direct-reponse");
+// Sur petit écran, la première simulation vient dès la présentation.
+// Déplacer le même lecteur pour respecter aussi l'ordre de tabulation.
+const etroit = matchMedia("(max-width: 54rem)");
+function placerTrajet() {
+  const avant = etroit.matches && fiche?.nom === "conduite";
+  const voisin = q(avant ? "#direct-detail" : ".direct-fiche");
+  if (voisin.nextElementSibling !== resultatDirect)
+    voisin.after(resultatDirect);
+  q("#direct-vers-code").textContent = avant
+    ? "Voir le code ↓"
+    : "Revenir au code ↑";
+}
+etroit.addEventListener("change", placerTrajet);
 q("#direct-vers-dessin").onclick = () => {
   resultatDirect.focus({ preventScroll: true });
   resultatDirect.scrollIntoView({ block: "start", behavior: "instant" });
 };
 q("#direct-vers-code").onclick = () => {
   ed.focus({ preventScroll: true });
+  ed.scrollIntoView({ block: "center", behavior: "instant" });
+};
+q("#direct-regle").onclick = (event) => {
+  const i = Number(event.currentTarget.dataset.ligne) - 1;
+  const lignes = ed.value.split("\n");
+  if (!lignes[i]) return;
+  const base = lignes.slice(0, i).reduce((s, l) => s + l.length + 1, 0);
+  ed.focus({ preventScroll: true });
+  ed.setSelectionRange(base + lignes[i].search(/\S/), base + lignes[i].length);
+  ed.scrollTop = Math.max(
+    0,
+    (miroir.children[i]?.offsetTop ?? 0) - ed.clientHeight / 2,
+  );
   ed.scrollIntoView({ block: "center", behavior: "instant" });
 };
 function trouverValeur() {
@@ -180,6 +206,8 @@ function choisir(nom) {
   fiche = fiches.find((c) => c.nom === nom) || fiches[0];
   for (const b of document.querySelectorAll("[data-essai]"))
     b.setAttribute("aria-pressed", String(b.dataset.essai === fiche.nom));
+  q("#comprendre").dataset.exempleActif = fiche.nom;
+  q("#direct-limites").hidden = fiche.nom !== "conduite";
   q("#direct-titre").textContent = fiche.titre;
   q("#direct-detail").textContent = fiche.detail;
   q("#direct-consigne").textContent = fiche.consigne;
@@ -191,6 +219,7 @@ function choisir(nom) {
     "longue",
     fiche.source.split("\n").length > 9,
   );
+  placerTrajet();
   synchroniser(fiche);
   changer(brouillons.get(fiche.nom) ?? fiche.source);
 }

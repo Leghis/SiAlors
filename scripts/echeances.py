@@ -66,7 +66,7 @@ def essai(args, dossier, outil, pg, source, destination, fournir):
     debut = (args.ancienne / "bin" / outil.name).resolve() if args.ancienne else outil
     ancienne = commande(debut, "version").decode().strip().split()[1]
     if args.ancienne:
-        assert ancienne == "2.0.0-dev.7"
+        assert ancienne == "2.0.0-dev.8"
     version = commande(outil, "version").decode().strip().split()[1]
     etat = dict(origine=ancienne, version=version, outil=outil.name,
                 pilote="PostgreSQL" if pg else "SQLite")
@@ -260,7 +260,7 @@ def essai(args, dossier, outil, pg, source, destination, fournir):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--ancienne", type=Path, help="arbre préparé de la dev.7")
+    p.add_argument("--ancienne", type=Path, help="arbre préparé de la dev.8")
     p.add_argument("--postgres-temporaire", action="store_true", help="instance locale de test via PGHOST, PGPORT, PGUSER")
     p.add_argument("--copie", type=Path, help="nouveau dossier privé pour le test Linux")
     p.add_argument("--exporter", action="store_true")

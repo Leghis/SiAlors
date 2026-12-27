@@ -18,13 +18,16 @@ const tailles = [
 ];
 const vues = {
   accueil: ["Accueil", "Définition du langage et premier exemple."],
+  conduite: ["Conduite", "Sur la piste fictive, la voiture blanche laisse sa voisine passer."],
+  travaux: ["Travaux", "Le ruban vert suit les positions calculées avant le retour à droite."],
+  vert: ["Départ au vert", "Sans arrêt au feu, la voiture aborde le chantier plus tôt."],
   exemple: [
     "Programmer une rosace",
     "La ligne 4 relie 160 points du cercle. Remplacer le facteur 5 par 3 change le tracé.",
   ],
   galerie: [
     "Galerie",
-    "Les 24 exemples modifiables, classés par domaine et niveau.",
+    "Les 25 exemples modifiables, classés par domaine et niveau.",
   ],
   ile: [
     "Paysage",
@@ -39,6 +42,7 @@ const vues = {
     "Le navigateur vérifie les permissions du service HTTP sans l’exposer.",
   ],
   formation: ["Formation", "Le premier programme affiche Bonjour."],
+  calcul: ["Compilation", "L’étape 54 permet d’exporter la source SiAlors et le C du calcul testé."],
   resultat: ["Exercice réussi", "Le programme modifié affiche Bonjour Léa."],
   comparer: ["Comparer", "La même condition en SiAlors et en Python."],
   mesures: ["Performances", "Mesures sur des fichiers de 10 000 valeurs."],
@@ -178,6 +182,25 @@ async function capturer() {
         await ouvrir(p, url + "/");
         await capture("accueil");
         await p.click('a[href="#comprendre"]');
+        await p.click("#direct-executer");
+        await p.waitForSelector("#comprendre[data-etat=execute]");
+        await p.click("#direct-grand");
+        await p.waitForSelector("#agrandi-sa[open]");
+        await p.click('[data-moment="1"]');
+        await capture("conduite");
+        await p.click('[data-moment="3"]');
+        await capture("travaux");
+        await p.keyboard.press("Escape");
+        await p.waitForSelector("#direct-graphe svg");
+        await p.click("#direct-variante");
+        await p.waitForSelector("#comprendre[data-etat=execute]");
+        await p.click("#direct-grand");
+        await p.waitForSelector("#agrandi-sa[open]");
+        await p.click('[data-moment="1"]');
+        await capture("vert");
+        await p.keyboard.press("Escape");
+        await p.waitForSelector("#direct-graphe svg");
+        await p.click('[data-essai="rosace"]');
         await p.click("#direct-variante");
         await p.waitForSelector("#comprendre[data-etat=execute]");
         await p.evaluate(() =>
@@ -220,6 +243,13 @@ async function capturer() {
           document.querySelector(".carnet").scrollIntoView({ block: "center" }),
         );
         await capture("resultat");
+        await ouvrir(p,url+"/formation#etape-54");
+        await p.click("#corrige-base");
+        await p.click("#lancer-base");
+        await p.waitForSelector(".retour-base[data-etat=solution]");
+        await p.click("#export-base summary");
+        await p.locator("#export-base").evaluate(el=>el.scrollIntoView({block:"center"}));
+        await capture("calcul");
         await ouvrir(p, url + "/comparer");
         await capture("comparer");
         await p.click('a[href="#mesures"]');

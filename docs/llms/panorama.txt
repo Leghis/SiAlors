@@ -1,69 +1,71 @@
-# SiAlors 2.0.0-dev.8 · Programmer par l’exemple
+# SiAlors 2.0.0-dev.9 · Programmer par l’exemple
 
 Les images de la galerie représentent les données calculées par les programmes. Le module de dessin du site les présente. Le terminal affiche les valeurs du calcul. Les fichiers sont indépendants. Les deux services demandent des permissions. Utiliser la commande verifier pour lire leurs déclarations sans ouvrir de port.
 
 ## Art et géométrie
 
-- [Dessiner une rosace](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/rosace.sialors?v=2.0.0-dev.8) · siac executer rosace.sialors
+- [Dessiner une rosace](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/rosace.sialors?v=2.0.0-dev.9) · siac executer rosace.sialors
   À chaque tour, la ligne 4 calcule une destination sur le cercle. Le dessin relie chacun des 160 points à sa destination. Remplacez 5 par 3 à la ligne 2 et observez les boucles.
-- [Faire pousser un arbre](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/canopee.sialors?v=2.0.0-dev.8) · siac executer canopee.sialors
+- [Faire pousser un arbre](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/canopee.sialors?v=2.0.0-dev.9) · siac executer canopee.sialors
   Chaque branche en engendre deux. Les lignes 20 à 22 raccourcissent et orientent les nouvelles branches à chaque niveau. À la ligne 9, passez de 8 à 6 étages et comparez le nombre de branches.
-- [Disposer les graines d’une fleur](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/tournesol.sialors?v=2.0.0-dev.8) · siac executer tournesol.sialors
+- [Disposer les graines d’une fleur](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/tournesol.sialors?v=2.0.0-dev.9) · siac executer tournesol.sialors
   La ligne 4 calcule la direction de chaque graine en dixièmes de degré. Le dessin l’éloigne du centre selon son rang. Un petit changement d’angle transforme les spirales. Passez de 137,5° à 140° en remplaçant 1375 par 1400.
-- [Dessiner par points successifs](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/triangle.sialors?v=2.0.0-dev.8) · siac executer triangle.sialors
-  À chaque tour, le programme choisit un sommet parmi trois puis divise par deux la distance qui l’en sépare. Le dessin place les 1 800 points successifs. À la ligne 10, divisez l’abscisse par 3 pour déformer la figure.
+- [Dessiner par points successifs](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/triangle.sialors?v=2.0.0-dev.9) · siac executer triangle.sialors
+  À chaque tour, le programme choisit un sommet parmi trois puis divise par deux la distance qui l’en sépare. Le dessin place les 3 600 points successifs. À la ligne 3, remontez le premier sommet. Les nouveaux points dessinent un triangle incliné.
 
 ## Simulations
 
-- [Faire émerger une île](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/relief.sialors?v=2.0.0-dev.8) · siac executer relief.sialors
+- [Simuler la conduite autonome](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/conduite.sialors?v=2.0.0-dev.9) · siac executer conduite.sialors
+  Un feu passe au vert. Plus loin, des travaux ferment une voie. Cinq fois par seconde, SiAlors choisit une manœuvre et calcule la position de la voiture. À la ligne 2, remplacez 46 par 0 pour partir au vert. La voiture bleue sera-t-elle à côté de vous à l’approche des travaux ?
+- [Faire émerger une île](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/relief.sialors?v=2.0.0-dev.9) · siac executer relief.sialors
   La grille contient 361 parcelles. La ligne 8 soustrait le niveau de la mer à la hauteur de chacune. Le dessin montre le terrain au-dessus de l’eau. Montez la mer de 5 à 10 à la ligne 2. Quelles terres subsistent ?
-- [Construire un automate cellulaire](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/cellules.sialors?v=2.0.0-dev.8) · siac executer cellules.sialors
-  La rangée du haut contient une seule cellule active. À chaque génération, la valeur d’une cellule et celles de ses deux voisines forment un indice entre 0 et 7. Changez les huit réponses de la ligne 2. Comparez les règles 30 et 90.
-- [Lancer une sonde](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/trajectoire.sialors?v=2.0.0-dev.8) · siac executer trajectoire.sialors
+- [Construire un automate cellulaire](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/cellules.sialors?v=2.0.0-dev.9) · siac executer cellules.sialors
+  La rangée du haut contient une seule cellule active. À chaque génération, la valeur d’une cellule et celles de ses deux voisines forment un indice entre 0 et 7. À la ligne 2, comparez les règles 30 et 90. Leur numéro correspond à la somme des puissances de deux des indices actifs, en partant de zéro.
+- [Lancer une sonde](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/trajectoire.sialors?v=2.0.0-dev.9) · siac executer trajectoire.sialors
   Sans frottement, la vitesse horizontale reste constante et la gravité ralentit la montée. La ligne 5 calcule la hauteur tous les dixièmes de seconde, en unités de 5 millimètres. Réduisez la gravité de 10 à 4 m/s². Comparez la portée avec la même vitesse initiale.
-- [Superposer deux motifs circulaires](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/ondes.sialors?v=2.0.0-dev.8) · siac executer ondes.sialors
-  Chaque point mesure sa distance au carré à deux centres. Le reste des deux divisions dessine des anneaux. La dernière multiplication combine les deux motifs. À la ligne 2, rapprochez les deux centres. Regardez les nouvelles symétries.
+- [Superposer deux motifs circulaires](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/ondes.sialors?v=2.0.0-dev.9) · siac executer ondes.sialors
+  Chaque point mesure sa distance au carré à deux centres. Le reste des deux divisions dessine des anneaux. La dernière multiplication combine les deux motifs. La teinte bleue signale les produits négatifs, la teinte orange les produits positifs. À la ligne 2, rapprochez les deux centres. Regardez les nouvelles symétries.
 
 ## Algorithmes
 
-- [Placer huit reines](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/reines.sialors?v=2.0.0-dev.8) · siac executer reines.sialors
+- [Placer huit reines](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/reines.sialors?v=2.0.0-dev.9) · siac executer reines.sialors
   Chaque ligne de l’échiquier reçoit une reine. La fonction libre écarte les colonnes et les diagonales déjà prises. En cas d’impasse, la recherche revient en arrière. À la ligne 12, essayez un plateau de six cases de côté. Aucune reine ne doit en menacer une autre.
-- [Ouvrir un passage](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/labyrinthe.sialors?v=2.0.0-dev.8) · siac executer labyrinthe.sialors
+- [Ouvrir un passage](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/labyrinthe.sialors?v=2.0.0-dev.9) · siac executer labyrinthe.sialors
   Dans une grille de 15 sur 15, chaque case rejoint sa voisine de gauche ou du haut. En remontant ces liens depuis la dernière case, le robot trouve la sortie. Modifiez la graine à la ligne 2 pour obtenir un autre dédale et un autre chemin.
-- [Changer de ligne de métro](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/metro.sialors?v=2.0.0-dev.8) · siac executer metro.sialors
-  Les sept liaisons ont chacune une durée. À chaque passage, le programme conserve le meilleur temps connu pour chaque station et la station précédente. Les travaux se terminent. À la ligne 8, ramenez le trajet de 12 à 2 minutes.
-- [Regarder un tri par insertion](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/tri.sialors?v=2.0.0-dev.8) · siac executer tri.sialors
-  Le programme prend une valeur, décale les plus grandes et l’insère à sa place. La ligne 13 conserve chaque état. Faites défiler les étapes pour suivre les déplacements. Inversez le signe > de la ligne 8 pour trier du plus grand au plus petit.
+- [Changer de ligne de métro](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/metro.sialors?v=2.0.0-dev.9) · siac executer metro.sialors
+  Les sept liaisons ont chacune une durée en minutes. La ligne 15 garde les trajets plus courts. Le programme remonte ensuite du Phare au Parc pour retrouver le chemin. Les travaux se terminent. À la ligne 8, ramenez le trajet de 12 à 2 minutes.
+- [Regarder un tri par insertion](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/tri.sialors?v=2.0.0-dev.9) · siac executer tri.sialors
+  Le programme prend une valeur, décale les plus grandes et l’insère à sa place. La ligne 13 conserve chaque état. La flèche suit la valeur insérée. À la ligne 8, remplacez le second signe > par <, juste avant valeurA. La liste sera triée par ordre décroissant.
 
 ## Données
 
-- [Suivre la production solaire](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/energie.sialors?v=2.0.0-dev.8) · siac executer energie.sialors
+- [Suivre la production solaire](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/energie.sialors?v=2.0.0-dev.9) · siac executer energie.sialors
   Chaque jour, la ligne 5 ajoute les kilowattheures du jour au total. La ligne 6 affiche ce cumul. Remplacez 18 par 38 dans la liste pour modifier le premier jour.
-- [Lire une station météo](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/meteo.sialors?v=2.0.0-dev.8) · siac executer meteo.sialors
-  Le bulletin fictif arrive sous forme de texte JSON. La ligne 10 vérifie la forme attendue. Les trois dernières valeurs pilotent le thermomètre, la pluie et le vent. Remplacez 60 par 0 à la ligne 9 pour voir le ciel se dégager.
-- [Dessiner un mois de février](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/fevrier.sialors?v=2.0.0-dev.8) · siac executer fevrier.sialors
+- [Lire une station météo](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/meteo.sialors?v=2.0.0-dev.9) · siac executer meteo.sialors
+  Le bulletin fictif arrive sous forme de texte JSON. Les lignes 10 et 11 décodent le bulletin et vérifient sa forme. Les trois valeurs décrivent la température, le risque de pluie et le vent. Remplacez 60 par 0 à la ligne 9 pour voir le ciel se dégager.
+- [Dessiner un mois de février](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/fevrier.sialors?v=2.0.0-dev.9) · siac executer fevrier.sialors
   Le module temps donne le jour de la semaine du 1ᵉʳ février et compte les jours qui le séparent du 1ᵉʳ mars. Ces deux valeurs suffisent pour placer les dates. Remplacez 2028 par 2100. Pourquoi le 29 disparaît-il ? Un siècle doit être divisible par 400 pour être bissextile.
-- [Réduire la taille d’un texte](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/archive.sialors?v=2.0.0-dev.8) · siac executer archive.sialors
+- [Réduire la taille d’un texte](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/archive.sialors?v=2.0.0-dev.9) · siac executer archive.sialors
   Le programme répète une phrase puis la compresse. La ligne 10 vérifie qu’on retrouve tout le texte avant de comparer les tailles en octets. Ne gardez qu’une phrase. Pour un texte court, l’archive peut être plus grande que l’original.
 
 ## IA et textes
 
-- [Prévoir les locations de vélos](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/velos.sialors?v=2.0.0-dev.8) · siac executer velos.sialors
-  La série suit les locations jour après jour. À la ligne 8, le module ia estime le prochain jour à partir des précédents. Changez le dernier relevé de 25 à 12. Une prévision peut se tromper.
-- [Reconnaître le ciel ou la mer](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/ciel.sialors?v=2.0.0-dev.8) · siac executer ciel.sialors
+- [Prévoir les locations de vélos](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/velos.sialors?v=2.0.0-dev.9) · siac executer velos.sialors
+  À la ligne 8, le module ia estime les locations du lendemain. Suivez les relevés jour après jour. Le dernier point, en orange, indique la prévision. Changez le dernier relevé de 25 à 12. Une prévision peut se tromper.
+- [Reconnaître le ciel ou la mer](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/ciel.sialors?v=2.0.0-dev.9) · siac executer ciel.sialors
   Quatre phrases entraînent un petit modèle sur cet appareil. Les lignes 8 et 9 lui présentent une nouvelle phrase. La scène reprend le sujet prédit. Remplacez « regarder les étoiles » par « suivre les vagues ». Le score ne garantit pas une bonne réponse.
-- [Repérer un écho inhabituel](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/sonar.sialors?v=2.0.0-dev.8) · siac executer sonar.sialors
-  Les huit premières distances constituent la référence. La ligne 6 examine la nouvelle mesure à part. Le dernier point représente cette mesure. Ramenez la mesure de 60 à 20. Un écart mérite examen, sa cause reste inconnue.
-- [Composer une palette avec des mots](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/vocabulaire.sialors?v=2.0.0-dev.8) · siac executer vocabulaire.sialors
-  Le dictionnaire associe chaque couleur à son nombre d’apparitions. La largeur de chaque bande reprend sa part dans la phrase. Remplacez les deux derniers mots par « corail corail ». Quelle couleur apparaît le plus souvent ?
+- [Repérer un écho inhabituel](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/sonar.sialors?v=2.0.0-dev.9) · siac executer sonar.sialors
+  Les huit premières distances constituent la référence. La ligne 6 compare une nouvelle mesure aux précédentes. L’angle indique l’ordre des mesures et le rayon leur distance. Ramenez la mesure de 60 à 20. Un écart mérite examen, sa cause reste inconnue.
+- [Composer une palette avec des mots](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/vocabulaire.sialors?v=2.0.0-dev.9) · siac executer vocabulaire.sialors
+  Le dictionnaire associe chaque couleur à son nombre d’apparitions. La largeur de chaque bande reprend sa part dans la phrase. Remplacez les deux derniers mots par « corail corail ». Quelles couleurs arrivent à égalité en tête ?
 
 ## Systèmes
 
-- [Déclarer un service HTTP](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/signal.sialors?v=2.0.0-dev.8) · siac verifier signal.sialors
+- [Déclarer un service HTTP](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/signal.sialors?v=2.0.0-dev.9) · siac verifier signal.sialors
   La ligne 2 associe une requête GET à une action. Les lignes 7 et 8 déclarent l’adresse locale et la base SQLite. Changez le port de 9080 à 9081 et vérifiez les droits demandés. Aucun port ne s’ouvre ici.
-- [Piloter un robot](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/robot.sialors?v=2.0.0-dev.8) · siac executer robot.sialors
+- [Piloter un robot](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/robot.sialors?v=2.0.0-dev.9) · siac executer robot.sialors
   Les initiales des points cardinaux forment un petit langage de commande. La boucle lit les ordres un à un et affiche la position du robot après chaque pas. Envoyez le robot vers l’est avant de le faire remonter vers le nord.
-- [Brancher trois protocoles](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/echo.sialors?v=2.0.0-dev.8) · siac verifier echo.sialors
+- [Brancher trois protocoles](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/echo.sialors?v=2.0.0-dev.9) · siac verifier echo.sialors
   Le service déclare des écoutes TCP, UDP et HTTP. La ligne 8 ajoute un chemin WebSocket au serveur HTTP. La vérification affiche les adresses demandées. Déplacez le port UDP de 9083 à 9100. Pour échanger des messages, lancez le service au terminal.
-- [Répartir un calcul de surface](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/parallele.sialors?v=2.0.0-dev.8) · siac executer parallele.sialors
-  La fonction surface calcule l’aire d’un carré. Deux tâches se partagent les éléments de la liste. Le programme récupère les surfaces dans l’ordre, puis fait la somme. À la ligne 5, réduisez le côté du dernier carré de 9 à 4.
+- [Répartir un calcul de surface](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/panorama/parallele.sialors?v=2.0.0-dev.9) · siac executer parallele.sialors
+  La ligne 7 applique la fonction surface à chaque côté, avec deux calculs simultanés au maximum. Les résultats gardent l’ordre de départ, même si une tâche finit avant une autre. À la ligne 5, réduisez le côté du dernier carré de 9 à 4.

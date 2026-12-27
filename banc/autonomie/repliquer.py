@@ -23,7 +23,7 @@ def replique(ancien,actuel):
             for test in ("autonomie","phases"):
                 args=[programmes[n]]+([] if test=="autonomie" else [test])
                 r=json.loads(subprocess.check_output(args,cwd=racines[n]))
-                assert r["tours"]==40 and r["version"]==("2.0.0-dev.7" if n=="A" else "2.0.0-dev.8")
+                assert r["tours"]==40 and r["version"]==("2.0.0-dev.8" if n=="A" else "2.0.0-dev.9")
                 ligne[test]=r
             resultat["series"].append(ligne)
     for nom in ("colis","previsions"):
@@ -63,4 +63,4 @@ def synthese(r,versions=("1.0.1-rc.7","1.0.1-rc.8")):
 if __name__=="__main__":
     r=replique(*sys.argv[1:])
     Path(sys.argv[2],"docs","mesures","repetitions-v2.json").write_text(json.dumps(r,separators=(",",":"))+"\n")
-    Path(sys.argv[2],"docs","mesures","mediane160-v2.json").write_text(json.dumps(synthese(r,("2.0.0-dev.7","2.0.0-dev.8")),indent=2)+"\n")
+    Path(sys.argv[2],"docs","mesures","mediane160-v2.json").write_text(json.dumps(synthese(r,("2.0.0-dev.8","2.0.0-dev.9")),indent=2)+"\n")

@@ -1,6 +1,6 @@
 # Réduire les alertes répétées
 
-Données et logiciels · SiAlors 2.0.0-dev.8 · Dossiers fictifs
+Données et logiciels · SiAlors 2.0.0-dev.9 · Dossiers fictifs
 
 Une plateforme en ligne reçoit des alertes quand un service de test ralentit. Le responsable veut distinguer une pointe brève d’un problème qui dure.
 
@@ -10,7 +10,7 @@ Chaque signal est évalué avec sa durée et son état de suivi. L’équipe peu
 
 Un ralentissement de dix minutes déjà suivi ne déclenche pas de nouvelle proposition. Cinq minutes sans suivi suffisent à demander une analyse.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/incidents/regle.sialors?v=2.0.0-dev.8) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/incidents/lot.csv?v=2.0.0-dev.8)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/incidents/regle.sialors?v=2.0.0-dev.9) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/incidents/lot.csv?v=2.0.0-dev.9)
 
 ## Comment lire la décision
 

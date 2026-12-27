@@ -4,6 +4,9 @@ import { chromium } from "playwright-core";
 import { local } from "../serveur.mjs";
 import { ouvrir } from "./ouvrir.mjs";
 import assert from "node:assert/strict";
+import { bases } from "../src/bases.mjs";
+import { lecons } from "../src/lecons.mjs";
+const totalCours = bases.length + lecons.length;
 
 const serveur = await local(0);
 const racine = "http://127.0.0.1:" + serveur.address().port;
@@ -98,7 +101,7 @@ try {
   );
   await p.click("#lancer-base");
   await p.waitForSelector('.retour-base[data-etat="solution"]');
-  assert.equal(await p.innerText("#score-total"), "0 / 69");
+  assert.equal(await p.innerText("#score-total"), "0 / " + totalCours);
   await p.click("#corrige-base");
   assert.equal(await p.inputValue("#essai-base"), brouillon);
   await p.route(

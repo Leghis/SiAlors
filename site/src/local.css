@@ -213,3 +213,18 @@
     padding: 0.55rem 0.65rem;
   }
 }
+
+#navigation-locale:not([hidden]) {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+}
+#position-dessin {
+  accent-color: var(--rust);
+  min-width: 6rem;
+  min-height: 2.75rem;
+  flex: 1;
+  cursor: pointer;
+}

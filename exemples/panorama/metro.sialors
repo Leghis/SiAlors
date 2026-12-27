@@ -18,6 +18,11 @@ programme metro
       fin
     fin
   fin
+  pour chaque arc dans lignes
+    afficher arc.de
+    afficher arc.vers
+    afficher arc.minutes
+  fin
   afficher temps[5]
   variable station = 5
   tant que station > 0

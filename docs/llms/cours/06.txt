@@ -1,4 +1,6 @@
-# SiAlors 2.0.0-dev.8 · 06 · Types et précision
+# SiAlors 2.0.0-dev.9 · 06 · Types et précision
+
+Pratique · Distinguer une unité, une absence, une mesure exacte et une date civile. Revoir /formation#etape-16
 
 ## Programme 24 · Distinguer deux unités
 

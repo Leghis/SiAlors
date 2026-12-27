@@ -2,7 +2,7 @@
 
 ## 2.0 · Périmètre validé
 
-Le [bilan de la dev.8](bilan-2.0-dev.8.md) indique les essais et les limites. Les [six chantiers de la 2.0](architecture-2.0.md) sont validés. La première étape de développement associe les types et le langage généraliste, les applications métier, les données, l’infrastructure, l’intelligence native et l’autonomie des outils. La première preuve commune porte sur un dossier de remboursement fictif. La dernière référence de qualification reste la [RC8](qualification.md).
+Le [bilan de la dev.9](bilan-2.0-dev.9.md) indique les essais et les limites. Le périmètre des [six chantiers de la 2.0](architecture-2.0.md) est validé. La qualification de stabilité reste ouverte. La première étape de développement associe les types et le langage généraliste, les applications métier, les données, l’infrastructure, l’intelligence native et l’autonomie des outils. La première preuve commune porte sur un dossier de remboursement fictif. La dernière référence de qualification reste la [RC8](qualification.md).
 
 La [dev.1](bilan-2.0-dev.1.md) a relié une application et une règle. La [dev.2](types-2.0-dev.2.md) étend le premier chantier aux structures et fonctions à plusieurs types, aux clés contrôlées et à la transformation de listes. La [dev.3](architecture-2.0-dev.3.md) distingue les unités, impose la couverture des variantes et ajoute deux contraintes de calcul. Elle optimise aussi les regroupements vérifiés. Les [essais de la dev.3](bilan-2.0-dev.3.md) restent consultables.
 
@@ -34,7 +34,15 @@ L’[atelier](https://sialors.ayinamaerik.workers.dev/formation?projet=echeances
 
 La [dev.8](architecture-2.0-dev.8.md) ouvre un profil privé à deux hôtes autour de PostgreSQL. Le service retrouve ses reçus par titulaire, conserve l’ordre des messages et écarte les fins de traitement périmées. Le retrait des droits s’applique aux deux hôtes sans redémarrage. L’exploitant peut examiner une livraison incertaine et la rapprocher du registre distant.
 
-La [formation](https://sialors.ayinamaerik.workers.dev/formation#etape-43) compte 45 étapes de programmation et 24 leçons de règles. Le [projet météo](../projets/services/relais/README.md) relie une simulation, le service complet et un client Node.js. Les [mesures](bilan-2.0-dev.8.md) et la [publication](publication-site-2.0-dev.8.md) distinguent les calculs, les essais du [banc privé](../banc/relais/README.md) et les limites de la machine commune. La panne de PostgreSQL bloque les deux hôtes. La reconnaissance des doublons dépend de la destination.
+Dans la dev.8, la [formation](https://sialors.ayinamaerik.workers.dev/formation#etape-43) comptait 45 étapes de programmation et 24 leçons de règles. Le [projet météo](../projets/services/relais/README.md) relie une simulation, le service complet et un client Node.js. Les [mesures](bilan-2.0-dev.8.md) et la [publication](publication-site-2.0-dev.8.md) distinguent les calculs, les essais du [banc privé](../banc/relais/README.md) et les limites de la machine commune. La panne de PostgreSQL bloque les deux hôtes. La reconnaissance des doublons dépend de la destination.
+
+### Tâche 6 · Installer, compiler et revenir à l’édition précédente
+
+La [dev.9](architecture-2.0-dev.9.md) introduit une [cible de calcul native](calcul-natif.md), des [paquets d’essai privés](installation.md) avec signature locale et repli dev.8, et une [extension pour Visual Studio Code](../editeur/vscode/README.md). La machine de départ et les services restent écrits en Go. Les calculs compatibles peuvent devenir des exécutables qui n’embarquent plus cette machine. Les [relevés](bilan-2.0-dev.9.md) distinguent les résultats sur un Mac et ses deux invités Linux de la qualification sur des postes physiques indépendants.
+
+La [formation](https://sialors.ayinamaerik.workers.dev/formation) réunit 54 exercices de programmation et 24 leçons sur les règles en 17 chapitres. Le premier des 25 exemples est un [trajet fictif](https://sialors.ayinamaerik.workers.dev/?programme=conduite#comprendre). La [relecture du contenu](relecture-2.0-dev.9.md) est à renouveler lors de chaque évolution, y compris quand le nombre d’exemples ne change pas.
+
+La phase avec des débutants et une équipe reste ouverte à des volontaires. Le propriétaire a choisi un [kit autonome](../distribution/guide-essai.md) sans sollicitation externe. L’adoption, la [revue indépendante](revue-independante.md), la signature de diffusion et la notarisation ne sont pas acquises. Cette étape ne déclenche aucun passage automatique en version stable.
 
 ## Historique des jalons
 

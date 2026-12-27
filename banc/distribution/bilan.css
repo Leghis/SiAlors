@@ -1,0 +1,29 @@
+/* Les données restent lisibles sous les dessins, à l’écran et à l’impression. */
+.planche {
+  margin: 1.25em 0;
+  display: grid;
+  grid-template-columns: repeat(var(--nb), minmax(0, 1fr));
+  gap: .9em;
+}
+.planche > div {
+  color: #ecf9ec;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0a392f;
+}
+.planche svg {display:block;width:100%;height:auto}
+.planche b {
+  display:block;
+  font-size:.88em;
+  font-weight:570;
+  padding:.8em;
+  border-top:1px solid #346455;
+  text-align:center;
+}
+@media print {
+  nav {gap: .15em 2em}
+  nav a {padding: .37em 0}
+}
+@media screen and (max-width: 600px) {
+  .planche {grid-template-columns:minmax(0,1fr)}
+}

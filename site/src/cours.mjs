@@ -14,6 +14,22 @@ const reprise = $("continuer");
 function deplier(etat) {
   bouton.setAttribute("aria-expanded", String(etat));
   plan.hidden = mobile.matches && !etat;
+  if (etat && mobile.matches)
+    requestAnimationFrame(() => {
+      if (plan.hidden) return;
+      const lien = plan.querySelector("[aria-current]");
+      if (!lien) {
+        plan.scrollTop = 0;
+        return;
+      }
+      const chapitre = lien.closest(".chapitre");
+      if (chapitre) chapitre.open = true;
+      const haut = plan.getBoundingClientRect().top;
+      const origine = (chapitre || lien).getBoundingClientRect().top - haut - 8;
+      const bas =
+        lien.getBoundingClientRect().bottom - haut - plan.clientHeight + 14;
+      plan.scrollTop += Math.max(origine, bas);
+    });
 }
 bouton.onclick = () => deplier(plan.hidden);
 mobile.addEventListener("change", () => deplier(false));
@@ -34,15 +50,33 @@ function total() {
     n = a.size + b.size;
   $("score-total").textContent = n + " / " + (bases.length + lecons.length);
   $("progression-cours").value = n;
+  for (const chapitre of tous("#plan-cours .chapitre")) {
+    const total = chapitre.querySelectorAll(
+      "a[data-base],a[data-lecon]",
+    ).length;
+    const reussis = chapitre.querySelectorAll("a.acquis").length;
+    chapitre.querySelector(".reussites").textContent = reussis + " / " + total;
+  }
   const i = bases.findIndex((_, k) => !a.has(k)),
     j = lecons.findIndex((_, k) => !b.has(k));
+  let derniereSection;
+  try {
+    derniereSection = localStorage.getItem("sialors.section");
+  } catch {}
+  const reglesEnCours =
+    b.size > 0 && j >= 0 && (!a.size || derniereSection === "regles");
   const prochain =
-    i >= 0
+    i >= 0 && !reglesEnCours
       ? "#etape-" + (i + 1)
       : j >= 0
         ? "#lecon-" + (j + 1)
         : "#integration";
   reprise.hidden = !n || prochain === location.hash;
+  reprise.title = prochain.startsWith("#etape-")
+    ? bases[i].titre
+    : prochain.startsWith("#lecon-")
+      ? lecons[j].titre
+      : "Relier une application";
   reprise.onclick = () => {
     location.hash = prochain.slice(1);
   };
@@ -82,6 +116,9 @@ $("garder-bases").onclick = () => {
 $("confirmer-bases").onclick = () => {
   debuts.effacerBases();
   regles.effacerRegles();
+  try {
+    localStorage.removeItem("sialors.section");
+  } catch {}
   for (const n of tous("[data-progres]")) {
     try {
       localStorage.removeItem("sialors." + n.dataset.progres);
@@ -116,7 +153,7 @@ function choisir(deplacer = true) {
   if (type === "etape") debuts.choisir(n);
   if (type === "lecon") regles.charger(n);
   const ancre = ["etape", "lecon"].includes(type) ? type + "-" + (n + 1) : type;
-  for (const a of plan.querySelectorAll("a")) {
+  for (const a of plan.querySelectorAll("a:not(.prerequis)")) {
     if (a.hash === "#" + ancre) {
       a.setAttribute("aria-current", "step");
       const d = a.closest(".chapitre");

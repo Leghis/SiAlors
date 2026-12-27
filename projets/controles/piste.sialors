@@ -1,0 +1,24 @@
+règle piste
+  entrée rouge : booléen
+  entrée travaux : booléen
+  entrée libre : booléen
+  si rouge alors proposer "Attendre"
+  si non travaux alors conserver
+  si non libre alors proposer "Laisser passer"
+  sinon proposer "Se déporter"
+fin
+
+exemple "Le feu prime"
+  avec rouge = vrai, travaux = vrai, libre = vrai
+  alors proposer "Attendre"
+fin
+
+exemple "La voie continue"
+  avec rouge = faux, travaux = faux, libre = faux
+  alors conserver
+fin
+
+exemple "Le passage est libre"
+  avec rouge = faux, travaux = vrai, libre = vrai
+  alors proposer "Se déporter"
+fin

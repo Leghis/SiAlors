@@ -1,0 +1,84 @@
+{
+  "name": "sialors",
+  "displayName": "SiAlors",
+  "description": "Programmer en français avec les suggestions de SiAlors, les diagnostics locaux, les tests et la traduction des calculs en C.",
+  "publisher": "Leghis",
+  "version": "2.0.0-dev.9",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./extension.cjs",
+  "activationEvents": [
+    "onLanguage:sialors"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "L’aide à la saisie reste locale. L’exécution, les tests et la traduction demandent un dossier de confiance."
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "sialors",
+        "aliases": [
+          "SiAlors",
+          "sialors"
+        ],
+        "extensions": [
+          ".sialors"
+        ],
+        "configuration": "./langue.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "sialors",
+        "scopeName": "source.sialors",
+        "path": "./syntaxe.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "sialors.verifier",
+        "title": "Vérifier les accès et la syntaxe",
+        "category": "SiAlors",
+        "enablement": "editorLangId == sialors"
+      },
+      {
+        "command": "sialors.executer",
+        "title": "Tester et exécuter dans WebAssembly",
+        "category": "SiAlors",
+        "enablement": "editorLangId == sialors && isWorkspaceTrusted"
+      },
+      {
+        "command": "sialors.emettre",
+        "title": "Ouvrir le source C du calcul",
+        "category": "SiAlors",
+        "enablement": "editorLangId == sialors && isWorkspaceTrusted"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "sialors.verifier",
+          "when": "editorLangId == sialors"
+        },
+        {
+          "command": "sialors.executer",
+          "when": "editorLangId == sialors"
+        },
+        {
+          "command": "sialors.emettre",
+          "when": "editorLangId == sialors"
+        }
+      ]
+    }
+  }
+}

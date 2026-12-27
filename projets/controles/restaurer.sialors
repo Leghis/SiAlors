@@ -1,0 +1,25 @@
+règle restaurer
+  entrée copie : booléen
+  entrée lisible : booléen
+  entrée attendu : entier
+  entrée relu : entier
+  si non copie alors proposer "Conserver le poste"
+  si non lisible alors vérifier
+  si relu != $attendu alors proposer "Revoir le lot"
+  sinon conserver
+fin
+
+exemple "La copie est illisible"
+  avec copie = vrai, lisible = faux, attendu = 10, relu = 0
+  alors vérifier
+fin
+
+exemple "Une mesure manque"
+  avec copie = vrai, lisible = vrai, attendu = 10, relu = 9
+  alors proposer "Revoir le lot"
+fin
+
+exemple "Volumes identiques"
+  avec copie = vrai, lisible = vrai, attendu = 10, relu = 10
+  alors conserver
+fin

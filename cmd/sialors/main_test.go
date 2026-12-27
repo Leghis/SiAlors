@@ -27,7 +27,7 @@ func TestCommandes(t *testing.T) {
 		code  int
 		texte string
 	}{
-		{nil, 0, "SiAlors"}, {[]string{"version"}, 0, "2.0.0-dev.8"}, {[]string{"vérifier", regle}, 0, "valide"},
+		{nil, 0, "SiAlors"}, {[]string{"version"}, 0, "2.0.0-dev.9"}, {[]string{"vérifier", regle}, 0, "valide"},
 		{[]string{"permissions", regle}, 0, "capacites"}, {[]string{"permissions", "../../projets/programmes/meteo"}, 0, "connexion:https://geocoding-api.open-meteo.com"}, {[]string{"tester", regle}, 0, "3/3"}, {[]string{"tester", bad}, 1, "ÉCHEC"},
 		{[]string{"evaluer", regle, "réponse=automatique", "attente=2 h"}, 0, "Prioritaire"},
 		{[]string{"evaluer", regle, "attente=1 h", "attente=2 h"}, 2, "une seule"},

@@ -26,8 +26,8 @@ python3 -B banc/relais/verifier.py --reseau "$essai/fixe" --client-fixe
 | Fichier du dossier de relevés | Conditions |
 | --- | --- |
 | `relais-v2.json` | `sialors` avec réutilisation des connexions au récepteur qui déduplique |
-| `dev.8-controle/relais-v2.json` | Même exécutable, récepteur fermant chaque connexion après la réponse |
-| `dev.8-confirmation/relais-v2.json` | `siac` et son lecteur SIA2, avec réutilisation possible |
+| `dev.9-controle/relais-v2.json` | Même exécutable, récepteur fermant chaque connexion après la réponse |
+| `dev.9-confirmation/relais-v2.json` | `siac` et son lecteur SIA2, avec réutilisation possible |
 
 Le premier appel fait alterner les huit clients entre les deux machines. Le banc contrôle 9 990 changements d’hôte pour 9 998 dépôts. Le second appel garde quatre clients sur chaque machine et constate zéro changement pendant la charge. Dans les deux cas, toutes les relectures utilisent l’autre hôte. La version du moteur Linux et le programme chargé doivent être identiques entre les deux profils d’un lecteur. Les six séries reprennent les mêmes demandes fictives.
 
@@ -35,7 +35,7 @@ La première et la troisième série comparent deux chaînes complètes, une foi
 
 ## Vérifier le pic du P99 de siac
 
-L’essai à hôte fixe a donné un P99 de dépôt particulièrement élevé. Pour vérifier s’il se reproduit, les deux expériences `siac` sont répétées en ordre inverse, avec le même exécutable. Les deux dossiers du [contrôle](../../docs/mesures/dev.8-repetition) conservent les mêmes vérifications d’effets et d’accès. Les résultats initiaux restent à leur emplacement.
+Dans la dev.8, l’essai à hôte fixe avait donné un P99 de dépôt particulièrement élevé. Pour vérifier s’il se reproduit, les deux expériences `siac` sont répétées en ordre inverse, avec le même exécutable. Les deux dossiers du [contrôle](../../docs/mesures/dev.8-repetition) conservent les mêmes vérifications d’effets et d’accès. Les résultats initiaux restent à leur emplacement.
 
 ```sh
 mkdir -p "$essai/bis/fixe" "$essai/bis/alternance"

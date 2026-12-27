@@ -144,7 +144,7 @@ def comparer(titre, lot, ancien, actuel, controle):
 
 def construire(dev3=None, dev5=None, temoin=None):
     seed = graine()
-    edition = "2.0.0-dev.8"
+    edition = "2.0.0-dev.9"
     d = {
         "version": edition,
         "graine": seed,
@@ -228,10 +228,18 @@ def construire(dev3=None, dev5=None, temoin=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--references", nargs=2, type=Path, metavar=("DEV3", "DEV5"))
+    choix = parser.add_mutually_exclusive_group()
+    choix.add_argument("--reprendre", action="store_true", help="Recalculer contre les lignes historiques figées de la dev.8")
+    choix.add_argument("--references", nargs=2, type=Path, metavar=("DEV3", "DEV5"))
     args = parser.parse_args()
-    if args.references:
-        resultat = construire(*(p.resolve() for p in args.references))
+    if args.references or args.reprendre:
+        if args.reprendre:
+            precedent = json.loads((MESURES/"dev.8/vigilance-v2.json").read_bytes())
+            assert precedent["version"] == "2.0.0-dev.8"
+            resultat = construire(temoin=precedent)
+            assert resultat == {**precedent, "version": "2.0.0-dev.9"}
+        else:
+            resultat = construire(*(p.resolve() for p in args.references))
         SORTIE.write_text(
             json.dumps(resultat, ensure_ascii=False, separators=(",", ":")) + "\n"
         )

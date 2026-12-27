@@ -1,4 +1,4 @@
-"""Reprendre une base de la dev.7 avec les deux outils et les deux noyaux Linux."""
+"""Reprendre une base de la dev.8 avec les deux outils et les deux noyaux Linux."""
 import argparse
 import json
 import os
@@ -44,7 +44,7 @@ def ecrire(fichier, contenu):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("ancienne", type=Path, help="Copie de la dev.7 déjà construite")
+    p.add_argument("ancienne", type=Path, help="Copie de la dev.8 déjà construite")
     p.add_argument("noyaux", type=Path, help="Dossiers aarch64 et x86_64 contenant chacun kernel")
     p.add_argument("sortie", type=Path, help="Nouveau dossier de relevés, sans bases")
     p.add_argument("--zig", default="zig", help="Chemin de Zig ou nom dans PATH")
@@ -55,8 +55,8 @@ if __name__ == "__main__":
     args.sortie.mkdir(mode=0o700)
     zig = str(Path(args.zig).resolve()) if "/" in args.zig else args.zig
     params = args.ancienne.resolve(), args.noyaux.resolve(), zig
-    ecrire(args.sortie/"dev.8-controle/reprises-v2.json", {k: campagne(*params) for k in ("A", "B")})
-    for nom in ("", "dev.8-confirmation"):
+    ecrire(args.sortie/"dev.9-controle/reprises-v2.json", {k: campagne(*params) for k in ("A", "B")})
+    for nom in ("", "dev.9-confirmation"):
         for fichier, releve in campagne(*params).items():
             ecrire(args.sortie/nom/(fichier+"-v2.json"), releve)
     print("Quatre séries terminées, 16 reprises HTTP et huit reprises Linux.")

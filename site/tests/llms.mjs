@@ -34,6 +34,8 @@ const essentiels = [
   "/llms/chapitres.txt",
   "/formation.txt",
   "/llms/panorama.txt",
+  "/llms/calcul-natif.txt",
+  "/llms/panorama/conduite.sialors",
   "/exemples/retours.csv",
   "/llms/exemples/retours.sialors",
   "/llms/exemples/validation.sialors",
@@ -167,15 +169,20 @@ try {
     assert.equal(p, "/llms/exemples/" + src.fichier);
     assert.equal(h(lire(p)), src.sha256);
   }
+  const guideNatif = lire("/llms/calcul-natif.txt").toString();
+  assert.ok(guideNatif.includes(base + "/llms/panorama/conduite.sialors"));
+  assert.ok(guideNatif.includes(base + "/llms/cours/12.txt"));
+  assert.ok(lire("/langage.txt").toString().includes(base + "/llms/calcul-natif.txt"));
+  assert.ok(guideNatif.includes("siac natif") && guideNatif.includes("siac emettre-c"));
   const galerie=lire("/llms/panorama.txt").toString();
-  assert.equal(docs.galerie.length,24);
+  assert.equal(docs.galerie.length,25);
   for(const g of docs.galerie){
     const p=chemin(g.url);
     assert.equal(p,"/llms/panorama/"+g.nom+".sialors");
     assert.ok(galerie.includes(g.url)&&docs.ressources[p]);
     assert.ok(lire(p).equals(readFileSync("../exemples/panorama/"+g.nom+".sialors")));
   }
-  assert.equal(docs.formation.length, 11);
+  assert.equal(docs.formation.length, 17);
   const cours = lire("/formation.txt").toString();
   let activites = 0;
   for (const chapitre of docs.formation) {
@@ -187,7 +194,7 @@ try {
     assert.equal(texte.match(/^```sialors$/gm)?.length, chapitre.exercices);
     activites += chapitre.exercices;
   }
-  assert.equal(activites, 69);
+  assert.equal(activites, 78);
   let ligne = 1;
   const contenu = docs.chapitres.map((c) => {
     const p = chemin(c.url),
@@ -222,6 +229,11 @@ try {
     ))
       chemins.add(chemin(m[0]));
   }
+  assert.deepEqual(
+    [...chemins].sort(),
+    [...Object.keys(docs.ressources), "/llms.json"].sort(),
+    "Chaque document découvert par lien doit figurer dans le sommaire JSON.",
+  );
   await serie(chemins, async (u) => {
     await lireURL(u);
     await lireURL(u, "HEAD");
@@ -236,7 +248,8 @@ try {
     .trim()
     .split("\n")
     .filter((l) => /\.(md|sialors) /.test(l));
-  assert.equal(anciens.length, 12);
+  assert.equal(anciens.length, 13);
+  assert.ok(anciens.includes("/calcul-natif.md /llms/calcul-natif.txt 302"));
   assert.ok(anciens.includes("/projets/services/relais/principal.sialors /exemples/station-relais.sialors 302"));
   await serie(anciens, async (l) => {
     const [route, dest] = l.split(" ");

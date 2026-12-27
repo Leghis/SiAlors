@@ -1,8 +1,10 @@
-# SiAlors 2.0.0-dev.8 · 03 · Réutiliser un calcul
+# SiAlors 2.0.0-dev.9 · 03 · Fonctions et tests
+
+Découverte · Recevoir un entier, effectuer un calcul exact et vérifier les cas limites avec un test. Revoir /formation#etape-8
 
 ## Programme 11 · Créer une fonction
 
-Une fonction permet de réutiliser un calcul. Ici, elle reçoit un nombre entier, donc sans virgule. Le mot « retourner » donne le résultat du calcul.
+Une fonction permet de réutiliser un calcul. Chaque paramètre a un nom suivi de son type. Ici, « entier » indique un nombre sans virgule. Le type après la parenthèse décrit la réponse. Le mot « retourner » donne le résultat du calcul.
 
 À 12 images par seconde, combien d’images faut-il pour 3 secondes de film ? Corrigez le calcul.
 
@@ -106,7 +108,7 @@ Autre essai · Dans la solution, remplacez "images(2)" par "images(3)".
 
 ## Programme 13 · Diviser sans arrondir
 
-Le signe / demande un résultat exact. La fonction « quotient » garde la partie entière. Le symbole % donne le reste.
+Entre deux entiers, le signe / exige une division sans reste. La fonction « quotient » garde la partie entière. Le symbole % donne le reste.
 
 Pour 17 images, affichez le nombre de secondes complètes, puis le nombre d’images restantes. Essayez la division avant de la corriger.
 

@@ -1,6 +1,6 @@
 # Exiger un second avis avant une livraison
 
-Données et logiciels · SiAlors 2.0.0-dev.8 · Dossiers fictifs
+Données et logiciels · SiAlors 2.0.0-dev.9 · Dossiers fictifs
 
 Le vendredi, une équipe veut faire relire les mises à jour qui touchent le service utilisé par les clients. Les versions de test suivent une procédure plus légère.
 
@@ -10,7 +10,7 @@ Le même exemple peut être rejoué sur l’historique de plusieurs équipes ava
 
 Un essai isolé le vendredi garde le circuit de test. Une mise en production le même jour appelle deux relectures.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devops/regle.sialors?v=2.0.0-dev.8) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devops/lot.csv?v=2.0.0-dev.8)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devops/regle.sialors?v=2.0.0-dev.9) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/devops/lot.csv?v=2.0.0-dev.9)
 
 ## Comment lire la décision
 

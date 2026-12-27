@@ -3,7 +3,9 @@ fonction surface(cote : entier) : entier = cote * cote
 
 programme decoupe
   soit cotes = [3, 7, 5, 9]
-  soit pieces = taches.appliquer(cotes, surface, 2)
+  soit limite = 2
+  soit pieces = taches.appliquer(cotes, surface, limite)
+  afficher limite
   pour chaque aire dans pieces
     afficher aire
   fin

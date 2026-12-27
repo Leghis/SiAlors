@@ -52,7 +52,7 @@ if (
     "Les deux séries doivent décrire la même version et les mêmes situations",
   );
 // Chaque temps du graphique provient des observations de la même série.
-// Le rapprochement avec la dev.7 est issu d’une autre campagne, séparée.
+// Le rapprochement avec la dev.8 est issu d’une autre campagne, séparée.
 const series = flux.cas.map((c) => {
   if (
     c.dossiers !== 10000 ||
@@ -74,7 +74,7 @@ const series = flux.cas.map((c) => {
     return [c.stats[id].p50, c.stats[id].p95];
   });
   const avant = long.cas.find((x) => x.id === c.id);
-  for (const chemin of ["Dev7", "Dev8"]) {
+  for (const chemin of ["Dev8", "Dev9"]) {
     const valeurs = [...avant.mesures[chemin]].sort((a, b) => a - b);
     if (
       avant.dossiers !== c.dossiers ||
@@ -84,7 +84,7 @@ const series = flux.cas.map((c) => {
     )
       throw Error("Série longue incohérente " + c.id + " " + chemin);
   }
-  const evolution = (avant.stats.Dev8.p50 / avant.stats.Dev7.p50 - 1) * 100;
+  const evolution = (avant.stats.Dev9.p50 / avant.stats.Dev8.p50 - 1) * 100;
   return {
     id: c.id,
     titre: nomsEssais[c.id][0],
@@ -100,12 +100,12 @@ const envois = {
   pointe: ["Une ville très demandée", "Plus de 99 % des colis vont à Lyon. Le programme vérifie les identifiants, les poids et les totaux, même pour les villes sans colis."],
   tarifs: ["Tarifs en JSON", "Après la pesée, chaque colis reçoit un prix, un refus ou une demande de vérification. Le programme écrit la liste en JSON, la relit et la réécrit."],
 };
-if (colis.version !== "SiAlors " + version + " · SIA2" || colis.reference!=="2.0.0-dev.7" || colis.dossiers!==10000 || colis.cas.length!==4)
+if (colis.version !== "SiAlors " + version + " · SIA2" || colis.reference!=="2.0.0-dev.8" || colis.dossiers!==10000 || colis.cas.length!==4)
   throw Error("Relevés de colis incomplets");
 for(const c of colis.cas) {
   const [titre,explication] = envois[c.id];
   if (c.lots !== 60) throw Error("Nombre de lots de colis");
-  for(const k of ["SiAlors","Go","JavaScript","Python","Reference","Dev7"]) {
+  for(const k of ["SiAlors","Go","JavaScript","Python","Reference","Dev8"]) {
     const brut = [...c.mesures[k]].sort((a,b)=>a-b);
     if (brut.length!==c.lots || brut.some(v=>!Number.isFinite(v)||v<=0) ||
       (brut[c.lots/2-1]+brut[c.lots/2])/2!==c.stats[k].p50 ||
@@ -114,7 +114,7 @@ for(const c of colis.cas) {
   series.push({
     id: "colis-" + c.id, titre, explication, lots: c.lots,
     chiffres: ["SiAlors","Go","JavaScript","Python"].map(k=>[c.stats[k].p50,c.stats[k].p95]),
-    evolution: (c.stats.SiAlors.p50/c.stats.Dev7.p50-1)*100,
+    evolution: (c.stats.SiAlors.p50/c.stats.Dev8.p50-1)*100,
     general: c.stats.Reference.p50,
   });
 }
@@ -160,7 +160,12 @@ const exercicesRelais={
   reservation:["Écarter une réponse tardive","Une machine termine son calcul. Le numéro de génération et l’heure indiquent si elle peut encore le valider.",10000],
   transmission:["Renvoyer un bulletin","Une réponse manque. La règle examine le bail, le contact précédent, les droits et la garantie de déduplication.",10000]
 };
-for(const [groupe,ia,exercices] of [["ia",mesures("vigilance-temps"),exercicesIA],["donnees",mesures("donnees"),exercicesDonnees],["relais",mesures("decisions-relais"),exercicesRelais]]){
+const exercicesDistribution={
+  piste:["Changer de voie","Le feu, le chantier et la présence d’un autre véhicule déterminent une manœuvre dans un circuit fictif.",10000],
+  cible:["Choisir une cible","Les tests, les accès et les outils disponibles déterminent si le projet peut produire une application native.",10000],
+  restaurer:["Relire les observations","Après une sauvegarde, un observatoire contrôle si tous ses relevés sont présents.",10000],
+};
+for(const [groupe,ia,exercices] of [["ia",mesures("vigilance-temps"),exercicesIA],["donnees",mesures("donnees"),exercicesDonnees],["relais",mesures("decisions-relais"),exercicesRelais],["distribution",mesures("decisions-distribution"),exercicesDistribution]]){
 if(ia.version!==version || ia.unite!=="ns" || ia.ordres.length!==8 || ia.chauffe!==3 || ia.mesures!==15)
   throw Error("Mesures incomplètes · "+groupe);
 for (const [id, [titre,explication,dossiers]] of Object.entries(exercices)) {
@@ -219,6 +224,7 @@ ${["SiAlors", "Go optimisé", "JavaScript", "Python"].map((n) => `<div class="me
 <p>Les temps excluent le disque, la compilation et la vérification des réponses. Pour les séries de nombres, les colis et les tarifs, le programme lit les données, calcule les réponses et les écrit en mémoire. Chaque exercice utilise 40 fichiers fictifs pour les nombres, 60 pour les colis et les tarifs sur un Mac Apple M3.</p>
 <p>Pour les retours et le support, 120 passages sur les mêmes entrées préparées isolent le calcul et l’écriture du JSON. Chaque rapport est vérifié en entier. Le chronomètre du programme ne mesure pas le temps nécessaire à une personne pour expliquer la décision. <a href="/formation?projet=avis">Essayer les reçus</a> · <a href="/comparer?mesures=performances#avis-v2">Petits dossiers et lots</a></p>
 <p>Pour les séries de nombres, Go combine lecture et calcul. Pour les colis, les quatre langages reçoivent le même CSV et produisent aussi les groupes vides ou chaque tarif. JavaScript et Python utilisent des solutions directes. Un autre programme ou une autre machine peut changer l’ordre. Les petits exemples de code ci-dessus servent à apprendre, ils ne sont pas chronométrés.</p>
+<p>Le circuit, la construction et la sauvegarde isolent trois décisions. Le coût de la compilation et celui du démarrage d’une application sont mesurés <a class="textlink" href="/comparer?mesures=performances#autonomie">sur trois programmes complets</a>.</p>
 <p>Les trois règles du relais comparent le dépôt, la réservation et la livraison en mémoire. Pour connaître les délais réseau, consultez <a class="textlink" href="/comparer?mesures=performances#relais">les essais sur deux hôtes</a>.</p>
 <p>Les trois règles de données traitent chacune 10 000 lignes préparées en mémoire. Chaque décision est comparée hors chronomètre, y compris les lignes inchangées. Les requêtes en base et les copies sont mesurées à part. <a href="/comparer?mesures=performances#donnees">Lire les résultats SQL</a></p>
 <p>Les quatre scénarios d’IA partent de données fictives chargées en mémoire. Le nombre de messages, de séries ou de dossiers dépend de la question choisie. Les témoins Go, Python et JavaScript implémentent directement le calcul. <a href="/formation?projet=vigilance">Tester les avis</a> · <a href="/comparer?mesures=performances#vigilance">Erreurs et relectures</a> · <a href="/vigilance-temps-v2.json" download>Relevés bruts</a></p>

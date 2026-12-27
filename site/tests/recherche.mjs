@@ -36,6 +36,18 @@ const demandes = {
   "comparaison de seuil": "/formation?projet=avis",
   "reçu de décision": "/formation?projet=avis",
   autocomplétion: "/formation?projet=programmes",
+  "conduite autonome": "/?programme=conduite#comprendre",
+  "simulateur voiture": "/?programme=conduite#comprendre",
+  voiture: "/?programme=conduite#comprendre",
+  "calcul natif": "/formation?aide=technique#calcul-natif",
+  "comment compiler en C": "/formation?aide=technique#calcul-natif",
+  "emettre-c": "/formation?aide=technique#calcul-natif",
+  "VS Code": "/formation?aide=installer",
+  "Visual Studio Code": "/formation?aide=installer",
+  "installer le VSIX": "/formation?aide=installer",
+  "revenir à la version précédente": "/formation?aide=installer",
+  "fabriquer une application": "/formation#etape-54",
+  "temps de lancement": "/comparer?mesures=performances#autonomie",
   "calcul parallèle": "/formation#etape-33",
   "détecter une anomalie": "/formation#etape-35",
   "réseau TCP": "/formation#etape-39",
@@ -48,6 +60,15 @@ const demandes = {
 };
 for (const [texte, lien] of Object.entries(demandes))
   assert.equal(rechercher(fiches, texte)[0]?.url, lien, texte);
+// La même question doit permettre d’entrer soit par la démonstration, soit
+// par l’exercice qui en isole la condition du changement de voie.
+assert.deepEqual(
+  rechercher(fiches, "feu et travaux")
+    .slice(0, 2)
+    .map((f) => f.url)
+    .sort(),
+  ["/?programme=conduite#comprendre", "/formation#etape-47"],
+);
 assert.equal(rechercher(fiches, "", "aide").length, 8);
 assert.ok(rechercher(fiches, "IA").every((x) => !x.nom.includes("Installer")));
 assert.ok(

@@ -1,6 +1,21 @@
 // Dans chaque série, l'ordre est celui des tests du programme.
 // La situation reste compréhensible sans notation informatique.
 export const situations = {
+  piste: [
+    "Au feu rouge, la voie de gauche est libre mais le chantier ferme celle de droite.",
+    "Le feu est vert et la voie de droite est dégagée. Il y a du monde à gauche.",
+    "La voie de droite est fermée et la voie de gauche est libre. Le feu est vert.",
+  ],
+  cible: [
+    "Les tests passent, mais le programme lit un fichier.",
+    "Le calcul est compatible. Cette machine ne dispose pas de compilateur C.",
+    "Le programme est compatible, testé, sans accès et le poste dispose du compilateur C.",
+  ],
+  restaurer: [
+    "Une copie de dix relevés existe. Impossible d’en lire le contenu.",
+    "Neuf observations ont été relues sur les dix attendues.",
+    "Les dix observations sont présentes et lisibles.",
+  ],
   echeancier: [
     "Le client se manifeste le 29 février, après 119 minutes dans la file.",
     "La même demande attend exactement deux heures.",

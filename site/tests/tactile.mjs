@@ -2,6 +2,9 @@
 // portrait/paysage se fait dans le même onglet, en gardant la saisie en cours.
 import { chromium, devices, webkit } from "playwright-core";
 import assert from "node:assert/strict";
+import { bases } from "../src/bases.mjs";
+import { lecons } from "../src/lecons.mjs";
+const totalCours = bases.length + lecons.length;
 import { local } from "../serveur.mjs";
 import { ouvrir } from "./ouvrir.mjs";
 
@@ -82,7 +85,7 @@ try {
         await p.waitForSelector(".retour-base[data-etat=ok]");
         assert.equal(await p.innerText("#resultat-base"), "Bonjour Léa");
         await tourner(portrait);
-        assert.equal(await p.innerText("#score-total"), "1 / 69");
+        assert.equal(await p.innerText("#score-total"), "1 / " + totalCours);
         await p.tap('#navigation a[href="/comparer"]');
         await p.waitForSelector("#autre-langue-choix");
         await p.tap('[data-tache="livraison"]');
@@ -135,7 +138,7 @@ try {
         await p.waitForSelector("#av-export:enabled");
         assert.equal(await p.innerText("#av-bilan"), "5 reçus d’origine");
         await ouvrir(p, origine + "/formation");
-        assert.equal(await p.innerText("#score-total"), "1 / 69");
+        assert.equal(await p.innerText("#score-total"), "1 / " + totalCours);
         console.log(
           profil,
           portrait.width + "×" + portrait.height,

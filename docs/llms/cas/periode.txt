@@ -1,6 +1,6 @@
 # Quelles lignes entrent dans le relevé ?
 
-Commerce et opérations · SiAlors 2.0.0-dev.8 · Dossiers fictifs
+Commerce et opérations · SiAlors 2.0.0-dev.9 · Dossiers fictifs
 
 La gestionnaire prépare le relevé de son compte du 29 février au 31 mars 2028. Elle inclut les montants de 10 à 100,000001.
 
@@ -10,7 +10,7 @@ Chaque borne est incluse. Le montant est comparé au millionième après la pér
 
 À 100,000002 la ligne 7 écarte le retour. À 100,000001 la ligne 8 l’inclut si le compte et la date conviennent.
 
-[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/periode/regle.sialors?v=2.0.0-dev.8) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/periode/lot.csv?v=2.0.0-dev.8)
+[Règle et tests](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/periode/regle.sialors?v=2.0.0-dev.9) · [Dossiers CSV](https://raw.githubusercontent.com/Leghis/SiAlors/main/exemples/periode/lot.csv?v=2.0.0-dev.9)
 
 ## Comment lire la décision
 
